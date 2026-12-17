@@ -3,7 +3,15 @@ import { ensure, shuffled } from "../core.ts";
 import type { Channel } from "../live/tasks.ts";
 import { names, type Task, type Mode } from "./tasks.ts";
 
-export type Job = { id: string; model: Model; channel: Channel; task: Task; mode: Mode; cap: number };
+export type Job = {
+  id: string;
+  model: Model;
+  channel: Channel;
+  task: Task;
+  mode: Mode;
+  cap: number;
+  contract?: 2;
+};
 export const modes: Mode[] = ["plain", "marked", "point"];
 const paths: Channel[] = ["api", "mcp"];
 export function plan(suite: string, round: number, seed: string) {
@@ -12,13 +20,17 @@ export function plan(suite: string, round: number, seed: string) {
   // Matched tasks stay together. The two halves are accounting boundaries.
   const halves: Record<string, Task[]> = {
     smoke: ["repair", "revision"],
+    clear: ["repair", "revision"],
     small: ["repair", "gap", "ballot", "registry"],
     first: split.slice(0, 4),
     second: split.slice(4),
     earlier1: split.slice(0, 4),
     earlier2: split.slice(4),
   };
-  ensure(Object.hasOwn(halves, suite), "Choose smoke, small, first, second, earlier1 or earlier2");
+  ensure(
+    Object.hasOwn(halves, suite),
+    "Choose smoke, clear, small, first, second, earlier1 or earlier2",
+  );
   const model = suite.startsWith("earlier") ? previous : current;
   const jobs: Job[] = [];
   for (const task of shuffled(halves[suite], seed + "-" + round)) {
@@ -36,6 +48,7 @@ export function plan(suite: string, round: number, seed: string) {
           mode,
           model,
           cap: liveCap(model),
+          ...(suite !== "smoke" && mode === "point" ? { contract: 2 as const } : {}),
         });
       }
   }

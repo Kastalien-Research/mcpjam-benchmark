@@ -20,7 +20,7 @@ export function design(label: string, suite: string, round: number, seed: string
     cap,
     rates,
     limits,
-    study: digest([designHash(), policy, jobs.map((j) => prompts(j.task, j.mode))]),
+    study: digest([designHash(), policy, jobs.map((j) => prompts(j.task, j.mode, j.contract))]),
   };
 }
 export type Manifest = {

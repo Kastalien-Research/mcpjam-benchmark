@@ -188,7 +188,7 @@ export const names = Object.keys(cases) as Task[];
 export const jobCase = (name: Task): Case => cases[name];
 export const policy =
   "You have up to eight Exa requests total across this job. Use ordinary auto, fast, instant or lite search up to ten hits. No subpages or summaries. Read text or highlights for up to three HTTPS pages per request. The permitted archives are Python.org downloads releases, the Node.js English release blog, SQLite.org releaselog, Federal Reserve press releases, BEA news and BLS archived news releases. Prefer small, targeted results. The host shows at most 12,288 UTF-8 bytes per action. Use the private JS workspace for longer results.";
-export function prompts(name: Task, mode: Mode) {
+export function prompts(name: Task, mode: Mode, contract: 1 | 2 = 1) {
   const task = jobCase(name);
   const format =
     'Each evidence field is {"value":"...","url":"...","quote":"..."}. Copy a contiguous passage of up to 52 words with its exact official page URL. Both must be visible in a tool result before submission.';
@@ -200,12 +200,15 @@ export function prompts(name: Task, mode: Mode) {
     mode === "point"
       ? ' Prefer {"value":"...","ref":"p4fc89d"} with the actual ID of a passage that supports the field, in place of copying the URL and quote. The host attaches that original passage and page. Copy if no label fits.'
       : "";
+  const contractText =
+    mode === "point" && contract === 2
+      ? 'Use exactly one of these two formats per field. Prefer {"value":"...","ref":"p4fc89d"} with the actual inline passage ID. This alone fulfills a quote request. The host attaches the passage and its URL. Do not add other keys. Only if no label fits, use {"value":"...","url":"...","quote":"..."} with a contiguous quote of at most 52 words and its exact official page URL. Both must be visible in a tool result before submission.' +
+        labels
+      : format + labels + point;
   const ask = (b: Brief, follow: boolean) =>
     b.ask +
     "\nReturn only a JSON object with the exact requested keys. " +
-    format +
-    labels +
-    point +
+    contractText +
     " Use JSON null as the value for an unknown. Do not guess. You can reuse evidence." +
     (follow
       ? ' Add "decision" as a simple string computed from your evidence, without its own citation. Do not repeat the earlier fields.'

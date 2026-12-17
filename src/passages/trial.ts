@@ -7,7 +7,7 @@ import { jobCase, policy, prompts } from "./tasks.ts";
 import type { Job } from "./plan.ts";
 
 const setup = (job: Job) => {
-  const [content, followup] = prompts(job.task, job.mode);
+  const [content, followup] = prompts(job.task, job.mode, job.contract);
   return {
     input: [{ role: "user", content }] as Input[],
     instructions: instructions + "\n" + policy,

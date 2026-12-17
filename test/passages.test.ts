@@ -15,9 +15,22 @@ import { type Hit, render, maxDisplay } from "../src/passages/index.ts";
 import { plan, modes } from "../src/passages/plan.ts";
 import { summarizeRaw, verifyEntry } from "../src/passages/record.ts";
 import { runWorkflow } from "../src/passages/trial.ts";
-import { jobCase, names } from "../src/passages/tasks.ts";
+import { jobCase, names, prompts } from "../src/passages/tasks.ts";
 
 const { py4, py5 } = urls;
+test("clarifying the reference contract leaves both copying arms and all task questions fixed", () => {
+  const pilot = plan("smoke", 1, "source-v1"),
+    clear = plan("clear", 1, "source-v1");
+  for (const [i, j] of pilot.entries()) {
+    assert.equal(j.id, clear[i].id);
+    const a = prompts(j.task, j.mode, j.contract),
+      b = prompts(j.task, j.mode, clear[i].contract);
+    if (j.mode === "point") {
+      assert.notDeepEqual(a, b);
+      for (const n of [0, 1]) assert.equal(a[n].split("\n")[0], b[n].split("\n")[0]);
+    } else assert.deepEqual(a, b);
+  }
+});
 const d1 = "Release date: June 3, 2025",
   d2 = "Release date: June 11, 2025";
 const fix =
