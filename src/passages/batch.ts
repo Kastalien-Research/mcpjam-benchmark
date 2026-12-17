@@ -60,6 +60,11 @@ export function verify(b: Batch) {
     "Different or incomplete batch design",
   );
   const rows = b.entries.map((entry, i) => verifyEntry(entry, d.jobs[i], d.label));
+  for (const group of Map.groupBy(rows, (r) => r.job.channel).values())
+    ensure(
+      new Set(group.map((r) => r.entry.policy)).size === 1,
+      "Policy or tools changed within a channel",
+    );
   let prior = -1,
     overhead = 0,
     reservations = 0;

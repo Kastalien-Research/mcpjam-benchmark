@@ -166,6 +166,12 @@ export function data(rows: Result[], batches: Batch[]) {
       ...special(result),
       issues: g.issues.join(" | "),
       status: e.packet.status,
+      inputStop: +(e.packet.reason === "input admission"),
+      admissionOver: e.admissionOver,
+      removableStop: +(
+        e.admissionOver > 0 && e.admissionOver <= e.frames.reduce((s, v) => s + v.overhead, 0)
+      ),
+      displaced: e.displaced.length,
       calls: e.turns.length,
       actions: actions.length,
       toolErrors: actions.filter((a) => a.error).length,

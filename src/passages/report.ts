@@ -266,7 +266,7 @@ function binding(g: Row[]) {
 }
 function resources(g: Row[]) {
   return table(
-    "Arm|Labels|Added B|Carried B|Index B|Shown B|Displaced B|Displaced views|Truncated views|Index ms|Lookup ms|Start s|Loop s",
+    "Arm|Labels|Added B|Carried B|Index B|Shown B|Displaced B|Displaced views|Truncated views|Lost anchors|Input stops|Admit without markers|Index ms|Lookup ms|Start s|Loop s",
     arms(g).map(({ name, total: t }) => [
       name,
       t("labels"),
@@ -277,6 +277,9 @@ function resources(g: Row[]) {
       t("clippedBytes"),
       t("clippedViews"),
       t("truncations"),
+      t("displaced"),
+      t("inputStop"),
+      t("removableStop"),
       ms(t("indexMicros")),
       ms(t("lookupMicros")),
       ms(t("startupMs")),

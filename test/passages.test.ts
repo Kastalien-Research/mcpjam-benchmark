@@ -10,7 +10,7 @@ import { Gateway, price } from "../src/live/gateway.ts";
 import { normalize } from "../src/live/grade.ts";
 import { archivePages, page, urls } from "../src/passages/sources.ts";
 import { design } from "../src/passages/batch.ts";
-import { grade, project, type Evidence } from "../src/passages/grade.ts";
+import { grade, project, displaced, type Evidence, type Packet } from "../src/passages/grade.ts";
 import { type Hit, render, maxDisplay } from "../src/passages/index.ts";
 import { plan, modes } from "../src/passages/plan.ts";
 import { summarizeRaw, verifyEntry } from "../src/passages/record.ts";
@@ -118,6 +118,26 @@ test("labels pay the real byte cap and never point beyond a truncated result", (
   assert.ok(!r.text.includes("�"));
   const late = d1 + " ".repeat(maxDisplay - bytes(d1 + py4)) + py4;
   assert.equal(render(late, [a], 0, "a", new Set()).rows.length, 0);
+});
+test("separate a displaced target passage from ordinary truncation and late arrivals", () => {
+  const job = plan("clear", 1, "abc").find((j) => j.task === "repair" && j.mode === "point")!;
+  const a = hit(py4, body);
+  const first = py4 + "\n" + d1 + "\n";
+  const native = first + " ".repeat(maxDisplay - bytes(first + fix)) + fix;
+  const view = { ...render(native, [a], 0, "one", new Set()), hits: [a], error: false };
+  assert.ok(view.lostBytes > 0 && !view.clean.includes(fix));
+  const packet: Packet = {
+    status: "complete",
+    reason: "",
+    stages: [
+      { end: 0, answer: "{}", claims: { shipped: {} } },
+      { end: 1, answer: "{}", claims: { fixed_in: {}, fixed_on: {} } },
+    ],
+  };
+  assert.deepEqual(displaced(job, [native], [view], packet), [{ name: "fixed_in", at: 0 }]);
+  assert.deepEqual(displaced(job, [view.clean], [view], packet), []);
+  packet.stages[1].end = 0;
+  assert.deepEqual(displaced(job, [native], [view], packet), []);
 });
 test("extended archive access is restricted to the new experiment and approved origins", () => {
   const ok = { urls: [urls.after], text: true };

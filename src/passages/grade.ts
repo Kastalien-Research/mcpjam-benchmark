@@ -90,6 +90,21 @@ export function project(job: Job, label: string, t: Workflow) {
   };
   return { packet, views };
 }
+// Audit potential display loss on the identical delivered trajectory. Neither
+// the unannotated view nor the answer key can be used to rescue a grade.
+export function displaced(job: Job, before: string[], views: View[], packet: Packet) {
+  if (!views.some((v) => v.lostBytes)) return [];
+  const native = views.map((v, i) => ({ ...v, clean: before[i] }));
+  const task = jobCase(job.task);
+  return packet.stages.flatMap((stage, i) => {
+    const facts = (i ? task.followup : task.opening).facts;
+    return Object.entries(facts).flatMap(([name, rule]) => {
+      if (stage.claims[name].required?.display !== undefined) return [];
+      const at = find(native.slice(0, stage.end), rule.url, rule.anchor)?.display;
+      return at !== undefined && views[at].lostBytes > 0 ? [{ name, at }] : [];
+    });
+  });
+}
 const exactKeys = (obj: Record<string, unknown>, keys: string[]) =>
   digest(Object.keys(obj).sort()) === digest([...keys].sort());
 const lengthOK = (q: string) => q.length > 0 && q.split(/\s+/).length <= wordLimit;

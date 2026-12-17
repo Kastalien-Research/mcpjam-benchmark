@@ -1,11 +1,12 @@
-import { actions, usage } from "../agent.ts";
+import { actions, usage, audit, request, forecast } from "../agent.ts";
 import { inferenceCost, limits, requestsPerTrial, searchCap, type Bill } from "../budget.ts";
 import { bytes, digest, ensure, record } from "../core.ts";
 import { inspector } from "../inspector.ts";
 import { price } from "../live/gateway.ts";
 import { archivePages } from "./sources.ts";
-import { grade, project, type Grade } from "./grade.ts";
+import { grade, project, displaced, type Grade } from "./grade.ts";
 import { maxDisplay } from "./index.ts";
+import { prompts } from "./tasks.ts";
 import type { Job } from "./plan.ts";
 import { type Workflow } from "./trial.ts";
 
@@ -71,6 +72,11 @@ export function summarizeRaw(raw: Raw, label: string) {
       .map((e) => ["exa" + e.path, e.cost, e.basis === "reserved"]),
   ];
   ensure(digest(actual.sort()) === digest(expected.sort()), "Unreconciled workflow costs");
+  const u = usage(trace.turns);
+  const over =
+    trace.reason === "input admission"
+      ? u.input + forecast(request(trace, audit(trace), limits.output - u.output)).input - limits.input
+      : 0;
   const entry = {
     id: job.id,
     started: raw.started,
@@ -82,7 +88,14 @@ export function summarizeRaw(raw: Raw, label: string) {
     lookupMicros: t.lookupMicros,
     policy: digest([trace.instructions, trace.tools]),
     input: digest([trace.input, trace.followup]),
-    usage: usage(trace.turns),
+    usage: u,
+    admissionOver: over,
+    displaced: displaced(
+      job,
+      t.frames.map((f) => f.native),
+      views,
+      packet,
+    ),
     charge,
     packet,
     turns,
@@ -99,6 +112,21 @@ export type Entry = ReturnType<typeof summarizeRaw>["entry"];
 type Scored = { entry: Entry; job: Job; verdict: Grade; label: string };
 export function verifyEntry(e: Entry, job: Job, label: string): Scored {
   const { packet, turns, frames, spans, pages } = e;
+  ensure(
+    Number.isSafeInteger(e.admissionOver) &&
+      e.admissionOver >= 0 &&
+      e.admissionOver > 0 === (packet.reason === "input admission"),
+    "Unmatched budget denial",
+  );
+  const [content, followup] = prompts(job.task, job.mode, job.contract);
+  ensure(e.input === digest([[{ role: "user", content }], followup]), "Unmatched research instructions");
+  const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
+  const hash = (s: string) => typeof s === "string" && /^[0-9a-f]{64}$/.test(s);
+  ensure(
+    [e.ms, e.startupMs, e.lookupMicros, e.truncations].every(natural) &&
+      [e.rawHash, e.gradeHash, e.sdkHash, e.policy, ...e.replies].every(hash),
+    "Invalid workflow measurements",
+  );
   const total = turns.reduce(
     (a, t) => ({
       input: a.input + t.usage.input,
@@ -126,7 +154,10 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
     end = 0;
   const bounds: number[] = [];
   for (const t of turns) {
-    ensure(t.usage.output <= 4096, "Generation limit");
+    ensure(
+      hash(t.request) && natural(t.ms) && t.usage.output <= 4096,
+      "Generation limit or invalid turn",
+    );
     charge += inferenceCost(job.model, t.usage);
     if (t.submitted) {
       ensure(!t.actions.length, "Tool call counted as a submission");
@@ -139,8 +170,19 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
     "Invalid workflow status",
   );
   if (packet.status === "complete")
-    ensure(bounds.length === 2 && e.ms <= limits.ms, "Missing timely submissions");
+    ensure(
+      bounds.length === 2 && turns.at(-1)?.submitted && e.ms <= limits.ms,
+      "Missing timely submissions",
+    );
+  else
+    ensure(
+      ["input admission", "time", "incomplete generation", "output", "calls", "turns"].includes(
+        packet.reason,
+      ),
+      "Missing budget stop",
+    );
   for (const [i, p] of pages.entries()) {
+    ensure(hash(p.request) && p.hits.every(hash) && natural(p.ms), "Invalid service record");
     ensure(Number.isSafeInteger(p.cost) && p.cost >= 0 && p.cost <= searchCap, "Invalid retrieval cost");
     if (p.basis === "blocked")
       ensure(p.cost === 0 && p.status === 400 && p.hits.length === 0, "Billed denial");
@@ -185,10 +227,16 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
     const view = frames[f++];
     ensure(
       view.error === a.error &&
+        [view.native, view.display, view.overhead, view.lost, view.micros, view.indexBytes].every(
+          natural,
+        ) &&
+        hash(view.hash) &&
+        hash(view.displayHash) &&
+        (view.ids.length > 0 ? view.indexBytes > 0 : view.indexBytes === 0) &&
         view.displayHash === a.hash &&
         view.display <= maxDisplay &&
         view.native <= maxDisplay &&
-        view.lost >= 0 &&
+        view.lost <= view.native &&
         view.display === view.native + view.overhead - view.lost,
       "Unmatched tool display",
     );
@@ -209,16 +257,38 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
     for (const proof of Object.values(stage.claims)) {
       for (const v of [proof.copied, proof.required, proof.offered, proof.selected]) {
         if (!v) continue;
+        ensure(natural(v.exchange) && natural(v.hit) && hash(v.hash), "Invalid service witness");
         const at = retrievalAt[v.exchange];
         ensure(at < stage.end && pages[v.exchange]?.hits[v.hit] === v.hash, "Incorrect service witness");
         const index = "action" in v ? v.action : v.display;
         if (index !== undefined)
-          ensure(index >= at && index < stage.end && !frames[index].error, "Late or absent witness");
+          ensure(
+            natural(index) &&
+              index >= at &&
+              index < stage.end &&
+              !frames[index].error &&
+              (!("via" in v) || v.via),
+            "Late or absent witness",
+          );
         if ("id" in v) ensure(frames[v.action].ids.includes(v.id), "Unissued reference");
       }
     }
   }
   const verdict = grade(job, label, packet);
+  const lost = new Set<string>();
+  for (const { name, at } of e.displaced) {
+    const stage = packet.stages.find((s) => Object.hasOwn(s.claims, name));
+    ensure(
+      !lost.has(name) &&
+        stage &&
+        natural(at) &&
+        at < stage.end &&
+        frames[at].lost > 0 &&
+        stage.claims[name].required?.display === undefined,
+      "Invalid display loss",
+    );
+    lost.add(name);
+  }
   ensure(digest(verdict) === e.gradeHash, "Workflow verdict changed");
   return { entry: e, job, verdict, label };
 }

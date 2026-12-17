@@ -22,6 +22,16 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
       " output tokens",
   ];
   if (g.issues.length) rows.push(g.issues.join(" · "));
+  if (e.admissionOver > 0)
+    rows.push(
+      "Next request over admission limit by " +
+        e.admissionOver +
+        " · " +
+        e.frames.reduce((s, v) => s + v.overhead, 0) +
+        " prior marker bytes",
+    );
+  for (const d of e.displaced)
+    rows.push("Evidence for " + d.name + " displaced in display " + (d.at + 1));
   if (pending([e]))
     rows.push("Includes " + money(pending([e])) + " reserved for unpriced client rejections.");
   for (const [i, stage] of e.packet.stages.entries()) {
