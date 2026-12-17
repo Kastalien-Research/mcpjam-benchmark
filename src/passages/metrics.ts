@@ -3,6 +3,7 @@ import { bytes, digest, ensure, record } from "../core.ts";
 import { parse } from "./trial.ts";
 import { normalize } from "../live/grade.ts";
 import { pending } from "./batch.ts";
+import { recompute } from "./derive.ts";
 import type { Batch } from "./batch.ts";
 import type { Result } from "./record.ts";
 import { jobCase, type Task } from "./tasks.ts";
@@ -88,6 +89,7 @@ export function data(rows: Result[], batches: Batch[]) {
     const answered = e.turns.filter((t) => t.submitted).reduce((s, t) => s + t.usage.output, 0);
     const allFacts = f.every((v) => v.correct);
     const allSupported = f.every((v) => v.supported);
+    const { computed, original, after } = recompute(result);
     const selected = claims.flatMap((c) => (c.selected ? [c.selected] : []));
     return {
       label,
@@ -103,6 +105,14 @@ export function data(rows: Result[], batches: Batch[]) {
       strict: +g.pass,
       semantic: +g.semantic,
       decision: +g.decision,
+      recomputable: +(computed !== undefined),
+      changedDecision: +(computed !== undefined && computed !== original),
+      decisionGained: +(!g.decision && after.decision),
+      decisionLost: +(g.decision && !after.decision),
+      recomputedStrict: +after.pass,
+      strictGained: +(!g.pass && after.pass),
+      strictLost: +(g.pass && !after.pass),
+      wrongKeys: +g.issues.some((s) => s.endsWith("wrong keys")),
       allFacts: +allFacts,
       allSupported: +allSupported,
       linkedResult: +(g.semantic && e.packet.status === "complete" && claims.every((c) => c.linked)),

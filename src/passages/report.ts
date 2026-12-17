@@ -1,6 +1,6 @@
 import { ensure } from "../core.ts";
 import { modes } from "./plan.ts";
-import { differences, disagreement, series, sum, type Measure, type Row } from "./metrics.ts";
+import { differences, disagreement, paired, series, sum, type Measure, type Row } from "./metrics.ts";
 
 const dollar = (v: number) => "$" + v.toFixed(6);
 const signed = (n: number, places = 1) => (n > 0 ? "+" : "") + n.toFixed(places);
@@ -158,6 +158,52 @@ function results(g: Row[]) {
     }),
   );
 }
+function repeatCosts(g: Row[]) {
+  const rounds = [...new Set(g.map((r) => r.round))].sort();
+  return table(
+    "Path|Round|Plain pass|Point pass|Pairs with both submissions on both arms|Plain answers|Point answers|Δ answers|Δ USD/job with holds|Possible Δ USD/job",
+    paths.flatMap((path) => {
+      const group = g.filter((r) => r.channel === path);
+      const blocks: (string | number)[] = rounds.length > 1 ? [...rounds, "All"] : ["All"];
+      return blocks.map((round) => {
+        const pairs = paired(
+          group.filter((r) => round === "All" || r.round === round),
+          "mode",
+          "plain",
+          "point",
+        );
+        const a = pairs.map((p) => p.first),
+          b = pairs.map((p) => p.second);
+        const n = pairs.length;
+        const both = pairs.filter((p) => p.first.twoSubmissions && p.second.twoSubmissions);
+        const before = sum(
+            both.map((p) => p.first),
+            "answerTokens",
+          ),
+          after = sum(
+            both.map((p) => p.second),
+            "answerTokens",
+          );
+        const bounds = [
+          sum(b, "settledUSD") - sum(a, "totalUSD"),
+          sum(b, "totalUSD") - sum(a, "settledUSD"),
+        ];
+        return [
+          path,
+          round,
+          div(sum(a, "strict"), n),
+          div(sum(b, "strict"), n),
+          both.length,
+          before,
+          after,
+          delta(before, after),
+          signed((sum(b, "totalUSD") - sum(a, "totalUSD")) / n, 6),
+          bounds.map((x) => signed(x / n, 6)).join(" … "),
+        ];
+      });
+    }),
+  );
+}
 function claims(g: Row[]) {
   return table(
     "Arm|Fields|Correct|Acquired|Via path|Visible|With ID|Supported|Correct but unsupported|Shown but unsupported|ID attempts|Resolved|Grounded IDs|Copies|Grounded copies",
@@ -273,6 +319,35 @@ function special(g: Row[]) {
     ]),
   );
 }
+function calculations(rows: Row[]) {
+  const summarize = (name: string, rs: Row[]) => [
+    name,
+    rs.length,
+    sum(rs, "wrongKeys"),
+    sum(rs, "recomputable"),
+    sum(rs, "changedDecision"),
+    sum(rs, "decisionGained"),
+    sum(rs, "decisionLost"),
+    sum(rs, "strict"),
+    sum(rs, "strictGained"),
+    sum(rs, "strictLost"),
+    sum(rs, "recomputedStrict"),
+  ];
+  const tasks = [...new Set(rows.map((r) => r.task))].sort();
+  return table(
+    "Group|Jobs|Key errors|Computable|Changed|Right decision gained|Right decision lost|Strict before|Strict gained|Strict lost|Strict after",
+    [
+      ...tasks.map((t) =>
+        summarize(
+          t,
+          rows.filter((r) => r.task === t),
+        ),
+      ),
+      summarize("All tasks", rows),
+      ...arms(rows).map(({ name, group }) => summarize(name, group)),
+    ],
+  );
+}
 
 export function report(rows: Row[]) {
   const parts = [
@@ -312,8 +387,19 @@ export function report(rows: Row[]) {
     parts.push("### Evidence", claims(g), binding(g), diagnostics(g));
     if (major) parts.push(special(g));
     parts.push("### Execution", costs(g));
-    if (major) parts.push(changes(g));
+    if (major)
+      parts.push(
+        changes(g),
+        "The following plain → point comparison restricts answer tokens to pairs in which both agents submitted both stages. This is a diagnostic selected after treatment. Passes and costs keep all assignments. The last column ranges over zero to the reserved price on each unpriced request independently.",
+        repeatCosts(g),
+      );
     parts.push(resources(g));
+    if (major)
+      parts.push(
+        "### Exploratory calculation check",
+        "Recompute an existing decision from the submitted operands when possible. This offline check is separate from the original scores. Task and arm breakdowns describe the same jobs. Key errors count jobs with any mismatched stage keys including an omitted response.",
+        calculations(g),
+      );
   }
   return parts.join("\n\n") + "\n";
 }

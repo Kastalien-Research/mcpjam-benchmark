@@ -1,6 +1,7 @@
 import { money } from "../budget.ts";
 import { record } from "../core.ts";
 import { pending } from "./batch.ts";
+import { recompute } from "./derive.ts";
 import type { Result } from "./record.ts";
 import { jobCase } from "./tasks.ts";
 import { parse } from "./trial.ts";
@@ -71,5 +72,12 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
           (g.decision ? " · correct" : " · expected " + show(task.decision)),
       );
   }
+  const check = recompute({ entry: e, job: j, label, verdict: g });
+  if (check.computed !== undefined)
+    rows.push(
+      "  Offline calculation from submitted values · " +
+        show(check.computed) +
+        " · original score retained",
+    );
   return rows.join("\n");
 }
