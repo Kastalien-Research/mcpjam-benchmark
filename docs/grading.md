@@ -34,6 +34,10 @@ A field can combine routes. We count each distinct required passage once for cov
 
 The [replay rubric](../src/omission/grade.ts) evaluates the opening and the two forks separately. The observation is a single known page. Each answer needs a value and exact supporting quote, or two nulls if unavailable. An unsupported correct guess earns semantic credit only. An appropriate abstention is recorded as such and remains a task failure. A quote from the hidden original requires a successful read before the answer. The denominator includes every valid assignment, including those with missed openings. Omission cost is the full-view detail success rate minus the compact-view detail success rate. Compare that difference across snapshots and check the control.
 
+## Passage references
+
+The [decision task](../src/references.ts) grades two claims against the same frozen table. IDs index a specific URL and passage together. Copies must identify the complete row by URL and normalized passage. The host attaches the selected original row to the submitted value in either condition. A fabricated, inapplicable or cross-table citation cannot count unless the exact row exists in the assigned table and supports the field. A correct value alone earns semantic credit. The grader also checks whether both answers were obtainable independently of the submitted references.
+
 ## Evidence and reproducibility
 
 - **Local replay** reconstructs the catalogues, message history and request hashes, regrades the answers, checks costs and compares each original Inspector export with a new local export. Synthetic passages are recomputed from committed fixtures. Live evidence comes from the retained responses and tool replies. An omitted stage or a failed setup cannot silently disappear from a completed batch.
