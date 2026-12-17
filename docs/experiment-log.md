@@ -17,3 +17,17 @@ Seed pilot-2 balances first position by task. Start with four attempts. Predict 
 ## C · before the four-cell pilot
 
 Clone identical scripted opening receipts at the late cut. First run Lumen, then expand to Vesper, Nacre and Rill if state and trace validation pass. Each new request gets full (B0) or cleared (B1) opening history with conventional search/fetch (A0) or added historical reads, navigation and overview (A3). Predict fewer duplicate fetches with A3 after clearing. All earlier documents remain available, so repeated research can score just as well. Count the number of required passages cited and also the newly obtained evidence. Report the absolute cells before the difference in compaction penalties. Keep transient evidence separate.
+
+## A–C · first observations and scoring correction
+
+Both Exa paths passed both live tasks. Both reused the first page for the installer notice. The live host observed the service, MCP and display boundaries. Carry this four-attempt batch as a separate feasibility result.
+
+Original C grades were 12/16. In every Rill trial the revision claim cited the selected eligibility decision plus the signed approval for that exact dossier. The rubric rejected the extra valid passage. Edition 2 explicitly permits this corroboration and still requires the eligibility decision. A draft, another revision, an invisible passage or only the signature still fails. Offline rescoring changed those four judgments and left all other judgments fixed. The updated result is 16/16. This is a grader correction. With B1 both variants attempted 15 duplicate fetches over four cases. A3 never reopened a record.
+
+## D · before cross-model trials
+
+Run three additional matched blocks with both snapshots, each path once per task per block. The earlier snapshot is gpt-4.1-mini-2025-04-14. Hold tools, policies, limits and prompts fixed. Seed the orders with matched-1 through matched-3. Analyze all three blocks together, clustered by task, and show API self-disagreement. Treat the feasibility batch separately. Predict a ceiling effect for the routine task. Report live drift, cost and model choices before assigning causes.
+
+The live Exa responses did not expose per-highlight scores. Use a record whose omitted detail has a direct operational use instead. Before generating replay answers, capture the Python 3.12.11 page through the January 2026 advanced-search parameters. Request a compact 600-character context and up to 6,000 characters of page text for one result. The historical server returned only the combined context when present. Require the release date and a supersession notice in both views, plus the sentence identifying the last binary installer release in the full response only. Reject unsuitable captures and record the reason. This intentionally selected stress case tests the historical formatter on a modern payload. It cannot establish historical usage frequency or model capability at the original commit.
+
+Once the omission is verified, fork each model's opening submission into isolated detail and retained-fact control questions. Compare full, historical and historical plus a discoverable original. Repeat across three blocks. Include first-stage failures. Predict lower strict success on the omitted detail in the compact condition than the full condition. The direction of change between models is open. Score justified abstention separately.

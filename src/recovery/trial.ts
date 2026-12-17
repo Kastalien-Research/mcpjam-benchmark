@@ -33,7 +33,7 @@ export async function recoveryTrial(
     await tools.close();
   }
 }
-export function scoreRecovery({ cond, opening, trace }: RecoveryTrial) {
+export function scoreRecovery({ cond, opening, trace }: RecoveryTrial, edition: 1 | 2 = 2) {
   ensure(trace.status !== "invalid", "Invalid setup");
   ensure(
     trace.instructions === instructions &&
@@ -49,6 +49,7 @@ export function scoreRecovery({ cond, opening, trace }: RecoveryTrial) {
     trace.input,
     actions(trace),
     submissions(trace)[0]?.text ?? "",
+    edition,
   );
   if (trace.status === "exhausted") {
     grade.pass = false;

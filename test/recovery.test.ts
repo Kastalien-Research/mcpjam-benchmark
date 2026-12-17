@@ -7,6 +7,19 @@ import { freeze, menu, restore, resume, type Condition } from "../src/recovery/w
 import { gradeRecovery } from "../src/recovery/grade.ts";
 
 const base: Condition = { family: "lumen", variant: "A3", history: "B1", cut: 4, transient: false };
+test("Rill permits an additional signed corroboration, never a substitute or a draft", () => {
+  const t = setup({ family: "rill", history: "B0" });
+  t.run("fetch", { id: "sg-l6" });
+  const data = t.answer();
+  assert.ok(t.grade(data).pass);
+  data.revision.evidence.push(t.labels["sg-l6"] + ".p1");
+  assert.ok(!gradeRecovery(t.c, t.o, t.input, t.actions, JSON.stringify(data), 1).pass);
+  assert.ok(t.grade(data).pass);
+  data.revision.evidence.shift();
+  assert.ok(!t.grade(data).pass);
+  data.revision.evidence = [t.labels["or-x8"] + ".p1", t.labels["dr-p9"] + ".p1"];
+  assert.ok(!t.grade(data).pass);
+});
 function setup(partial: Partial<Condition> = {}) {
   const c = { ...base, ...partial };
   const o = freeze(c),

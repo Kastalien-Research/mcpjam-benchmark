@@ -8,7 +8,7 @@ export type Case = {
   documents: Doc[];
   queries: string[];
   summaries: [string, string];
-  key: Record<string, { answer: ClaimValue; requires: string[] }>;
+  key: Record<string, { answer: ClaimValue; requires: string[]; corroboration?: string[] }>;
 };
 function doc(id: string, version: string, title: string, p1: string, p2: string): Doc {
   return { id, version, title, passages: { p1, p2 } };
@@ -260,7 +260,7 @@ export const cases = {
     ],
     key: {
       candidate: claim("Oriel", "pr-m3.p1", "ib-j4.p1", "or-x8.p1"),
-      revision: claim(2, "or-x8.p1"),
+      revision: { ...claim(2, "or-x8.p1"), corroboration: ["sg-l6.p1"] },
       approval: claim("R27", "sg-l6.p1"),
     },
   },

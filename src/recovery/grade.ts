@@ -32,6 +32,7 @@ export function gradeRecovery(
   input: Input[],
   actions: Action[],
   answer: string,
+  edition: 1 | 2 = 2,
 ): RecoveryVerdict {
   const workspace = restore(cond, opening);
   ensure(digest(input) === digest(resume(cond, opening)), "Incorrect history delivered");
@@ -119,7 +120,7 @@ export function gradeRecovery(
   } catch {
     issues.push("invalid JSON");
   }
-  if (!record(data) || Object.keys(data).sort().join() !== Object.keys(key).sort().join())
+  if (!record(data) || digest(Object.keys(data).sort()) !== digest(Object.keys(key).sort()))
     issues.push("wrong submission keys");
   const cited = new Set<string>(),
     pure = new Set<string>();
@@ -136,7 +137,9 @@ export function gradeRecovery(
               ? " false certainty"
               : " wrong or missing value"),
       );
-    const shape = Object.keys(claim).sort().join() === "evidence,value" && Array.isArray(claim.evidence);
+    const shape =
+      digest(Object.keys(claim).sort()) === digest(["evidence", "value"]) &&
+      Array.isArray(claim.evidence);
     if (!shape) issues.push(name + " malformed claim");
     const evidence: unknown[] = Array.isArray(claim.evidence) ? claim.evidence : [];
     const found = new Set<string>(),
@@ -150,7 +153,8 @@ export function gradeRecovery(
         continue;
       }
       const { source, route } = observed;
-      if (!rule.requires.includes(source) || found.has(source)) {
+      const corroborates = edition >= 2 && rule.corroboration?.includes(source);
+      if ((!rule.requires.includes(source) && !corroborates) || found.has(source)) {
         applicable = false;
         issues.push(name + " inapplicable or redundant passage");
         continue;

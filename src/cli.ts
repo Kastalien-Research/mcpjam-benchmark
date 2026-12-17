@@ -69,6 +69,7 @@ async function main() {
     save(join(dir, "manifest.json"), {
       date,
       suite,
+      recoveryGrader: 2,
       seed,
       jobs,
       limits,
