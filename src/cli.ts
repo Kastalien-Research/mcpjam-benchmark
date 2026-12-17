@@ -9,6 +9,9 @@ import { secret } from "./credentials.ts";
 import { inspector } from "./inspector.ts";
 import { plan } from "./plan.ts";
 import { recoveryTrial, scoreRecovery } from "./recovery/trial.ts";
+import { liveTrial } from "./live/trial.ts";
+import { scoreLive } from "./live/grade.ts";
+import { exaBackend, Gateway } from "./live/gateway.ts";
 
 const {
   values,
@@ -38,7 +41,7 @@ function revision() {
 async function main() {
   ensure(
     extra.length === 0 && ["plan", "run"].includes(mode),
-    "Usage: npm run bench -- plan|run smoke|lumen|expand|recovery|transient [--seed NAME] [--label NAME] [--gcp-project ID]",
+    "Usage: npm run bench -- plan|run smoke|live|lumen|expand|recovery|transient|earlier|generations [--seed NAME] [--label NAME] [--gcp-project ID]",
   );
   ensure(
     [seed, label].every((s) => /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,62}$/.test(s)),
@@ -55,6 +58,9 @@ async function main() {
   const project = values["gcp-project"],
     version = values["secret-version"];
   const apiKey = await secret("OPENAI_API_KEY", project, version);
+  const exaKey = jobs.some((j) => j.kind === "live")
+    ? await secret("EXA_API_KEY", project, version)
+    : undefined;
   const dir = join(root, label);
   const budget = new Budget(root, label, cap);
   try {
@@ -75,16 +81,22 @@ async function main() {
     for (const job of jobs) {
       const before = budget.bills.length;
       const started = new Date().toISOString();
-      const trial = await recoveryTrial(job.cond, job.model, infer);
+      const trial =
+        job.kind === "recovery"
+          ? await recoveryTrial(job.cond, job.model, infer)
+          : await liveTrial(job.cond, job.model, infer, new Gateway(exaBackend(exaKey!), budget));
       const { trace } = trial;
       const bills = budget.bills.slice(before);
       const charge = bills.reduce((s, b) => s + b.amount, 0);
       const file = join(dir, job.id);
-      ensure(!JSON.stringify(trial).includes(apiKey), "Credential leak prevented");
+      ensure(
+        ![apiKey, exaKey].some((k) => k && JSON.stringify(trial).includes(k)),
+        "Credential leak prevented",
+      );
       save(file + ".json", { job, started, trial, bills, hash: digest(trial) });
       ensure(charge <= job.cap, "Trial charge exceeded ceiling");
       if (trace.status === "invalid") throw new Error("Invalid trial " + job.id + " · " + trace.reason);
-      const grade = scoreRecovery(trial);
+      const grade = trial.kind === "recovery" ? scoreRecovery(trial) : scoreLive(trial);
       save(file + ".grade.json", grade);
       save(file + ".inspector.json", inspector(job.id, trace, grade));
       const u = usage(trace.turns);

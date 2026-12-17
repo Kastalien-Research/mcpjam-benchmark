@@ -43,6 +43,7 @@ test("price reservations survive interrupted execution, prevent concurrent batch
 test("serialized offline grade survives reload. Inspector respects well-formed wrong answers", async () => {
   for (const correct of [true, false]) {
     const job = plan("smoke", "1")[0];
+    assert.ok(job.kind === "recovery");
     let index = 0;
     const infer: Infer = async (req) => {
       assert.equal(req.store, false);
@@ -75,7 +76,9 @@ test("serialized offline grade survives reload. Inspector respects well-formed w
   }
 });
 test("infrastructure failure is excluded. Exhaustion is a loss", async () => {
-  const c = plan("smoke", "1")[0].cond;
+  const job = plan("smoke", "1")[0];
+  assert.ok(job.kind === "recovery");
+  const c = job.cond;
   const failure = await recoveryTrial(c, current, async () => {
     throw new Error("private");
   });

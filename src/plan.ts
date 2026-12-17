@@ -1,9 +1,13 @@
-import { current, inferenceCap, type Model } from "./budget.ts";
+import { current, previous, liveCap, inferenceCap, type Model } from "./budget.ts";
+import type { LiveCondition } from "./live/tasks.ts";
 import { ensure, shuffled } from "./core.ts";
 import { families, type Family } from "./recovery/cases.ts";
 import type { Condition, History, Variant } from "./recovery/workspace.ts";
 
-export type Job = { kind: "recovery"; id: string; cond: Condition; model: Model; cap: number };
+export type Job = { id: string; model: Model; cap: number } & (
+  | { kind: "recovery"; cond: Condition }
+  | { kind: "live"; cond: LiveCondition }
+);
 export function plan(suite: string, seed: string): Job[] {
   const jobs: Job[] = [];
   const add = (
@@ -26,6 +30,26 @@ export function plan(suite: string, seed: string): Job[] {
       });
   };
   switch (suite) {
+    case "live":
+    case "earlier":
+    case "generations": {
+      const models: Model[] =
+        suite === "live" ? [current] : suite === "earlier" ? [previous] : [previous, current];
+      for (const task of ["node", "python"] as const) {
+        const arms = models.flatMap((model) =>
+          (["api", "mcp"] as const).map((channel) => ({ channel, model }) as const),
+        );
+        for (const { channel, model } of shuffled(arms, seed + task))
+          jobs.push({
+            id: [task, channel, model === current ? "new" : "old"].join("-"),
+            kind: "live",
+            cond: { task, channel },
+            model,
+            cap: liveCap(model),
+          });
+      }
+      break;
+    }
     case "smoke":
       add("lumen", ["A0"], ["B0"]);
       break;
