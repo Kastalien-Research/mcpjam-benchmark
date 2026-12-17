@@ -14,7 +14,7 @@ npm run check
 
 Installation normally needs the npm registry. The other two commands require no model access, search account or cloud credentials. `replay` uses only files. `check` runs TypeScript and the tests, including a child process for the published server and a local mock on an ephemeral IPv4 loopback port. If local sockets are prohibited, use `npm run replay` and run the integration tests on a host that permits loopback. `npm run verify` runs the checks and replay together.
 
-Expect 193 assignments from 21 batches with $1.255152 recorded, including two captures. These figures describe archived work. Running the checks does not incur that charge. Inspect one assignment or regenerate the [metrics](../reports/metrics.csv) without npm's command banner.
+Expect 193 assignments from 21 batches with $1.255152 recorded, including two captures. These figures describe archived work. Running the checks does not incur that charge. `npm run verify` also replays the [passage follow-up](passages-reproduction.md). Inspect one assignment or regenerate the [metrics](../reports/metrics.csv) without npm's command banner.
 
 ```sh
 npm run replay -- --explain d-live-2/python-mcp-new

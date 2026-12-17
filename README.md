@@ -2,7 +2,20 @@
 
 **What does a search MCP server add over using the same service's API?** Give an agent the same research job, permissions and budget through each path. Check whether it returns the right answers with evidence a recipient can verify. Count what it costs to get there.
 
-This first pilot compares Exa MCP 3.5.1 with Exa's API, tests interrupted research on a controlled server and isolates an information loss mechanism on a captured response. The tasks are development cases. No provider ranking or release score is implied.
+The first pilot compares Exa MCP 3.5.1 with Exa's API, tests interrupted research on a controlled server and isolates an information loss mechanism on a captured response. The follow-up tests passage references throughout a live research job. The tasks are development cases. No provider ranking or release score is implied.
+
+## Can the agent point to evidence instead of copying it?
+
+**All 127 passage IDs submitted under requested fields resolved in the primary study. Only 112 of those fields passed.** On eight research jobs repeated three times, the reference condition used about a third fewer output tokens. Grounded completion went from 12/24 to 11/24 on the API and from 12/24 to 9/24 on MCP. Model cost rose on both paths. Search charges moved in the other direction. The small API gap in completion reverses when a missing outer field name is tolerated.
+
+Start with the [full result](reports/passages.md), [matched tables](reports/passages-tables.md) or [replication guide](docs/passages-reproduction.md). After the installation below, these commands explain one case where every claim was supported and the decision was wrong, then preview a 24-attempt check. Both are free.
+
+```sh
+npm run passages:replay -- --explain flow-r1a/ballot-api-point
+npm run passages -- plan small
+```
+
+`npm run passages:replay` verifies 240 assignments in 11 batches, separately from the original pilot below. The [fresh 24-attempt check](reports/passages.md#replication-and-spending) used $0.5844 with a $3.792 ceiling. The [optional review command](docs/passages-reproduction.md#review-outcomes-with-the-labels-hidden) hides interface names and scores.
 
 ## Start with a real failure
 
@@ -19,7 +32,7 @@ In this job the agent identified the last Python 3.12 version with binary instal
 
 `npm run replay` alone verifies the saved grades and costs. Expect 193 assignments in 21 batches. [The CSV](reports/metrics.csv) has 241 rows because each omission experiment scores an opening and two independent follow-ups. The [reproduction guide](docs/reproduction.md) explains the commands, fields and evidence limits.
 
-## What we learned
+## Original pilot
 
 | Test | Result | Read more |
 |---|---|---|
@@ -30,7 +43,7 @@ In this job the agent identified the last Python 3.12 version with binary instal
 | D · Omission | The compact view lost all six grounded detail answers. Reopening the original restored all six. The tested Exa release preserved the passage. | [Omission report](reports/omission.md) |
 | Evidence delivery | Selecting passage IDs cut output tokens from 1,362 to 654 on the same evidence tables. Only one pair differed in correctness. | [Reference experiment](reports/references.md) |
 
-The live comparison includes two distinct tasks. Repeats show variability within those jobs. The controlled results apply to their fixtures. The [decision log](docs/experiment-log.md) records predictions, changes, a grading correction and negative findings.
+The original live comparison includes two distinct tasks. Repeats show variability within those jobs. The controlled results apply to their fixtures. The [decision log](docs/experiment-log.md) records predictions, changes, a grading correction and negative findings. The follow-up has its [own plan and change log](docs/passages-plan.md).
 
 ## Try a new run
 
@@ -46,7 +59,7 @@ npm run replay -- --local my-check
 npm run replay -- --local my-check --summary
 ```
 
-The [broader validation](docs/reproduction.md#repeat-the-validation) includes both models, four recovery cases and a new capture. It cost **$0.19613** in a fresh checkout, with a **$3.9954** configured ceiling. [All development runs](reports/validation.md) together used **$1.25515** at recorded rates. Account credits and invoices were not inspected.
+The [broader validation](docs/reproduction.md#repeat-the-validation) includes both models, four recovery cases and a new capture. It cost **$0.19613** in a fresh checkout, with a **$3.9954** configured ceiling. The [original pilot](reports/validation.md) used **$1.25515** across development runs at recorded rates. The [follow-up](reports/passages.md) reports its costs separately. Account credits and invoices were not inspected.
 
 ## How to evaluate a change
 

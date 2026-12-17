@@ -45,6 +45,8 @@ The saved files let a reviewer regrade specific claims, follow recorded supporti
 
 ## Decision after the pilot
 
+The proposed [end-to-end comparison](passages.md) now has a separate [replication guide](../docs/passages-reproduction.md). The ledger totals above cover the original pilot only.
+
 The runner can already separate missing retrieval, dropped evidence, incorrect attribution, failure to discover saved work and lack of further progress. Keep those outcomes separate. Combining them now would hard-code the relative value of two public lookup questions and four synthetic tasks.
 
 The most useful next test is end-to-end passage references on new jobs with competing source versions. Include genuinely unavailable evidence, tasks with more than one qualifying result and a known coverage denominator. Compare correct supported completion, wrong source bindings, omissions, extra work and cost with and without references under a fixed host. Decide the trade-offs using blind paired judgments after choosing the intended work distribution. A provider ranking and a release score remain open.

@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "batches": [
+    {
+      "label": "flow-smoke",
+      "hash": "646c4e7293ba2ae34e84f7536ccab1f7b9fa76a6d409206cf8dc715df960bcf3"
+    },
+    {
+      "label": "flow-clear",
+      "hash": "289fc7d76bac33548de2216d54314776b904ff61c23c6c0e127f60fc37cb083b"
+    },
+    {
+      "label": "flow-r1a",
+      "hash": "480f8b4660d8bad96820edd2242fdab4174f0488499dd15f4a5ee86b5ef9ccff"
+    },
+    {
+      "label": "flow-r1b",
+      "hash": "53ab94485fd6dc42aac73626dc6819809e485b1ac8170d64673873658ff5ed20"
+    },
+    {
+      "label": "flow-r2a",
+      "hash": "d0cd4b066d722b83041bcdbe7e691e4a67a15a698d7629cf2c528a6c929918fa"
+    },
+    {
+      "label": "flow-r2b",
+      "hash": "9ea2fa0d80afadadb1d6510c67a8f280374635e7c69165ada30cbdab897ae6c2"
+    },
+    {
+      "label": "flow-r3a",
+      "hash": "7cf3a0d24d02eee7a4e34bdf8dcd1fd607812b4d1f3db33e38c25b788b6c152d"
+    },
+    {
+      "label": "flow-r3b",
+      "hash": "2950ea6f7e189ca330a0dc56b80d8cedcbedf02c7786420edab164ee90437ef8"
+    },
+    {
+      "label": "flow-old-a",
+      "hash": "8c8114a7cd386e2d4dc63d621e7a521e3da8776771d81f4095972556880f48c5"
+    },
+    {
+      "label": "flow-old-b",
+      "hash": "ca4ff470f96717958270d7977d70867fa6c98bb6eb9af17c72846802c406047c"
+    },
+    {
+      "label": "flow-check",
+      "hash": "7350750e9e95cbd27bfad91140aacdbe23f3f799c4bb70e6753a6d0b8ba0dd2c"
+    }
+  ],
+  "charge": 5743902200,
+  "probe": {
+    "date": "2026-12-17T22:42:25.441Z",
+    "label": "workflow-source-check",
+    "results": [
+      {
+        "body": {
+          "urls": [
+            "https://www.python.org/downloads/release/python-3134/",
+            "https://www.python.org/downloads/release/python-3135/",
+            "https://www.python.org/downloads/release/python-31018/"
+          ],
+          "text": {
+            "maxCharacters": 16000
+          }
+        },
+        "hash": "89f7e4e51dd14457d1a306cf7993010deb3a95c61cbdba68a285ff50ca71091e",
+        "basis": "reported",
+        "cost": 3000000,
+        "status": 200
+      },
+      {
+        "body": {
+          "urls": [
+            "https://www.python.org/downloads/release/python-31113/",
+            "https://nodejs.org/en/blog/release/v22.10.0",
+            "https://nodejs.org/en/blog/release/v22.11.0"
+          ],
+          "text": {
+            "maxCharacters": 16000
+          }
+        },
+        "hash": "9f61bc86b8de4c31765ed4a1b947af727e2e7f1eb4b32c4803648ed45fdf4377",
+        "basis": "reported",
+        "cost": 3000000,
+        "status": 200
+      },
+      {
+        "body": {
+          "urls": [
+            "https://www.sqlite.org/releaselog/3_46_0.html",
+            "https://www.sqlite.org/releaselog/3_46_1.html",
+            "https://www.sqlite.org/releaselog/3_47_0.html"
+          ],
+          "text": {
+            "maxCharacters": 16000
+          }
+        },
+        "hash": "39248b43d310999efb9d5b7ac0bfb9bb54d38adecdbc05408a1361149766306b",
+        "basis": "reported",
+        "cost": 3000000,
+        "status": 200
+      },
+      {
+        "body": {
+          "urls": [
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+            "https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate"
+          ],
+          "text": {
+            "maxCharacters": 16000
+          }
+        },
+        "hash": "225ced99f5fc86db36fceea4d1de78c3b532ad19f5d180a03ab280b7a9b7a362",
+        "basis": "reported",
+        "cost": 3000000,
+        "status": 200
+      },
+      {
+        "body": {
+          "urls": [
+            "https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter",
+            "https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits",
+            "https://www.bls.gov/news.release/archives/empsit_07032025.htm"
+          ],
+          "text": {
+            "maxCharacters": 16000
+          }
+        },
+        "hash": "4964bf956658c489ba93a6cc9789279dbe2a02e438f63610f0d7143f507c9cb1",
+        "basis": "reported",
+        "cost": 3000000,
+        "status": 200
+      },
+      {
+        "body": {
+          "urls": [
+            "https://www.bls.gov/news.release/archives/empsit_08012025.htm",
+            "https://www.bls.gov/news.release/archives/empsit_11202025.htm",
+            "https://www.bls.gov/news.release/archives/empsit_12162025.htm"
+          ],
+          "text": {
+            "maxCharacters": 16000
+          }
+        },
+        "hash": "d2ff0ba1bb9287232093f6db165ebf0f9b2602af69f3ec4941bd77a8ab4e8290",
+        "basis": "reported",
+        "cost": 3000000,
+        "status": 200
+      }
+    ],
+    "charge": 18000000
+  }
+}

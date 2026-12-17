@@ -1,5 +1,7 @@
 # Can the agent point to evidence instead of regenerating it?
 
+**Follow-up completed.** See [passage references inside full research jobs](passages.md) for the comparison against unmodified tool displays, including search, input cost and decision errors.
+
 [Live failures](exa.md#what-reached-the-agent) · [Design record](../docs/experiment-log.md#passage-references--before-the-diagnostic) · [Code](../src/references.ts) · [Metrics](metrics.csv)
 
 **Selecting passage IDs cut generated tokens by 52% while delivering the same evidence on every mutually successful pair.** The cost of the final decision fell by 10%. One copy lost the source binding. The difference in accuracy is too small to establish a reliability benefit.
