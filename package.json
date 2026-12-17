@@ -12,7 +12,8 @@
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src test",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "verify": "npm run check && npm run replay"
   },
   "dependencies": {
     "@mcpjam/sdk": "12.5.0",

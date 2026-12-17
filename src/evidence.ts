@@ -1,10 +1,10 @@
 import { actions, instructions, usage, type Trace } from "./agent.ts";
-import { inferenceCost, type Model } from "./budget.ts";
+import { inferenceCost, limits, requestsPerTrial, type Model } from "./budget.ts";
 import { bytes, digest, ensure, record } from "./core.ts";
 import { evaluate } from "./evaluate.ts";
-import { type Exchange } from "./live/gateway.ts";
+import { price as estimate, type Exchange } from "./live/gateway.ts";
 import { projectLive, scorePacket, type Packet } from "./live/grade.ts";
-import { node, python, installers } from "./live/tasks.ts";
+import { node, python, installers, tasks } from "./live/tasks.ts";
 import { checkPlan, verifyLocal, type Manifest } from "./local.ts";
 import { projectOmission, scoreOmission, type OmissionPacket } from "./omission/grade.ts";
 import type { Question } from "./omission/trial.ts";
@@ -162,14 +162,76 @@ function rebuild(job: Job, e: Example): RecoveryTrial {
 }
 function price(model: Model, m: Meters) {
   const total = m.turns.reduce((s, t) => s + inferenceCost(model, t.usage), 0);
-  ensure(total === inferenceCost(model, m.usage), "Invalid usage total");
+  ensure(
+    total === inferenceCost(model, m.usage) &&
+      (["input", "cached", "output"] as const).every(
+        (key) => m.usage[key] === m.turns.reduce((s, t) => s + t.usage[key], 0),
+      ),
+    "Invalid usage total",
+  );
+  ensure(
+    m.turns.length <= limits.turns &&
+      m.turns.flatMap((t) => t.actions).length <= limits.calls &&
+      m.usage.input <= limits.input &&
+      m.usage.output <= limits.output,
+    "Metered limits exceeded",
+  );
   return total;
 }
 function checkMatches(t: Extract<Proof, { kind: "live" }>) {
   const calls = t.meters.turns.flatMap((x) => x.actions);
   ensure(t.spans.length === calls.length, "Missing actions");
-  for (const stage of t.packet.stages) {
-    ensure(stage.end <= calls.length, "Bad answer boundary");
+  for (const [i, p] of t.pages.entries()) {
+    const ceiling = estimate(p.path, p.body);
+    if (p.basis === "blocked")
+      ensure(p.cost === 0 && (ceiling === 0 || i >= requestsPerTrial), "Invalid blocked request");
+    else
+      ensure(
+        i < requestsPerTrial &&
+          ceiling > 0 &&
+          Number.isSafeInteger(p.cost) &&
+          p.cost >= 0 &&
+          p.cost <= ceiling &&
+          (p.basis === "reported" ||
+            ((p.basis === "estimate" || p.basis === "reserved") && p.cost === ceiling)),
+        "Invalid Exa charge",
+      );
+  }
+  let e = 0,
+    w = 0;
+  for (const [i, span] of t.spans.entries()) {
+    const call = calls[i];
+    const tool = !call.rejected && call.name !== "execute_js";
+    ensure(!tool || t.packet.channel === "mcp", "Unexpected tool in direct API arm");
+    ensure(
+      span.exchanges[0] === e &&
+        Number.isInteger(span.exchanges[1]) &&
+        span.exchanges[1] >= e &&
+        (span.exchanges[1] === e || (!call.rejected && (tool || t.packet.channel === "api"))) &&
+        span.wire[0] === w &&
+        span.wire[1] === w + Number(tool),
+      "Bad service trace interval",
+    );
+    e = span.exchanges[1];
+    w = span.wire[1];
+  }
+  ensure(e === t.pages.length && w === t.replies.length, "Unmatched request or reply");
+  for (const [i, stage] of t.packet.stages.entries()) {
+    ensure(
+      Number.isInteger(stage.end) &&
+        stage.end >= (t.packet.stages[i - 1]?.end ?? 0) &&
+        stage.end <= calls.length,
+      "Bad answer boundary",
+    );
+    const rules = tasks[t.packet.task][i].rules;
+    for (const table of [stage.available, stage.evidence])
+      ensure(
+        digest(Object.keys(table).sort()) === digest(Object.keys(rules).sort()),
+        "Missing field evidence",
+      );
+    for (const [name, items] of Object.entries(stage.available))
+      for (const item of items)
+        ensure(rules[name].required.test(item.source.excerpt), "Wrong diagnostic passage");
     for (const items of [...Object.values(stage.evidence), ...Object.values(stage.available)])
       for (const { exchange, source, server, display } of items) {
         const action = t.spans.findIndex((s) => s.exchanges[0] <= exchange && exchange < s.exchanges[1]);
@@ -181,7 +243,10 @@ function checkMatches(t: Extract<Proof, { kind: "live" }>) {
         );
         if (server)
           ensure(
-            server.index === action && t.replies[t.spans[action].wire[0]]?.hash === server.hash,
+            t.spans[action].wire[1] > t.spans[action].wire[0] &&
+              server.index === action &&
+              t.replies[t.spans[action].wire[0]]?.hash === server.hash &&
+              server.excerpt === source.excerpt,
             "Reply hash mismatch",
           );
         if (display)
@@ -189,6 +254,7 @@ function checkMatches(t: Extract<Proof, { kind: "live" }>) {
             display.index >= action &&
               display.index < stage.end &&
               !calls[display.index].error &&
+              display.excerpt === source.excerpt &&
               calls[display.index].hash === display.hash,
             "Display hash mismatch",
           );

@@ -94,6 +94,12 @@ test("a correct claim requires source, server and visible delivery. Authority, t
       packet.stages[0].answer = packet.stages[0].answer.replace("Version", "Updated Version");
       assert.ok(!scorePacket(packet).pass);
       assert.ok(scorePacket(packet).semantic);
+      const wrongPage = structuredClone(trial);
+      wrongPage.trace.turns.at(-1)!.text = wrongPage.trace.turns.at(-1)!.text.replaceAll(node, python);
+      const independent = projectLive(wrongPage);
+      assert.ok(independent.stages[0].available.release_date[0].display);
+      assert.equal(independent.stages[0].evidence.release_date.length, 0);
+      assert.ok(!scorePacket(independent).pass);
       trial.exchanges[0].response = { results: [] };
       assert.ok(!scoreLive(trial).pass);
     } finally {

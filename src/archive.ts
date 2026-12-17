@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { money, searchCap } from "./budget.ts";
+import { current, money, searchCap } from "./budget.ts";
 import { digest, ensure, read, save } from "./core.ts";
 import { projectBatch, verifyBatch, type Batch, type Scored } from "./evidence.ts";
 import { isLabel, verifyLocal } from "./local.ts";
@@ -54,6 +54,17 @@ export function replay(dir: string, verbose = false) {
   ensure(index.format === 1 && index.batches.length > 0, "Missing evidence");
   const rows: Scored[] = [];
   const seen = new Set<string>();
+  const sources = new Map(index.sources.map((s) => [s.label, s]));
+  ensure(
+    sources.size === index.sources.length &&
+      index.sources.every(
+        (s) =>
+          isLabel(s.label) && Number.isSafeInteger(s.charge) && s.charge >= 0 && s.charge <= searchCap,
+      ),
+    "Invalid capture list",
+  );
+  const used = new Set<string>();
+  const originLabels = new Map<string, string>();
   let sum = index.sources.reduce((s, c) => s + c.charge, 0);
   for (const { label, sha256 } of index.batches) {
     ensure(isLabel(label) && !seen.has(label), "Repeated or invalid batch");
@@ -61,10 +72,12 @@ export function replay(dir: string, verbose = false) {
     const batch = read<Batch>(join(dir, label + ".json"));
     ensure(digest(batch) === sha256 && batch.label === label, "Evidence checksum mismatch for " + label);
     const trials = verifyBatch(batch);
+    if (batch.manifest.from) originLabels.set(label, batch.manifest.from);
     for (const { e } of trials)
       if (e.proof.kind === "omission") {
-        const src = index.sources.find((s) => s.label === batch.manifest.capture);
+        const src = sources.get(batch.manifest.capture ?? "");
         ensure(src?.probe.source === e.proof.packet.hash, "Unmatched frozen response");
+        used.add(src.label);
       }
     rows.push(...trials);
     sum += batch.charge;
@@ -76,18 +89,34 @@ export function replay(dir: string, verbose = false) {
         label.padEnd(18),
         money(batch.charge),
         passed + "/" + trials.length,
-        forks ? "(all three answers)" : delta ? `(${delta} revised)` : "",
+        forks ? `(${forks} forks require all three answers)` : delta ? `(${delta} revised)` : "",
       );
     }
   }
+  ensure(used.size === sources.size, "Unused capture");
+  const tables = new Map<string, string>();
   for (const row of rows) {
     if (row.e.proof.kind !== "citations" || row.job.kind !== "citations") continue;
-    const { source } = row.e.proof.packet,
+    const { source, indexHash, ids, available } = row.e.proof.packet,
       arm = row.job.cond.origin;
     ensure(
-      rows.some((r) => r.e.rawHash === source && r.job.kind === "live" && r.job.cond.channel === arm),
+      rows.some(
+        (r) =>
+          r.label === originLabels.get(row.label) &&
+          r.e.rawHash === source &&
+          r.job.kind === "live" &&
+          r.job.model === current &&
+          r.job.cond.task === "python" &&
+          r.job.cond.channel === arm,
+      ),
       "Missing reference source trace",
     );
+    const fingerprint = digest([indexHash, ids, available]);
+    ensure(
+      !tables.has(source) || tables.get(source) === fingerprint,
+      "Different passage tables for one source",
+    );
+    tables.set(source, fingerprint);
   }
   ensure(sum === index.charge, "Archive cost mismatch");
   return { index, rows };

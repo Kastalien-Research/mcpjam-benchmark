@@ -21,6 +21,10 @@ function observation(
   const calls = meters.turns.flatMap((t) => t.actions);
   const g = proof.kind === "recovery" ? (grade as RecoveryVerdict).recovery : undefined;
   const pages = proof.kind === "live" ? proof.pages : [];
+  // Count each required fact once per submission, even if it occurred in
+  // several results. A model can have been shown a fact and still fail it.
+  const live = proof.kind === "live" ? proof.packet : undefined;
+  const anchors = live?.stages.flatMap((stage) => Object.values(stage.available));
   const api = total(pages.map((p) => p.cost)),
     inference = inferenceCost(job.model, meters.usage);
   const uncached =
@@ -43,6 +47,12 @@ function observation(
     required: grade.fields.length,
     supported: grade.fields.filter((f) => f.supported).length,
     correctUnsupported: grade.fields.filter((f) => f.correct && !f.supported).length,
+    sourceAvailable: anchors?.filter((a) => a.length > 0).length ?? "",
+    replyAvailable:
+      live?.channel === "mcp" ? anchors!.filter((a) => a.some((m) => m.server)).length : "",
+    displayAvailable:
+      anchors?.filter((a) => a.some((m) => m.display && (live?.channel === "api" || m.server))).length ??
+      "",
     issues: grade.issues.join(" | "),
     turns: meters.turns.length,
     actions: calls.length,
