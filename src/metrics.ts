@@ -3,7 +3,7 @@ import type { Scored } from "./evidence.ts";
 import { scorePacket } from "./live/grade.ts";
 import { phases, scoreOmission } from "./omission/grade.ts";
 import type { RecoveryVerdict } from "./recovery/grade.ts";
-import type { Verdict } from "./core.ts";
+import { digest, ensure, type Verdict } from "./core.ts";
 
 const total = (ns: number[]) => ns.reduce((s, n) => s + n, 0);
 const ratio = (a: number, b: number) => (b ? Math.round((a / b) * 1000) / 10 + "%" : "—");
@@ -139,19 +139,65 @@ export function pairs(rows: Metric[]) {
   }
   return result;
 }
+// A pooled summary is opt-in. Require repeated cells under the same plan.
+// Keep independent validation, different server policies and different
+// omission captures out of a primary estimate unless analyzed separately.
+export function blocks(rows: Scored[], labels: string[]) {
+  ensure(labels.length > 0 && new Set(labels).size === labels.length, "Choose distinct batch labels");
+  const batches = Map.groupBy(rows, (r) => r.label);
+  let design: string | undefined;
+  return labels.flatMap((label) => {
+    const batch = batches.get(label);
+    ensure(batch, "Unknown batch " + label);
+    const signature = digest(
+      batch
+        .map(({ job, e }) => {
+          const t = e.proof;
+          return digest([
+            // The order of the two isolated forks is randomized by block.
+            job.kind === "omission"
+              ? { ...job, cond: { representation: job.cond.representation } }
+              : job,
+            t.kind === "omission" ? t.packet.hash : t.kind === "live" ? t.meters.policy : null,
+          ]);
+        })
+        .sort(),
+    );
+    ensure(
+      !design || signature === design,
+      "Cannot pool different assignments, live policies or frozen responses",
+    );
+    design = signature;
+    return batch;
+  });
+}
+// Each pair of repeats is used once within a task. The comparisons overlap.
+export function disagreements(trials: Metric[]) {
+  let compared = 0,
+    changed = 0;
+  for (const group of Map.groupBy(trials, (t) => digest([t.task, t.model, t.arm])).values()) {
+    const passed = total(group.map((t) => t.strict));
+    compared += (group.length * (group.length - 1)) / 2;
+    changed += passed * (group.length - passed);
+  }
+  return { changed, compared };
+}
 export function summarize(rows: Metric[]) {
   const groups = Map.groupBy(rows, (r) =>
     [r.model, r.arm, r.history, r.phase].filter(Boolean).join(" "),
   );
-  for (const [key, items] of groups) {
+  for (const key of [...groups.keys()].sort()) {
+    const items = groups.get(key)!;
     const passed = total(items.map((t) => t.strict));
     const charge = total(items.map((t) => Math.round(t.totalUSD * USD)));
     const values = total(items.map((t) => t.values)),
       repeats = total(items.map((t) => Number(t.duplicateFetches)));
+    const supported = total(items.map((t) => t.supported)),
+      required = total(items.map((t) => t.required));
+    const detail = items[0].kind === "recovery" ? ", " + repeats + " duplicate fetches" : "";
     console.log(
       key,
-      `${passed}/${items.length} strict (${ratio(passed, items.length)}), ${values}/${items.length} correct values, ${money(charge)}`,
-      items[0].kind === "recovery" ? `${repeats} duplicate fetches` : "",
+      `${passed}/${items.length} strict (${ratio(passed, items.length)}), ${values}/${items.length} correct values, ${supported}/${required} fields supported, ${money(charge)}${detail}`,
     );
   }
   for (const [model, items] of Map.groupBy(pairs(rows), (r) => r.api.model)) {
@@ -160,5 +206,13 @@ export function summarize(rows: Metric[]) {
       model,
       `${count("both")} both, ${count("mcp")} MCP only, ${count("api")} API only, ${count("neither")} neither`,
     );
+    for (const [task, subset] of Map.groupBy(items, (i) => i.api.task)) {
+      console.log("  " + task + " · " + subset.map((i) => i.api.batch + " " + i.cell).join(" · "));
+    }
+    for (const arm of ["api", "mcp"] as const) {
+      const { changed, compared } = disagreements(items.map((p) => p[arm]));
+      if (compared)
+        console.log(`  ${arm.toUpperCase()} repeat disagreement ${changed}/${compared} within tasks`);
+    }
   }
 }

@@ -11,7 +11,8 @@ Use Node.js 24.12 or newer and npm. After installing dependencies the checks nee
 ```sh
 npm ci --ignore-scripts
 npm run verify
-npm run replay -- --example d-live-2/python-mcp-new
+npm run replay -- --explain d-live-2/python-mcp-new
+npm run replay -- --summary d-live-1 d-live-2 d-live-3
 ```
 
 In this job the agent identified the last Python 3.12 version with binary installers. It even reproduced the correct sentence. **It cited the wrong page.** The trace shows that the right page and passage had reached the model on its first tool call. The [Exa report](reports/exa.md#what-reached-the-agent) walks through the failure.

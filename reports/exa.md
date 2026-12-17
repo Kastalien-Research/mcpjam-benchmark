@@ -21,6 +21,8 @@ Each job passes once or fails once. The Python job needs all three fields across
 
 ## Three matched blocks · D
 
+Run `npm run replay -- --summary d-live-1 d-live-2 d-live-3` for the paired results, costs and disagreements below.
+
 We ran each model, job and path once in each [first](../evidence/d-live-1.json), [second](../evidence/d-live-2.json) and [third](../evidence/d-live-3.json) block. The order varied within a job. Each row below contains six assignments, three per job. The snapshots were `gpt-4.1-mini-2025-04-14` and `gpt-5.4-mini-2026-03-17`.
 
 | Snapshot | Path | Node.js strict | Python strict | All values right | Strict | Supported fields |

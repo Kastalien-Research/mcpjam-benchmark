@@ -17,14 +17,19 @@ Installation normally needs the npm registry. The other two commands require no 
 Expect 193 assignments from 21 batches with $1.255152 recorded, including two captures. These figures describe archived work. Running the checks does not incur that charge. Inspect one assignment or regenerate the [metrics](../reports/metrics.csv) without npm's command banner.
 
 ```sh
+npm run replay -- --explain d-live-2/python-mcp-new
 npm run replay -- --example d-live-2/python-mcp-new
 npm run replay -- --example c-lumen/lumen-A3-B1
 npm run replay -- --summary
+npm run replay -- --summary d-live-1 d-live-2 d-live-3
+npm run replay -- --summary c-cue-1 c-cue-2
 node src/replay.ts --csv > reproduced.csv
 cmp reports/metrics.csv reproduced.csv
 ```
 
-Use the first two CSV columns as `batch/trial`. With omission assignments, all three rows refer to one example. The summary compares pairs **within** each batch. See [the Exa report](../reports/exa.md) for the preselected three-block comparison.
+Use the first two CSV columns as `batch/trial`. The `--explain` view shows the verdict and the evidence behind it. Live examples show an available evidence route for each field with one-based request and action numbers. The `--example` view gives the full projected JSON including zero-based offsets. With omission assignments, all three rows refer to one example.
+
+By default `--summary` displays each batch separately. Listing batch names after the flag combines repeated blocks while preserving the original pairs. The command checks that the sets of assignments, live policies and any frozen omission responses match. Order can vary. It reports repeat disagreement by comparing every pair of attempts at the same task through the same interface and model. These comparisons overlap. See [the Exa report](../reports/exa.md) for the preselected three-block analysis.
 
 ## Credentials
 
@@ -55,6 +60,7 @@ Then inspect the private results without additional paid calls.
 ```sh
 npm run replay -- --local validation-1
 npm run replay -- --local validation-1 --summary
+npm run replay -- --local validation-1 --explain validation-1/python-mcp-new
 node src/replay.ts --local validation-1 --csv > runs/validation-1/metrics.csv
 ```
 

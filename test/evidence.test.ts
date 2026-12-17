@@ -7,11 +7,48 @@ import { replay } from "../src/archive.ts";
 import { current, previous, USD } from "../src/budget.ts";
 import { read, digest } from "../src/core.ts";
 import { verifyBatch, type Batch } from "../src/evidence.ts";
-import { csv, metrics, pairs, type Metric } from "../src/metrics.ts";
+import { blocks, csv, disagreements, metrics, pairs, type Metric } from "../src/metrics.ts";
 import { scoreReference } from "../src/references.ts";
+import { explain } from "../src/explain.ts";
 
 const { index, rows } = replay("evidence");
 const sheet = metrics(rows);
+
+test("selecting repeats preserves within-task disagreement and rejects duplicate or incompatible blocks", () => {
+  const rs = metrics(blocks(rows, ["d-live-1", "d-live-2", "d-live-3"]));
+  assert.equal(rs.length, 24);
+  for (const [model, changed] of [
+    [previous, 4],
+    [current, 2],
+  ] as const)
+    assert.deepEqual(disagreements(rs.filter((r) => r.arm === "api" && r.model === model)), {
+      changed,
+      compared: 6,
+    });
+  assert.throws(() => blocks(rows, ["d-live-1", "d-live-1"]), /distinct/);
+  assert.throws(() => blocks(rows, ["d-live-1", "b-initial"]), /Cannot pool/);
+  assert.throws(() => blocks(rows, ["c-cue-1", "c-transient"]), /Cannot pool/);
+  assert.throws(() => blocks(rows, ["missing"]), /Unknown batch/);
+  assert.equal(blocks(rows, ["d-frozen-1", "d-frozen-2"]).length, 12);
+});
+
+test("a short explanation keeps the verdict, the submitted authority and the previously available evidence separate", () => {
+  const summaries = new Map(rows.map((r) => [r.label + "/" + r.e.id, explain(r)]));
+  assert.equal(summaries.size, rows.length);
+  for (const r of rows)
+    assert.ok(summaries.get(r.label + "/" + r.e.id)!.startsWith(r.grade.pass ? "PASS" : "FAIL"));
+  const wrong = summaries.get("d-live-2/python-mcp-new")!;
+  assert.match(wrong, /3\/3 values correct · 2\/3 fields supported/);
+  assert.match(wrong, /installer_version wrong authority/);
+  assert.match(
+    wrong,
+    /installer_version · "3\.12\.10" · unsupported\n  Submitted .*python-31210.*\n  Required evidence · Exa request 1 → MCP action 1 → display 1\n  .*python-31211/,
+  );
+  assert.match(summaries.get("c-others/rill-A0-B1")!, /Original grade · FAIL/);
+  assert.match(summaries.get("refs-2/api-copy-new")!, /unresolved citation/);
+  assert.match(summaries.get("d-frozen-1/historical-old")!, /required sentence was unavailable/);
+  assert.match(summaries.get("d-live-3/node-api-old")!, /No required passage/);
+});
 const sum = (rs: Metric[], key: keyof Metric) => rs.reduce((n, r) => n + Number(r[key]), 0);
 
 test("the pilot replays without credentials and reproduces every published metric and charge", () => {
