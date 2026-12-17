@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
 import { firstCap, rates, limits } from "../budget.ts";
 import { digest, ensure, read } from "../core.ts";
 import { isLabel } from "../local.ts";
@@ -29,7 +30,22 @@ export type Manifest = {
   revision: string;
   node: string;
 };
-export type Batch = { manifest: Manifest; entries: Entry[]; charge: number; finish: string };
+export const interruptions = ["openai-503", "service-5xx", "transport", "rate-limit"] as const;
+export type Resume = {
+  date: string;
+  revision: string;
+  next: string;
+  reason: (typeof interruptions)[number];
+  settledOverhead: number;
+  uncertain: number;
+};
+export type Batch = {
+  manifest: Manifest;
+  entries: Entry[];
+  charge: number;
+  finish: string;
+  resumes?: Resume[];
+};
 export function verify(b: Batch) {
   const d = b.manifest.design;
   ensure(
@@ -38,21 +54,50 @@ export function verify(b: Batch) {
     "Different or incomplete batch design",
   );
   const rows = b.entries.map((entry, i) => verifyEntry(entry, d.jobs[i], d.label));
+  let prior = -1,
+    overhead = 0,
+    reservations = 0;
+  for (const r of b.resumes ?? []) {
+    const pos = d.jobs.findIndex((j) => j.id === r.next);
+    ensure(
+      pos >= 0 &&
+        pos >= prior &&
+        interruptions.includes(r.reason) &&
+        Number.isSafeInteger(r.settledOverhead) &&
+        r.settledOverhead >= overhead &&
+        Number.isSafeInteger(r.uncertain) &&
+        r.uncertain >= reservations,
+      "Invalid resumption",
+    );
+    prior = pos;
+    overhead = r.settledOverhead;
+    reservations = r.uncertain;
+  }
   ensure(
-    b.charge === b.entries.reduce((s, e) => s + e.charge, 0) && b.charge <= d.cap,
+    b.charge === b.entries.reduce((s, e) => s + e.charge, 0) &&
+      b.charge + overhead + reservations <= d.cap,
     "Wrong batch total",
   );
   return rows;
 }
-export function local(label: string) {
+// Replay the full contiguous prefix before allowing any more paid work.
+// A missing export or a completed assignment beyond a gap is a hard stop.
+export function prefix(label: string, root = "runs") {
   ensure(isLabel(label), "Invalid batch label");
-  const path = join("runs", label),
+  const path = join(root, label),
     manifest = read<Manifest>(join(path, "manifest.json"));
   const { suite, round, seed } = manifest.design;
   const expected = design(label, suite, round, seed);
   ensure(digest(manifest.design) === digest(expected), "Local design mismatch");
-  const entries = expected.jobs.map((job) => {
+  const entries: Entry[] = [];
+  for (const job of expected.jobs) {
     const file = join(path, job.id);
+    const present = [".json", ".grade.json", ".inspector.json"].map((s) => existsSync(file + s));
+    if (!present.some(Boolean)) continue;
+    ensure(
+      present.every(Boolean) && expected.jobs[entries.length].id === job.id,
+      "Incomplete or noncontiguous job exports",
+    );
     const raw = read<Raw>(file + ".json");
     ensure(digest(raw.job) === digest(job), "Local job mismatch");
     const { entry, scored, sdk } = summarizeRaw(raw, label);
@@ -61,10 +106,19 @@ export function local(label: string) {
         digest(sdk) === digest(read(file + ".inspector.json")),
       "Local exports changed",
     );
-    return entry;
-  });
-  const { charge, finish } = read<{ charge: number; finish: string }>(join(path, "complete.json"));
-  const batch = { manifest, entries, charge, finish };
+    entries.push(entry);
+  }
+  const resumes = readdirSync(path)
+    .filter((n) => /^resume-\d+\.json$/.test(n))
+    .map((_, i) => read<Resume>(join(path, "resume-" + (i + 1) + ".json")));
+  return { manifest, entries, resumes };
+}
+export function local(label: string) {
+  const { manifest, entries, resumes } = prefix(label);
+  const { charge, finish } = read<{ charge: number; finish: string }>(
+    join("runs", label, "complete.json"),
+  );
+  const batch = { manifest, entries, charge, finish, ...(resumes.length ? { resumes } : {}) };
   verify(batch);
   return batch;
 }

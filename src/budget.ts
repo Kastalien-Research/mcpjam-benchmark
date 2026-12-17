@@ -41,7 +41,7 @@ type Entry = {
 };
 export type Bill = { label: string; amount: number; uncertain: boolean };
 
-export function spend(root: string) {
+export function spend(root: string, batch?: string) {
   const file = join(root, "spend.jsonl");
   const rows: Entry[] = existsSync(file)
     ? readFileSync(file, "utf8")
@@ -52,6 +52,7 @@ export function spend(root: string) {
   const open = new Map<string, number>();
   let settled = 0;
   for (const row of rows) {
+    if (batch !== undefined && batch !== row.batch) continue;
     ensure(Number.isSafeInteger(row.amount) && row.amount >= 0, "Bad ledger entry");
     if (row.kind === "reserve") {
       ensure(!open.has(row.id), "Repeated reservation");
