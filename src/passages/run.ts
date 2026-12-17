@@ -6,7 +6,7 @@ import { Budget, cumulativeCap, money, spend } from "../budget.ts";
 import { digest, ensure, save } from "../core.ts";
 import { secret } from "../credentials.ts";
 import { Gateway, exaBackend } from "../live/gateway.ts";
-import { design, local, prefix, interruptions, type Resume } from "./batch.ts";
+import { design, local, prefix, pending, interruptions, type Resume } from "./batch.ts";
 import { archivePages } from "./sources.ts";
 import { summarizeRaw } from "./record.ts";
 import { runWorkflow } from "./trial.ts";
@@ -36,9 +36,9 @@ async function main() {
     operation === "resume"
       ? values.label && reason && !existsSync(dir + "/complete.json")
       : !values.interruption,
-    "Resume requires an incomplete named batch and --interruption openai-503|service-5xx|transport|rate-limit",
+    "Resume requires an incomplete named batch and --interruption " + interruptions.join("|"),
   );
-  const checkpoint = operation === "resume" ? prefix(label) : undefined;
+  const checkpoint = operation === "resume" ? prefix(label, "runs", reason === "export") : undefined;
   if (checkpoint)
     ensure(
       digest(checkpoint.manifest.design) === digest(d),
@@ -46,11 +46,16 @@ async function main() {
     );
   const completed = checkpoint?.entries ?? [];
   const paid = completed.reduce((s, e) => s + e.charge, 0);
+  const open = pending(completed);
   const jobs = d.jobs.slice(completed.length);
   const ceiling = jobs.reduce((s, j) => s + j.cap, 0);
   const progress = spend("runs", label);
   ensure(
-    ceiling > 0 && (!checkpoint || (progress.settled >= paid && progress.total + ceiling <= d.cap)),
+    ceiling > 0 &&
+      (!checkpoint ||
+        (progress.settled >= paid - open &&
+          progress.uncertain >= open &&
+          progress.total + ceiling <= d.cap)),
     "Invalid ledger or insufficient capacity to resume within original cap",
   );
   const prior = spend("runs");
@@ -84,8 +89,8 @@ async function main() {
         revision,
         next: jobs[0].id,
         reason,
-        settledOverhead: progress.settled - paid,
-        uncertain: progress.uncertain,
+        settledOverhead: progress.settled - (paid - open),
+        uncertain: progress.uncertain - open,
       };
       save(dir + "/resume-" + (checkpoint.resumes.length + 1) + ".json", resume);
       console.log("Preserved", completed.length, "jobs. Resuming at", resume.next);

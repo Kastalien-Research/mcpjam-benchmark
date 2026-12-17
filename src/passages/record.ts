@@ -2,6 +2,8 @@ import { actions, usage } from "../agent.ts";
 import { inferenceCost, limits, requestsPerTrial, searchCap, type Bill } from "../budget.ts";
 import { bytes, digest, ensure, record } from "../core.ts";
 import { inspector } from "../inspector.ts";
+import { price } from "../live/gateway.ts";
+import { archivePages } from "./sources.ts";
 import { grade, project, type Grade } from "./grade.ts";
 import { maxDisplay } from "./index.ts";
 import type { Job } from "./plan.ts";
@@ -18,6 +20,11 @@ export function summarizeRaw(raw: Raw, label: string) {
   const sdk = inspector(job.id, t.trace, scored);
   const { trace } = t;
   const pages = t.exchanges.map((e) => {
+    if (e.basis === "reserved")
+      ensure(
+        [400, 422].includes(e.status) && e.cost === price(e.path, e.body, archivePages) && e.cost > 0,
+        "Unexpected pending service operation",
+      );
     const results = record(e.response) && Array.isArray(e.response.results) ? e.response.results : [];
     return {
       request: digest([e.path, e.body]),
@@ -56,15 +63,14 @@ export function summarizeRaw(raw: Raw, label: string) {
     })),
   }));
   const charge = raw.bills.reduce((s, b) => s + b.amount, 0);
-  const actual = raw.bills.map((b) => [b.label, b.amount]);
+  const actual = raw.bills.map((b) => [b.label, b.amount, b.uncertain]);
   const expected = [
-    ...trace.turns.map((r) => ["openai", inferenceCost(job.model, r.usage)]),
-    ...t.exchanges.filter((e) => e.basis !== "blocked").map((e) => ["exa" + e.path, e.cost]),
+    ...trace.turns.map((r) => ["openai", inferenceCost(job.model, r.usage), false]),
+    ...t.exchanges
+      .filter((e) => e.basis !== "blocked")
+      .map((e) => ["exa" + e.path, e.cost, e.basis === "reserved"]),
   ];
-  ensure(
-    digest(actual.sort()) === digest(expected.sort()) && raw.bills.every((b) => !b.uncertain),
-    "Unreconciled workflow costs",
-  );
+  ensure(digest(actual.sort()) === digest(expected.sort()), "Unreconciled workflow costs");
   const entry = {
     id: job.id,
     started: raw.started,
@@ -136,7 +142,17 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
     ensure(bounds.length === 2 && e.ms <= limits.ms, "Missing timely submissions");
   for (const [i, p] of pages.entries()) {
     ensure(Number.isSafeInteger(p.cost) && p.cost >= 0 && p.cost <= searchCap, "Invalid retrieval cost");
-    if (p.basis === "blocked") ensure(p.cost === 0, "Billed denial");
+    if (p.basis === "blocked")
+      ensure(p.cost === 0 && p.status === 400 && p.hits.length === 0, "Billed denial");
+    else if (p.basis === "reserved")
+      ensure(
+        i < requestsPerTrial &&
+          [400, 422].includes(p.status) &&
+          !p.hits.length &&
+          p.cost > 0 &&
+          p.cost % 1_000_000 === 0,
+        "Unexplained service reservation",
+      );
     else
       ensure(
         i < requestsPerTrial && (p.basis === "reported" || p.basis === "estimate") && p.status === 200,

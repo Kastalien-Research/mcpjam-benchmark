@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
 import { firstCap, rates, limits } from "../budget.ts";
-import { digest, ensure, read } from "../core.ts";
+import { digest, ensure, read, save } from "../core.ts";
 import { isLabel } from "../local.ts";
 import { designHash, policy, prompts } from "./tasks.ts";
 import { plan } from "./plan.ts";
@@ -30,7 +30,13 @@ export type Manifest = {
   revision: string;
   node: string;
 };
-export const interruptions = ["openai-503", "service-5xx", "transport", "rate-limit"] as const;
+export const interruptions = ["openai-503", "service-5xx", "transport", "rate-limit", "export"] as const;
+export function pending(entries: Entry[]) {
+  return entries
+    .flatMap((e) => e.pages)
+    .filter((p) => p.basis === "reserved")
+    .reduce((s, p) => s + p.cost, 0);
+}
 export type Resume = {
   date: string;
   revision: string;
@@ -82,25 +88,30 @@ export function verify(b: Batch) {
 }
 // Replay the full contiguous prefix before allowing any more paid work.
 // A missing export or a completed assignment beyond a gap is a hard stop.
-export function prefix(label: string, root = "runs") {
+export function prefix(label: string, root = "runs", restoreExports = false) {
   ensure(isLabel(label), "Invalid batch label");
   const path = join(root, label),
     manifest = read<Manifest>(join(path, "manifest.json"));
   const { suite, round, seed } = manifest.design;
   const expected = design(label, suite, round, seed);
   ensure(digest(manifest.design) === digest(expected), "Local design mismatch");
+  if (restoreExports)
+    ensure(!existsSync(join(path, "complete.json")), "Cannot restore a completed batch");
   const entries: Entry[] = [];
   for (const job of expected.jobs) {
     const file = join(path, job.id);
     const present = [".json", ".grade.json", ".inspector.json"].map((s) => existsSync(file + s));
     if (!present.some(Boolean)) continue;
     ensure(
-      present.every(Boolean) && expected.jobs[entries.length].id === job.id,
+      (present.every(Boolean) || (restoreExports && present[0])) &&
+        expected.jobs[entries.length].id === job.id,
       "Incomplete or noncontiguous job exports",
     );
     const raw = read<Raw>(file + ".json");
     ensure(digest(raw.job) === digest(job), "Local job mismatch");
     const { entry, scored, sdk } = summarizeRaw(raw, label);
+    if (restoreExports && !present[1]) save(file + ".grade.json", scored);
+    if (restoreExports && !present[2]) save(file + ".inspector.json", sdk);
     ensure(
       digest(scored) === digest(read(file + ".grade.json")) &&
         digest(sdk) === digest(read(file + ".inspector.json")),
