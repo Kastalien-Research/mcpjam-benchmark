@@ -11,6 +11,10 @@ export type Job = { id: string; model: Model; cap: number } & (
   | { kind: "omission"; cond: OmissionCondition }
 );
 export function plan(suite: string, seed: string): Job[] {
+  if (suite === "quick") return [...plan("live", seed), ...plan("lumen", seed)];
+  if (suite === "pilot") return [...plan("live", seed), ...plan("recovery", seed)];
+  if (suite === "validation")
+    return [...plan("generations", seed), ...plan("recovery", seed), ...plan("omission", seed)];
   const jobs: Job[] = [];
   const add = (
     family: Family,
@@ -51,6 +55,19 @@ export function plan(suite: string, seed: string): Job[] {
       }
       break;
     }
+    case "api-guide":
+      for (const task of ["node", "python"] as const) {
+        for (const guide of shuffled([true, false], seed + task)) {
+          jobs.push({
+            kind: "live",
+            id: task + "-" + (guide ? "guide" : "plain"),
+            model: previous,
+            cap: liveCap(previous),
+            cond: { task, channel: "api", guide },
+          });
+        }
+      }
+      break;
     case "live":
     case "earlier":
     case "generations": {

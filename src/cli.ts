@@ -43,7 +43,7 @@ function revision() {
 async function main() {
   ensure(
     extra.length === 0 && ["plan", "run"].includes(mode),
-    "Usage: npm run bench -- plan|run smoke|live|lumen|expand|recovery|transient|earlier|generations|omission [--seed NAME] [--label NAME] [--gcp-project ID]",
+    "Usage: npm run bench -- plan|run SUITE [--seed NAME] [--label NAME] [--gcp-project ID]. Start with quick, pilot or validation. See README for single experiments.",
   );
   ensure(
     [seed, label, values.capture].every((s) => /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,62}$/.test(s)),

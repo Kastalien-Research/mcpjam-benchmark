@@ -11,10 +11,13 @@ export const apiNotes = [
   "results[] can include url, title, publishedDate, text and highlights (strings in an array). Return the URL and relevant source passage together to make them visible for citations.",
 ].join("\n");
 
-export const compute = (direct: boolean) =>
+export const compute = (direct: boolean, guide = false) =>
   tool(
     "execute_js",
-    "Run a JavaScript function body in a private QuickJS workspace. Use return to display a string or JSON value. No console, imports, system or network access except as described here. Globals and the object state persist across calls within this trial. responses is an array of " +
+    (direct && guide
+      ? 'In this private QuickJS workspace obtain actual Exa evidence with return post("/search", body) or return post("/contents", body) in a synchronous function body without await or fetch. '
+      : "Run a JavaScript function body in a private QuickJS workspace. ") +
+      "Use return to display a string or JSON value. No console, imports, system or network access except as described here. Globals and the object state persist across calls within this trial. responses is an array of " +
       (direct
         ? "all previous post response objects. " + apiNotes
         : "all previous MCP result strings before host display truncation, in order. No direct API access."),

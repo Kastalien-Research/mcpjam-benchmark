@@ -39,7 +39,7 @@ export async function liveTrial(
   try {
     const js = await sandbox(direct ? (path, body) => gateway.post(path, body) : undefined);
     const tools: Tools = {
-      list: [...(server?.list ?? []), compute(direct)],
+      list: [...(server?.list ?? []), compute(direct, cond.guide)],
       close: async () => js.close(),
       invoke: async (call) => {
         const e = gateway.exchanges.length,
@@ -91,7 +91,10 @@ export function auditLive(t: LiveTrial) {
     "Wrong live setup",
   );
   const direct = cond.channel === "api";
-  ensure(digest(trace.tools.at(-1)) === digest(compute(direct)), "Wrong sandbox");
+  ensure(
+    (direct || !cond.guide) && digest(trace.tools.at(-1)) === digest(compute(direct, cond.guide)),
+    "Wrong sandbox",
+  );
   ensure(
     digest(
       trace.tools

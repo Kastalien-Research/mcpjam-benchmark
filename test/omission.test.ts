@@ -85,3 +85,13 @@ test("fork one missed opening, count both follow-ups and only credit delivered e
     assert.throws(() => projectOmission(t, f), /fork/);
   }
 });
+import { probe } from "../src/omission/probe.ts";
+test("published advanced tool preserves a page passage beyond a short combined context", async () => {
+  const result = await probe(capture());
+  assert.deepEqual(result.hasInstallerSentence, {
+    full: true,
+    historical: false,
+    current: true,
+    display: true,
+  });
+});

@@ -45,7 +45,7 @@ export const tasks: Record<"node" | "python", Stage[]> = {
 };
 export type Task = keyof typeof tasks;
 export type Channel = "api" | "mcp";
-export type LiveCondition = { task: Task; channel: Channel };
+export type LiveCondition = { task: Task; channel: Channel; guide?: boolean };
 export function prompt(stage: Stage) {
   return (
     stage.question +

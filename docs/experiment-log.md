@@ -41,3 +41,13 @@ Keep the original 24-word quote limit and strict verdicts. In a secondary calcul
 ## Recovery diagnostic · before the change
 
 The original A3 menu was available but never used to recover prior work in the four cleared-history cases. Change just one description on the synthetic server. The first tool (search) will point to overview and reopen when work has been interrupted. Compare the new and original descriptions under B0 and B1, interleaved within each of the four cases. No special user prompt, preloaded summary or altered receipt. Predict more historical reads that lead to citations and fewer repeat fetches under B1. Check for extra work under B0. Run an initial block and a repeat. If the cue changes behavior, repeat with one-shot records to measure the consequence when a duplicate fetch fails. These diagnostics concern the controlled server only.
+
+## D and recovery diagnostics · observations
+
+The historical view omitted the installer evidence in a validated 3,041-byte response. Full and recoverable observations supported all six detail answers, compared with zero in the compact-only condition. All controls passed. The loss was equally large in both models. A local replay of the identical backend object and request through published Exa 3.5.1 preserved the installer sentence in its advanced tool output and in the host display.
+
+Across two recovery blocks the search-description cue reduced duplicate fetches from 29 to zero with cleared history. In the first one-shot block it reduced duplicates from 14 to three, but both menus achieved two strict successes out of four. One failure involved an additional reseller citation. Preserve that failure. A non-authoritative reseller estimate is not evidence for a public rating withheld by the registry. Run a second one-shot block to see whether fewer repeated attempts hold up. Keep the stress result separate.
+
+## API host sensitivity · before the diagnostic
+
+In the live comparison, the earlier snapshot sometimes tried async JavaScript or returned self-written text as if it were a service result. We cannot infer from this that the deployed MCP server improved retrieval. The host may contribute by making the direct API awkward to discover. Change only the first sentence of the direct programming tool description to emphasize its synchronous request syntax and the need for a real response. Compare against the unchanged direct API description, under the earlier snapshot on both tasks. Use three contemporaneous blocks with order seeds reference-1 to reference-3. Predict fewer failed JavaScript calls and fewer trials without an actual service request. Show all strict outcomes, including reversals. This is a sensitivity test, excluded from the MCP-versus-API results.
