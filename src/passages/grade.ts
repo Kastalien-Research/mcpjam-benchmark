@@ -1,0 +1,193 @@
+import { digest, ensure, record } from "../core.ts";
+import { normalize } from "../live/grade.ts";
+import { idFor, sources, wordLimit, type Passage } from "./index.ts";
+import type { Job } from "./plan.ts";
+import { page } from "./sources.ts";
+import { jobCase } from "./tasks.ts";
+import { auditWorkflow, parse, scopeFor, type View, type Workflow } from "./trial.ts";
+
+type Witness = {
+  exchange: number;
+  hit: number;
+  hash: string;
+  url: string;
+  quote: string;
+  via: boolean;
+  display?: number;
+};
+export type Evidence = { required?: Witness; copied?: Witness; selected?: Passage; offered?: Passage };
+export type Stage = { answer: string; end: number; claims: Record<string, Evidence> };
+export type Packet = { status: "complete" | "exhausted"; reason: string; stages: Stage[] };
+
+// An untrusted program printing the expected answer cannot create evidence.
+// Also require the returned URL, service hit, server reply where relevant,
+// and an observed display before that particular submission.
+function find(views: View[], url: string, needle: string | RegExp) {
+  const key = page(url);
+  if (!key || !needle) return;
+  let closest: Witness | undefined;
+  for (const [i, v] of views.entries()) {
+    for (const h of v.hits) {
+      if (page(h.url) !== key) continue;
+      for (const text of h.sections) {
+        const normalized = normalize(text);
+        const quote =
+          typeof needle === "string"
+            ? normalized.includes(needle)
+              ? needle
+              : undefined
+            : needle.exec(normalized)?.[0];
+        if (!quote) continue;
+        const has = (s: string) => sources(s).some((u) => u.url === key) && normalize(s).includes(quote);
+        const via = h.reply === undefined || has(h.reply);
+        const match: Witness = {
+          exchange: h.exchange,
+          hit: h.hit,
+          hash: h.hash,
+          url: h.url,
+          quote,
+          via,
+        };
+        if (!closest || via) closest = match;
+        if (!via) continue;
+        for (let j = i; j < views.length; j++)
+          if (!views[j].error && has(views[j].clean)) return { ...match, display: j };
+      }
+    }
+  }
+  return closest;
+}
+
+export function project(job: Job, label: string, t: Workflow) {
+  const { views, stages } = auditWorkflow(job, label, t);
+  const task = jobCase(job.task);
+  ensure(t.trace.status !== "invalid", "Invalid trace");
+  const packet: Packet = {
+    status: t.trace.status,
+    reason: t.trace.reason,
+    stages: stages.map(({ answer, end }, i) => {
+      const facts = (i === 0 ? task.opening : task.followup).facts;
+      const observations = views.slice(0, end),
+        cards = observations.flatMap((v) => v.rows);
+      const input = parse(answer),
+        claims: Record<string, Evidence> = {};
+      for (const [k, rule] of Object.entries(facts)) {
+        const raw = input[k],
+          c = record(raw) ? raw : {};
+        const required = find(observations, rule.url, rule.anchor);
+        const offered = cards.find(
+          (r) => page(r.url) === page(rule.url) && rule.anchor.test(normalize(r.quote)),
+        );
+        const selected = cards.find((r) => r.id === c.ref);
+        const copied =
+          typeof c.url === "string" && typeof c.quote === "string"
+            ? find(observations, c.url, normalize(c.quote))
+            : undefined;
+        claims[k] = { required, offered, selected, copied };
+      }
+      return { answer, end, claims };
+    }),
+  };
+  return { packet, views };
+}
+const exactKeys = (obj: Record<string, unknown>, keys: string[]) =>
+  digest(Object.keys(obj).sort()) === digest([...keys].sort());
+const lengthOK = (q: string) => q.length > 0 && q.split(/\s+/).length <= wordLimit;
+
+export function grade(job: Job, label: string, packet: Packet) {
+  const task = jobCase(job.task),
+    problems: string[] = [];
+  const scope = scopeFor(label, job);
+  ensure(packet.status !== "complete" || !packet.reason, "Unexpected stop reason");
+  ensure(packet.stages.length === 2, "Missing stage");
+  if (packet.status !== "complete") problems.push("budget " + packet.reason);
+  const facts = [task.opening, task.followup].flatMap((brief, i) => {
+    const { answer, end, claims } = packet.stages[i],
+      data = parse(answer);
+    const keys = Object.keys(brief.facts);
+    ensure(exactKeys(claims, keys), "Missing evidence fields");
+    if (!exactKeys(data, i ? [...keys, "decision"] : keys))
+      problems.push("stage " + (i + 1) + " wrong keys");
+    return Object.entries(brief.facts).map(([name, rule]) => {
+      const item = data[name],
+        c = record(item) ? item : {};
+      const { required, offered, selected, copied } = claims[name];
+      if (required)
+        ensure(
+          page(required.url) === page(rule.url) && rule.anchor.test(required.quote),
+          "Unrelated availability witness",
+        );
+      for (const row of [offered, selected])
+        if (row)
+          ensure(
+            job.mode !== "plain" && row.action >= 0 && row.action < end && row.id === idFor(scope, row),
+            "Unverified reference",
+          );
+      if (offered)
+        ensure(
+          page(offered.url) === page(rule.url) && rule.anchor.test(normalize(offered.quote)),
+          "Wrong offered passage",
+        );
+      if (selected) ensure(c.ref === selected.id, "Selected reference changed");
+      if (copied)
+        ensure(
+          typeof c.quote === "string" &&
+            page(c.url) === page(copied.url) &&
+            normalize(c.quote) === copied.quote,
+          "Copied evidence changed",
+        );
+      const ref = typeof c.ref === "string";
+      const shape = ref
+        ? job.mode === "point" && exactKeys(c, ["value", "ref"])
+        : exactKeys(c, ["value", "url", "quote"]);
+      const correct = c.value === rule.value;
+      const url = ref ? selected?.url : c.url;
+      const quote = ref ? selected?.quote : c.quote;
+      const evidence = typeof quote === "string" ? normalize(quote) : "";
+      const authority = page(url) === page(rule.url);
+      const path = ref
+        ? selected !== undefined
+        : !!copied && copied.via && copied.display !== undefined && copied.display < end;
+      const defect = !shape
+        ? "malformed"
+        : ref && !selected
+          ? "unresolved ID"
+          : !url || !evidence
+            ? "missing citation"
+            : !authority
+              ? "wrong authority"
+              : !lengthOK(evidence)
+                ? "quote length"
+                : !rule.anchor.test(evidence)
+                  ? "wrong passage"
+                  : !path
+                    ? "unverified copy"
+                    : "";
+      if (!correct) problems.push(name + (c.value === null ? " abstained" : " wrong or missing value"));
+      if (defect) problems.push(name + " " + defect);
+      const supported = correct && !defect;
+      return {
+        name,
+        correct,
+        supported,
+        routes: [supported ? (ref ? "ID" : "copy") : "unsupported"],
+        defect,
+        ref,
+        unavailable: rule.value === null,
+        acquired: !!required,
+        conveyed: !!required?.via,
+        visible: required?.display !== undefined,
+        pointable: !!offered,
+        delivered:
+          typeof url === "string" && typeof quote === "string"
+            ? { value: c.value, url, quote }
+            : undefined,
+      };
+    });
+  });
+  const decision = parse(packet.stages[1].answer).decision === task.decision;
+  if (!decision) problems.push("wrong or missing decision");
+  const semantic = facts.every((f) => f.correct) && decision;
+  return { pass: !problems.length, semantic, decision, fields: facts, issues: problems };
+}
+export type Grade = ReturnType<typeof grade>;

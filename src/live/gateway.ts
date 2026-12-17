@@ -26,22 +26,19 @@ const searchFields =
   );
 const opts = ["text", "highlights", "context", "maxAgeHours", "livecrawlTimeout", "livecrawl"];
 const subset = (o: Args, fields: string[]) => Object.keys(o).every((k) => fields.includes(k));
-function official(url: unknown) {
+export type PagePolicy = (url: URL) => boolean;
+const pilotPages: PagePolicy = (u) =>
+  ["www.python.org", "python.org", "nodejs.org"].includes(u.hostname);
+function official(url: unknown, permitted: PagePolicy) {
   if (typeof url !== "string") return false;
   try {
     const u = new URL(url);
-    return (
-      u.protocol === "https:" &&
-      !u.port &&
-      !u.username &&
-      !u.password &&
-      ["www.python.org", "python.org", "nodejs.org"].includes(u.hostname)
-    );
+    return u.protocol === "https:" && !u.port && !u.username && !u.password && permitted(u);
   } catch {
     return false;
   }
 }
-export function price(path: string, body: Args) {
+export function price(path: string, body: Args, permitted: PagePolicy = pilotPages) {
   if (bytes(JSON.stringify(body)) > 16384) return 0;
   if (path === "/search") {
     const n = body.numResults === undefined ? 10 : body.numResults;
@@ -67,7 +64,7 @@ export function price(path: string, body: Args) {
     Array.isArray(body.urls) &&
     body.urls.length > 0 &&
     body.urls.length <= 3 &&
-    body.urls.every(official)
+    body.urls.every((u) => official(u, permitted))
   ) {
     const count = Number(!!body.text) + Number(!!body.highlights);
     if (count > 0 && !("context" in body)) return count * body.urls.length * 1_000_000;
@@ -75,9 +72,9 @@ export function price(path: string, body: Args) {
   return 0;
 }
 
-export function exaBackend(apiKey: string): Backend {
+export function exaBackend(apiKey: string, permitted: PagePolicy = pilotPages): Backend {
   return async (path, body) => {
-    ensure(price(path, body) > 0, "Unsupported request");
+    ensure(price(path, body, permitted) > 0, "Unsupported request");
     const result = await fetch("https://api.exa.ai" + path, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-api-key": apiKey },
@@ -99,14 +96,16 @@ export class Gateway {
   readonly wire: Wire[] = [];
   readonly backend: Backend;
   readonly budget: Budget;
+  readonly permitted: PagePolicy;
   fatal = "";
-  constructor(backend: Backend, budget: Budget) {
+  constructor(backend: Backend, budget: Budget, permitted: PagePolicy = pilotPages) {
     this.backend = backend;
     this.budget = budget;
+    this.permitted = permitted;
   }
   async post(path: string, body: Args): Promise<{ status: number; response: unknown }> {
     const start = now(),
-      estimate = price(path, body);
+      estimate = price(path, body, this.permitted);
     const row: Exchange = {
       path,
       body,

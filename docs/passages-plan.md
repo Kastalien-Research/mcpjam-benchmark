@@ -1,0 +1,33 @@
+# Passage references during research · before model trials
+
+December 17, 2026. This is a follow-up to [the fixed-table diagnostic](../reports/references.md). Both arms of that study paid for the entire index. It established an output-token saving, with one disagreement over a citation. Here the agent must acquire, interpret and cite information in a live workspace.
+
+## Decision
+
+Should a search host offer short references for passages it is already displaying? Test the net effect with a real search bill and the same display ceiling. We expect references to reduce generated citation tokens, particularly for long URLs and repeated claims. Labels may consume more input than that reduction pays for. A correct value still needs an admissible source. An explicit unknown needs evidence of noncollection.
+
+The primary comparison is the **complete point workflow against plain copying within each path**. Report strict grounded job success and all-in metered execution USD across every attempt. Also compare marked with plain to measure the burden of annotation and point with marked for the change in the response contract. A promising result needs maintained grounded completion, fewer unsupported correct answers or lower execution cost, and no consistent loss on either interface. A trade-off calls for a separate estimate of verification and repair work. Do not assign a release score.
+
+## Treatments
+
+- **Plain.** Use current tool output and copy the source URL and passage into each claim.
+- **Marked.** Add inline labels to eligible already-delivered passages. Keep the copy requirement.
+- **Point.** Apply the same labeling algorithm. Prefer a reference to a supporting passage. Permit an ordinary copy where no label suffices. Resolve each label to its original URL and text within the permitted prefix. Count actual uptake and fallbacks. Keep every trial in the assigned condition.
+
+The feature is a host intervention. Exa's published package and the direct API stay unchanged. The reference indexer has no access to grading anchors or task answers. It uses the response, the server reply when applicable and the native display. It matches returned passages from the allowed archives with URLs in the view. It splits at sentence or paragraph boundaries, skips passages over 52 words or 520 characters, and leaves a copy fallback. A short ID binds the trial, hit digest, exchange, passage and observation. Collisions are skipped. The label and the passage must fit together. Markers consume the existing display and input budgets. Stored replies in JavaScript remain unmodified. The grader checks availability independently of the submitted claim. Tool output and the model's submissions are untrusted.
+
+## Sample and schedule
+
+The [eight new jobs](../src/passages/tasks.ts) have 24 factual fields and eight derived answers. They cover Python regressions and identical dates on two branches, the Node.js LTS transition, complete selection from three SQLite versions, a dissent versus adopted decisions, three GDP estimates, a payroll revision, and noncollection of one month's survey. These tasks were chosen to expose attribution errors. They share six source families and cannot estimate how often these jobs arise. The two BLS prompts identify exact archive files. Other prompts identify authorities and releases, leaving more discovery work. A preflight fetched all 18 target pages for $0.018. Each anchor occurred in its designated page. No preflight response enters the agent session.
+
+Each assignment begins empty, authorizes up to eight service attempts and uses the [pilot host limits](protocol.md#the-common-host). The follow-up arrives after the opening submission regardless of its quality. Public instructions specify which passages to quote, with an allowance of 52 words for the longer official sentences. The scalar decision requires all underlying evidence. Report its correctness separately. Compare both workspaces and keep the access paths separate in tables.
+
+1. Check two contrasting jobs with `smoke` on GPT-5.4 mini, 12 assignments. Review traces for setup, formatting or grading defects. Keep the pilot out of estimates. If necessary, log a correction before expanding and preserve the old results.
+2. On a sound setup, run three blocks with seed `source-v1` and rounds 1, 2 and 3 on GPT-5.4 mini. Each block is split into `first` and `second` for accounting. Each half costs at most $3.792. Each job runs through the three formats on both the direct Exa API and MCP 3.5.1. Alternate paths and rotate the formats through all three positions within path. Each format receives a fresh session. Continue regardless of the direction of the result.
+3. If costs and data integrity permit, repeat one block with GPT-4.1 mini using `earlier1` and `earlier2` as a separate sensitivity check. The primary estimates remain fixed. Any later feature change or replication must be labeled separately.
+
+Stop a batch on invalid setup, entitlement, transport or metering failure. Preserve failed reservations. A rejected action, an invalid answer or a budget exhaustion in an otherwise valid session counts against success. No retries of a submitted answer. Retain all costs in the shared development ledger with $5 per batch and $25 cumulative ceilings.
+
+## Analysis
+
+Report both pass, gain, loss and neither for matched cells. Use the job as the unit of analysis. Repeated rounds are dependent. Show per-job variation, a leave-one-task-out range for each net comparison, a check dropping a whole source family at a time and within-arm disagreement. Do not treat fields or repeated rounds as independent sample size. Report output, input, uncached costs, search calls, elapsed time, labels offered and used, extra bytes, clipping, indexing and resolution time. Include acquisition and failed work. Execution USD covers model and search usage only. Keep host work, review time, cash invoices and repair costs distinct. No additional credit for selecting an ID. Retain the full second-stage decision even when the opening was unsupported.

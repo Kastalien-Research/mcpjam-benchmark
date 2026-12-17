@@ -9,6 +9,8 @@
     "bench": "node src/cli.ts",
     "capture": "node src/capture.ts",
     "replay": "node src/replay.ts",
+    "passages":"node src/passages/run.ts",
+    "passages:probe":"node src/passages/probe.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src test",

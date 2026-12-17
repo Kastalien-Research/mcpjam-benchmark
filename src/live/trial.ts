@@ -32,6 +32,29 @@ export async function liveTrial(
   infer: Infer,
   gateway: Gateway,
 ): Promise<LiveTrial> {
+  const { trace, spans, wire, exchanges, startupMs } = await searchSession(
+    cond,
+    model,
+    infer,
+    gateway,
+    settings(cond),
+  );
+  return { kind: "live", cond, trace, spans, wire, exchanges, startupMs };
+}
+
+type Route = Pick<LiveCondition, "channel" | "guide">;
+export type Session = Omit<LiveTrial, "kind" | "cond">;
+export type Present = (native: string, error: boolean, span: Span) => string;
+// Keep both studies on the same host. The optional display treatment never
+// changes the server's reply or the workspace's cached data.
+export async function searchSession(
+  cond: Route,
+  model: Model,
+  infer: Infer,
+  gateway: Gateway,
+  setup: Pick<Trace, "instructions" | "input" | "followup" | "maxBytes">,
+  present?: Present,
+): Promise<Session> {
   const start = now();
   const spans: Span[] = [];
   const direct = cond.channel === "api";
@@ -52,12 +75,17 @@ export async function liveTrial(
           throw new Error("Cache unavailable");
         spans.push({ exchanges: [e, gateway.exchanges.length], wire: [w, gateway.wire.length] });
         if (gateway.fatal) throw new Error(gateway.fatal);
-        return result;
+        return present
+          ? {
+              ...result,
+              output: present(visible(result.output, setup.maxBytes), result.error, spans.at(-1)!),
+            }
+          : result;
       },
     };
     const startupMs = elapsed(start);
     try {
-      const trace = await runAgent({ model, tools: tools.list, ...settings(cond) }, tools, infer);
+      const trace = await runAgent({ model, tools: tools.list, ...setup }, tools, infer);
       for (const [i, a] of actions(trace).entries()) {
         if (!a.rejected) continue;
         const last = spans[i - 1];
@@ -70,8 +98,6 @@ export async function liveTrial(
         trace.reason = gateway.fatal;
       }
       return {
-        kind: "live",
-        cond,
         trace,
         spans,
         wire: gateway.wire,
@@ -87,9 +113,17 @@ export async function liveTrial(
 }
 
 export function auditLive(t: LiveTrial) {
-  const { trace, cond, wire, exchanges, spans } = t;
+  auditSession(t, t.cond, settings(t.cond));
+}
+export function auditSession(
+  t: Session,
+  cond: Route,
+  setup: Pick<Trace, "instructions" | "input" | "followup" | "maxBytes">,
+  native?: string[],
+) {
+  const { trace, wire, exchanges, spans } = t;
   ensure(trace.status !== "invalid", "Invalid setup");
-  const { instructions, input, followup, maxBytes } = settings(cond);
+  const { instructions, input, followup, maxBytes } = setup;
   ensure(
     trace.instructions === instructions &&
       digest(trace.input) === digest(input) &&
@@ -113,6 +147,7 @@ export function auditLive(t: LiveTrial) {
   );
   audit(trace);
   const calls = actions(trace);
+  if (native) ensure(native.length === calls.length, "Unmatched native output");
   ensure(spans.length === calls.length, "Missing trace boundary");
   let e = 0,
     w = 0;
@@ -138,7 +173,8 @@ export function auditLive(t: LiveTrial) {
         "MCP call mismatch",
       );
       ensure(
-        a.output === visible(reply.content.map((r) => r.text).join("\n"), maxBytes) &&
+        (native ? native[i] : a.output) ===
+          visible(reply.content.map((r) => r.text).join("\n"), maxBytes) &&
           a.error === Boolean(reply.isError),
         "MCP delivery mismatch",
       );
