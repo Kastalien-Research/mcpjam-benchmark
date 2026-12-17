@@ -21,6 +21,18 @@ cmp reports/passages-tables.md reproduced.md
 
 The [archive index](../evidence/passages/index.json) covers assignments and an optional source check. The replay verifies the schedule, batch checksums, unique traces, service and display boundaries, passage identifiers and witnesses, stage-specific verdicts and charge calculations. It rebuilds the tables from individual outcomes. Full upstream requests, pages, code, unabridged displays and local Inspector exports stay private. Only the original local run can rematch evidence against those full objects, reconstruct each model input and regenerate the SDK export. A digest supports change detection against a trusted copy. It cannot independently authenticate a provider, certify the original receipt or establish a fact about today's web.
 
+## Review outcomes with the labels hidden
+
+The offline review command creates eight matched pairs in an ignored directory. The seed for order and side assignment is private and random by default. Each condition appears first four times. Use a fresh label on each invocation.
+
+```sh
+npm run passages:review -- --within mcp --round 2 --label review-one
+```
+
+Open `.local/reviews/review-one/A/01.json` and the matching file under `B`. Choose the result you would act on given the request. Record A, B, indifferent or insufficient information and a short reason in `choices.csv` before opening `private-key.json`. For a comparison of access paths at one format use `--within plain`, `--within marked` or `--within point`. For plain vs point on the same path use `--within api` or `--within mcp`. Select one of the three primary rounds.
+
+The files project the requested fields, submitted decisions and available URL and quote pairs. They resolve selected IDs, retain unsupported copies and omit extra keys. They hide explicit treatment names, scores, costs, private evidence and expected answers. Output style or an accidentally copied label may still suggest a condition. Treat all retrieved text as untrusted data. For an independent timing study, assign opposite sides to different reviewers for a task and record active checking and repair time separately. These public development tasks are useful for trying the procedure. Reserve fresh tasks to validate any weights. No human judgments or timing data enter this report.
+
 ## Try one affordable live check
 
 First inspect the budget without fetching secrets or making a model or search call.
