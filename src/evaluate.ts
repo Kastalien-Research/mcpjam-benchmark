@@ -7,7 +7,8 @@ import { projectOmission, scoreOmission, phases } from "./omission/grade.ts";
 import type { OmissionTrial } from "./omission/trial.ts";
 import type { Fixture } from "./omission/capture.ts";
 
-export type Trial = RecoveryTrial | LiveTrial | OmissionTrial;
+import { projectReference, scoreReference, type ReferenceTrial } from "./references.ts";
+export type Trial = RecoveryTrial | LiveTrial | OmissionTrial | ReferenceTrial;
 export function traces(t: Trial) {
   return t.kind === "omission" ? [t.trace, ...t.cond.order.map((q) => t.branches[q])] : [t.trace];
 }
@@ -20,6 +21,11 @@ export function evaluate(id: string, t: Trial, f?: Fixture, edition: 1 | 2 = 2) 
     );
     return { grade, exports };
   }
-  const grade = t.kind === "recovery" ? scoreRecovery(t, edition) : scoreLive(t);
+  const grade =
+    t.kind === "recovery"
+      ? scoreRecovery(t, edition)
+      : t.kind === "citations"
+        ? scoreReference(projectReference(t))
+        : scoreLive(t);
   return { grade, exports: inspector(id, t.trace, grade) };
 }

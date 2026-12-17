@@ -13,6 +13,8 @@ import { liveTrial } from "./live/trial.ts";
 import { omissionTrial } from "./omission/trial.ts";
 import { fixture, type Capture } from "./omission/capture.ts";
 import { exaBackend, Gateway } from "./live/gateway.ts";
+import { referenceTrial } from "./references.ts";
+import { referenceIndex } from "./local.ts";
 
 const {
   values,
@@ -25,6 +27,7 @@ const {
     seed: { type: "string", default: "pilot-1" },
     label: { type: "string" },
     capture: { type: "string", default: "capture" },
+    from: { type: "string" },
   },
 });
 const root = "runs";
@@ -57,6 +60,10 @@ async function main() {
   );
   ensure(cap <= firstCap && cap + prior.total <= cumulativeCap, "Plan over financial limits");
   if (mode === "plan") return;
+  const tables =
+    suite === "citations"
+      ? { api: referenceIndex(values.from, "api"), mcp: referenceIndex(values.from, "mcp") }
+      : undefined;
   const frozen = jobs.some((j) => j.kind === "omission")
     ? fixture(read<Capture>(join(root, values.capture, "capture.json")))
     : undefined;
@@ -75,6 +82,7 @@ async function main() {
       date,
       suite,
       recoveryGrader: 2,
+      from: tables ? values.from : undefined,
       capture: frozen ? values.capture : undefined,
       seed,
       jobs,
@@ -91,9 +99,11 @@ async function main() {
       const trial =
         job.kind === "recovery"
           ? await recoveryTrial(job.cond, job.model, infer)
-          : job.kind === "omission"
-            ? await omissionTrial(job.cond, job.model, infer, frozen!)
-            : await liveTrial(job.cond, job.model, infer, new Gateway(exaBackend(exaKey!), budget));
+          : job.kind === "citations"
+            ? await referenceTrial(job.cond, job.model, infer, tables![job.cond.origin])
+            : job.kind === "omission"
+              ? await omissionTrial(job.cond, job.model, infer, frozen!)
+              : await liveTrial(job.cond, job.model, infer, new Gateway(exaBackend(exaKey!), budget));
       const { trace } = trial;
       const bills = budget.bills.slice(before);
       const charge = bills.reduce((s, b) => s + b.amount, 0);

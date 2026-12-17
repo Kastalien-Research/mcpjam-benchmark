@@ -4,6 +4,8 @@ import { digest, ensure, read } from "./core.ts";
 import { evaluate, traces, type Trial } from "./evaluate.ts";
 import { fixture, type Capture } from "./omission/capture.ts";
 import { plan, type Job } from "./plan.ts";
+import { indexPassages } from "./references.ts";
+import type { Channel } from "./live/tasks.ts";
 
 export type Manifest = {
   date: string;
@@ -11,6 +13,7 @@ export type Manifest = {
   suite: string;
   recoveryGrader?: 1 | 2;
   capture?: string;
+  from?: string;
   jobs: Job[];
   cap: number;
   rates: typeof rates;
@@ -20,6 +23,28 @@ export type Manifest = {
 };
 export type RawRecord = { job: Job; trial: Trial; bills: Bill[]; hash: string; started: string };
 export const isLabel = (s: string) => /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,62}$/.test(s);
+export function referenceIndex(label: string | undefined, arm: Channel, root = "runs") {
+  ensure(label && isLabel(label), "Supply the name of a completed live batch with --from");
+  const id = "python-" + arm + "-new";
+  const dir = join(root, label);
+  const manifest = read<Manifest>(join(dir, "manifest.json"));
+  checkPlan(manifest);
+  const expected = manifest.jobs.find((j) => j.id === id);
+  ensure(
+    expected?.kind === "live" && read<{ finish: string }>(join(dir, "complete.json")).finish,
+    "Missing live source",
+  );
+  const record = read<RawRecord>(join(dir, id + ".json"));
+  const t = record.trial;
+  ensure(
+    t.kind === "live" &&
+      t.cond.channel === arm &&
+      digest(record.job) === digest(expected) &&
+      record.hash === digest(t),
+    "Invalid origin trace",
+  );
+  return indexPassages(t);
+}
 export function checkPlan(m: Manifest) {
   const jobs = plan(m.suite, m.seed);
   ensure(digest(m.jobs) === digest(jobs), "Plan or job order mismatch");
@@ -42,6 +67,11 @@ export function verifyLocal(label: string, root = "runs") {
     const file = join(dir, job.id);
     const raw = read<RawRecord>(file + ".json");
     const { trial: t, hash, bills } = raw;
+    if (t.kind === "citations")
+      ensure(
+        digest(t.index) === digest(referenceIndex(m.from, t.cond.origin, root)),
+        "Passage index mismatch",
+      );
     ensure(
       digest(job) === digest(raw.job) &&
         hash === digest(t) &&

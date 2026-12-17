@@ -87,6 +87,8 @@ export function metrics(rows: Scored[]) {
         observation(row, proof.meters[p], review.phases[p], p, "python", proof.packet.representation),
       );
     }
+    if (job.kind === "citations")
+      return [observation(row, meters, grade, "citations", "python-" + job.cond.origin, job.cond.mode)];
     if (job.kind === "live") {
       const { task, channel, guide } = job.cond;
       return [observation(row, meters, grade, "job", task, guide ? "api-guide" : channel)];

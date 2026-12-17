@@ -44,7 +44,12 @@ export type Packet = {
   channel: Channel;
   status: "complete" | "exhausted";
   reason: string;
-  stages: { answer: string; end: number; evidence: Record<string, Source[]> }[];
+  stages: {
+    answer: string;
+    end: number;
+    evidence: Record<string, Source[]>;
+    available: Record<string, Source[]>;
+  }[];
 };
 export type LiveGrade = Verdict & { stages: boolean[] };
 
@@ -73,15 +78,9 @@ export function projectLive(t: LiveTrial): Packet {
       : calls.length;
     const answer = stop?.text ?? "",
       data = parse(answer);
-    const evidence: Record<string, Source[]> = {};
-    for (const name of Object.keys(rules)) {
-      const claim = data[name],
-        matches: Source[] = [];
-      evidence[name] = matches;
-      if (!record(claim) || typeof claim.quote !== "string" || !claim.quote.trim()) continue;
-      const q = normalize(claim.quote),
-        url = urlOf(claim.url);
-      if (!url || !q) continue;
+    const find = (url: string, needle: string | RegExp): Source[] => {
+      if (!url || !needle) return [];
+      const matches: Source[] = [];
       for (let n = 0; n < end; n++) {
         const span = spans[n];
         for (let j = span.exchanges[0]; j < span.exchanges[1]; j++) {
@@ -94,16 +93,24 @@ export function projectLive(t: LiveTrial): Packet {
               item.text,
               ...(Array.isArray(item.highlights) ? item.highlights : []),
             ];
-            const hit = passages.find((v) => typeof v === "string" && normalize(v).includes(q));
-            if (!hit) continue;
+            let q: string | undefined;
+            for (const value of passages)
+              if (typeof value === "string") {
+                const text = normalize(value);
+                q =
+                  typeof needle === "string"
+                    ? text.includes(needle)
+                      ? needle
+                      : undefined
+                    : needle.exec(text)?.[0];
+                if (q) break;
+              }
+            if (!q) continue;
             const source: Match = {
               index,
               hash: digest(item),
               url: String(item.url),
-              excerpt: normalize(hit).slice(
-                normalize(hit).indexOf(q),
-                normalize(hit).indexOf(q) + q.length,
-              ),
+              excerpt: q,
             };
             const reply = span.wire[1] > span.wire[0] ? wire[span.wire[0]].reply : undefined;
             const server =
@@ -117,8 +124,21 @@ export function projectLive(t: LiveTrial): Packet {
           }
         }
       }
+      return matches;
+    };
+    const evidence: Record<string, Source[]> = {},
+      available: Record<string, Source[]> = {};
+    for (const [name, rule] of Object.entries(rules)) {
+      const claim = data[name];
+      evidence[name] =
+        record(claim) && typeof claim.quote === "string"
+          ? find(urlOf(claim.url), normalize(claim.quote))
+          : [];
+      // Diagnostic only. Look for the required passage independently of any
+      // citation the model wrote. Never substitute this match into its grade.
+      available[name] = find(urlOf(rule.url), rule.required);
     }
-    return { answer, end, evidence };
+    return { answer, end, evidence, available };
   });
   return { task: cond.task, channel: cond.channel, status: trace.status, reason: trace.reason, stages };
 }

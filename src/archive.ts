@@ -80,6 +80,15 @@ export function replay(dir: string, verbose = false) {
       );
     }
   }
+  for (const row of rows) {
+    if (row.e.proof.kind !== "citations" || row.job.kind !== "citations") continue;
+    const { source } = row.e.proof.packet,
+      arm = row.job.cond.origin;
+    ensure(
+      rows.some((r) => r.e.rawHash === source && r.job.kind === "live" && r.job.cond.channel === arm),
+      "Missing reference source trace",
+    );
+  }
   ensure(sum === index.charge, "Archive cost mismatch");
   return { index, rows };
 }

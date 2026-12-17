@@ -11,6 +11,7 @@ import type { Question } from "./omission/trial.ts";
 import type { Job } from "./plan.ts";
 import { freeze, menu, resume } from "./recovery/workspace.ts";
 import { type RecoveryTrial } from "./recovery/trial.ts";
+import { scoreReference, projectReference, type ReferencePacket } from "./references.ts";
 
 const official = new Set([node, python, installers].map((u) => u.replace(/\/$/, "")));
 const pageSummary = (e: Exchange) => {
@@ -55,6 +56,7 @@ type Meters = ReturnType<typeof metering>;
 type Page = ReturnType<typeof pageSummary>;
 
 export type Proof =
+  | { kind: "citations"; packet: ReferencePacket; meters: Meters }
   | { kind: "recovery"; run: Pick<Trace, "turns" | "ms" | "status" | "reason"> }
   | {
       kind: "live";
@@ -92,6 +94,8 @@ export function projectBatch(label: string, root = "runs"): Batch {
     if (t.kind === "recovery") {
       const { turns, ms, status, reason } = t.trace;
       proof = { kind: "recovery", run: { turns, ms, status, reason } };
+    } else if (t.kind === "citations") {
+      proof = { kind: "citations", packet: projectReference(t), meters: metering(t.trace) };
     } else if (t.kind === "live") {
       proof = {
         kind: "live",
@@ -166,7 +170,7 @@ function checkMatches(t: Extract<Proof, { kind: "live" }>) {
   ensure(t.spans.length === calls.length, "Missing actions");
   for (const stage of t.packet.stages) {
     ensure(stage.end <= calls.length, "Bad answer boundary");
-    for (const items of Object.values(stage.evidence))
+    for (const items of [...Object.values(stage.evidence), ...Object.values(stage.available)])
       for (const { exchange, source, server, display } of items) {
         const action = t.spans.findIndex((s) => s.exchanges[0] <= exchange && exchange < s.exchanges[1]);
         ensure(
@@ -205,6 +209,16 @@ export function verifyExample(job: Job, e: Example, edition: 1 | 2) {
     const meters = metering(trial.trace);
     ensure(price(job.model, meters) === e.charge, "Synthetic charge mismatch");
     return { grade, original, meters, calls: actions(trial.trace).length };
+  }
+  if (t.kind === "citations") {
+    ensure(job.kind === "citations" && job.cond.mode === t.packet.mode, "Wrong citation treatment");
+    const grade = scoreReference(t.packet);
+    ensure(
+      digest(grade) === e.gradeHash && e.originalGradeHash === e.gradeHash,
+      "Citation verdict mismatch",
+    );
+    ensure(price(job.model, t.meters) === e.charge, "Citation charge mismatch");
+    return { grade, original: grade, meters: t.meters, calls: 0 };
   }
   if (t.kind === "live") {
     ensure(

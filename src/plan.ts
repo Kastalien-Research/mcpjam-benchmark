@@ -1,5 +1,6 @@
 import { current, previous, liveCap, inferenceCap, type Model } from "./budget.ts";
 import type { LiveCondition } from "./live/tasks.ts";
+import type { ReferenceCondition } from "./references.ts";
 import type { Branch, OmissionCondition } from "./omission/trial.ts";
 import { ensure, shuffled } from "./core.ts";
 import { families, type Family } from "./recovery/cases.ts";
@@ -9,6 +10,7 @@ export type Job = { id: string; model: Model; cap: number } & (
   | { kind: "recovery"; cond: Condition }
   | { kind: "live"; cond: LiveCondition }
   | { kind: "omission"; cond: OmissionCondition }
+  | { kind: "citations"; cond: ReferenceCondition }
 );
 export function plan(suite: string, seed: string): Job[] {
   if (suite === "quick") return [...plan("live", seed), ...plan("lumen", seed)];
@@ -36,6 +38,21 @@ export function plan(suite: string, seed: string): Job[] {
       });
   };
   switch (suite) {
+    case "citations":
+      for (const origin of ["api", "mcp"] as const) {
+        const arms = ([current, previous] as const).flatMap((model) =>
+          (["copy", "reference"] as const).map((mode) => ({ model, mode }) as const),
+        );
+        for (const { model, mode } of shuffled(arms, seed + origin))
+          jobs.push({
+            kind: "citations",
+            id: origin + "-" + mode + "-" + (model === current ? "new" : "old"),
+            cond: { origin, mode },
+            model,
+            cap: inferenceCap(model),
+          });
+      }
+      break;
     case "omission": {
       const arms = ([current, previous] as const).flatMap((model) =>
         (["historical", "full", "recoverable"] as const).map(
