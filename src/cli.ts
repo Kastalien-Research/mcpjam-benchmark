@@ -4,13 +4,14 @@ import { parseArgs } from "node:util";
 import { join } from "node:path";
 import { responses, usage } from "./agent.ts";
 import { Budget, firstCap, cumulativeCap, money, spend, limits, rates } from "./budget.ts";
-import { digest, ensure, save } from "./core.ts";
+import { digest, ensure, read, save } from "./core.ts";
 import { secret } from "./credentials.ts";
-import { inspector } from "./inspector.ts";
+import { evaluate, traces } from "./evaluate.ts";
 import { plan } from "./plan.ts";
-import { recoveryTrial, scoreRecovery } from "./recovery/trial.ts";
+import { recoveryTrial } from "./recovery/trial.ts";
 import { liveTrial } from "./live/trial.ts";
-import { scoreLive } from "./live/grade.ts";
+import { omissionTrial } from "./omission/trial.ts";
+import { fixture, type Capture } from "./omission/capture.ts";
 import { exaBackend, Gateway } from "./live/gateway.ts";
 
 const {
@@ -23,6 +24,7 @@ const {
     "secret-version": { type: "string", default: "1" },
     seed: { type: "string", default: "pilot-1" },
     label: { type: "string" },
+    capture: { type: "string", default: "capture" },
   },
 });
 const root = "runs";
@@ -41,10 +43,10 @@ function revision() {
 async function main() {
   ensure(
     extra.length === 0 && ["plan", "run"].includes(mode),
-    "Usage: npm run bench -- plan|run smoke|live|lumen|expand|recovery|transient|earlier|generations [--seed NAME] [--label NAME] [--gcp-project ID]",
+    "Usage: npm run bench -- plan|run smoke|live|lumen|expand|recovery|transient|earlier|generations|omission [--seed NAME] [--label NAME] [--gcp-project ID]",
   );
   ensure(
-    [seed, label].every((s) => /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,62}$/.test(s)),
+    [seed, label, values.capture].every((s) => /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,62}$/.test(s)),
     "Bad seed or label",
   );
   const jobs = plan(suite, seed);
@@ -55,6 +57,9 @@ async function main() {
   );
   ensure(cap <= firstCap && cap + prior.total <= cumulativeCap, "Plan over financial limits");
   if (mode === "plan") return;
+  const frozen = jobs.some((j) => j.kind === "omission")
+    ? fixture(read<Capture>(join(root, values.capture, "capture.json")))
+    : undefined;
   const project = values["gcp-project"],
     version = values["secret-version"];
   const apiKey = await secret("OPENAI_API_KEY", project, version);
@@ -70,6 +75,7 @@ async function main() {
       date,
       suite,
       recoveryGrader: 2,
+      capture: frozen ? values.capture : undefined,
       seed,
       jobs,
       limits,
@@ -85,7 +91,9 @@ async function main() {
       const trial =
         job.kind === "recovery"
           ? await recoveryTrial(job.cond, job.model, infer)
-          : await liveTrial(job.cond, job.model, infer, new Gateway(exaBackend(exaKey!), budget));
+          : job.kind === "omission"
+            ? await omissionTrial(job.cond, job.model, infer, frozen!)
+            : await liveTrial(job.cond, job.model, infer, new Gateway(exaBackend(exaKey!), budget));
       const { trace } = trial;
       const bills = budget.bills.slice(before);
       const charge = bills.reduce((s, b) => s + b.amount, 0);
@@ -97,10 +105,10 @@ async function main() {
       save(file + ".json", { job, started, trial, bills, hash: digest(trial) });
       ensure(charge <= job.cap, "Trial charge exceeded ceiling");
       if (trace.status === "invalid") throw new Error("Invalid trial " + job.id + " · " + trace.reason);
-      const grade = trial.kind === "recovery" ? scoreRecovery(trial) : scoreLive(trial);
+      const { grade, exports } = evaluate(job.id, trial, frozen);
       save(file + ".grade.json", grade);
-      save(file + ".inspector.json", inspector(job.id, trace, grade));
-      const u = usage(trace.turns);
+      save(file + ".inspector.json", exports);
+      const u = usage(traces(trial).flatMap((x) => x.turns));
       console.log(
         `${job.id} ${grade.pass ? "PASS" : grade.semantic ? "VALUES ONLY" : "FAIL"} ${u.input} in, ${u.output} out, ${money(charge)} ${grade.issues.slice(0, 3).join(", ")}`,
       );

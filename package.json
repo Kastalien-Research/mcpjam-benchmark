@@ -7,6 +7,7 @@
   "engines": { "node": ">=24.12" },
   "scripts": {
     "bench": "node src/cli.ts",
+    "capture": "node src/capture.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src test",

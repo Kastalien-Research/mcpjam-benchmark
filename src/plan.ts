@@ -1,5 +1,6 @@
 import { current, previous, liveCap, inferenceCap, type Model } from "./budget.ts";
 import type { LiveCondition } from "./live/tasks.ts";
+import type { Branch, OmissionCondition } from "./omission/trial.ts";
 import { ensure, shuffled } from "./core.ts";
 import { families, type Family } from "./recovery/cases.ts";
 import type { Condition, History, Variant } from "./recovery/workspace.ts";
@@ -7,6 +8,7 @@ import type { Condition, History, Variant } from "./recovery/workspace.ts";
 export type Job = { id: string; model: Model; cap: number } & (
   | { kind: "recovery"; cond: Condition }
   | { kind: "live"; cond: LiveCondition }
+  | { kind: "omission"; cond: OmissionCondition }
 );
 export function plan(suite: string, seed: string): Job[] {
   const jobs: Job[] = [];
@@ -30,6 +32,25 @@ export function plan(suite: string, seed: string): Job[] {
       });
   };
   switch (suite) {
+    case "omission": {
+      const arms = ([current, previous] as const).flatMap((model) =>
+        (["historical", "full", "recoverable"] as const).map(
+          (representation) => ({ representation, model }) as const,
+        ),
+      );
+      for (const { model, representation } of shuffled(arms, seed)) {
+        const id = representation + "-" + (model === current ? "new" : "old");
+        const order = shuffled<Branch>(["detail", "control"], seed + id);
+        jobs.push({
+          kind: "omission",
+          id,
+          model,
+          cond: { representation, order },
+          cap: 3 * inferenceCap(model),
+        });
+      }
+      break;
+    }
     case "live":
     case "earlier":
     case "generations": {
