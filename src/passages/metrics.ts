@@ -4,6 +4,7 @@ import { parse } from "./trial.ts";
 import { normalize } from "../live/grade.ts";
 import { pending } from "./batch.ts";
 import { recompute } from "./derive.ts";
+import { rewrapped } from "./opening.ts";
 import type { Batch } from "./batch.ts";
 import type { Result } from "./record.ts";
 import { jobCase, type Task } from "./tasks.ts";
@@ -90,6 +91,7 @@ export function data(rows: Result[], batches: Batch[]) {
     const allFacts = f.every((v) => v.correct);
     const allSupported = f.every((v) => v.supported);
     const { computed, original, after } = recompute(result);
+    const wrapped = rewrapped(job, label, e.packet, e.alternateOpening);
     const selected = claims.flatMap((c) => (c.selected ? [c.selected] : []));
     return {
       label,
@@ -113,6 +115,9 @@ export function data(rows: Result[], batches: Batch[]) {
       strictGained: +(!g.pass && after.pass),
       strictLost: +(g.pass && !after.pass),
       wrongKeys: +g.issues.some((s) => s.endsWith("wrong keys")),
+      singleClaim: +!!wrapped,
+      singleGrounded: +!!wrapped?.fields[0].supported,
+      singleStrict: +(wrapped ?? g).pass,
       allFacts: +allFacts,
       allSupported: +allSupported,
       linkedResult: +(g.semantic && e.packet.status === "complete" && claims.every((c) => c.linked)),

@@ -7,6 +7,7 @@ import { archivePages } from "./sources.ts";
 import { grade, project, displaced, type Grade } from "./grade.ts";
 import { maxDisplay } from "./index.ts";
 import { prompts } from "./tasks.ts";
+import { witnessForOpening, rewrapped } from "./opening.ts";
 import type { Job } from "./plan.ts";
 import { type Workflow } from "./trial.ts";
 
@@ -98,6 +99,7 @@ export function summarizeRaw(raw: Raw, label: string) {
     ),
     charge,
     packet,
+    alternateOpening: witnessForOpening(packet, views),
     turns,
     frames,
     pages,
@@ -254,7 +256,9 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
       stage.end === (bounds[i] ?? end) && (bounds[i] !== undefined || !stage.answer),
       "Wrong submission boundary",
     );
-    for (const proof of Object.values(stage.claims)) {
+    const proofs = Object.values(stage.claims);
+    if (i === 0 && e.alternateOpening) proofs.push(e.alternateOpening);
+    for (const proof of proofs) {
       for (const v of [proof.copied, proof.required, proof.offered, proof.selected]) {
         if (!v) continue;
         ensure(natural(v.exchange) && natural(v.hit) && hash(v.hash), "Invalid service witness");
@@ -275,6 +279,7 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
     }
   }
   const verdict = grade(job, label, packet);
+  rewrapped(job, label, packet, e.alternateOpening);
   const lost = new Set<string>();
   for (const { name, at } of e.displaced) {
     const stage = packet.stages.find((s) => Object.hasOwn(s.claims, name));

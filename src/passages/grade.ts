@@ -22,7 +22,7 @@ export type Packet = { status: "complete" | "exhausted"; reason: string; stages:
 // An untrusted program printing the expected answer cannot create evidence.
 // Also require the returned URL, service hit, server reply where relevant,
 // and an observed display before that particular submission.
-function find(views: View[], url: string, needle: string | RegExp) {
+export function findWitness(views: View[], url: string, needle: string | RegExp) {
   const key = page(url);
   if (!key || !needle) return;
   let closest: Witness | undefined;
@@ -74,14 +74,14 @@ export function project(job: Job, label: string, t: Workflow) {
       for (const [k, rule] of Object.entries(facts)) {
         const raw = input[k],
           c = record(raw) ? raw : {};
-        const required = find(observations, rule.url, rule.anchor);
+        const required = findWitness(observations, rule.url, rule.anchor);
         const offered = cards.find(
           (r) => page(r.url) === page(rule.url) && rule.anchor.test(normalize(r.quote)),
         );
         const selected = cards.find((r) => r.id === c.ref);
         const copied =
           typeof c.url === "string" && typeof c.quote === "string"
-            ? find(observations, c.url, normalize(c.quote))
+            ? findWitness(observations, c.url, normalize(c.quote))
             : undefined;
         claims[k] = { required, offered, selected, copied };
       }
@@ -100,7 +100,7 @@ export function displaced(job: Job, before: string[], views: View[], packet: Pac
     const facts = (i ? task.followup : task.opening).facts;
     return Object.entries(facts).flatMap(([name, rule]) => {
       if (stage.claims[name].required?.display !== undefined) return [];
-      const at = find(native.slice(0, stage.end), rule.url, rule.anchor)?.display;
+      const at = findWitness(native.slice(0, stage.end), rule.url, rule.anchor)?.display;
       return at !== undefined && views[at].lostBytes > 0 ? [{ name, at }] : [];
     });
   });

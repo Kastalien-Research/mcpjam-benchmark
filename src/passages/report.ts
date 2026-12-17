@@ -228,7 +228,7 @@ function claims(g: Row[]) {
 }
 function diagnostics(g: Row[]) {
   return table(
-    "Arm|Two submissions|Every anchor visible|Every anchor labeled|Right result, weak support despite visibility|All claims grounded|Bad decision with all claims grounded|Bound to wrong passage|Label in quote|Relaxed format pass|Estimated charges",
+    "Arm|Two submissions|Every anchor visible|Every anchor labeled|Right result, weak support despite visibility|All claims grounded|Bad decision with all claims grounded|Bound to wrong passage|Label in quote|Estimated charges",
     arms(g).map(({ name, total: t }) => [
       name,
       t("twoSubmissions"),
@@ -239,8 +239,20 @@ function diagnostics(g: Row[]) {
       t("groundedDecisionError"),
       t("wrongBoundPassage"),
       t("copiedLabels"),
-      t("linkedResult"),
       t("estimated"),
+    ]),
+  );
+}
+function formatChecks(g: Row[]) {
+  return table(
+    "Arm|Strict|Relax length and extra keys|Single opening recognized|Recognition grounded|Pass with single opening repair only",
+    arms(g).map(({ name, total: t }) => [
+      name,
+      t("strict"),
+      t("linkedResult"),
+      t("singleClaim"),
+      t("singleGrounded"),
+      t("singleStrict"),
     ]),
   );
 }
@@ -387,7 +399,14 @@ export function report(rows: Row[]) {
         "Each mark is a complete job in round order. The paired comparison here is plain → point.",
         tasks(g),
       );
-    parts.push("### Evidence", claims(g), binding(g), diagnostics(g));
+    parts.push(
+      "### Evidence",
+      claims(g),
+      binding(g),
+      diagnostics(g),
+      "Format checks are independent, post hoc replays. One relaxes excess keys and quotation length. The other changes only the outer key of a single opening claim when its shape is unambiguous.",
+      formatChecks(g),
+    );
     if (major) parts.push(special(g));
     parts.push("### Execution", costs(g));
     if (major)
