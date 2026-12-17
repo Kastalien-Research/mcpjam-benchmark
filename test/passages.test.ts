@@ -10,7 +10,7 @@ import { Gateway, price } from "../src/live/gateway.ts";
 import { normalize } from "../src/live/grade.ts";
 import { archivePages, page, urls } from "../src/passages/sources.ts";
 import { design } from "../src/passages/batch.ts";
-import { grade, project } from "../src/passages/grade.ts";
+import { grade, project, type Evidence } from "../src/passages/grade.ts";
 import { type Hit, render, maxDisplay } from "../src/passages/index.ts";
 import { plan, modes } from "../src/passages/plan.ts";
 import { summarizeRaw, verifyEntry } from "../src/passages/record.ts";
@@ -137,8 +137,8 @@ test("an explicit evidence limit is necessary to substantiate the unknown, indep
   const job = plan("small", 1, "x").find((j) => j.task === "gap" && j.mode === "plain")!;
   const facts = jobCase("gap");
   const rows = [facts.opening, facts.followup].map((brief, i) => {
-    const claims: Record<string, any> = {},
-      data: Record<string, any> = {};
+    const claims: Record<string, Evidence> = {},
+      data: Record<string, unknown> = {};
     for (const [name, rule] of Object.entries(brief.facts)) {
       const quote =
         name === "october"

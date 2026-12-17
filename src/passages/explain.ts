@@ -1,0 +1,75 @@
+import { money } from "../budget.ts";
+import { record } from "../core.ts";
+import { pending } from "./batch.ts";
+import type { Result } from "./record.ts";
+import { jobCase } from "./tasks.ts";
+import { parse } from "./trial.ts";
+
+const show = (s: unknown) =>
+  (JSON.stringify(s) ?? "missing").replace(/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "�");
+export function explain({ entry: e, job: j, label, verdict: g }: Result) {
+  const task = jobCase(j.task);
+  const rows = [
+    (g.pass ? "PASS" : "FAIL") + " · " + label + "/" + j.id + " · " + j.model + " · " + money(e.charge),
+    g.fields.filter((f) => f.supported).length +
+      "/" +
+      g.fields.length +
+      " grounded · " +
+      e.usage.input +
+      " input tokens · " +
+      e.usage.output +
+      " output tokens",
+  ];
+  if (g.issues.length) rows.push(g.issues.join(" · "));
+  if (pending([e]))
+    rows.push("Includes " + money(pending([e])) + " reserved for unpriced client rejections.");
+  for (const [i, stage] of e.packet.stages.entries()) {
+    const brief = i ? task.followup : task.opening;
+    const data = parse(stage.answer);
+    rows.push("", brief.ask);
+    for (const [k, rule] of Object.entries(brief.facts)) {
+      const field = g.fields.find((f) => f.name === k)!;
+      const claim = data[k],
+        raw = record(claim) ? claim : {};
+      const proof = stage.claims[k];
+      rows.push(
+        "  " +
+          k +
+          " · " +
+          show(raw.value) +
+          " · " +
+          field.routes[0] +
+          (field.correct ? "" : " · expected " + show(rule.value)),
+      );
+      if (field.ref)
+        rows.push(
+          "    ID " +
+            show(raw.ref) +
+            (proof.selected
+              ? " · display " + (proof.selected.action + 1)
+              : " · no such visible passage"),
+        );
+      if (field.delivered)
+        rows.push("    Delivered " + show(field.delivered.url) + " · " + show(field.delivered.quote));
+      if (!field.supported)
+        rows.push(
+          "    Required " +
+            rule.url +
+            " · " +
+            (!proof.required
+              ? "absent from returned pages"
+              : !field.visible
+                ? "absent from display"
+                : "visible in display " + (proof.required.display! + 1)) +
+            (proof.offered ? " · available under " + proof.offered.id : ""),
+        );
+    }
+    if (i)
+      rows.push(
+        "  Decision · " +
+          show(data.decision) +
+          (g.decision ? " · correct" : " · expected " + show(task.decision)),
+      );
+  }
+  return rows.join("\n");
+}
