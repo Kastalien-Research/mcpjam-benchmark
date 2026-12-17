@@ -1,0 +1,27 @@
+{
+  "name": "mcpjam-benchmark",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Matched web search and recovery experiments for Model Context Protocol servers",
+  "engines": { "node": ">=24.12" },
+  "scripts": {
+    "bench": "node src/cli.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src test",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@mcpjam/sdk": "12.5.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "exa-mcp-server": "3.5.1",
+    "google-auth-library": "11.4.1",
+    "quickjs-emscripten": "0.32.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}
