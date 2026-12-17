@@ -125,7 +125,7 @@ export function projectLive(t: LiveTrial): Packet {
 
 const keys = (obj: Record<string, unknown>, names: string[]) =>
   digest(Object.keys(obj).sort()) === digest([...names].sort());
-export function scorePacket(packet: Packet): LiveGrade {
+export function scorePacket(packet: Packet, ignoreLength = false): LiveGrade {
   const fields: Verdict["fields"] = [],
     issues: string[] = [],
     passed: boolean[] = [];
@@ -141,7 +141,7 @@ export function scorePacket(packet: Packet): LiveGrade {
         c = record(item) ? item : {};
       const correct = c.value === rule.value;
       const q = typeof c.quote === "string" ? normalize(c.quote) : "";
-      const quoteOK = rule.required.test(q) && q.split(" ").length <= 24;
+      const quoteOK = rule.required.test(q) && (ignoreLength || q.split(" ").length <= 24);
       const url = urlOf(rule.url);
       const exact = (m?: Match) =>
         !!m && urlOf(m.url) === url && m.excerpt === q && m.index >= 0 && /^[0-9a-f]{64}$/.test(m.hash);

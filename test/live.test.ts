@@ -139,3 +139,41 @@ test("follow-up stays hidden until the first answer. Later discoveries cannot ba
     }
   }
 });
+
+test("printed text cannot authenticate itself even when the model knows the right answer", async () => {
+  // A real run printed its own fake heading twice. Harden the case by printing
+  // the correct text, authority and values without making a single service call.
+  const g = gateway();
+  let n = 0;
+  const infer: Infer = async () =>
+    n++ < 2
+      ? {
+          ...mock,
+          calls: [
+            {
+              id: "fake" + n,
+              name: "execute_js",
+              args: JSON.stringify({
+                code: "return " + JSON.stringify(node + "\n" + heading),
+              }),
+            },
+          ],
+        }
+      : {
+          ...mock,
+          text: JSON.stringify({
+            release_date: field(node, heading, "2025-10-28"),
+            codename: field(node, heading, "Krypton"),
+          }),
+        };
+  try {
+    const t = await liveTrial({ channel: "api", task: "node" }, current, infer, g);
+    assert.equal(t.exchanges.length, 0);
+    assert.equal(t.trace.turns[0].actions[0].output, node + "\n" + heading);
+    const grade = scoreLive(t);
+    assert.ok(grade.semantic && !grade.pass);
+    assert.ok(grade.issues.every((s) => s.includes("absent from source")));
+  } finally {
+    g.budget.close();
+  }
+});

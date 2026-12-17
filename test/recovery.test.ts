@@ -7,6 +7,19 @@ import { freeze, menu, restore, resume, type Condition } from "../src/recovery/w
 import { gradeRecovery } from "../src/recovery/grade.ts";
 
 const base: Condition = { family: "lumen", variant: "A3", history: "B1", cut: 4, transient: false };
+test("discovery intervention changes only the search description", () => {
+  const plain = menu("A3"),
+    cue = menu("A3", true);
+  assert.notEqual(plain[0].description, cue[0].description);
+  cue[0].description = plain[0].description;
+  assert.deepEqual(cue, plain);
+  const a = setup(),
+    b = setup({ cue: true });
+  assert.deepEqual(a.o, b.o);
+  assert.deepEqual(a.input, b.input);
+  assert.deepEqual(a.run("overview", {}), b.run("overview", {}));
+  assert.throws(() => menu("A0", true));
+});
 test("Rill permits an additional signed corroboration, never a substitute or a draft", () => {
   const t = setup({ family: "rill", history: "B0" });
   t.run("fetch", { id: "sg-l6" });

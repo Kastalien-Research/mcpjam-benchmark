@@ -21,7 +21,7 @@ export async function recoveryTrial(
 ): Promise<RecoveryTrial> {
   const opening = freeze(cond),
     w = restore(cond, opening);
-  const tools = await localTools(menu(cond.variant), (call) => w.run(call));
+  const tools = await localTools(menu(cond.variant, cond.cue), (call) => w.run(call));
   try {
     const trace = await runAgent(
       { model, instructions, input: resume(cond, opening), tools: tools.list, maxBytes: 4096 },
@@ -39,7 +39,7 @@ export function scoreRecovery({ cond, opening, trace }: RecoveryTrial, edition: 
     trace.instructions === instructions &&
       !trace.followup &&
       trace.maxBytes === 4096 &&
-      digest(menu(cond.variant)) === digest(trace.tools),
+      digest(menu(cond.variant, cond.cue)) === digest(trace.tools),
     "Wrong recovery policy",
   );
   audit(trace);

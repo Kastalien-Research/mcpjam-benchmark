@@ -77,6 +77,31 @@ export function plan(suite: string, seed: string): Job[] {
     case "lumen":
       add("lumen", ["A0", "A3"], ["B0", "B1"]);
       break;
+    case "discovery":
+    case "one-shot":
+      for (const family of families) {
+        const cells = [false, true].flatMap((cue) =>
+          (["B0", "B1"] as const).map((history) => ({ cue, history }) as const),
+        );
+        for (const { cue, history } of shuffled(cells, seed + family)) {
+          const cond: Condition = {
+            variant: "A3",
+            history,
+            family,
+            cut: 4,
+            transient: suite === "one-shot",
+            cue,
+          };
+          jobs.push({
+            kind: "recovery",
+            id: [family, cue ? "cue" : "plain", history].join("-"),
+            cond,
+            model: current,
+            cap: inferenceCap(current),
+          });
+        }
+      }
+      break;
     case "recovery":
     case "expand":
     case "transient":

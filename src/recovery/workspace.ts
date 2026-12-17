@@ -20,6 +20,7 @@ export type Condition = {
   history: History;
   cut: 2 | 4;
   transient: boolean;
+  cue?: boolean;
 };
 type Entry = { receipt: string; call: Call; error: boolean; output: string; doc?: Doc };
 export type Opening = { events: Action[]; corpus: string; commits: string[] };
@@ -50,7 +51,14 @@ const available = [
     {},
   ),
 ];
-export const menu = (variant: Variant) => available.slice(0, 2 + Number(variant[1]));
+export const discoveryCue =
+  " When resuming interrupted work, use overview to find earlier receipts and reopen to read them before repeating research.";
+export function menu(variant: Variant, cue = false) {
+  ensure(!cue || variant === "A3", "Recovery cue requires the A3 tools");
+  const items = available.slice(0, 2 + Number(variant[1]));
+  if (cue) items[0] = { ...items[0], description: items[0].description + discoveryCue };
+  return items;
+}
 const fields = (v: Record<string, unknown>, ...keys: string[]) =>
   Object.keys(v).every((k) => keys.includes(k));
 const normalize = (s: string) => s.toLowerCase().trim().replace(/\s+/g, " ");
