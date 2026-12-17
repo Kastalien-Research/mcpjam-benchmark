@@ -58,6 +58,13 @@ export async function liveTrial(
     const startupMs = elapsed(start);
     try {
       const trace = await runAgent({ model, tools: tools.list, ...settings(cond) }, tools, infer);
+      for (const [i, a] of actions(trace).entries()) {
+        if (!a.rejected) continue;
+        const last = spans[i - 1];
+        const e = last?.exchanges[1] ?? 0,
+          w = last?.wire[1] ?? 0;
+        spans.splice(i, 0, { exchanges: [e, e], wire: [w, w] });
+      }
       if (gateway.fatal) {
         trace.status = "invalid";
         trace.reason = gateway.fatal;
@@ -118,7 +125,8 @@ export function auditLive(t: LiveTrial) {
         span.exchanges[1] <= exchanges.length,
       "Service trace mismatch",
     );
-    if (a.name === "execute_js") {
+    if (a.rejected) ensure(e === span.exchanges[1], "Rejected call reached the service");
+    else if (a.name === "execute_js") {
       if (!direct) ensure(e === span.exchanges[1], "Raw fallback in MCP condition");
     } else {
       const reply = wire[w]?.reply;

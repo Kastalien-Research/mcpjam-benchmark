@@ -40,6 +40,7 @@ function metering(t: Trace) {
       ms,
       actions: actions.map((a) => ({
         name: a.name,
+        rejected: a.rejected,
         ms: a.ms,
         error: a.error,
         bytes: bytes(a.output),
@@ -227,7 +228,7 @@ export function verifyExample(job: Job, e: Example, edition: 1 | 2) {
     "Wrong replay arm",
   );
   for (const q of ["opening", "control", "detail"] as const) {
-    const calls = t.meters[q].turns.flatMap((x) => x.actions);
+    const calls = t.meters[q].turns.flatMap((x) => x.actions).filter((c) => !c.rejected);
     ensure(
       calls.length === t.packet.phases[q].reads &&
         calls.every((c) => !c.error && c.name === "open_original"),

@@ -177,3 +177,32 @@ test("printed text cannot authenticate itself even when the model knows the righ
     g.budget.close();
   }
 });
+
+test("a model typo costs an attempt and returns a tool error without reaching the service", async () => {
+  const g = gateway();
+  let n = 0;
+  try {
+    const t = await liveTrial(
+      { channel: "api", task: "node" },
+      current,
+      async () =>
+        n++ === 0
+          ? {
+              ...mock,
+              calls: [
+                { name: "search", args: "{}", id: "fake" },
+                { name: "execute_js", args: "{", id: "malformed" },
+              ],
+            }
+          : { ...mock, text: "{}" },
+      g,
+    );
+    assert.equal(t.exchanges.length, 0);
+    assert.equal(t.spans.length, 2);
+    assert.equal(t.trace.status, "complete");
+    assert.ok(t.trace.turns[0].actions.every((a) => a.error && a.rejected));
+    assert.equal(scoreLive(t).pass, false);
+  } finally {
+    g.budget.close();
+  }
+});

@@ -223,11 +223,12 @@ export async function runAgent(setup: Setup, tools: Tools, infer: Infer): Promis
         count++;
         const before = now();
         const args = callArgs(call);
-        const result =
-          !args || !tools.list.some((x) => x.name === call.name)
-            ? { error: true, output: "Unknown tool or malformed arguments" }
-            : await tools.invoke({ name: call.name, args });
+        const rejected = !args || !tools.list.some((x) => x.name === call.name);
+        const result = rejected
+          ? { error: true, output: "Unknown tool or malformed arguments" }
+          : await tools.invoke({ name: call.name, args });
         t.actions.push({
+          ...(rejected ? { rejected: true as const } : {}),
           callId: call.id,
           name: call.name,
           args: args ?? {},
@@ -280,6 +281,12 @@ export function audit(trace: Trace): Input[] {
     );
     for (const [i, a] of t.actions.entries()) {
       const c = t.calls[i];
+      const rejected = !callArgs(c) || !trace.tools.some((tool) => tool.name === c.name);
+      ensure(
+        Boolean(a.rejected) === rejected &&
+          (!rejected || (a.error && a.output === "Unknown tool or malformed arguments")),
+        "Host rejection mismatch",
+      );
       ensure(
         !seen.has(c.id) &&
           c.id === a.callId &&

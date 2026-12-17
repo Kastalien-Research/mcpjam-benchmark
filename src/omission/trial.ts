@@ -111,7 +111,7 @@ export function checkOmission(trial: OmissionTrial, f: Fixture) {
         digest(t.input) === digest(expected),
       "Incorrect fork, monolithic input or setup",
     );
-    for (const a of actions(t))
+    for (const a of actions(t).filter((a) => !a.rejected))
       ensure(
         arm === "recoverable" && a.name === "open_original" && !a.error && a.output === f.full,
         "Unexpected evidence path",

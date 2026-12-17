@@ -193,7 +193,7 @@ export async function exaServer(gateway: Gateway) {
     command: process.execPath,
     args: [
       "--permission",
-      "--allow-net",
+      ...(process.allowedNodeEnvironmentFlags.has("--allow-net") ? ["--allow-net"] : []),
       "--allow-fs-read=" + modules,
       "--allow-fs-read=" + preload,
       "--require",

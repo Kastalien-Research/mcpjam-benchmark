@@ -21,8 +21,7 @@ export type Args = Record<string, unknown>;
 export type Tool = { name: string; description: string; parameters: Args };
 export type Call = { name: string; args: Args };
 export type Delivery = Call & { output: string; error: boolean; ms: number };
-export type Action = Delivery & { callId: string };
-export type Answer = { text: string; turn: number };
+export type Action = Delivery & { callId: string; rejected?: true };
 export type Input =
   | { role: "user" | "assistant"; content: string }
   | { type: "function_call"; name: string; call_id: string; arguments: string }
@@ -33,10 +32,6 @@ export type Tools = {
   invoke: (call: Call) => Promise<{ output: string; error: boolean }>;
   close: () => Promise<void>;
 };
-export type TraceStep =
-  | { kind: "call"; action: Action }
-  | { kind: "answer"; answer: Answer }
-  | { kind: "followup"; prompt: string };
 
 export type Verdict = {
   pass: boolean;
@@ -45,9 +40,6 @@ export type Verdict = {
   fields: { name: string; correct: boolean; supported: boolean; routes: string[] }[];
 };
 
-export function failed(reason: string): Verdict {
-  return { pass: false, semantic: false, issues: [reason], fields: [] };
-}
 export function tool(
   name: string,
   description: string,

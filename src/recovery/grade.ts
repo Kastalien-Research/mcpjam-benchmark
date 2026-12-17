@@ -77,6 +77,10 @@ export function gradeRecovery(
     newCited: 0,
   };
   for (const [i, a] of actions.entries()) {
+    if (a.rejected) {
+      recovery.failedCalls++;
+      continue;
+    }
     const { name, args } = a;
     const result = workspace.run({ name, args });
     ensure(
