@@ -12,6 +12,7 @@ import {
   csv,
   dollars,
   type Pair,
+  type Assignment,
 } from "./results.ts";
 import { config, providers, type Provider } from "../services/providers.ts";
 
@@ -200,18 +201,42 @@ function fieldReport(p: Provider, rows: Pair[]) {
       "",
     );
   }
+  const largest = [...rows].sort(
+    (a, b) => Math.abs(b.api.input - b.mcp.input) - Math.abs(a.api.input - a.mcp.input),
+  )[0];
+  const workload = (name: string, a: Assignment) =>
+    "| " +
+    [
+      name,
+      a.searches,
+      a.requests - a.searches,
+      a.displayed.toLocaleString("en-US"),
+      a.input.toLocaleString("en-US"),
+      a.peak.toLocaleString("en-US"),
+      dollars(a.charge),
+    ].join(" | ") +
+    " |";
   lines.push(
+    "## Largest difference in input volume",
+    "",
+    "The largest absolute difference in billed input occurred on **" +
+      label(largest) +
+      "**. The two agents selected their own requests. The full message totals below include computation results and the host’s reference IDs.",
+    "",
+    "| Path | Searches | Reads | Tool output bytes | Total input tokens | Peak input tokens | Cost |",
+    "|---|---:|---:|---:|---:|---:|---:|",
+    workload("API", largest.api),
+    workload("MCP", largest.mcp),
+    "",
+    "Holding the MCP session’s retrievals fixed, the direct host would send " +
+      largest.mcp.comparison!.directBytes.toLocaleString("en-US") +
+      " bytes of tool results and the MCP host sent " +
+      largest.mcp.comparison!.mcpBytes.toLocaleString("en-US") +
+      ". The remaining workflow differences include the selected operations, tool definitions and repeated context.",
+    "",
     "## What to inspect next",
     "",
     nextChecks[p],
-    "",
-    "The largest absolute difference in billed input occurred on " +
-      label(
-        [...rows].sort(
-          (a, b) => Math.abs(b.api.input - b.mcp.input) - Math.abs(a.api.input - a.mcp.input),
-        )[0],
-      ) +
-      ". Compare requested operations, tool definitions and response sizes in the [offline report](index.html). Changing a tool description, server rendering or host representation can change the agent’s next request. Retest one change at a time with the same tasks in both orders.",
     "",
   );
   return lines.map((s) => s.trimEnd()).join("\n");

@@ -1,0 +1,2909 @@
+{
+  "manifest": {
+    "design": {
+      "label": "terra-bls-r1",
+      "protocol": "terra-1",
+      "model": "gpt-6.1-terra",
+      "native": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "effort": "medium"
+      },
+      "mode": "live",
+      "ps": [
+        "firecrawl",
+        "exa",
+        "tavily",
+        "perplexity"
+      ],
+      "tasks": [
+        "employment"
+      ],
+      "round": 1,
+      "jobs": [
+        {
+          "session": "terra-bls-r1-firecrawl-employment-mcp",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "employment",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-bls-r1-firecrawl-employment-api",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "employment",
+          "channel": "api"
+        },
+        {
+          "session": "terra-bls-r1-exa-employment-api",
+          "mode": "live",
+          "provider": "exa",
+          "task": "employment",
+          "channel": "api"
+        },
+        {
+          "session": "terra-bls-r1-exa-employment-mcp",
+          "mode": "live",
+          "provider": "exa",
+          "task": "employment",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-bls-r1-tavily-employment-api",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "employment",
+          "channel": "api"
+        },
+        {
+          "session": "terra-bls-r1-tavily-employment-mcp",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "employment",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-bls-r1-perplexity-employment-mcp",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "employment",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-bls-r1-perplexity-employment-api",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "employment",
+          "channel": "api"
+        }
+      ]
+    },
+    "start": "2026-12-18T17:49:22.646Z",
+    "node": "v26.5.1",
+    "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+    "ceiling": 5000000000
+  },
+  "complete": {
+    "end": "2026-12-18T17:51:03.824Z",
+    "hash": "6e4f45ea627e29ac7c3dee209c98405b71088f641909d97c8210156f5420edc9",
+    "charge": 577879450
+  },
+  "packets": [
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-firecrawl-employment-mcp",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "employment",
+        "channel": "mcp",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 250502,
+        "output": 226,
+        "cached": 67731,
+        "written": 182756,
+        "reasoning": 8,
+        "peakInput": 121699,
+        "ms": 15345,
+        "inferenceNanoUSD": 232976550,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "6f12313999927c86cc0270f5f395276433a8f2ebd7827c80aae33635bdcdeb82",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ee8fc6c5e71b43742",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 1489,
+              "deliveryHash": "73f9139f8ad51c984ecfd2262bc51322295840e50cdd8cba33750d1e9ff87eea",
+              "passageHash": "86f47eb4e304ddc1cd867d67099def1f3bfadc929c29e20ad81b598c054a6de8",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.3 percent",
+              "sourceHash": "1a8b766305315a8e5caad923664272ad782fb8d29801913f00c30c58e47b24a0"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e20469226c2ac24ed",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 7996,
+              "deliveryHash": "87161b7a5653642e4439591ca43c78e8dd293a541c17a384c298dfe96aeedcfe",
+              "passageHash": "0e043286e301ffbaa5a88b6fe150cce547a26c6fa86091d55e0c6ea49bdc46db",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed7697c39086b5bcf",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 2584,
+              "deliveryHash": "87161b7a5653642e4439591ca43c78e8dd293a541c17a384c298dfe96aeedcfe",
+              "passageHash": "ff5f1528e6b3b143102e49b0c8653170019036d3fbb97641ed9c38e18c11a2e4",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.4 percent",
+              "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "4946a21d48779d9e146861082448b23967e3e09769de222703ca4111fc585e64",
+          "usage": {
+            "input": 2905,
+            "output": 53,
+            "cached": 0,
+            "written": 2902,
+            "reasoning": 8
+          },
+          "ms": 1984,
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "callHash": "886e63f76898179e4ca13370cc84fa26be5c6236d10c266781b3bd3e71df2057",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 2789,
+                  "restricted": false,
+                  "requestHash": "e616851cafe7167609b1eb130e0f1d066f99f01f5a8e5db4c9d30994fc023f5b",
+                  "responseHash": "83dac03c35d5df6523a52a6fc0b1e33e5421bc8f0f700535b178a9b5c9988b77",
+                  "responseBytes": 2760
+                }
+              ],
+              "ms": 2807,
+              "cited": [],
+              "representation": "structured+extras",
+              "bytes": 2831,
+              "deliveryHash": "59923327a96da2dd914e06d310fa5be8e3befd71fc98b3b73941e96aa5d12b6d",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 2807,
+                "mcpBytes": 2831,
+                "nativeBytes": 5661,
+                "directHash": "c633fc2b0c8cfd548df81c1f216822d274dd94c8a5fed51dc169afa4831f2e27",
+                "mcpHash": "59923327a96da2dd914e06d310fa5be8e3befd71fc98b3b73941e96aa5d12b6d",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "e191c269654cc00f05a2c540f467d900ec5de68c34d25ce0a430f8aa83326b7f",
+          "usage": {
+            "input": 3633,
+            "output": 42,
+            "cached": 2902,
+            "written": 728,
+            "reasoning": 0
+          },
+          "ms": 1553,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "8100df5fdccc5fc300e0fb6027ae76acf3bfc72ea149615492a439cca5856b96",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 863,
+                  "restricted": false,
+                  "requestHash": "92ea4a6ee0be83134ae3ea03689d718270c95fb1868c4b655ff165a397d4148f",
+                  "responseHash": "e78213506bbb0e02db2304606b80c3eb720ec66a7958d453dc21616e010599a2",
+                  "responseBytes": 145899
+                }
+              ],
+              "ms": 871,
+              "cited": [
+                {
+                  "ref": "ee8fc6c5e71b43742",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 1489,
+                  "text": "unemployment rate, at 4.3 percent",
+                  "passageHash": "86f47eb4e304ddc1cd867d67099def1f3bfadc929c29e20ad81b598c054a6de8",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                      "spans": [
+                        "unemployment rate, at\n4.3 percent"
+                      ],
+                      "hash": "1a8b766305315a8e5caad923664272ad782fb8d29801913f00c30c58e47b24a0"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 148297,
+              "deliveryHash": "73f9139f8ad51c984ecfd2262bc51322295840e50cdd8cba33750d1e9ff87eea",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 148314,
+                "mcpBytes": 148297,
+                "nativeBytes": 294497,
+                "directHash": "601c562dc16653e6e9090d961487a9a61d27410d5419dae3e68d7d2594678ff0",
+                "mcpHash": "73f9139f8ad51c984ecfd2262bc51322295840e50cdd8cba33750d1e9ff87eea",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": [
+                      {
+                        "marker": "unemployment rate, at 4.3 percent",
+                        "sourceHash": "1a8b766305315a8e5caad923664272ad782fb8d29801913f00c30c58e47b24a0"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eb06da6e8b1b7334d",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "1a8b766305315a8e5caad923664272ad782fb8d29801913f00c30c58e47b24a0"
+                    },
+                    "mcp": {
+                      "ref": "e888146ebb7f093b3",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "1a8b766305315a8e5caad923664272ad782fb8d29801913f00c30c58e47b24a0"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "804e9ad73ee06413dfecd7e86e6739ec7e20a606d89866f590a522b1bffe3b3e",
+          "usage": {
+            "input": 61063,
+            "output": 31,
+            "cached": 3630,
+            "written": 57430,
+            "reasoning": 0
+          },
+          "ms": 1902,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"ee8fc6c5e71b43742\"}}"
+        },
+        {
+          "requestHash": "e4d0a3a300d662329a63161f3a5fe4f9de879f0af109e49ae5149d093434fb19",
+          "usage": {
+            "input": 61202,
+            "output": 42,
+            "cached": 0,
+            "written": 61199,
+            "reasoning": 0
+          },
+          "ms": 2065,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "c3d683458e01d9ad843cd61804714e2d052d6183237b513e29d68429d8467549",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 855,
+                  "restricted": false,
+                  "requestHash": "30a6f3f30f92d4a91a45de1099b59f77f76de5043482f3e21abeb3015972da4f",
+                  "responseHash": "d4afa73122cf81ff0cacac852d321c1d9b184f41de95a78162e0d630e17e3352",
+                  "responseBytes": 156602
+                }
+              ],
+              "ms": 866,
+              "cited": [
+                {
+                  "ref": "ed7697c39086b5bcf",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 2584,
+                  "text": "unemployment rate, at 4.4 percent",
+                  "passageHash": "ff5f1528e6b3b143102e49b0c8653170019036d3fbb97641ed9c38e18c11a2e4",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "unemployment rate, at 4.4 percent"
+                      ],
+                      "hash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e20469226c2ac24ed",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 7996,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "0e043286e301ffbaa5a88b6fe150cce547a26c6fa86091d55e0c6ea49bdc46db",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 159456,
+              "deliveryHash": "87161b7a5653642e4439591ca43c78e8dd293a541c17a384c298dfe96aeedcfe",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 159473,
+                "mcpBytes": 159456,
+                "nativeBytes": 317059,
+                "directHash": "c0c3d9bfb8a16b49e96b20ffcafb1d1102324d3e97c94ae800422428f0dbe2ad",
+                "mcpHash": "87161b7a5653642e4439591ca43c78e8dd293a541c17a384c298dfe96aeedcfe",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "household survey data were not collected for October 2025",
+                        "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e594d557c989556ac",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                    },
+                    "mcp": {
+                      "ref": "e20469226c2ac24ed",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": [
+                      {
+                        "marker": "unemployment rate, at 4.4 percent",
+                        "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "edda16bbcaf9861eb",
+                      "marker": "unemployment rate, at 4.4 percent",
+                      "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                    },
+                    "mcp": {
+                      "ref": "ed7697c39086b5bcf",
+                      "marker": "unemployment rate, at 4.4 percent",
+                      "sourceHash": "9470869781b7172f91d804ce96dd642e7b88c66cb53b5c7c6cde75860b63672e"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "20681f6022e565f4dcad9ecb3262cb516f29190e894e5e7bad5263a95b673c1a",
+          "usage": {
+            "input": 121699,
+            "output": 58,
+            "cached": 61199,
+            "written": 60497,
+            "reasoning": 0
+          },
+          "ms": 3206,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e20469226c2ac24ed\"},\"december\":{\"value\":\"4.4\",\"ref\":\"ed7697c39086b5bcf\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-firecrawl-employment-api",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "employment",
+        "channel": "api",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 69322,
+        "output": 260,
+        "cached": 4149,
+        "written": 64517,
+        "reasoning": 7,
+        "peakInput": 62654,
+        "ms": 20937,
+        "inferenceNanoUSD": 82809700,
+        "serviceNanoUSD": 15000000,
+        "traceHash": "effbf3dbe7ded50f86d277dfe458cb76f67bc6bf51a14b672933567b46437afc",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ea66de3da7da7309a",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "2aef383c192773309f2eb9b20a5623e8231bc13864094e489d2f9a4207e23ad0",
+              "passageHash": "0ed3c0febd3a6e603208b9b69d7192089b51082999e9c6e59a88d9376affcbce",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.3 percent",
+              "sourceHash": "cf5adc468dd6f92cf3fd1e0f7c6178888dc8a493757452401db1b2cf14829f8d"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ec89bd561dc103383",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 7996,
+              "deliveryHash": "44e65458b791b5c6eb09f7caa0fb7f53dd6ebd6fe1158c675c14715e916a8a94",
+              "passageHash": "0e043286e301ffbaa5a88b6fe150cce547a26c6fa86091d55e0c6ea49bdc46db",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "02ca350404d8684ab0ed1ce0eec9497179038b07151d9dc386b5a30115c42883"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef2ca80f42261a221",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 2584,
+              "deliveryHash": "44e65458b791b5c6eb09f7caa0fb7f53dd6ebd6fe1158c675c14715e916a8a94",
+              "passageHash": "ff5f1528e6b3b143102e49b0c8653170019036d3fbb97641ed9c38e18c11a2e4",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.4 percent",
+              "sourceHash": "02ca350404d8684ab0ed1ce0eec9497179038b07151d9dc386b5a30115c42883"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "d74f4b80d3223d69f6be05a9c8c531ded6ed5e2512b6b188a14c844e6818fb7a",
+          "usage": {
+            "input": 644,
+            "output": 54,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2412,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "98e03f39d674d53ee7d015f910bbaa91726e8da10a6956c561782aad6a741f18",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 4598,
+                  "restricted": false,
+                  "requestHash": "6599d173507db2a95cc33d6d7681181f4c425c838901dbed5503757004b29d30",
+                  "responseHash": "a89901741d737b2b2bdaa3a66d43d343f80c6a584368d34cbf52ac608abddf17",
+                  "responseBytes": 2907
+                }
+              ],
+              "ms": 4598,
+              "cited": [
+                {
+                  "ref": "ea66de3da7da7309a",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at\n4.3 percent",
+                  "passageHash": "0ed3c0febd3a6e603208b9b69d7192089b51082999e9c6e59a88d9376affcbce",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                      "spans": [
+                        "unemployment rate, at\n4.3 percent"
+                      ],
+                      "hash": "cf5adc468dd6f92cf3fd1e0f7c6178888dc8a493757452401db1b2cf14829f8d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 3168,
+              "deliveryHash": "2aef383c192773309f2eb9b20a5623e8231bc13864094e489d2f9a4207e23ad0"
+            }
+          ]
+        },
+        {
+          "requestHash": "c7e1c2a568de97d6e0d626ec8d59490e9db59445cdcfa1baaf6ed09d31bb2e05",
+          "usage": {
+            "input": 1869,
+            "output": 30,
+            "cached": 0,
+            "written": 1866,
+            "reasoning": 0
+          },
+          "ms": 2409,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"ea66de3da7da7309a\"}}"
+        },
+        {
+          "requestHash": "25daa4e9a0d96faff29f160ae333f3f5c23f3a58d59a39b4294d82e60d567d16",
+          "usage": {
+            "input": 2007,
+            "output": 64,
+            "cached": 0,
+            "written": 2004,
+            "reasoning": 7
+          },
+          "ms": 2867,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "29dc7e6b72bcea6f07a094ad7c179f5923ef45698ddd5e01174069aca28dc00c",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 2200,
+                  "restricted": false,
+                  "requestHash": "3bfb827929ceb212da50cb8f1803acd24d261abf317dd5844cebf65c0fe4ad6c",
+                  "responseHash": "166bb959c73ed3a7b4ce0b373aebf0a01e712bda0ebe0f7fe638232601d05b1d",
+                  "responseBytes": 155
+                }
+              ],
+              "ms": 2200,
+              "cited": [],
+              "representation": "api",
+              "bytes": 202,
+              "deliveryHash": "8c919dd86491367a40ea8047a217d3d5dfdb26dad74ad53a873cfef96b2a98cc"
+            }
+          ]
+        },
+        {
+          "requestHash": "bdc950a2a80b2e2c0a5ec7fad446e200ec64e240a29410cb9ec81d29a00a4f04",
+          "usage": {
+            "input": 2148,
+            "output": 57,
+            "cached": 2004,
+            "written": 141,
+            "reasoning": 0
+          },
+          "ms": 2589,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "b0067768c2aff8e3d9e4085e490210456322e556dc601f1bde78e08ec977760e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 763,
+                  "restricted": false,
+                  "requestHash": "e1b52360835d567fc7ed54f0992841ab89c5d192839dc2da42f342d431b66597",
+                  "responseHash": "5419bc05a87173fde7182a3ea7e2cbdf73ef8c2378d05f60fa1d4dc722e513ed",
+                  "responseBytes": 156602
+                }
+              ],
+              "ms": 763,
+              "cited": [
+                {
+                  "ref": "ef2ca80f42261a221",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 2584,
+                  "text": "unemployment rate, at 4.4 percent",
+                  "passageHash": "ff5f1528e6b3b143102e49b0c8653170019036d3fbb97641ed9c38e18c11a2e4",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "unemployment rate, at 4.4 percent"
+                      ],
+                      "hash": "02ca350404d8684ab0ed1ce0eec9497179038b07151d9dc386b5a30115c42883"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ec89bd561dc103383",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 7996,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "0e043286e301ffbaa5a88b6fe150cce547a26c6fa86091d55e0c6ea49bdc46db",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "02ca350404d8684ab0ed1ce0eec9497179038b07151d9dc386b5a30115c42883"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 159473,
+              "deliveryHash": "44e65458b791b5c6eb09f7caa0fb7f53dd6ebd6fe1158c675c14715e916a8a94"
+            }
+          ]
+        },
+        {
+          "requestHash": "a2dbf93ca1f69429cea5665e1783d280fd9964fdc2bc2f734cc4cfc04efa5f08",
+          "usage": {
+            "input": 62654,
+            "output": 55,
+            "cached": 2145,
+            "written": 60506,
+            "reasoning": 0
+          },
+          "ms": 3029,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"ec89bd561dc103383\"},\"december\":{\"value\":\"4.4\",\"ref\":\"ef2ca80f42261a221\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-exa-employment-api",
+        "mode": "live",
+        "provider": "exa",
+        "task": "employment",
+        "channel": "api",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 22287,
+        "output": 200,
+        "cached": 4174,
+        "written": 17398,
+        "reasoning": 0,
+        "peakInput": 13365,
+        "ms": 8946,
+        "inferenceNanoUSD": 23671200,
+        "serviceNanoUSD": 8000000,
+        "traceHash": "8e27fa349df6804eec994a7877904b949cf0642e3cf334d19718664ce436de16",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e367f6fc90a764b34",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 1367,
+              "deliveryHash": "085ea60b3aad70934b7c7289e4bb015d35b1fadd19c43b97faf1b4467727d26e",
+              "passageHash": "589b655412866cdb627708511db0b057f07cf6115a176ec0759797d0461c49ce",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.3 percent",
+              "sourceHash": "168b3a0485470d564dc5616fdafa4b8296fa9b1f96a878a408ed64d342186a6f"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ea174758789616feb",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "e452b0543162c84eaac633929979ffb293defa1b39bbd399f2b88b8657f04706",
+              "passageHash": "2970c10caa1d5505a6e4f6a4abbf99d4b4fe242c99a91eb50b86d795c98b6656",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "43ba1bef2a9deb6af7bb7adb74b12fda814be23f3839554b2e4ed98182e45eb6"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": false,
+              "reason": "passage does not establish this fact",
+              "ref": "ed16eccb0ce7644c0",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 17329,
+              "deliveryHash": "e452b0543162c84eaac633929979ffb293defa1b39bbd399f2b88b8657f04706",
+              "passageHash": "0c0763c08600a57f35e5d52fefcd38ba0a2e6bbfd7582471d9122fa66f4433ec",
+              "defect": "passage does not establish this fact"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "8769c0b8ccf9907c36276a1372af6e1ad3d167d6e3e01aaf5408d320cb0f95f2",
+          "usage": {
+            "input": 706,
+            "output": 63,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2602,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "76f375a62ce936ccf2e7b988486bb1eba0e465ac0412c2f06c759d7a0508ebe8",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 597,
+                  "restricted": false,
+                  "requestHash": "5e6b1ac64c854b93ab9aaa1d74a447d8f1b7ea785ef414ff1e38e774c1ccd4b4",
+                  "responseHash": "9943e7b996738e9d8159ff62e192dcb5f766b8746634d1142d51f06a2450b03a",
+                  "responseBytes": 10664
+                }
+              ],
+              "ms": 598,
+              "cited": [
+                {
+                  "ref": "e367f6fc90a764b34",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 1367,
+                  "text": "unemployment rate, at 4.3 percent",
+                  "passageHash": "589b655412866cdb627708511db0b057f07cf6115a176ec0759797d0461c49ce",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                      "spans": [
+                        "unemployment rate, at\n4.3 percent"
+                      ],
+                      "hash": "168b3a0485470d564dc5616fdafa4b8296fa9b1f96a878a408ed64d342186a6f"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 11191,
+              "deliveryHash": "085ea60b3aad70934b7c7289e4bb015d35b1fadd19c43b97faf1b4467727d26e"
+            }
+          ]
+        },
+        {
+          "requestHash": "86cc25dbdc081e882251ac46414912eb190789579876144a1277bc2c11ae296a",
+          "usage": {
+            "input": 4039,
+            "output": 30,
+            "cached": 0,
+            "written": 4036,
+            "reasoning": 0
+          },
+          "ms": 1655,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"e367f6fc90a764b34\"}}"
+        },
+        {
+          "requestHash": "d905d748ca54d89142dda382f13651b9e14807a7a79987a5f2095a71a065b5f6",
+          "usage": {
+            "input": 4177,
+            "output": 52,
+            "cached": 0,
+            "written": 4174,
+            "reasoning": 0
+          },
+          "ms": 1957,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "bec3c813ec08336ab8ad4d10aa444876fdb6304c5b464a559d2d9beb758789b0",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "reported",
+                  "ms": 118,
+                  "restricted": false,
+                  "requestHash": "d3686475e15e76526f08ef92a0308ba0b47a93f483b4e97efec5ca04f95fc379",
+                  "responseHash": "75e20299452a3cb25e461c5c23d7d865cb073d93e3b2a33697741cee1b05cb6b",
+                  "responseBytes": 30828
+                }
+              ],
+              "ms": 118,
+              "cited": [
+                {
+                  "ref": "ea174758789616feb",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "2970c10caa1d5505a6e4f6a4abbf99d4b4fe242c99a91eb50b86d795c98b6656",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "43ba1bef2a9deb6af7bb7adb74b12fda814be23f3839554b2e4ed98182e45eb6"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ed16eccb0ce7644c0",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 17329,
+                  "text": "Summary table A. Household data, seasonally adjusted [Numbers in thousands]\n| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |\n| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |",
+                  "passageHash": "0c0763c08600a57f35e5d52fefcd38ba0a2e6bbfd7582471d9122fa66f4433ec",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "Summary table A. Household data, seasonally adjusted [Numbers in thousands]\n| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |\n| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |"
+                      ],
+                      "hash": "43ba1bef2a9deb6af7bb7adb74b12fda814be23f3839554b2e4ed98182e45eb6"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 31393,
+              "deliveryHash": "e452b0543162c84eaac633929979ffb293defa1b39bbd399f2b88b8657f04706"
+            }
+          ]
+        },
+        {
+          "requestHash": "946545eb84eeec2726acbc48178c5d1de49c7f177705c16c67fbf2e28c776eb1",
+          "usage": {
+            "input": 13365,
+            "output": 55,
+            "cached": 4174,
+            "written": 9188,
+            "reasoning": 0
+          },
+          "ms": 1968,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"ea174758789616feb\"},\"december\":{\"value\":\"4.4\",\"ref\":\"ed16eccb0ce7644c0\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-exa-employment-mcp",
+        "mode": "live",
+        "provider": "exa",
+        "task": "employment",
+        "channel": "mcp",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 11106,
+        "output": 230,
+        "cached": 4469,
+        "written": 6625,
+        "reasoning": 47,
+        "peakInput": 3846,
+        "ms": 8678,
+        "inferenceNanoUSD": 9666700,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "8becd646b77628342992ae2fc2f50edcf8af9c0d1f993ed659e10104743cb084",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e58504ad7d70464c6",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "2502d4ef78e3595e05df812ccba23b4b5331b0a15e2e4e2b274224dcd824688d",
+              "passageHash": "c52c409bf7e3a1c2d4a74755b685773e8fa2a27c6fd6da8d781e706c733ac08f",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.3 percent",
+              "sourceHash": "159982b0849f30912314768635d7f9863be3a90e449cd23a716ffa45329ca55d"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e1722fced1a7a36dd",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "c4d05fdc6eacc42da04e1b6d4bf3986180213b63d4534538384f7f8ef325fe37",
+              "passageHash": "3b42cfc814f447ad1ccf8c1b6c9193cd09ac967a111cfe87cbeda5093f01b795",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": false,
+              "reason": "passage does not establish this fact",
+              "ref": "ed4620ea091651065",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 2166,
+              "deliveryHash": "c4d05fdc6eacc42da04e1b6d4bf3986180213b63d4534538384f7f8ef325fe37",
+              "passageHash": "807084ceee9029417e1e33437e4743994aabfa409afac03a5775a3b041444d11",
+              "defect": "passage does not establish this fact"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "686bec8cdbe977156b0f525021500c2ac088f04f72c3a24f58c1244aecd17c6f",
+          "usage": {
+            "input": 1552,
+            "output": 52,
+            "cached": 0,
+            "written": 1549,
+            "reasoning": 7
+          },
+          "ms": 1579,
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "callHash": "aeff3e2c26f5931743890efcbe1f0b8f48403e0b647aae1cd6817bb2c711bf6a",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 473,
+                  "restricted": false,
+                  "requestHash": "51437265e3e20ffdd1249d58be91572c3b39d2e572fab9b86dc17306bea3c6ef",
+                  "responseHash": "a6f2657106a974187e118437131e136aa6ac4c75f17ac915dca2a5e75c06bc65",
+                  "responseBytes": 2988
+                }
+              ],
+              "ms": 516,
+              "cited": [
+                {
+                  "ref": "e58504ad7d70464c6",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at 4.3 percent",
+                  "passageHash": "c52c409bf7e3a1c2d4a74755b685773e8fa2a27c6fd6da8d781e706c733ac08f",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                      "spans": [
+                        "unemployment rate, at 4.3 percent"
+                      ],
+                      "hash": "159982b0849f30912314768635d7f9863be3a90e449cd23a716ffa45329ca55d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 2994,
+              "deliveryHash": "2502d4ef78e3595e05df812ccba23b4b5331b0a15e2e4e2b274224dcd824688d",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 3211,
+                "mcpBytes": 2994,
+                "nativeBytes": 2789,
+                "directHash": "99e903947fe9334902eb2f5f56d36534cdfef28dc8f15bb295eb0211427a3fa5",
+                "mcpHash": "2502d4ef78e3595e05df812ccba23b4b5331b0a15e2e4e2b274224dcd824688d",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": [
+                      {
+                        "marker": "unemployment rate, at 4.3 percent",
+                        "sourceHash": "159982b0849f30912314768635d7f9863be3a90e449cd23a716ffa45329ca55d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ec7f6424d02564077",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "159982b0849f30912314768635d7f9863be3a90e449cd23a716ffa45329ca55d"
+                    },
+                    "mcp": {
+                      "ref": "e58504ad7d70464c6",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "159982b0849f30912314768635d7f9863be3a90e449cd23a716ffa45329ca55d"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "fc72f1f327edf826c08ff7d61059962d72e56ecc48e11b79fb42de297367c235",
+          "usage": {
+            "input": 2785,
+            "output": 30,
+            "cached": 1549,
+            "written": 1233,
+            "reasoning": 0
+          },
+          "ms": 1497,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"e58504ad7d70464c6\"}}"
+        },
+        {
+          "requestHash": "05810a4fe1bbc40c33200009a34524c10b48e68cbb5952e6cbc22115ad2327ee",
+          "usage": {
+            "input": 2923,
+            "output": 69,
+            "cached": 0,
+            "written": 2920,
+            "reasoning": 20
+          },
+          "ms": 2449,
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "callHash": "9ea4a4d31daf05f77fd6d85e33229eee5a72fd8d9074ec5beb9ed4cd666050d7",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 595,
+                  "restricted": false,
+                  "requestHash": "03027c2a8c0d235c9b8a5be7660285fb4e83a43d4192b22e8fa97d027c1cbce3",
+                  "responseHash": "5fbe8551908092698713341303766a6198a867b02ef6cc55d66bafe30238d458",
+                  "responseBytes": 2997
+                }
+              ],
+              "ms": 606,
+              "cited": [
+                {
+                  "ref": "e1722fced1a7a36dd",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "3b42cfc814f447ad1ccf8c1b6c9193cd09ac967a111cfe87cbeda5093f01b795",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ed4620ea091651065",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 2166,
+                  "text": "Summary table A. Household data, seasonally adjusted [Numbers in thousands]\n| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |\n| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |",
+                  "passageHash": "807084ceee9029417e1e33437e4743994aabfa409afac03a5775a3b041444d11",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "Summary table A. Household data, seasonally adjusted [Numbers in thousands]\n| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |\n| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |"
+                      ],
+                      "hash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 2943,
+              "deliveryHash": "c4d05fdc6eacc42da04e1b6d4bf3986180213b63d4534538384f7f8ef325fe37",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 3182,
+                "mcpBytes": 2943,
+                "nativeBytes": 2776,
+                "directHash": "2aec80ce73801ffb9b47f1e65b70b8c7451ca3adccab664f8522016f1f33279f",
+                "mcpHash": "c4d05fdc6eacc42da04e1b6d4bf3986180213b63d4534538384f7f8ef325fe37",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "household survey data were not collected for October 2025",
+                        "sourceHash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ed12b8e768965c358",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                    },
+                    "mcp": {
+                      "ref": "e1722fced1a7a36dd",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": [
+                      {
+                        "marker": "Summary table A. Household data, seasonally adjusted [Numbers in thousands]\n| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |\n| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |",
+                        "sourceHash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e232c2e62e46a4892",
+                      "marker": "Summary table A. Household data, seasonally adjusted [Numbers in thousands]\n| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |\n| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |",
+                      "sourceHash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                    },
+                    "mcp": {
+                      "ref": "ed4620ea091651065",
+                      "marker": "Summary table A. Household data, seasonally adjusted [Numbers in thousands]\n| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |\n| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |",
+                      "sourceHash": "a51d4b2acc72df799e0e0dfae51e9844271711efda1b3f13e86f6ff04e15cf10"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "6f8211d8defefb35fc208b7799ce63670b8af07342b9090715c4d55822544c25",
+          "usage": {
+            "input": 3846,
+            "output": 79,
+            "cached": 2920,
+            "written": 923,
+            "reasoning": 20
+          },
+          "ms": 1987,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e1722fced1a7a36dd\"},\"december\":{\"value\":\"4.4\",\"ref\":\"ed4620ea091651065\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-tavily-employment-api",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "employment",
+        "channel": "api",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 4,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 3,
+        "input": 49082,
+        "output": 274,
+        "cached": 1828,
+        "written": 46590,
+        "reasoning": 7,
+        "peakInput": 44903,
+        "ms": 8907,
+        "inferenceNanoUSD": 60362900,
+        "serviceNanoUSD": 24000000,
+        "traceHash": "dea2557df3b963fa37c9122c18bc6813b99345798749f3199033b07eab8a9e78",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0ea622157a4fbb59",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "fe2d80e9fbc55a2d539fb01a67d2a06ae94f407ef03fa3efb13945bbc0d97cb3",
+              "passageHash": "bdd50643b2bfdda08d5c8c1bb095f3c4081f6ccd328f5ede3cee9793b8a345f3",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.3 percent",
+              "sourceHash": "751d35f3b405a33c883d2ab9e55e6723f1f7d5581ea1894382536002ea4d98d2"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e75c6c19466e424e0",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "raw_content"
+              ],
+              "offset": 0,
+              "deliveryHash": "8daa23e1a142e0e9bd903540d3fcba94710dba18f3fb6f14b43f191b1d1236b8",
+              "passageHash": "41c177edf2b7fdea129eb954c5c5183e7d62f3bbd98cdafde0cfd90a7746396c",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "f9e530622dfb81dfcbc6f0cabc33803373dbf2c589bf3c8ddd8e112ebecf4227"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e75c6c19466e424e0",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "raw_content"
+              ],
+              "offset": 0,
+              "deliveryHash": "8daa23e1a142e0e9bd903540d3fcba94710dba18f3fb6f14b43f191b1d1236b8",
+              "passageHash": "41c177edf2b7fdea129eb954c5c5183e7d62f3bbd98cdafde0cfd90a7746396c",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.4 percent",
+              "sourceHash": "f9e530622dfb81dfcbc6f0cabc33803373dbf2c589bf3c8ddd8e112ebecf4227"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "3c647ac8209b2213809f4b41ea953f6638e74d044af317d0dfc5511d0eb2502b",
+          "usage": {
+            "input": 655,
+            "output": 54,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2025,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "c5a3d66e74edccaebf2657cb00a745f482c47df44c97ae93d6f409b3b1704e8e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 378,
+                  "restricted": false,
+                  "requestHash": "98acca2aaa3d0415df4b13f4e65f482d0105a4f1e0de572e48b973bce6d3eec3",
+                  "responseHash": "bb18e58025e20b8378dca18f16a998f693ab099829df3e98ae26b957b8dfa074",
+                  "responseBytes": 3379
+                }
+              ],
+              "ms": 378,
+              "cited": [
+                {
+                  "ref": "e0ea622157a4fbb59",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at 4.3 percent",
+                  "passageHash": "bdd50643b2bfdda08d5c8c1bb095f3c4081f6ccd328f5ede3cee9793b8a345f3",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                      "spans": [
+                        "unemployment rate, at 4.3 percent"
+                      ],
+                      "hash": "751d35f3b405a33c883d2ab9e55e6723f1f7d5581ea1894382536002ea4d98d2"
+                    },
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm?embed=true",
+                      "spans": [
+                        "unemployment rate, at 4.3 percent"
+                      ],
+                      "hash": "a8875932a090379469f5bf297607140787e3ec4a2ecd67e9cf2ea1051c19b4d2"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 3664,
+              "deliveryHash": "fe2d80e9fbc55a2d539fb01a67d2a06ae94f407ef03fa3efb13945bbc0d97cb3"
+            }
+          ]
+        },
+        {
+          "requestHash": "e8c445104def880050319dedf734b9a5b023d135077551881071aa668e834350",
+          "usage": {
+            "input": 1693,
+            "output": 30,
+            "cached": 0,
+            "written": 1690,
+            "reasoning": 0
+          },
+          "ms": 1724,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"e0ea622157a4fbb59\"}}"
+        },
+        {
+          "requestHash": "d1b6bcf8044947aa74e3133898470b90308a5011b600664dbd2f2680c77eae7d",
+          "usage": {
+            "input": 1831,
+            "output": 129,
+            "cached": 0,
+            "written": 1828,
+            "reasoning": 7
+          },
+          "ms": 2535,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "7e56896d548390f780fed0ddb316da23278d81bc303972117496895a65ba43c9",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 299,
+                  "restricted": false,
+                  "requestHash": "896b038f901ecf7cb7c0d4f788fb14bf8145f4fd0b87fd79607c8bd2551afb65",
+                  "responseHash": "7e77ed1b1527ab8bcdc16cc77b2f17bc7e07f109848d38784e4dbe97bebb5d7c",
+                  "responseBytes": 1611
+                }
+              ],
+              "ms": 299,
+              "cited": [],
+              "representation": "api",
+              "bytes": 1758,
+              "deliveryHash": "3ce1794f97625dc767603b0be29aed3cff0240fa082408963bf2b6bdbbe4e271"
+            },
+            {
+              "name": "api_post",
+              "callHash": "89c633afa75609237234c058c4bf06dd0f9a1fb7efb342fe736ae4a0cfb08753",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 143,
+                  "restricted": false,
+                  "requestHash": "c65db97ef6afd0ea6301c3e6d33a9734bc133f74f7b203bb8c3bbdfc9a707668",
+                  "responseHash": "ddc538f2440c0c909b3f46db2bca837961e2da35774f40fdb722493bcdfd9ff0",
+                  "responseBytes": 122597
+                }
+              ],
+              "ms": 150,
+              "cited": [
+                {
+                  "ref": "e75c6c19466e424e0",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "raw_content"
+                  ],
+                  "offset": 0,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "41c177edf2b7fdea129eb954c5c5183e7d62f3bbd98cdafde0cfd90a7746396c",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "f9e530622dfb81dfcbc6f0cabc33803373dbf2c589bf3c8ddd8e112ebecf4227"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e75c6c19466e424e0",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "raw_content"
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at 4.4 percent",
+                  "passageHash": "41c177edf2b7fdea129eb954c5c5183e7d62f3bbd98cdafde0cfd90a7746396c",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "unemployment rate, at 4.4 percent"
+                      ],
+                      "hash": "f9e530622dfb81dfcbc6f0cabc33803373dbf2c589bf3c8ddd8e112ebecf4227"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 127722,
+              "deliveryHash": "8daa23e1a142e0e9bd903540d3fcba94710dba18f3fb6f14b43f191b1d1236b8"
+            }
+          ]
+        },
+        {
+          "requestHash": "c0694aa4c6dbe958369e73367a4a9061d34945758063e8843b9622ad95c5a212",
+          "usage": {
+            "input": 44903,
+            "output": 61,
+            "cached": 1828,
+            "written": 43072,
+            "reasoning": 0
+          },
+          "ms": 1895,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e75c6c19466e424e0\"},\"december\":{\"value\":\"4.4\",\"ref\":\"e75c6c19466e424e0\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-tavily-employment-mcp",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "employment",
+        "channel": "mcp",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 3,
+        "input": 11624,
+        "output": 308,
+        "cached": 5987,
+        "written": 5622,
+        "reasoning": 53,
+        "peakInput": 3535,
+        "ms": 12134,
+        "inferenceNanoUSD": 8881850,
+        "serviceNanoUSD": 24000000,
+        "traceHash": "9cc8269d882724ed1c70efa70a5bb5ba2507a40a8a6607c87f0c3ae6e8ae902e",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef332ed9dd9e3b2e3",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "526720f26e2d84672042d31d769012351ef538c3ece8f40a65df1137fe3d23ba",
+              "passageHash": "bb508b193b2831d53e9961eef32ba7d0e6901a4c2737b5a30905a2bb3cb55484",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.3 percent",
+              "sourceHash": "2c136d0f520f4e43b8c0973d43a67c83036461d9883160a22d3d4b5d702191ec"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e69c986219dfeb93f",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "c78d6bb296f80e4a5ad4864a488ac08aa90d9c319b0cf97816db7475e3b8e90c",
+              "passageHash": "e6551a34cf7f0bd6738457286efb3c9560e1e490340f38f8edfae5319d6c9987",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "5adc3dbecfc945a73930d376eca5cfb360497e2f07e910fae92c2cf1fe37033e"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e9c4896c57b17855a",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm#ces_table3.f.p",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "5cf8265f15b08d50247d84b4100c7c10b0b1807b18d74bb38254fdb88073c91c",
+              "passageHash": "2ffe21566eb6252e3d8106c65a7d92f754f7558187a9414537edfe20e509a681",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.4 percent",
+              "sourceHash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "03b52f50a4ddb09418a9cf6e6c52d8b88d1b9a28dd85451b8015260fdcc56246",
+          "usage": {
+            "input": 1125,
+            "output": 44,
+            "cached": 0,
+            "written": 1122,
+            "reasoning": 0
+          },
+          "ms": 1689,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "e454a6d37a9785964602665597a51c5f43389d986fa829d0d6fa649c01d56936",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 256,
+                  "restricted": false,
+                  "requestHash": "52d27d8c4fb4c045fdcb7ef838a78f03c37d29c2460d56d5cb8265932b67134e",
+                  "responseHash": "61c96c453d9d1511a2de4ded099ae2eb7f435f03707be0b55113fe47d994d746",
+                  "responseBytes": 3379
+                }
+              ],
+              "ms": 273,
+              "cited": [
+                {
+                  "ref": "ef332ed9dd9e3b2e3",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at 4.3 percent",
+                  "passageHash": "bb508b193b2831d53e9961eef32ba7d0e6901a4c2737b5a30905a2bb3cb55484",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                      "spans": [
+                        "unemployment rate, at 4.3 percent"
+                      ],
+                      "hash": "2c136d0f520f4e43b8c0973d43a67c83036461d9883160a22d3d4b5d702191ec"
+                    },
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm?embed=true",
+                      "spans": [
+                        "unemployment rate, at 4.3 percent"
+                      ],
+                      "hash": "cbc5a2fdd4cf440382633d49ecace668c17fd5502e36de38694244beda0d9243"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 3508,
+              "deliveryHash": "526720f26e2d84672042d31d769012351ef538c3ece8f40a65df1137fe3d23ba",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 3664,
+                "mcpBytes": 3508,
+                "nativeBytes": 3148,
+                "directHash": "2a961b779ed5a2a9a703a7eef69be7b7d4306413005af2843effab7693382878",
+                "mcpHash": "526720f26e2d84672042d31d769012351ef538c3ece8f40a65df1137fe3d23ba",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": [
+                      {
+                        "marker": "unemployment rate, at 4.3 percent",
+                        "sourceHash": "2c136d0f520f4e43b8c0973d43a67c83036461d9883160a22d3d4b5d702191ec"
+                      },
+                      {
+                        "marker": "unemployment rate, at 4.3 percent",
+                        "sourceHash": "cbc5a2fdd4cf440382633d49ecace668c17fd5502e36de38694244beda0d9243"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e42b6c0b8fa91962a",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "2c136d0f520f4e43b8c0973d43a67c83036461d9883160a22d3d4b5d702191ec"
+                    },
+                    "mcp": {
+                      "ref": "ef332ed9dd9e3b2e3",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "2c136d0f520f4e43b8c0973d43a67c83036461d9883160a22d3d4b5d702191ec"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "59fdcf107a668cc98cbfaa5ec0eb7e59a4502de146107556cab0e52ee90a548c",
+          "usage": {
+            "input": 2093,
+            "output": 32,
+            "cached": 1122,
+            "written": 968,
+            "reasoning": 0
+          },
+          "ms": 1457,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"ef332ed9dd9e3b2e3\"}}"
+        },
+        {
+          "requestHash": "be22c9bc29e8d6f6060fafac5beb49365cc0a7e5283ee0ea61af306d0435018f",
+          "usage": {
+            "input": 2233,
+            "output": 57,
+            "cached": 0,
+            "written": 2230,
+            "reasoning": 8
+          },
+          "ms": 2467,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "06c0bb682c29942d97bb02e8cebc6e492f63fe77504d87d960ee2632d4429018",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 288,
+                  "restricted": false,
+                  "requestHash": "94797dce2693c2f8f3d7740bc8e182df055ebe188768f690c3f909289ab68090",
+                  "responseHash": "1efe004ec96d027637d649f84b13bbaa246574b292427d5620b0a96d39f58200",
+                  "responseBytes": 1603
+                }
+              ],
+              "ms": 295,
+              "cited": [
+                {
+                  "ref": "e9c4896c57b17855a",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm#ces_table3.f.p",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at 4.4 percent",
+                  "passageHash": "2ffe21566eb6252e3d8106c65a7d92f754f7558187a9414537edfe20e509a681",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm#ces_table3.f.p",
+                      "spans": [
+                        "unemployment rate, at 4.4 percent"
+                      ],
+                      "hash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 1589,
+              "deliveryHash": "5cf8265f15b08d50247d84b4100c7c10b0b1807b18d74bb38254fdb88073c91c",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 1750,
+                "mcpBytes": 1589,
+                "nativeBytes": 1395,
+                "directHash": "1e6bbe6d787bc7c81578fed13eb16745d985ce770ee08d6f31f6e05c3ec48c7a",
+                "mcpHash": "5cf8265f15b08d50247d84b4100c7c10b0b1807b18d74bb38254fdb88073c91c",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "household survey data were not collected for October 2025",
+                        "sourceHash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e105e1f12b4db119c",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+                    },
+                    "mcp": {
+                      "ref": "e9c4896c57b17855a",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": [
+                      {
+                        "marker": "unemployment rate, at 4.4 percent",
+                        "sourceHash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e105e1f12b4db119c",
+                      "marker": "unemployment rate, at 4.4 percent",
+                      "sourceHash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+                    },
+                    "mcp": {
+                      "ref": "e9c4896c57b17855a",
+                      "marker": "unemployment rate, at 4.4 percent",
+                      "sourceHash": "28366dc429b57d055668df22854deecfafc3b3eee12d19fda45c84ed53522067"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "b5047f899791321de75e00d221d978c138b20a8bebec175ea6245cd103b9ad55",
+          "usage": {
+            "input": 2638,
+            "output": 88,
+            "cached": 2230,
+            "written": 405,
+            "reasoning": 19
+          },
+          "ms": 2647,
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "callHash": "c4cc42d890fef072963f2847232bbb05f482dca0c2a3c01f89895b1ee108dfa4",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 208,
+                  "restricted": false,
+                  "requestHash": "9c98262a5955685ef680436fd636f8ae3313d9eab5f918c2062406a9b61fab0a",
+                  "responseHash": "a6cfdcd7c5b3f9a15ad7769bd00ed4c431648a45c3df16cb0f7e147a6503a3af",
+                  "responseBytes": 2720
+                }
+              ],
+              "ms": 213,
+              "cited": [
+                {
+                  "ref": "e69c986219dfeb93f",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "e6551a34cf7f0bd6738457286efb3c9560e1e490340f38f8edfae5319d6c9987",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "5adc3dbecfc945a73930d376eca5cfb360497e2f07e910fae92c2cf1fe37033e"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 2927,
+              "deliveryHash": "c78d6bb296f80e4a5ad4864a488ac08aa90d9c319b0cf97816db7475e3b8e90c",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 2943,
+                "mcpBytes": 2927,
+                "nativeBytes": 2672,
+                "directHash": "6ed25eefa9768f29850b10b7214da865570101b870bd18722525679d579ba3d8",
+                "mcpHash": "c78d6bb296f80e4a5ad4864a488ac08aa90d9c319b0cf97816db7475e3b8e90c",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "household survey data were not collected for October 2025",
+                        "sourceHash": "5adc3dbecfc945a73930d376eca5cfb360497e2f07e910fae92c2cf1fe37033e"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ecb3d1d1b64679042",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "5adc3dbecfc945a73930d376eca5cfb360497e2f07e910fae92c2cf1fe37033e"
+                    },
+                    "mcp": {
+                      "ref": "e69c986219dfeb93f",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "5adc3dbecfc945a73930d376eca5cfb360497e2f07e910fae92c2cf1fe37033e"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "ed7f3be8673bf63a93c23e5ef6413d625c84b1d627726ad1bc4609ca98a210ad",
+          "usage": {
+            "input": 3535,
+            "output": 87,
+            "cached": 2635,
+            "written": 897,
+            "reasoning": 26
+          },
+          "ms": 3031,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e69c986219dfeb93f\"},\"december\":{\"value\":\"4.4\",\"ref\":\"e9c4896c57b17855a\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-perplexity-employment-mcp",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "employment",
+        "channel": "mcp",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 12140,
+        "output": 274,
+        "cached": 4985,
+        "written": 7143,
+        "reasoning": 74,
+        "peakInput": 3994,
+        "ms": 13810,
+        "inferenceNanoUSD": 10560000,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "3ffab5254e14f776a87dc8421e7c5440eebb9605dcbfc907af845cde4c2c1895",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4d4fd06041a7ec61",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "8f81f0319488a1ca3bbacbfb53877173d9bf1497ce92ac167a42e2d4b4c40b24",
+              "passageHash": "1bbc1ad4015432ab9b50f5261657296fa3349d4eff54225ecd1e40e35dc803fb",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.3 percent",
+              "sourceHash": "7df5b4a063acfe3a0135be66d767320f13ccd1d04d022cd51bd646975e415459"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e505c368c42ab4a29",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "07e4bde63e3d0a7de356c38aa9f613c8a00753b3b070f508ab54516e2724387a",
+              "passageHash": "7091e2eaa12e276b1a344bf493bdf6732a630a473dfa16f27d114c7c6f2c27e3",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": false,
+              "reason": "passage does not establish this fact",
+              "ref": "e505c368c42ab4a29",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "07e4bde63e3d0a7de356c38aa9f613c8a00753b3b070f508ab54516e2724387a",
+              "passageHash": "7091e2eaa12e276b1a344bf493bdf6732a630a473dfa16f27d114c7c6f2c27e3",
+              "defect": "passage does not establish this fact"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "7df7681f473f4beef0b7c339cbabe1df0fb89310028630e80520c4c9f7bf32b0",
+          "usage": {
+            "input": 1697,
+            "output": 58,
+            "cached": 0,
+            "written": 1694,
+            "reasoning": 7
+          },
+          "ms": 3018,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "e7fd71d5037f7c927bf57bdfc97b9df69b488d20596b41e57ff54e757ac948ab",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 631,
+                  "restricted": false,
+                  "requestHash": "fb17f1d3bb798ac8876a42d8ed50e818e0fd36b1a90128c593c2a8583edf8210",
+                  "responseHash": "0535aa5cf904992e3ec4150f1ea822968864a1292246d225243ea52b6d8d774e",
+                  "responseBytes": 3498
+                }
+              ],
+              "ms": 663,
+              "cited": [
+                {
+                  "ref": "e4d4fd06041a7ec61",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at\n4.3 percent",
+                  "passageHash": "1bbc1ad4015432ab9b50f5261657296fa3349d4eff54225ecd1e40e35dc803fb",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm",
+                      "spans": [
+                        "unemployment rate, at\n4.3 percent"
+                      ],
+                      "hash": "7df5b4a063acfe3a0135be66d767320f13ccd1d04d022cd51bd646975e415459"
+                    },
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm?embed=true",
+                      "spans": [
+                        "unemployment rate, at\n4.3 percent"
+                      ],
+                      "hash": "74a585d7582082c0e8419044d99a447a068b14dfacd84ec26d7a195d1a332f7c"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 3828,
+              "deliveryHash": "8f81f0319488a1ca3bbacbfb53877173d9bf1497ce92ac167a42e2d4b4c40b24",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 3745,
+                "mcpBytes": 3828,
+                "nativeBytes": 6982,
+                "directHash": "bdc8ab1b17cb5f5bf0076f27ea21ffb7f831e71845d6c42ef19852717f1f9d1c",
+                "mcpHash": "8f81f0319488a1ca3bbacbfb53877173d9bf1497ce92ac167a42e2d4b4c40b24",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": [
+                      {
+                        "marker": "unemployment rate, at 4.3 percent",
+                        "sourceHash": "7df5b4a063acfe3a0135be66d767320f13ccd1d04d022cd51bd646975e415459"
+                      },
+                      {
+                        "marker": "unemployment rate, at 4.3 percent",
+                        "sourceHash": "74a585d7582082c0e8419044d99a447a068b14dfacd84ec26d7a195d1a332f7c"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eafecbdc6e8218d08",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "7df5b4a063acfe3a0135be66d767320f13ccd1d04d022cd51bd646975e415459"
+                    },
+                    "mcp": {
+                      "ref": "e4d4fd06041a7ec61",
+                      "marker": "unemployment rate, at 4.3 percent",
+                      "sourceHash": "7df5b4a063acfe3a0135be66d767320f13ccd1d04d022cd51bd646975e415459"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "85277326de04a284323335eabe90be402a40fd8bf31d6ad48f601ac218426bc8",
+          "usage": {
+            "input": 3155,
+            "output": 31,
+            "cached": 1694,
+            "written": 1458,
+            "reasoning": 0
+          },
+          "ms": 2510,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"e4d4fd06041a7ec61\"}}"
+        },
+        {
+          "requestHash": "1724cbec863ad05503c27aa29d557f27aab698fd873f168f15bcaec01047eac0",
+          "usage": {
+            "input": 3294,
+            "output": 69,
+            "cached": 0,
+            "written": 3291,
+            "reasoning": 12
+          },
+          "ms": 2778,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "9508df5593ea78cbf3058c6ffbf31df553af1406f556f9c60ea5f1b3f4cb991d",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 516,
+                  "restricted": false,
+                  "requestHash": "51b7a2da50dde9afd78055ea1119d7e0fd08dbb48f366fb5cd972bd3eb5e1462",
+                  "responseHash": "954804e6b7ed94519889a48f167bf801821e786c4f9af37150670f57de8a94a4",
+                  "responseBytes": 1974
+                }
+              ],
+              "ms": 520,
+              "cited": [
+                {
+                  "ref": "e505c368c42ab4a29",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "7091e2eaa12e276b1a344bf493bdf6732a630a473dfa16f27d114c7c6f2c27e3",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e505c368c42ab4a29",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate (4.4 percent)\nchanged little in December",
+                  "passageHash": "7091e2eaa12e276b1a344bf493bdf6732a630a473dfa16f27d114c7c6f2c27e3",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+                      "spans": [
+                        "unemployment rate (4.4 percent)\nchanged little in December"
+                      ],
+                      "hash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 2168,
+              "deliveryHash": "07e4bde63e3d0a7de356c38aa9f613c8a00753b3b070f508ab54516e2724387a",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 2121,
+                "mcpBytes": 2168,
+                "nativeBytes": 3948,
+                "directHash": "1a0831487a1e6d73a789ac24c0eb58c6ddc759832c5a79efc056d51748232291",
+                "mcpHash": "07e4bde63e3d0a7de356c38aa9f613c8a00753b3b070f508ab54516e2724387a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "august",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "household survey data were not collected for October 2025",
+                        "sourceHash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e8eb7628fa3070207",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                    },
+                    "mcp": {
+                      "ref": "e505c368c42ab4a29",
+                      "marker": "household survey data were not collected for October 2025",
+                      "sourceHash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "december",
+                    "originals": [
+                      {
+                        "marker": "unemployment rate (4.4 percent) changed little in December",
+                        "sourceHash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e8eb7628fa3070207",
+                      "marker": "unemployment rate (4.4 percent) changed little in December",
+                      "sourceHash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                    },
+                    "mcp": {
+                      "ref": "e505c368c42ab4a29",
+                      "marker": "unemployment rate (4.4 percent) changed little in December",
+                      "sourceHash": "fc771e3c187a0665451de325cb6f0df0dd70491d0596742ad53a19ce60951631"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "b3334eadec255c002a303f509a1093b30cc9d7fc2196625941bcb499687e6c01",
+          "usage": {
+            "input": 3994,
+            "output": 116,
+            "cached": 3291,
+            "written": 700,
+            "reasoning": 55
+          },
+          "ms": 4274,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e505c368c42ab4a29\"},\"december\":{\"value\":\"4.4\",\"ref\":\"e505c368c42ab4a29\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-bls-r1-perplexity-employment-api",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "employment",
+        "channel": "api",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 33856,
+        "output": 207,
+        "cached": 7701,
+        "written": 25502,
+        "reasoning": 0,
+        "peakInput": 17945,
+        "ms": 11365,
+        "inferenceNanoUSD": 33950550,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "8407f69f3324b55763de085dd24d6afb00323c6c2d6ea4a9dda05bbadeead8d0",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "august",
+              "value": "4.3",
+              "correct": true,
+              "supported": false,
+              "reason": "wrong source",
+              "ref": "efac8eeb8b6a09f3a",
+              "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm?embed=true",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "2c5dd248c4d093035a5e93fa5ab41ce40be76a79b04f36c62e20725317e03f6f",
+              "passageHash": "ca2461e3272df33e9cdcbcad7a718b93cd3fdabbd44a95f9b0a3adbd40277b7b",
+              "defect": "wrong source"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2f0b53c390e265d4",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm?",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "cdba6b48d048df082d5fba1c13458deb9e1e3c1f99c536f20ee5eb5e8c436a5b",
+              "passageHash": "986e2d2e9e2f9fc2cc52d4cd153948cdd45072d5984c67c6f336adde2b499cc4",
+              "defect": "",
+              "fragment": "household survey data were not collected for October 2025",
+              "sourceHash": "a5b9efced3fc43d750aeb47dd72237e8405dff5e025a63e31e184fe6e67fad69"
+            },
+            {
+              "stage": 1,
+              "key": "december",
+              "value": "4.4",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2f0b53c390e265d4",
+              "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm?",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "cdba6b48d048df082d5fba1c13458deb9e1e3c1f99c536f20ee5eb5e8c436a5b",
+              "passageHash": "986e2d2e9e2f9fc2cc52d4cd153948cdd45072d5984c67c6f336adde2b499cc4",
+              "defect": "",
+              "fragment": "unemployment rate, at 4.4 percent",
+              "sourceHash": "a5b9efced3fc43d750aeb47dd72237e8405dff5e025a63e31e184fe6e67fad69"
+            }
+          ],
+          "submitted": "0.1",
+          "expected": "0.1",
+          "derived": "0.1",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "c33053bd85258475fb7a419bb66b3ac301388f043f724e9c4dac762975d5b379",
+          "usage": {
+            "input": 644,
+            "output": 54,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2988,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "7417c3398c408bfaf036f85e5a3b75348bd6946aa2098d74b62610c1c0a13188",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 533,
+                  "restricted": false,
+                  "requestHash": "462dba291d7f18c337ff71b87468080d48f51e21d799281104bc71aeebd2f11a",
+                  "responseHash": "1aa3bfae3f1cbc04b6fc496ce0812b9f3fe4c3b1c843b069e5a4b9da3a649461",
+                  "responseBytes": 16301
+                }
+              ],
+              "ms": 533,
+              "cited": [
+                {
+                  "ref": "efac8eeb8b6a09f3a",
+                  "key": "august",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm?embed=true",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at\n4.3 percent",
+                  "passageHash": "ca2461e3272df33e9cdcbcad7a718b93cd3fdabbd44a95f9b0a3adbd40277b7b",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_09052025.htm?embed=true",
+                      "spans": [
+                        "unemployment rate, at\n4.3 percent"
+                      ],
+                      "hash": "19d8adab893400fefdac31d84644c42f0f902fc435e65d39695584be37619812"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 16448,
+              "deliveryHash": "2c5dd248c4d093035a5e93fa5ab41ce40be76a79b04f36c62e20725317e03f6f"
+            }
+          ]
+        },
+        {
+          "requestHash": "41bd22291ead6aa5dd16b1348a27fcd9f80607660dd3ac8e1ab79e9389b73034",
+          "usage": {
+            "input": 7563,
+            "output": 33,
+            "cached": 0,
+            "written": 7560,
+            "reasoning": 0
+          },
+          "ms": 2946,
+          "calls": [],
+          "answer": "{\"august\":{\"value\":\"4.3\",\"ref\":\"efac8eeb8b6a09f3a\"}}"
+        },
+        {
+          "requestHash": "bf42afb7bbeb869dd3525d4ede60bcba28f52fe30da86a4c08a4c94ebdd58109",
+          "usage": {
+            "input": 7704,
+            "output": 57,
+            "cached": 0,
+            "written": 7701,
+            "reasoning": 0
+          },
+          "ms": 2045,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "b6cb953db8ece1fb4c069d74aac446644e69178ec84c6fac2924dddbbab1b89f",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 620,
+                  "restricted": false,
+                  "requestHash": "5788bdb1222c743bcfa4214467f633b2e5b26084ca00cf2a692511afd152247f",
+                  "responseHash": "cea524d8a2820ef2937cb50cc23e45df7a3f76abc8118851eb066731b68dede3",
+                  "responseBytes": 23772
+                }
+              ],
+              "ms": 620,
+              "cited": [
+                {
+                  "ref": "e2f0b53c390e265d4",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm?",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "household survey data were not collected for October 2025",
+                  "passageHash": "986e2d2e9e2f9fc2cc52d4cd153948cdd45072d5984c67c6f336adde2b499cc4",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm?",
+                      "spans": [
+                        "household survey data were not collected for October 2025"
+                      ],
+                      "hash": "a5b9efced3fc43d750aeb47dd72237e8405dff5e025a63e31e184fe6e67fad69"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e2f0b53c390e265d4",
+                  "key": "december",
+                  "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm?",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "unemployment rate, at 4.4 percent",
+                  "passageHash": "986e2d2e9e2f9fc2cc52d4cd153948cdd45072d5984c67c6f336adde2b499cc4",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm?",
+                      "spans": [
+                        "unemployment rate, at 4.4 percent"
+                      ],
+                      "hash": "a5b9efced3fc43d750aeb47dd72237e8405dff5e025a63e31e184fe6e67fad69"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 23919,
+              "deliveryHash": "cdba6b48d048df082d5fba1c13458deb9e1e3c1f99c536f20ee5eb5e8c436a5b"
+            }
+          ]
+        },
+        {
+          "requestHash": "8b72dba02b02c317c6652199bdd0620370dc5f11d7e3bf72f0630f4565ac7ede",
+          "usage": {
+            "input": 17945,
+            "output": 63,
+            "cached": 7701,
+            "written": 10241,
+            "reasoning": 0
+          },
+          "ms": 2180,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e2f0b53c390e265d4\"},\"december\":{\"value\":\"4.4\",\"ref\":\"e2f0b53c390e265d4\"},\"decision\":\"0.1\"}"
+        }
+      ]
+    }
+  ]
+}

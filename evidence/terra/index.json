@@ -1,0 +1,34 @@
+[
+  {
+    "label": "terra-fixture-r1",
+    "hash": "0be9c7f2b9d448647ceb1f280a30329bf4d0a2354d63b4638261a664b5e7a740"
+  },
+  {
+    "label": "terra-fire-r1",
+    "hash": "9b304eb2e461063f9dbaebab47f1fb984090e324a2529c5863142ac6ff18b31a"
+  },
+  {
+    "label": "terra-sql-r1",
+    "hash": "eb2f1c100157aab5d7c2813f3b87d0dec2abcef8fb0f016463a6af44e737c93c"
+  },
+  {
+    "label": "terra-node-r1",
+    "hash": "f630c3bf414afcf11d0207ec038cd0facc2003e4c667fd25fb9c216275ba8727"
+  },
+  {
+    "label": "terra-python-r1",
+    "hash": "ad3a3cd56082c18c6f3e23643ceba1b266d3080847f67e9b3da7804f1cebaae8"
+  },
+  {
+    "label": "terra-bls-r1",
+    "hash": "331097c04944f0ca8077e7d924c9e3fa1cbdb076504f8abd7418abf6e0fa97b5"
+  },
+  {
+    "label": "terra-core-r2",
+    "hash": "e4338eb0cb979183b312e92bea2df078484f60f9a2b32523dae24b727153c715"
+  },
+  {
+    "label": "terra-extension-r2",
+    "hash": "e856f1496d73637b3364b34aeaaaec2870275800e13a6afcc6f039031cbc3865"
+  }
+]

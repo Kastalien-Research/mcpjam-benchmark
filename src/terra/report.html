@@ -747,6 +747,7 @@
         </div>
         <div class="facts" id="facts"></div>
         <p class="meta" id="delivery"></p>
+        <p class="tip" id="takeaway"></p>
       </section>
       <section class="part" id="detail">
         <div class="spread">
@@ -899,6 +900,23 @@
         by("stat").innerHTML =
           block("Direct API", s.api, n, "api", " / " + n) + block("MCP", s.mcp, n, "mcp", " / " + n);
         const effect = (s.delta > 0 ? "+" : "") + s.delta.toFixed(1);
+        const recovered = total(all, (a) => !a.primary && a.reviewed);
+        by("takeaway").textContent =
+          (recovered
+            ? "The expanded rule accepts " +
+              recovered +
+              " additional " +
+              (recovered === 1 ? "answer" : "answers") +
+              " without changing a citation. "
+            : "") +
+          (alt.api === n && alt.mcp === n
+            ? "Both paths reach the ceiling on this sample. Harder tasks are needed to distinguish them. "
+            : "Review individual cases before attributing a miss to an interface. ") +
+          "The API sessions cost " +
+          dollars(s.aCost) +
+          " and MCP sessions cost " +
+          dollars(s.mCost) +
+          ". Costs include the agent’s choice of requests.";
         by("interpretation").innerHTML =
           "<b>" +
           effect +

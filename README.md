@@ -1,114 +1,51 @@
-# MCPJam web search benchmark
+# Web search through MCP
 
-**What does a search MCP server add over using the same service's API?** Give an agent the same research job, permissions and budget through each path. Check whether it returns the right answers with evidence a recipient can verify. Count what it costs to get there.
+**Does a research agent reach a better-supported decision through a search service’s MCP server than through that service’s API?** This repository gives GPT-6.1 Terra matched tasks on Exa, Firecrawl, Tavily and Perplexity. It records the actual service response, what reached the agent, the specific evidence it chose and the decision it made.
 
-## Firecrawl after measuring before a stop
+[Two-page brief](reports/terra/brief.pdf) · [Interactive report](reports/terra/index.html) · [Results and methods](reports/terra/README.md) · [Run data](reports/terra/runs.csv) · [Reproduction guide](docs/terra.md)
 
-**The earlier 6–1 gap did not repeat.** On the same four questions in a new run, the API passed 6/12 and MCP passed 5/12. On eight fresh questions in both orders, the API passed 6/16 and MCP passed 9/16. Two MCP gains came from measuring actual input before refusing a turn. Both were on Python 3.12. Omitting Python leaves a tie.
+## What the pilot establishes
 
-[Read the results](reports/measured.md) · [Compare rules offline](reports/measured.html) · [Inspect all 156 attempts](reports/measured.csv) · [See the plan](docs/measured-plan.md) · [Review interruptions](docs/measured-deviations.md) · [Reproduce](docs/measured-reproduction.md)
+On 18 December 2026, both paths passed **27 of 32 jobs** with the original evidence checker. The API won one pair and MCP won one. Both passed 26 pairs and both missed four. Every attempt got the factual values and final decision right.
 
-| Fresh questions | API | MCP | API only | MCP only |
+The original checker rejected ten answers with equivalent support, including correctly cited table cells. After reviewing the first round, we [fixed a second set of checks](docs/terra-review.md) before reversing the run order. On the 16 reversed pairs the original rule gave each path 14 passes, and the expanded rule gave each path 16. Across both rounds the expanded result was **32/32 on each path**. The four tasks reached a ceiling. The sample cannot establish general equivalence or rank the servers.
+
+| Per-service review | Original API | Original MCP | Expanded API | Expanded MCP |
 |---|---:|---:|---:|---:|
-| Exa | 9/16 | 9/16 | 3 | 3 |
-| Firecrawl | 6/16 | 9/16 | 2 | 5 |
-| Perplexity | 11/16 | 6/16 | 5 | 0 |
-| Tavily | 6/16 | 7/16 | 3 | 4 |
+| [Exa](reports/terra/exa.md) | 6/8 | 6/8 | 8/8 | 8/8 |
+| [Firecrawl](reports/terra/firecrawl.md) | 6/8 | 7/8 | 8/8 | 8/8 |
+| [Tavily](reports/terra/tavily.md) | 8/8 | 7/8 | 8/8 | 8/8 |
+| [Perplexity](reports/terra/perplexity.md) | 7/8 | 7/8 | 8/8 | 8/8 |
 
-Use Node.js 24.12 or newer. These commands verify the public evidence without credentials or paid calls. Open the HTML file locally to inspect individual pairs and switch the two grading rules independently.
+**Did evidence get lost?** We also took the exact responses obtained during 93 successful MCP calls and rendered them through the direct host. Both renderings preserved all 96 required facts by the relevant deadlines under the expanded rule. That comparison holds retrieval fixed. The live agent could still make different requests on the two paths.
 
-```sh
-npm ci --ignore-scripts
-npm run verify
-npm run measured:replay -- --explain ma-python312-1/firecrawl-python312-mcp
-```
+**What did it cost?** At reference rates, the first eight live pairs cost $0.60. All 32 live pairs cost $3.09, split between $1.66 through the APIs and $1.43 through MCP. The separate frozen control cost about $0.015. These are pilot estimates and include requests valued at reference prices. The [service reports](reports/terra/README.md#each-service-against-its-own-api) show how the agent’s choices affected input volume.
 
-## Earlier comparison of four servers, 48 matched pairs
+## Verify offline
 
-These are frozen historical scores. The [literal quotation audit](reports/measured.md#rechecking-the-earlier-study) rescued 11 claims and one additional Tavily API pass in that comparison.
-
-[Read the findings](reports/services.md) · [Change task weights offline](reports/services-mix.html) · [Reproduce the experiment](docs/services-reproduction.md) · [Inspect individual attempts](reports/services.csv)
-
-The agent delivered a fully supported answer on 24 of 48 API attempts and 17 of 48 MCP attempts. Our runner declined 17 model requests that would have fit the actual token budget. In a separate test, one more model turn at those exact stopping points recovered five MCP jobs and one API job without another search. That brings the comparison to 25 and 22. These are four repeated development questions on one host.
-
-| Server report | API passes | MCP passes | A finding worth investigating |
-|---|---:|---:|---|
-| [Exa](reports/services/exa.md) | 9/12 | 7/12 | Binding a quotation to the right release and document type |
-| [Firecrawl](reports/services/firecrawl.md) | 6/12 | 1/12 | Early host stops and incorrect date cutoffs after verified citations |
-| [Tavily](reports/services/tavily.md) | 2/12 | 4/12 | Two gains on a domain-restricted task and a recurring gap in extracts |
-| [Perplexity](reports/services/perplexity.md) | 7/12 | 5/12 | A long text field can push the source URL past the display limit |
-
-Use Node.js 24.12 or newer. No credentials or paid calls are needed for these checks. Open the HTML report locally for interactive controls.
+Use Node.js 24.12 or later. After installation, the checks need no credentials or paid services. Download the HTML file to use its interactive controls locally.
 
 ```sh
 npm ci --ignore-scripts
-npm run verify
-npm run services:replay -- --explain sv-audits-r1/firecrawl-registry-mcp
-npm run services:continue
-npm run services -- plan check --seed validation-2
+npm run terra:check
 ```
 
-The clean installation ran the separate 16-attempt check for $0.3569 including reservations, with a $2.848 ceiling. The [experimental plan](docs/services-plan.md) records every pilot, policy correction and exclusion. The [delivery audit](reports/passages.md#delivery-correction-from-the-four-service-pilot) corrects the earlier distinction between evidence a host prepared and evidence a model actually received.
+- `npm run terra:replay` verifies the [compact evidence](evidence/terra/index.json), recomputes the two scores and checks the generated reports.
+- `npm run terra:demo` uses real pinned MCP packages, a local fixture and scripted model responses. It requires a loopback socket.
+- `npm run terra -- plan` previews the default Firecrawl pair and spending controls.
+- `npm run verify` runs every test and replays the historical studies too.
 
-## Can the agent point to evidence instead of copying it?
+## Run a live pair
 
-**All 127 passage IDs submitted under requested fields resolved in the primary study. Only 112 of those fields passed.** On eight research jobs repeated three times, the reference condition used about a third fewer output tokens. Grounded completion went from 12/24 to 11/24 on the API and from 12/24 to 9/24 on MCP. Model cost rose on both paths. Search charges moved in the other direction. The small API gap in completion reverses when a missing outer field name is tolerated.
-
-Start with the [full result](reports/passages.md), [matched tables](reports/passages-tables.md) or [replication guide](docs/passages-reproduction.md). After the installation below, these commands explain one case where every claim was supported and the decision was wrong, then preview a 24-attempt check. Both are free.
+Supply `OPENAI_API_KEY` and `FIRECRAWL_API_KEY` in the process environment, or use the [Secret Manager option](docs/terra.md#repeat-a-small-live-comparison). The first command incurs charges. The second replays the local record for free.
 
 ```sh
-npm run passages:replay -- --explain flow-r1a/ballot-api-point
-npm run passages -- plan small
+npm run terra -- run --live --label my-fire --providers firecrawl --tasks sqlite49
+npm run terra -- replay --label my-fire
 ```
 
-`npm run passages:replay` verifies 240 assignments in 11 batches, separately from the original pilot below. The [fresh 24-attempt check](reports/passages.md#replication-and-spending) used $0.5844 with a $3.792 ceiling. The [optional review command](docs/passages-reproduction.md#review-outcomes-with-the-labels-hidden) hides interface names and scores.
+Each answer uses a strict JSON schema with passage references. Full native replies stay in the workspace. The host gives the model the complete source fields with attached references, preserves reasoning items across turns and meters actual usage. The [runner](src/terra/session.ts) produces local [MCPJam SDK evaluations](src/terra/inspector.ts). Raw records and exports stay in the ignored `runs/` directory. The [experiment plan](docs/terra-plan.md) and [technical guide](docs/terra.md) explain the read-only gateway, model limits and cost safeguards.
 
-## Inspect an earlier Exa failure
+## Earlier studies
 
-Use Node.js 24.12 or newer and npm. After installing dependencies the checks need no API keys. The tests run a local MCP server against a loopback fixture.
-
-```sh
-npm ci --ignore-scripts
-npm run verify
-npm run replay -- --explain d-live-2/python-mcp-new
-npm run replay -- --summary d-live-1 d-live-2 d-live-3
-```
-
-In this job the agent identified the last Python 3.12 version with binary installers. It even reproduced the correct sentence. **It cited the wrong page.** The trace shows that the right page and passage had reached the model on its first tool call. The [Exa report](reports/exa.md#what-reached-the-agent) walks through the failure.
-
-`npm run replay` alone verifies the saved grades and costs. Expect 193 assignments in 21 batches. [The CSV](reports/metrics.csv) has 241 rows because each omission experiment scores an opening and two independent follow-ups. The [reproduction guide](docs/reproduction.md) explains the commands, fields and evidence limits.
-
-## Original pilot
-
-| Test | Result | Read more |
-|---|---|---|
-| A · Controlled start | A real model reused earlier evidence and found a missing dispatch record on its first attempt. | [Trace](evidence/a-lumen.json) |
-| B · Live search | Both paths passed both initial tasks. | [Exa report](reports/exa.md) |
-| C · Cleared history | Both interfaces repeated 15 fetches over four jobs. A later one-sentence cue reduced duplicate fetches from 29 to zero on eight repeatable jobs. Results were mixed when records disappeared. | [Recovery report](reports/recovery.md) |
-| D · Model snapshots | In three matched blocks, MCP passed 5/6 and API 3/6 on GPT-4.1 mini. Both passed 5/6 on GPT-5.4 mini, with one win each. | [Matched outcomes](reports/exa.md#three-matched-blocks--d) |
-| D · Omission | The compact view lost all six grounded detail answers. Reopening the original restored all six. The tested Exa release preserved the passage. | [Omission report](reports/omission.md) |
-| Evidence delivery | Selecting passage IDs cut output tokens from 1,362 to 654 on the same evidence tables. Only one pair differed in correctness. | [Reference experiment](reports/references.md) |
-
-The original live comparison includes two distinct tasks. Repeats show variability within those jobs. The controlled results apply to their fixtures. The [decision log](docs/experiment-log.md) records predictions, changes, a grading correction and negative findings. The follow-up has its [own plan and change log](docs/passages-plan.md).
-
-## Try the original Exa pilot
-
-```sh
-npm run bench -- plan quick
-```
-
-This prints the ceiling without reading credentials or calling a service. For the paid commands below, supply `OPENAI_API_KEY` and `EXA_API_KEY` in the process environment or use [Google Cloud Secret Manager](docs/reproduction.md#credentials). The quick check runs both live tasks on both paths and four Lumen continuations. It permits at most **$1.04** at pinned rates.
-
-```sh
-npm run bench -- run quick --seed pilot-2 --label my-check
-npm run replay -- --local my-check
-npm run replay -- --local my-check --summary
-```
-
-The [broader validation](docs/reproduction.md#repeat-the-validation) includes both models, four recovery cases and a new capture. It cost **$0.19613** in a fresh checkout, with a **$3.9954** configured ceiling. The [original pilot](reports/validation.md) used **$1.25515** across development runs at recorded rates. The [follow-up](reports/passages.md) reports its costs separately. Account credits and invoices were not inspected.
-
-## How to evaluate a change
-
-Read the [protocol](docs/protocol.md) and [grading rules](docs/grading.md). Pick the matching suite, change one feature and use a fresh label for each run. Compare joint passes, gains and losses before combining outcomes. Check the underlying service, MCP reply, model display and submitted citation before assigning a cause.
-
-The TypeScript runner owns model input, hidden follow-ups, resource accounting, history and grading. It exports evaluations locally through [the MCPJam SDK](src/inspector.ts). Full traces and SDK exports stay under the ignored `runs/` directory. Checked-in evidence omits full web documents and credentials. [Verification and limits](reports/validation.md) describe what a reviewer can reproduce.
+[Archived calibration work](CALIBRATION.md) preserves the previous host, input limits, quotation graders, published records and commands. The earlier Firecrawl split is a development observation under those conditions. The Terra comparison starts from new sessions and excludes those scores.
