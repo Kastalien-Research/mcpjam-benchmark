@@ -1,10 +1,11 @@
 import { digest } from "../core.ts";
 import { urls as u } from "./sources.ts";
+import { fresh, type FreshTask } from "./fresh.ts";
 
 export type Mode = "plain" | "marked" | "point";
 export type Fact = { url: string; value: string | null; anchor: RegExp };
 type Brief = { ask: string; facts: Record<string, Fact> };
-type Case = { opening: Brief; followup: Brief; decision: string };
+export type Case = { opening: Brief; followup: Brief; decision: string };
 const fact = (url: string, value: string | null, anchor: RegExp): Fact => ({ url, value, anchor });
 const date = (url: string, value: string, day: number) =>
   fact(url, value, new RegExp("release date:\\s*june " + day + ", 2025\\b"));
@@ -183,9 +184,12 @@ export const cases = {
     decision: "0.2",
   },
 } satisfies Record<string, Case>;
-export type Task = keyof typeof cases;
+export type Task = keyof typeof cases | FreshTask;
 export const names = Object.keys(cases) as Task[];
-export const jobCase = (name: Task): Case => cases[name];
+const catalog = { ...cases, ...fresh };
+export const jobCase = (name: Task): Case => catalog[name];
+export const requiresSearch = (task: Task) =>
+  task === "runtime" || task === "node22" || task === "node24";
 export const policy =
   "You have up to eight Exa requests total across this job. Use ordinary auto, fast, instant or lite search up to ten hits. No subpages or summaries. Read text or highlights for up to three HTTPS pages per request. The permitted archives are Python.org downloads releases, the Node.js English release blog, SQLite.org releaselog, Federal Reserve press releases, BEA news and BLS archived news releases. Prefer small, targeted results. The host shows at most 12,288 UTF-8 bytes per action. Use the private JS workspace for longer results.";
 export function prompts(name: Task, mode: Mode, contract: 1 | 2 = 1) {
@@ -215,9 +219,9 @@ export function prompts(name: Task, mode: Mode, contract: 1 | 2 = 1) {
       : "");
   return [ask(task.opening, false), ask(task.followup, true)] as const;
 }
-export function designHash() {
+export function designHash(tasks: Task[] = names) {
   return digest(
-    names.map((name) => {
+    tasks.map((name) => {
       const t = jobCase(name);
       return [
         name,

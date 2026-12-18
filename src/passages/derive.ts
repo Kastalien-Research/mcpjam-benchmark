@@ -3,6 +3,7 @@ import { grade } from "./grade.ts";
 import type { Result } from "./record.ts";
 import type { Task } from "./tasks.ts";
 import { parse } from "./trial.ts";
+import { cutoffs } from "./fresh.ts";
 
 // Post hoc, task-specific recipes. Inputs are the ungraded submitted values.
 // Only constants given in the public questions enter the computations.
@@ -28,6 +29,20 @@ function difference(later: unknown, earlier: unknown) {
 }
 export function derive(task: Task, v: Record<string, unknown>): string | undefined {
   switch (task) {
+    case "node22":
+    case "node24": {
+      if (v.first_status === "LTS") return task === "node22" ? "22.9.0" : "24.9.0";
+      if (v.first_status === "Current" && v.status === "LTS")
+        return task === "node22" ? "22.12.0" : "24.11.0";
+      break;
+    }
+    case "python39":
+    case "python312": {
+      const begin = day(v.last_date),
+        end = day(v.shipped);
+      if (begin !== undefined && end !== undefined) return String(end - begin);
+      break;
+    }
     case "repair": {
       const begin = day(v.shipped),
         end = day(v.fixed_on);
@@ -39,11 +54,17 @@ export function derive(task: Task, v: Record<string, unknown>): string | undefin
       if (v.october_status === "Current" && v.status === "LTS") return "22.11.0";
       break;
     }
+    case "sqlite43":
+    case "sqlite49":
     case "registry": {
       const dates = [v.date_a, v.date_b, v.date_c].map(day);
       if (dates.every((d) => d !== undefined)) {
-        const cutoff = day("2024-09-30")!;
-        return ["3.46.0", "3.46.1", "3.47.0"].filter((_, i) => dates[i] <= cutoff).join(",");
+        const cutoff = day(task === "registry" ? "2024-09-30" : cutoffs[task].through)!;
+        const versions =
+          task === "registry"
+            ? ["3.46.0", "3.46.1", "3.47.0"]
+            : dates.map((_, i) => cutoffs[task].branch + "." + i);
+        return versions.filter((_, i) => dates[i] <= cutoff).join(",");
       }
       break;
     }
@@ -65,6 +86,9 @@ export function derive(task: Task, v: Record<string, unknown>): string | undefin
       if (a !== undefined && b !== undefined) return String(b - a);
       break;
     }
+    case "employment":
+      return difference(v.december, v.august);
+    case "prices":
     case "gap":
       return difference(v.november, v.september);
     case "vintage":

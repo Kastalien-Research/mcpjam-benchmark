@@ -31,7 +31,7 @@ export function carriedBytes(e: Result["entry"]) {
 // required serialization, citation or decision in the frozen grader.
 function special(r: Result) {
   const follow = parse(r.entry.packet.stages[1].answer);
-  const registry = r.job.task === "registry";
+  const registry = ["registry", "sqlite43", "sqlite49"].includes(r.job.task);
   const list =
     registry && typeof follow.decision === "string"
       ? follow.decision
@@ -39,8 +39,8 @@ function special(r: Result) {
           .map((s) => s.trim())
           .filter(Boolean)
       : [];
-  const expected = jobCase("registry").decision.split(",");
-  const gap = r.job.task === "gap";
+  const expected = jobCase(r.job.task).decision.split(",");
+  const gap = ["gap", "employment", "prices"].includes(r.job.task);
   const october = record(follow.october) ? follow.october : {};
   return {
     rosterJobs: +registry,
@@ -86,7 +86,7 @@ export function data(rows: Result[], batches: Batch[]) {
       }),
     );
     const inference = inferenceCost(job.model, e.usage),
-      retrieval = e.charge - inference;
+      retrieval = e.charge - inference - (e.countAllowance ?? 0);
     const answered = e.turns.filter((t) => t.submitted).reduce((s, t) => s + t.usage.output, 0);
     const allFacts = f.every((v) => v.correct);
     const allSupported = f.every((v) => v.supported);

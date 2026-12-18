@@ -2,6 +2,7 @@ import { actions, instructions, submissions, type Infer } from "../agent.ts";
 import { bytes, digest, ensure, now, record, type Input } from "../core.ts";
 import { auditSession, searchSession, type Session, type Workspace } from "../live/trial.ts";
 import { type Meter } from "../live/gateway.ts";
+import type { Counter } from "../counting.ts";
 import { hitsFor, maxDisplay, render, type Hit, type Passage, type Render } from "./index.ts";
 import { jobCase, policy, prompts } from "./tasks.ts";
 import type { Job } from "./plan.ts";
@@ -63,7 +64,9 @@ export async function runWorkflow(
   infer: Infer,
   gateway: Meter,
   spec?: WorkflowSpec,
+  count?: Counter,
 ): Promise<Workflow> {
+  ensure(!!job.measured === !!count, "Unexpected admission policy");
   const frames: Frame[] = [],
     hits: Hit[] = [],
     ids = new Set<string>(),
@@ -85,6 +88,7 @@ export async function runWorkflow(
       frames.push({ native, error, micros, count: view.rows.length, hash: digest(view.rows) });
       return view.text;
     },
+    count,
   );
   ensure(
     session.trace.status !== "invalid",
@@ -112,6 +116,7 @@ export async function runWorkflow(
 export function auditWorkflow(job: Job, label: string, t: Workflow, spec?: WorkflowSpec) {
   const calls = actions(t.trace);
   ensure(t.trace.model === job.model, "Wrong workflow model");
+  ensure(!!job.measured === Array.isArray(t.trace.admissions), "Wrong admission policy");
   const hits: Hit[] = [],
     ids = new Set<string>(),
     views: View[] = [];

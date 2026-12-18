@@ -37,10 +37,12 @@ export type Manifest = {
 };
 export const interruptions = ["openai-503", "service-5xx", "transport", "rate-limit", "export"] as const;
 export function pending(entries: Entry[]) {
-  return entries
-    .flatMap((e) => e.pages)
-    .filter((p) => p.basis === "reserved")
-    .reduce((s, p) => s + p.cost, 0);
+  return (
+    entries
+      .flatMap((e) => e.pages)
+      .filter((p) => p.basis === "reserved")
+      .reduce((s, p) => s + p.cost, 0) + entries.reduce((s, e) => s + (e.countAllowance ?? 0), 0)
+  );
 }
 export type Resume = {
   date: string;

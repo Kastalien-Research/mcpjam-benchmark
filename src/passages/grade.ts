@@ -1,6 +1,6 @@
 import { digest, ensure, record } from "../core.ts";
 import { normalize as standard } from "../live/grade.ts";
-import { idFor, sources, wordLimit, type Passage } from "./index.ts";
+import { idFor, sources, quoted, wordLimit, type Passage } from "./index.ts";
 import type { Job } from "./plan.ts";
 import { page } from "./sources.ts";
 import { jobCase } from "./tasks.ts";
@@ -25,6 +25,7 @@ type Witness = {
   url: string;
   quote: string;
   via: boolean;
+  literal?: true;
   display?: number;
 };
 export type Evidence = { required?: Witness; copied?: Witness; selected?: Passage; offered?: Passage };
@@ -70,6 +71,44 @@ export function findWitness(views: View[], url: string, needle: string | RegExp,
   return closest;
 }
 
+// Markdown link normalization depends on characters beyond the quoted span.
+// Accept a literal copy even if that surrounding context changed the match.
+// This path still needs the same source, reply, URL and timely display.
+export function copyWitness(views: View[], url: string, quote: string, job?: Job) {
+  const normalize = matchingText(job),
+    needle = normalize(quote);
+  const old = findWitness(views, url, needle, normalize);
+  if (!job?.literalCopies || old?.display !== undefined || !needle) return old;
+  const key = page(url);
+  if (!key) return old;
+  const encoded = quoted(quote);
+  const has = (s: string) =>
+    (s.includes(quote) || s.includes(encoded)) && sources(s).some((u) => u.url === key);
+  for (const [i, v] of views.entries()) {
+    for (const h of v.hits) {
+      if (
+        page(h.url) !== key ||
+        !h.sections.some((s) => s.includes(quote)) ||
+        (h.reply !== undefined && !has(h.reply))
+      )
+        continue;
+      const display = views.findIndex((view, j) => j >= i && !view.error && has(view.clean));
+      if (display >= 0)
+        return {
+          exchange: h.exchange,
+          hit: h.hit,
+          hash: h.hash,
+          url: h.url,
+          quote: needle,
+          via: true,
+          display,
+          literal: true as const,
+        };
+    }
+  }
+  return old;
+}
+
 // Bind one submission to the displays available at its own deadline.
 export function bindStage(job: Job, views: View[], i: number, answer: string, end: number): Stage {
   const task = jobCase(job.task),
@@ -89,7 +128,7 @@ export function bindStage(job: Job, views: View[], i: number, answer: string, en
     const selected = cards.find((r) => r.id === c.ref);
     const copied =
       typeof c.url === "string" && typeof c.quote === "string"
-        ? findWitness(observations, c.url, normalize(c.quote), normalize)
+        ? copyWitness(observations, c.url, c.quote, job)
         : undefined;
     claims[k] = { required, offered, selected, copied };
   }
@@ -168,7 +207,12 @@ export function grade(job: Job, label: string, packet: Packet) {
       if (selected) ensure(c.ref === selected.id, "Selected reference changed");
       if (copied)
         ensure(
-          typeof c.quote === "string" &&
+          (copied.literal === undefined ||
+            (job.literalCopies &&
+              copied.literal === true &&
+              copied.display !== undefined &&
+              copied.via)) &&
+            typeof c.quote === "string" &&
             page(c.url) === page(copied.url) &&
             normalize(c.quote) === copied.quote,
           "Copied evidence changed",

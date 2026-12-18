@@ -2,7 +2,8 @@ import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { Budget, firstCap, money, spend } from "../budget.ts";
-import { digest, ensure, read, record, save } from "../core.ts";
+import { digest, ensure, read, save } from "../core.ts";
+import { counter } from "../counting.ts";
 import { secret } from "../credentials.ts";
 import { isLabel } from "../local.ts";
 import { localBatch, verifyBatch } from "../passages/batch.ts";
@@ -75,27 +76,8 @@ async function main() {
         save(join(dir, "plan.json"), { hash, labels });
       }
       for (const { body, proof } of remaining) {
-        // No tariff in the count response. Keep the full input reservation.
-        budget.reserve("openai-input-count-allowance", proof.allowance);
-        const res = await fetch("https://api.openai.com/v1/responses/input_tokens", {
-          method: "POST",
-          body: JSON.stringify(body),
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-          redirect: "error",
-          signal: AbortSignal.timeout(30000),
-        });
-        ensure(res.ok, "Count HTTP " + res.status);
-        const data: unknown = await res.json();
-        ensure(
-          record(data) &&
-            data.object === "response.input_tokens" &&
-            typeof data.input_tokens === "number" &&
-            Number.isSafeInteger(data.input_tokens) &&
-            data.input_tokens > 0 &&
-            data.input_tokens <= proof.forecastInput,
-          "Invalid count response",
-        );
-        const m = { ...proof, count: data.input_tokens };
+        const count = await counter(key, budget)(body, proof.forecastInput, 30000);
+        const m = { ...proof, count };
         save(file(prior.length), m);
         prior.push(m);
         console.log(prior.length, proof.kind, m.count);

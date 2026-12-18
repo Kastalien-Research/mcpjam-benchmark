@@ -2,6 +2,7 @@ import { actions, usage, audit, request, forecast } from "../agent.ts";
 import { inferenceCost, limits, requestsPerTrial, searchCap, type Bill } from "../budget.ts";
 import { bytes, digest, ensure, record } from "../core.ts";
 import { inspector } from "../inspector.ts";
+import { allowance, checkAdmissions, countLabel, holds } from "../counting.ts";
 import { price, type Exchange } from "../live/gateway.ts";
 import { archivePages } from "./sources.ts";
 import { grade, project, displaced, type Grade } from "./grade.ts";
@@ -93,6 +94,7 @@ export function summarizeRaw(raw: Raw, label: string, study?: Study) {
     ms: turn.ms,
     request: turn.requestHash,
     submitted: !turn.calls.length && turn.status === "completed",
+    ...(trace.admissions ? { forecastInput: turn.forecastInput } : {}),
     actions: turn.actions.map((a) => ({
       tool: a.name,
       error: a.error,
@@ -104,6 +106,7 @@ export function summarizeRaw(raw: Raw, label: string, study?: Study) {
   const actual = raw.bills.map((b) => [b.label, b.amount, b.uncertain]);
   const expected = [
     ...trace.turns.map((r) => ["openai", inferenceCost(job.model, r.usage), false]),
+    ...(trace.admissions ?? []).map((r) => [countLabel, allowance(job.model, r.forecast), true]),
     ...t.exchanges
       .filter((e) => e.basis !== "blocked")
       .map((e) => [(study?.provider ?? "exa") + e.path, e.cost, e.basis === "reserved"]),
@@ -112,7 +115,10 @@ export function summarizeRaw(raw: Raw, label: string, study?: Study) {
   const u = usage(trace.turns);
   const over =
     trace.reason === "input admission"
-      ? u.input + forecast(request(trace, audit(trace), limits.output - u.output)).input - limits.input
+      ? u.input +
+        (trace.admissions?.at(-1)?.count ??
+          forecast(request(trace, audit(trace), limits.output - u.output)).input) -
+        limits.input
       : 0;
   const entry = {
     id: job.id,
@@ -127,6 +133,9 @@ export function summarizeRaw(raw: Raw, label: string, study?: Study) {
     input: digest([trace.input, trace.followup]),
     usage: u,
     admissionOver: over,
+    ...(trace.admissions
+      ? { admissions: trace.admissions, countAllowance: holds(job.model, trace.admissions) }
+      : {}),
     displaced: displaced(
       job,
       t.frames.map((f) => f.native),
@@ -150,6 +159,19 @@ export type Entry = ReturnType<typeof summarizeRaw>["entry"];
 type Scored = { entry: Entry; job: Job; verdict: Grade; label: string };
 export function verifyEntry(e: Entry, job: Job, label: string, study?: Study): Scored {
   const { packet, turns, frames, spans, pages } = e;
+  ensure(!!job.measured === Array.isArray(e.admissions), "Wrong admission record");
+  ensure(
+    e.admissions ? e.countAllowance === holds(job.model, e.admissions) : e.countAllowance === undefined,
+    "Wrong count allowance",
+  );
+  if (e.admissions) {
+    checkAdmissions(turns, e.admissions, packet.reason);
+    if (packet.reason === "input admission")
+      ensure(
+        e.usage.input + e.admissions.at(-1)!.count - limits.input === e.admissionOver,
+        "Wrong input excess",
+      );
+  }
   ensure(
     Number.isSafeInteger(e.admissionOver) &&
       e.admissionOver >= 0 &&
@@ -243,7 +265,7 @@ export function verifyEntry(e: Entry, job: Job, label: string, study?: Study): S
       );
     charge += p.cost;
   }
-  ensure(charge === e.charge && charge <= job.cap, "Wrong trial cost");
+  ensure(charge + holds(job.model, e.admissions) === e.charge && charge <= job.cap, "Wrong trial cost");
   const retrievalAt: number[] = [];
   let f = 0,
     w = 0;

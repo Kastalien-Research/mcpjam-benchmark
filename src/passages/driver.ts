@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { responses } from "../agent.ts";
+import { counter } from "../counting.ts";
 import { Budget, cumulativeCap, money, spend } from "../budget.ts";
 import { digest, ensure, save } from "../core.ts";
 import { secret } from "../credentials.ts";
@@ -58,10 +59,12 @@ export async function execute(experiment: Driver) {
   const paid = completed.reduce((s, e) => s + e.charge, 0);
   const open = pending(completed);
   const jobs = d.jobs.slice(completed.length);
-  const ceiling = jobs.reduce((s, j) => s + j.cap, 0);
   const progress = spend("runs", label);
+  const work = jobs.reduce((s, j) => s + j.cap, 0);
+  const ceiling = jobs.some((j) => j.measured) ? d.cap - progress.total : work;
   ensure(
-    ceiling > 0 &&
+    work > 0 &&
+      ceiling >= work &&
       (!checkpoint ||
         (progress.settled >= paid - open &&
           progress.uncertain >= open &&
@@ -123,7 +126,14 @@ export async function execute(experiment: Driver) {
         started = new Date().toISOString();
       const gateway = access.connect(job, budget);
       const spec = experiment.spec?.(job);
-      const trial = await runWorkflow(job, label, infer, gateway, spec);
+      const trial = await runWorkflow(
+        job,
+        label,
+        infer,
+        gateway,
+        spec,
+        job.measured ? counter(openai, budget) : undefined,
+      );
       const bills = budget.bills.slice(before),
         file = dir + "/" + job.id;
       const raw = { job, trial, started, bills, hash: digest(trial) };

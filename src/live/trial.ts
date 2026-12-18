@@ -1,6 +1,7 @@
 import { actions, audit, instructions, runAgent, visible, type Infer, type Trace } from "../agent.ts";
 import { digest, elapsed, ensure, now, record, type Tools } from "../core.ts";
 import type { Model } from "../budget.ts";
+import type { Counter } from "../counting.ts";
 import { exaServer, exaTools, Gateway, type Exchange, type Wire, type Meter } from "./gateway.ts";
 import { compute, sandbox } from "./sandbox.ts";
 import { prompt, policy, tasks, type LiveCondition } from "./tasks.ts";
@@ -59,6 +60,7 @@ export async function searchSession(
   gateway: Meter,
   setup: Pick<Trace, "instructions" | "input" | "followup" | "maxBytes">,
   present?: Present,
+  count?: Counter,
 ): Promise<Session> {
   const start = now();
   const spans: Span[] = [];
@@ -90,7 +92,7 @@ export async function searchSession(
     };
     const startupMs = elapsed(start);
     try {
-      const trace = await runAgent({ model, tools: tools.list, ...setup }, tools, infer);
+      const trace = await runAgent({ model, tools: tools.list, ...setup }, tools, infer, count);
       for (const [i, a] of actions(trace).entries()) {
         if (!a.rejected) continue;
         const last = spans[i - 1];

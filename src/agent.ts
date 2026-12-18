@@ -11,6 +11,14 @@ import {
   type Tools,
 } from "./core.ts";
 import { Budget, inferenceCost, limits, current, type Model, type Usage } from "./budget.ts";
+import {
+  checkAdmissions,
+  checkRequest,
+  countBody,
+  validCount,
+  type Admission,
+  type Counter,
+} from "./counting.ts";
 
 export type Invocation = { id: string; name: string; args: string };
 export type Reply = {
@@ -32,7 +40,12 @@ export type Request = {
   reasoning?: { effort: "none" };
 };
 export type Infer = (request: Request, forecast: Usage, ms: number) => Promise<Reply>;
-export type Turn = Reply & { ms: number; requestHash: string; actions: Action[] };
+export type Turn = Reply & {
+  ms: number;
+  requestHash: string;
+  actions: Action[];
+  forecastInput?: number;
+};
 export type Setup = {
   model: Model;
   instructions: string;
@@ -42,6 +55,7 @@ export type Setup = {
   tools: Tool[];
 };
 export type Trace = Setup & {
+  admissions?: Admission[];
   turns: Turn[];
   status: "complete" | "exhausted" | "invalid";
   reason: string;
@@ -180,15 +194,22 @@ export function callArgs(call: Invocation) {
   }
   return null;
 }
-export async function runAgent(setup: Setup, tools: Tools, infer: Infer): Promise<Trace> {
+export async function runAgent(
+  setup: Setup,
+  tools: Tools,
+  infer: Infer,
+  count?: Counter,
+): Promise<Trace> {
   ensure(digest(tools.list) === digest(setup.tools), "Unexpected tool catalogue");
   const start = now();
   const turns: Turn[] = [];
+  const admissions: Admission[] = [];
   const input = [...setup.input];
   let stage = 0,
-    count = 0;
+    callsUsed = 0;
   const end = (status: Trace["status"], reason: string): Trace => ({
     ...setup,
+    ...(count ? { admissions } : {}),
     turns,
     ms: elapsed(start),
     status,
@@ -200,12 +221,49 @@ export async function runAgent(setup: Setup, tools: Tools, infer: Infer): Promis
       const req = request(setup, [...input], limits.output - used.output);
       const cap = forecast(req);
       if (req.max_output_tokens < 16) return end("exhausted", "output");
-      if (used.input + cap.input > limits.input) return end("exhausted", "input admission");
+      const forecastInput = cap.input;
+      const threatened = used.input + forecastInput > limits.input;
+      if (threatened) {
+        if (!count) return end("exhausted", "input admission");
+        const remaining = limits.ms - elapsed(start);
+        if (remaining <= 0) return end("exhausted", "time");
+        const body = countBody(req),
+          before = now();
+        let measured: number;
+        try {
+          measured = await count(body, forecastInput, remaining);
+        } catch (e) {
+          throw new ServiceError(
+            e instanceof Error && /^Count HTTP [0-9]{3}$/.test(e.message)
+              ? e.message
+              : "Input count unavailable",
+          );
+        }
+        if (!validCount(measured, forecastInput)) return end("invalid", "Invalid input count");
+        admissions.push({
+          turn: turns.length,
+          request: digest(req),
+          body: digest(body),
+          used: used.input,
+          forecast: forecastInput,
+          count: measured,
+          ms: elapsed(before),
+        });
+        if (used.input + measured > limits.input) return end("exhausted", "input admission");
+        cap.input = measured;
+      }
       const ms = limits.ms - elapsed(start);
       if (ms <= 0) return end("exhausted", "time");
       const tic = now();
       const reply = await infer(req, cap, ms);
-      const t: Turn = { ...reply, ms: elapsed(tic), requestHash: digest(req), actions: [] };
+      if (threatened && reply.usage.input !== cap.input) return end("invalid", "Input count mismatch");
+      const t: Turn = {
+        ...reply,
+        ms: elapsed(tic),
+        requestHash: digest(req),
+        actions: [],
+        ...(count ? { forecastInput } : {}),
+      };
       turns.push(t);
       if (reply.status === "incomplete") return end("exhausted", "incomplete generation");
       if (elapsed(start) > limits.ms) return end("exhausted", "time");
@@ -219,8 +277,8 @@ export async function runAgent(setup: Setup, tools: Tools, infer: Infer): Promis
         continue;
       }
       for (const call of reply.calls) {
-        if (count >= limits.calls) return end("exhausted", "calls");
-        count++;
+        if (callsUsed >= limits.calls) return end("exhausted", "calls");
+        callsUsed++;
         const before = now();
         const args = callArgs(call);
         const rejected = !args || !tools.list.some((x) => x.name === call.name);
@@ -253,6 +311,12 @@ export async function runAgent(setup: Setup, tools: Tools, infer: Infer): Promis
 // against accidentally forwarding the follow-up, grader data or hidden history.
 export function audit(trace: Trace): Input[] {
   const input = [...trace.input];
+  if (trace.admissions)
+    checkAdmissions(
+      trace.turns.map((t) => ({ ...t, request: t.requestHash })),
+      trace.admissions,
+      trace.reason,
+    );
   const seen = new Set<string>();
   let answered = 0,
     total = 0,
@@ -266,8 +330,15 @@ export function audit(trace: Trace): Input[] {
       t.model === trace.model && t.requestHash === digest(req),
       "Request mismatch on turn " + (n + 1),
     );
+    if (trace.admissions) {
+      ensure(t.forecastInput === cap.input, "Changed forecast");
+      const proof = trace.admissions.find((r) => r.turn === n);
+      if (proof) checkRequest(req, proof, cap.input);
+    }
     ensure(
-      total + cap.input <= limits.input && t.usage.input <= cap.input && t.usage.output <= cap.output,
+      (total + cap.input <= limits.input || !!trace.admissions) &&
+        t.usage.input <= cap.input &&
+        t.usage.output <= cap.output,
       "Token budget",
     );
     inferenceCost(trace.model, t.usage);
@@ -305,6 +376,11 @@ export function audit(trace: Trace): Input[] {
     }
   }
   ensure(seen.size <= limits.calls, "Tool limit");
+  const lastCount = trace.admissions?.at(-1);
+  if (lastCount?.turn === trace.turns.length) {
+    const req = request(trace, input, limits.output - consumed);
+    checkRequest(req, lastCount, forecast(req).input);
+  }
   if (trace.status === "complete")
     ensure(
       trace.ms <= limits.ms && answered === (trace.followup ? 2 : 1),

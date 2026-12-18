@@ -12,6 +12,8 @@ export type Job = {
   cap: number;
   contract?: 2;
   markdownEmphasis?: true;
+  measured?: true;
+  literalCopies?: true;
 };
 export const modes: Mode[] = ["plain", "marked", "point"];
 const paths: Channel[] = ["api", "mcp"];

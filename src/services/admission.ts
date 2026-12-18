@@ -5,6 +5,7 @@ import type { Batch } from "../passages/batch.ts";
 import type { Result } from "../passages/record.ts";
 import { observations } from "./metrics.ts";
 import { paired } from "./study.ts";
+import { countBody } from "../counting.ts";
 
 // The selection is a function of archived attempts alone. A control checks the
 // actual last input of an admitted request, including schemas and tool outputs.
@@ -35,8 +36,8 @@ export function reconstruct(target: Target, trace: Trace) {
           used.input + forecastInput === limits.input + entry.admissionOver),
     "Wrong admission prefix",
   );
-  const { model, instructions, tools, reasoning, parallel_tool_calls } = req;
-  const body = { model, instructions, input, reasoning, parallel_tool_calls, tools };
+  const { model } = req;
+  const body = countBody(req);
   return {
     body,
     req,

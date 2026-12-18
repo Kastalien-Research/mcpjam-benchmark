@@ -6,7 +6,8 @@ import type { Hit } from "../passages/index.ts";
 import type { Job } from "../passages/plan.ts";
 import type { Study } from "../passages/record.ts";
 import { page } from "../passages/sources.ts";
-import { designHash, prompts, type Task } from "../passages/tasks.ts";
+import { designHash, prompts, requiresSearch, type Task } from "../passages/tasks.ts";
+import { freshNames } from "../passages/fresh.ts";
 import { authorize, entries, maxRequest } from "./meter.ts";
 import { config, providers, type Provider } from "./providers.ts";
 
@@ -81,7 +82,7 @@ export function study(job: PairJob): Study {
     provider: p,
     workspace,
     policy,
-    questions: [(job.task === "runtime" ? constraint : "") + opening, followup],
+    questions: [(requiresSearch(job.task) ? constraint : "") + opening, followup],
     hits: serviceHits(p),
     items,
     reserve: (e) => authorize(p, e.path, e.body),
@@ -92,7 +93,7 @@ export function study(job: PairJob): Study {
         operation: search ? "search" : e.path === workspace.read ? "read" : "other",
         domainRestricted: search && restricted(p, e.body),
         outsideDomain:
-          job.task === "runtime" && search
+          requiresSearch(job.task) && search
             ? items(e).filter((r) => {
                 try {
                   return !/(^|\.)nodejs\.org$/.test(new URL(sourceURL(r)).hostname);
@@ -116,7 +117,7 @@ export function study(job: PairJob): Study {
             info.bytes >= 0,
           "Missing request diagnostics",
         );
-      if (job.task !== "runtime") return [];
+      if (!requiresSearch(job.task)) return [];
       const searches = pages.filter((r) => r.info?.operation === "search" && r.basis !== "blocked");
       const valid = pages
         .slice(0, openingEnd)
@@ -130,26 +131,33 @@ export function study(job: PairJob): Study {
   };
 }
 
+export const measuredSuites: Record<string, Task[]> = {
+  "measured-pilot": ["runtime", "gap"],
+  "measured-control": ["runtime", "repair", "registry", "gap"],
+  ...Object.fromEntries(freshNames.map((task) => ["fresh-" + task, [task]])),
+};
 export const suites: Record<string, Task[]> = {
   pilot: ["twins"], // Development only
   releases: ["runtime", "repair"],
   filter: ["runtime"], // Repeat only the pair affected by the local highlights denial.
   audits: ["registry", "gap"],
   check: ["runtime", "gap"], // Separate clean reproduction
+  ...measuredSuites,
 };
 export function design(label: string, suite: string, round: number, seed: string) {
+  const measured = Object.hasOwn(measuredSuites, suite);
   ensure(
     isLabel(label) &&
       isLabel(seed) &&
       Object.hasOwn(suites, suite) &&
       Number.isInteger(round) &&
       round >= 1 &&
-      round <= 3,
-    "Use pilot, releases, audits, filter or check with round 1–3, safe seed and label",
+      round <= (suite === "measured-pilot" ? 1 : suite.startsWith("fresh-") ? 2 : 3),
+    "Unknown suite, invalid round, or unsafe seed or label",
   );
   const pairs = suites[suite].flatMap((task) =>
     providers
-      .filter((p) => suite !== "filter" || p === "firecrawl")
+      .filter((p) => (suite !== "filter" && !suite.startsWith("measured-")) || p === "firecrawl")
       .map((provider) => ({ provider, task })),
   );
   const jobs: PairJob[] = [];
@@ -165,10 +173,13 @@ export function design(label: string, suite: string, round: number, seed: string
         model: current,
         mode: "plain",
         ...(suite === "pilot" ? {} : { markdownEmphasis: true as const }),
+        ...(measured ? { measured: true as const, literalCopies: true as const } : {}),
         cap: inferenceCap(current) + requestsPerTrial * maxRequest[provider],
       });
   }
-  const cap = jobs.reduce((s, j) => s + j.cap, 0);
+  // Pooled headroom for unpriced counts, retained separately from the
+  // original per-job limits on inference and retrieval.
+  const cap = jobs.reduce((s, j) => s + j.cap, 0) + (measured ? jobs.length * 150_000_000 : 0);
   ensure(cap <= firstCap, "Batch exceeds ceiling");
   return {
     label,
@@ -181,7 +192,7 @@ export function design(label: string, suite: string, round: number, seed: string
     limits,
     packages: providers.map((p) => [config[p].packageName, config[p].version]),
     study: digest([
-      designHash(),
+      designHash(measured ? suites[suite] : undefined),
       policy,
       constraint,
       controls,

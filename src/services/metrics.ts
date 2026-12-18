@@ -7,6 +7,7 @@ import { credit } from "./meter.ts";
 import { providers } from "./providers.ts";
 
 import { delivered } from "../passages/delivery.ts";
+import { requiresSearch } from "../passages/tasks.ts";
 
 export function observations(rows: Result[], batches: Batch[]) {
   return data(rows, batches).map((m, i) => {
@@ -26,8 +27,9 @@ export function observations(rows: Result[], batches: Batch[]) {
         .filter((_, i) => !actions[i].skip)
         .slice(0, e.packet.stages[0].end)
         .at(-1)?.exchanges[1] ?? 0;
-    const domainPass =
-      m.task === "runtime" ? +(study(paired(job)).check(e.pages, opening).length === 0) : "";
+    const domainPass = requiresSearch(m.task)
+      ? +(study(paired(job)).check(e.pages, opening).length === 0)
+      : "";
     ensure(!m.strict || domainPass !== 0, "Pass with missing search constraint");
     // Only these two historical pairs encountered local policy bugs. Selection
     // is immutable with respect to scores, including future reruns by users.
@@ -37,11 +39,13 @@ export function observations(rows: Result[], batches: Batch[]) {
       m.task === "runtime" &&
       ((m.label === "sv-releases-r1" && revision === "d4d151ee0f217e9f3c9a4efe8391175c472406e8") ||
         (m.label === "sv-filter-r1" && revision === "11c024bf2a0b115ed365803924f006f110ce4334"));
-    const cohort = affected
-      ? "affected"
-      : ["releases", "audits", "filter"].includes(m.suite)
-        ? "main"
-        : m.suite;
+    const cohort = m.suite.startsWith("fresh-")
+      ? "fresh"
+      : affected
+        ? "affected"
+        : ["releases", "audits", "filter"].includes(m.suite)
+          ? "main"
+          : m.suite;
     return {
       cohort,
       label: m.label,
