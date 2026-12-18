@@ -8,7 +8,10 @@ import { buildArchive, replayArchive, accounting } from "../passages/archive.ts"
 import { localBatch, verifyBatch } from "../passages/batch.ts";
 import { explain } from "../passages/explain.ts";
 import { sheet } from "../passages/metrics.ts";
+import { requiresSearch } from "../passages/tasks.ts";
 import { observations, pairs, tables } from "./metrics.ts";
+import { results, checkSchedule } from "./measured.ts";
+import { measuredTables } from "./measured-tables.ts";
 import { config, providers } from "./providers.ts";
 import { experiment, paired, study } from "./study.ts";
 import type { Exchange, Wire } from "../live/gateway.ts";
@@ -112,6 +115,7 @@ const { positionals: labels, values: v } = parseArgs({
   allowPositionals: true,
   options: {
     local: { type: "boolean" },
+    scheduled: { type: "boolean" },
     archive: { type: "boolean" },
     dir: { type: "string", default: "evidence/services" },
     csv: { type: "boolean" },
@@ -172,6 +176,9 @@ function main() {
   const batches = archive?.batches ?? labels.map((l) => localBatch(l, experiment));
   if (v.archive && checks) save(checked, checks);
   const rows = archive?.rows ?? batches.flatMap((b) => verifyBatch(b, experiment));
+  const measured = rows.some((r) => r.job.measured) ? results(batches) : undefined;
+  if (v.scheduled) checkSchedule(batches, true);
+  if (measured) ensure(!counts, "Integrated counts must not be mixed with the post hoc diagnostic");
   const obs = observations(rows, batches),
     ps = pairs(obs);
   if (v.local && v.fidelity) samples = compareReplies(rows, obs);
@@ -204,6 +211,9 @@ function main() {
         ).join(" · "),
       );
     }
+  } else if (measured && v.admission) {
+    if (!measured.counts.length) return;
+    return process.stdout.write(sheet(measured.counts));
   } else ensure(!v.admission, "No count measurements");
   if (v.order) {
     ensure(comparisons.length > 0, "No matching raw responses");
@@ -239,14 +249,14 @@ function main() {
           ? "MCP · " + study(j).workspace.names.join(", ")
           : "direct API · JavaScript"),
     );
-    if (j.task === "runtime")
+    if (requiresSearch(j.task))
       console.log(study(j).questions[0].split("For this audit, ")[1]?.split("You may also")[0]);
     console.log(explain(x));
     console.log("Upstream attempts including local denials\n" + details.join("\n"));
     return;
   }
-  if (v.csv) return process.stdout.write(sheet(obs));
-  if (v.tables) return process.stdout.write(tables(obs));
+  if (v.csv) return process.stdout.write(sheet(measured?.trials ?? obs));
+  if (v.tables) return process.stdout.write(measured ? measuredTables(measured.trials) : tables(obs));
   const spending = accounting(batches, cost);
   console.log(
     "Verified " +
@@ -272,6 +282,15 @@ function main() {
       counts.join(" / "),
     );
   }
+  if (measured)
+    console.log(
+      "Measured requests",
+      measured.counts.length,
+      "· confirmed",
+      measured.counts.filter((c) => c.outcome === "executed").length,
+      "· held for counts",
+      money(measured.held),
+    );
 }
 try {
   main();

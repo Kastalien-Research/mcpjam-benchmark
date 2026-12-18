@@ -26,9 +26,10 @@ export function sourcesFirst(response: unknown) {
   return text;
 }
 
+const eligible = (r: Observation) => ["main", "fresh", "measured-control"].includes(r.cohort);
 export function compareOrder(rows: Result[], obs: Observation[]) {
   return rows.flatMap(({ job, entry, label }, i) => {
-    if (obs[i].cohort !== "main" || job.channel !== "api") return [];
+    if (!eligible(obs[i]) || job.channel !== "api") return [];
     const { trial } = read<Raw>(join("runs", label, job.id + ".json"));
     ensure(digest(trial) === entry.rawHash, "Changed API example");
     const { views } = auditWorkflow(job, label, trial, study(paired(job)));
@@ -72,7 +73,7 @@ export function verifyOrder(rows: Result[], obs: Observation[], order: Order) {
     const src = index.get(r.raw),
       key = [r.raw, r.frame].join("/");
     ensure(
-      src && src.group.cohort === "main" && src.job.channel === "api" && !seen.has(key),
+      src && eligible(src.group) && src.job.channel === "api" && !seen.has(key),
       "Unmatched API action",
     );
     seen.add(key);

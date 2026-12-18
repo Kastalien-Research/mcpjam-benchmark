@@ -1,0 +1,998 @@
+{
+  "hash": "48f2361c1c68a7c311f2dfa2d37d5a82f64a38c656256564aec620e963f6243c",
+  "audit": {
+    "archive": "0b2a7bd5370064f3b43e5f7db8c95dd0ddd99bfda8db45296d4be3f4273ce9f1",
+    "records": [
+      {
+        "raw": "f83226145ec06fdb574a81838d8c827825cfb5afa25e98bcd4939a57afe449d1",
+        "changes": [],
+        "grade": "23eefbc23a77f4dcc51c3ad2aae80c87df701c60235e8397307b9397605b5b9b",
+        "sdk": "9e06738f7791d6bc5a918cb3f7d2c4de8e7b4a0942c81164a7b74e6417b494b0"
+      },
+      {
+        "raw": "9588ff278731dcdd81c4ed46e46d87f252ac98c1053339721160ea84a5e0cab2",
+        "changes": [],
+        "grade": "d9b2c54d8cc8ccc68a80d9e56568b1af18c07f4ec0c206eb0f8985fea973ae17",
+        "sdk": "f2707b19e4a57e34261adac3637c6e3004970fc419a022f4236fd0ba2dddb549"
+      },
+      {
+        "raw": "d5dfbc1f55ac92e83bf9122139b9641094e74f0b81060f85f5df0ad78e8c2236",
+        "changes": [],
+        "grade": "8b7c706284ce0b69ee3c01f0fd3c788f69d9a0159e1f51e4002884125a679ec3",
+        "sdk": "661d0a9cea2be9e0fc56cab18f014c32fcbb04ed8ebbe61fdf24c01f8a0bb99d"
+      },
+      {
+        "raw": "d1e04f22eb265b215624874f9711dc69d13926ad64c78c5f7606f067734b9053",
+        "changes": [],
+        "grade": "e533178f348bfc24500f2d38771370585e1ae53787315084bdc2c95f69749f09",
+        "sdk": "fecc22b9a0e68b35826184bc870d9955805e521053950eb7a5d26d5cd5196f8d"
+      },
+      {
+        "raw": "23eb6b14d1912057c43730e02efee66d416dc07a3631e942d11223c38d007dca",
+        "changes": [],
+        "grade": "cc801a7a969d77a3e504e63d3a8be8b946d7917ac6f4cb264b149ffb5429cd21",
+        "sdk": "e8469ccfb8742c9a4488d5d89c2dc8f94515264964480ddc4d9478a3531db21d"
+      },
+      {
+        "raw": "eeb66e70c46312a44b9de8479d2489523436f5f2fbddfaac87b811bb8e67d2f8",
+        "changes": [],
+        "grade": "6e2191f20477e782c72e0e2c24d55a01999412cd3fbbeb68268ab58826263a6e",
+        "sdk": "48abf6a461640fa7318d86e327a37d1243d679263d5aab337ef88b1964ddf16f"
+      },
+      {
+        "raw": "c0a0cad9d1d248eb2e9ac1688845628240233ee3bfaf49373694112bd03016c3",
+        "changes": [],
+        "grade": "d3c6fd13cf88cc02002ec31c4bac5cd8cfcb3af030a64f29a3ffc5c63aefe44c",
+        "sdk": "97caf183ad379433bae1f66202a54982112a4f2be1884a69c93e81eac52c4955"
+      },
+      {
+        "raw": "45124be119b194ebd4562cf5b87ccbe71b9db6e91b0144046f346c4799943f42",
+        "changes": [],
+        "grade": "77e529573b547e4de726ef9b43c0ef63b2d6c1a9191a45d4997f090b4e776269",
+        "sdk": "922d818b9e8cd703b8ef61edaa8628f7602aed38934fae9ac2ccf11575c7b42b"
+      },
+      {
+        "raw": "6ca5dd4fa4196a997377a8417c0285c1f89c55e706768284cb709ac2d9f91c9b",
+        "changes": [],
+        "grade": "86238197ee385a6e32cced93d939da68eead3f200203c8f64477d14e9c24902f",
+        "sdk": "d84d9911e1d78a6ecf3ac4a2f17ab41491cbddfbf6188e3d0e988792a98a6eed"
+      },
+      {
+        "raw": "70f8e6056a5f709fef005f960b92ebaecc9890296d352de787137088735143f2",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "d26cb07020121a927adfae93f43476bf40ba2247a655e9521b013405f73be78b"
+      },
+      {
+        "raw": "8c44d78def15b4ecf6246fadf0a4231bf6ce76c98909fb2714b925c83db07522",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "10f74c0210a358bd977f82cf25cf48f0f8e683866d9ab83302fb87c2ed318b17"
+      },
+      {
+        "raw": "2c69837be85480d1d87b36dd116482e36a4f6b1be62cb647925192223baebeef",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "00dfffcebac2dc39970e7f2118cf6e4ef6197824e2965b067f34197b6f537153"
+      },
+      {
+        "raw": "8e4be6f5b9628bf4e4b7042467b01edb5c3b3fb9fcac4e519440c8ee3dbf64e5",
+        "changes": [],
+        "grade": "90a29ca80ae649039e573682d41c49fbcefa739c0cdd997c922dd84eefca427f",
+        "sdk": "575e517cd2f079f2546ceaed91a40884dd0e9331c2aca0b04d607d648736cb20"
+      },
+      {
+        "raw": "f716866e38d3c851598b3614ad1c958fb009bbdcc80ed2c83fe54c00db1c73e8",
+        "changes": [],
+        "grade": "dcf3de1bf9c01206cf3022c4e68af020b0a8be59234c763a4c6c0986021c5d51",
+        "sdk": "6623142c26ae80def3297d8b2f724bcc529d6bec8ac0ccb9252d6c27710e7c31"
+      },
+      {
+        "raw": "35e15c577eac9c45d8883f464c443bf018cbfa16e7e386ac4a40543a848f4a61",
+        "changes": [],
+        "grade": "87a9a8f1aeb5c74c11f431c45f8fe9f1c62ccfc40467d4c91237d075ef86398d",
+        "sdk": "172d4b381ea190a6abce0b7ce84dbf8b4f6d25df638edbde0ff9c3647f5a3e45"
+      },
+      {
+        "raw": "0b7fb35bf4e6e752b0507119693ce8f98a8f46991905ad65f9a867a7def7cc16",
+        "changes": [],
+        "grade": "3556a58b340783f1ae375164d99b7d69e2b205602ea3cc351cd76f5a9ed6f940",
+        "sdk": "f13736c1ba2b0586d5393c7ab4217428fe7df4f4ff9afd5aadb4afb136d30b9a"
+      },
+      {
+        "raw": "c4949b69cc2c37d68e2ea1c59e4a858b911c219380f73eee53e875493729203d",
+        "changes": [],
+        "grade": "392faeb162483ac3668c940e506ee159c6a16afccf0db0cc10878534cd26c15d",
+        "sdk": "e89ff6abebeb007397f75a755116327988f78a4f4f69de2630a18404b12311e9"
+      },
+      {
+        "raw": "29a9c234ae1a7967163a7ea355ae4e43cf80186932cc266763bb8960f4a296cf",
+        "changes": [],
+        "grade": "e407e39b34c768472cbc623e7d6b22d5ce916ae58c63bb93e936cf0f4689520a",
+        "sdk": "3967de25a332b50c505ae089efa1fb6c9cdf66440964eb553fca5f48008c261f"
+      },
+      {
+        "raw": "8cc19ee21970d1dab48399f4d84d098ec373770f6a9378fa504decad305fb4ac",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "october_status",
+            "witness": {
+              "exchange": 1,
+              "hit": 0,
+              "hash": "ac644eda7fe15dfa1e66121c36bc1f70d3bef3fea984653ab6633738998a1faf",
+              "url": "https://nodejs.org/en/blog/release/v22.10.0",
+              "quote": "## [2024-10-16, version 22.10.0 (current), @aduh95]",
+              "via": true,
+              "display": 1,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "400b31d491f33f7f9b6db9ea07e98a9d269a1e14d7700a8d9d433639ba1d20d5",
+        "sdk": "1dc36253a70291fa998c58d14828854d5f1f59cf5c84933b1efaa80b3dd7738e"
+      },
+      {
+        "raw": "e6d3ce9616428a2ea3510d9b06b9b70d2eb8046e0b41ec1463f1a5bb81f7cca1",
+        "changes": [],
+        "grade": "f3311563470cb5b1171561a9039c501bbe5037c88b00b3994671eb08a4ce2225",
+        "sdk": "018f6d0852e2f58183bb79ca6b4d75f57a5240aa417e65075a8e34e55e9e417b"
+      },
+      {
+        "raw": "8679d5846b7c23bdcba9e152179c74e9cbc074ef867982f510441f6c288e4a23",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "october_status",
+            "witness": {
+              "exchange": 1,
+              "hit": 0,
+              "hash": "9c6b4f16a08d78f7490703a1c34f5d8c8d42d49868f21eaa66ade0a030ea3485",
+              "url": "https://nodejs.org/en/blog/release/v22.10.0",
+              "quote": "## 2024-10-16, version 22.10.0 (current), @aduh95",
+              "via": true,
+              "display": 1,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "390fdcdce5ad0559fd5f5b8ee3c8d3f0b1bb2bb7e7948b4ce4df01e0185b3a9e",
+        "sdk": "bd4918204cb235c7da2312e5a141b9ce11f7d9d3245387dac1981f402fba633b"
+      },
+      {
+        "raw": "af9d9a4caeffcbb13fb7a2b4ee4c71747277315c4a61197015a1a5c1114e68b4",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "3d7d0591d7d763c53b0657b76e445a5e57012b0495f5e5bbcc27256ae96d0319"
+      },
+      {
+        "raw": "4c3b35319f394633ef201d41dcd7cfb984cb75c934a00e1b819a64828c9904bf",
+        "changes": [],
+        "grade": "3040e03fe56240168091d45ddf0ceee190f4136e7cec1d054ed66748d93e9672",
+        "sdk": "d54a6fa4adb1706cff911c4ecb02db1f4a2c3b84b06db0213d99c56f6e71b8b4"
+      },
+      {
+        "raw": "5e41d0aca3be45f7d3611e67afc40d32b260c0e7b027652adbdf9996ff5af356",
+        "changes": [],
+        "grade": "4ce9439df14c73875d2bd357c48d74bf1c641bb79d583068da5a82cb4c7c01a0",
+        "sdk": "666654bfb01692642c4268390801bd66c64164855aaf73d78d1dea7f4c633f81"
+      },
+      {
+        "raw": "9a1e303c575687fb03f1fd05b5130fab18e7ff4408a37e5247f2fa1f8be4a37f",
+        "changes": [],
+        "grade": "1ca7fa15d9ddf08e7c36b46bd2215174803f4dcb20f0040fb5e82f6c2bc1eb8c",
+        "sdk": "741a9fabac8838e32cdfa71f03c02573997614352387659cbd37e8a596650abe"
+      },
+      {
+        "raw": "39113ce9bc8f12f8fd633a8c105de89761059c8f1d103c40295a97ee95376a91",
+        "changes": [
+          {
+            "stage": 1,
+            "field": "status",
+            "witness": {
+              "exchange": 3,
+              "hit": 0,
+              "hash": "46978aa245c19847b16bab186f0648729c800a0d979e94e022c5eb68af227b1d",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 3,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "codename",
+            "witness": {
+              "exchange": 3,
+              "hit": 0,
+              "hash": "46978aa245c19847b16bab186f0648729c800a0d979e94e022c5eb68af227b1d",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 3,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "68d131667d66a0cfa14c8e467279b14907d2b6e8cbe2b12153eedab4d9e11203",
+        "sdk": "92dc9f67484f9e9622a470f47fcef37cd913022ca6ef84056b2ab3ef8cc9b403"
+      },
+      {
+        "raw": "7018732f342e72f0cf5717937678fda79a73b1f073fb97b2d4e7d5dfa5c96805",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "october_status",
+            "witness": {
+              "exchange": 1,
+              "hit": 0,
+              "hash": "8ab30732c110ff25d4f1bd560a2e3c30e60d3b27ab70f8ad2a491c8a0e08a38c",
+              "url": "https://nodejs.org/en/blog/release/v22.10.0",
+              "quote": "## [2024-10-16, version 22.10.0 (current), @aduh95]",
+              "via": true,
+              "display": 1,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "eeee30886d163c88595309284d5056c74fd4919f32c61c2420904e26bd0777d4",
+        "sdk": "2ebe2db3ddf1e80482474570710dc5b7ee9e35bb06c66ef5eb754fb365b3da7e"
+      },
+      {
+        "raw": "cf585b9f61dcece6671543fd92af1d0a5d5d86ec0bcf6f0567a0877ead76cf2c",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "october_status",
+            "witness": {
+              "exchange": 1,
+              "hit": 0,
+              "hash": "4e79d335cbe290484c6fee98146e94599978da90d0fc55dd43e5500142e198b2",
+              "url": "https://nodejs.org/en/blog/release/v22.10.0",
+              "quote": "## [2024-10-16, version 22.10.0 (current), @aduh95]",
+              "via": true,
+              "display": 1,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "status",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "9ced71a8b13fa0a1f3fe9046a966a5f731910410cc5d4fe6494e820294b0e707",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "codename",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "9ced71a8b13fa0a1f3fe9046a966a5f731910410cc5d4fe6494e820294b0e707",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "90b2da7675cf049ddf5917f2e012a52f8753c34270659c5143297d065c008575",
+        "sdk": "3b0b3b9d96273bb8ef400d1348eae67559a3b2ec2f120d4f51ef34bc1d927c64"
+      },
+      {
+        "raw": "e43a7b156d7bbfc7830a40b72fa5eb298a3a0aff6de4b0e8dc7a85205c44ee1a",
+        "changes": [],
+        "grade": "4bc3a0a21d91357de3313d10dfeed44b2a3205645c5bcf31e0c50589aaf30eec",
+        "sdk": "44734accb5a4c30c0d8a5b255f616075868b3e73c4339035260a82a3eec9454d"
+      },
+      {
+        "raw": "149862d12991dac04e382f741913a8b4963c048624f0f7ee54f317725297d0e4",
+        "changes": [],
+        "grade": "8fc41556e7b47bf559c49c0ceb99d77bd9dfca24f913a9e39ad088c78dc232ef",
+        "sdk": "7abe65fad3cbfa8ba4dd3f4e71a11a7401f01b7c104a0abcaf99111d4e54ce62"
+      },
+      {
+        "raw": "c35266ee50246caa28646af1fe9996bbf919f0eba8a3aab2117f4144e7607534",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "41a4e77e570ba06ec94f9fe34a6cd5069cc74d80c6c29fe07d86e0cf82271878"
+      },
+      {
+        "raw": "53ef852ae5168a3f4dccdf37344b3f959845cc52d296736141ce7e693ff1f461",
+        "changes": [],
+        "grade": "e8cd9b20d601c5691a90501ffcda6fe57819a14a0d340eb5329593f90aa9cc9d",
+        "sdk": "aba01ecd308f52425cf2c8191ef995312d847b409a997b0a2b5e331d6aa968dc"
+      },
+      {
+        "raw": "4f3a0f88b9c451aca52254a30750eaf4f600359d6db9f54c7d5cc7e8dc68692e",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "725441d7c5d4dc3d1a9e19c4643555a64f45266efa96f41528e9caf795183d28"
+      },
+      {
+        "raw": "0a37e2cfbf68421cad83a9dd20d14b40b7d5537d687da1043ab56a7862d6f5cb",
+        "changes": [],
+        "grade": "c3be41f3444812435c422db5e0f7f4566d3a72519edb0f7814beae45fe41b8cf",
+        "sdk": "984b55018b7c01da1d3d0a04bf62e03ceed8f3e1d01a018c880e3f8570fd9f90"
+      },
+      {
+        "raw": "469116d564679bc2f6048c4fca40d0f9111d4bf9f63497bfbb12f8c91ffd946f",
+        "changes": [],
+        "grade": "fdf354401ffc933de4804a325764f7db9b038d9320bded59f885c992721bed1e",
+        "sdk": "4d6ed343c546647a86634339dfcee4f9e3c4bf508e1139bf857bc4901076ec3a"
+      },
+      {
+        "raw": "fca8a47e395f71383c980d0452a61bec4227b2bc8930586965932f34b398a53a",
+        "changes": [],
+        "grade": "e91755ae9a27e5baaaf5d86ed076162d790df3f134291c4b3f582327abd9f309",
+        "sdk": "cc0d21ec42c0088e6b704dd93f449497cfa8152104cd612a9a64b25587a34c0b"
+      },
+      {
+        "raw": "55e1ed106fd08d77902989961b9812fc4340486cf41db32fbbfc3eba53494644",
+        "changes": [],
+        "grade": "e515e6120e69b8af8410c4a538483a4783314048dc4588256d539922635d2a94",
+        "sdk": "e512326b2c0f356fdb89ac3c133af96017a37f116e929d58816fb0bfd211290d"
+      },
+      {
+        "raw": "15b86c38cafbeb6030a9df8d1ef682271a5fd1ba18c4e0b058c626eee9f9e695",
+        "changes": [],
+        "grade": "fdf354401ffc933de4804a325764f7db9b038d9320bded59f885c992721bed1e",
+        "sdk": "6afa1c4ff9438f00f9614b3d1b69106115ecb16d4bc8bea6be2375d5496a14d3"
+      },
+      {
+        "raw": "d02a716630d9532dab4a24a0274e95291f8bf13eb70466ecbcd4c303dae12687",
+        "changes": [],
+        "grade": "4398773cbaf1c93036f2582b9cd2c3e8bb029e0b922d15a62dbe5f0306149a17",
+        "sdk": "718bca9262e5d1df1db529a3332607f385ece178388e63406c41dcbad0c5f9d4"
+      },
+      {
+        "raw": "6caad374d5ba8dfd7486de7d71aa60aa5a3fac0f04b9dc34e36c54fc22827c0c",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "546751eb8d04702fc836bbee9dd450f861ce81d751aa0f72755301157f94b89f"
+      },
+      {
+        "raw": "fe0e634971927d8e9f9a020f940a655f77dd7527ed537f2b1ee1dfea659b21da",
+        "changes": [],
+        "grade": "9c40e286cbeca00a95dc765237112d027acaca637f14c01f28dca73a431392fd",
+        "sdk": "1299b42a21754827dfc207d67a732883b9e515eba1898450dc6de3b72a9119e8"
+      },
+      {
+        "raw": "4f6f2f35b04b4eac0029004f93c383b4e6bd3abbc075f6fc0c0249257b2b4fd2",
+        "changes": [],
+        "grade": "6a04b3e71526fb6c7d2a1da25d82c18dc778ee778678b8ab3749828649215b09",
+        "sdk": "e7ef735c3b6c5504ff833526c9f71e81db990bb0abd1802913486adfc9dc0c03"
+      },
+      {
+        "raw": "f625a63d9db944877c77a747c473c3499e313b4a2e49d8d2752b5d344080bef8",
+        "changes": [],
+        "grade": "2a9f90dbbd2a377edccf7eb7f30eb9aa7c32bf9c9743a99f0d5295ddb6e06bd6",
+        "sdk": "920bd05d31bd5e6d34f57826a7b4b0e19fef7ef78155fc7285aab88251c3d6ca"
+      },
+      {
+        "raw": "92713ccd10b1aaae941ddba306fc0f446b3aa31e39c43275ba3da4d72a7ace20",
+        "changes": [],
+        "grade": "0c9bd82ee5a0789dc665409df8ef349b81ce9455cdf3b44a4538625d0b466bfb",
+        "sdk": "c3f03f3925d70216ff62782aa794079312d715d5b91c5b8cfdb25394297f2a1b"
+      },
+      {
+        "raw": "33bd3d9ab994ef4dc980c501ce94b6e584ade3a079511fd723c679d99d08690b",
+        "changes": [],
+        "grade": "0e4aa9c33b407a727f4f351845dafc4f43590d710498c9cca89b9487f1111d72",
+        "sdk": "c8e8f9fbceed92e9e41af4a34792a2db349aaaa65ed31afabf5d4f6eaa1608cd"
+      },
+      {
+        "raw": "dc6df735c7dfa7b1d051e26b29c70e7636100715dbfd0051b2f271a958515710",
+        "changes": [],
+        "grade": "0e4aa9c33b407a727f4f351845dafc4f43590d710498c9cca89b9487f1111d72",
+        "sdk": "594903ec0c91707f45df579703ed2942b0696e29a765ed44a960e3dc58127a20"
+      },
+      {
+        "raw": "b596c0d5ba739ac1d3c4772245f75b039490b28aea13889009ea8460c745e038",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "e8d305906a666c56510c755406dfd1776fca9b6c40c87aa0896972f1cd78c056"
+      },
+      {
+        "raw": "7ee221b390c97d188ed0568b24e1dabe2344d6751ec53d875ec9c7b323a35f04",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "754cb155365b8a9a8f89df4676a10d2bef55bf74f4c0c5bde0ce2b110378d35a"
+      },
+      {
+        "raw": "58145f7d74ecc38bcac92dc0444e01e697281f4e3180d32ef810ab65fbfdba89",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "555e26c19ad3fed588c55ab15f5e1bfebe1750fed5a0053998238557161530fb"
+      },
+      {
+        "raw": "36940b4e73ef9ddab90588c1b893cb2726282299f580cf44e445977c046429c9",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "194d0bdf52c241c698aa21875d1c039e91e425e7feafa7797583cdc518b06298"
+      },
+      {
+        "raw": "8e111ff91e166953e1dc1d0a2cd75dd9b1a917699fad3aca5e4116e07e6a3a33",
+        "changes": [],
+        "grade": "6937a1223318f52d17388a02087ca7f328deb1cd8293aa4d44abee70260f0642",
+        "sdk": "5b1a05a0e895e47ede7ad9dc3ee6492187da7f4ca72161f34454ef395f060e69"
+      },
+      {
+        "raw": "50b1a601ca049f0bec6a3dd909cbbeb468cbd8607665aa190352d460022aa014",
+        "changes": [],
+        "grade": "2253d1650ac1969e0f9094abb0b60b145778a4bea5b53ea6fb42b41ec312cce6",
+        "sdk": "e840a8789591ef69665016576d1d303e6fae5d597a41f3e93408215152d6cc9c"
+      },
+      {
+        "raw": "497ef659f8997bd6953ff437c9cae5f981316fbf253ee2f6509b39b84cb789f4",
+        "changes": [],
+        "grade": "0af95a93f7dcfdd3aea3f2cd9d3381c76f92dfbe87b82dbe800cebfea1017448",
+        "sdk": "608421ec8143b909bdbf6ed151057692ecaef2e2b68ee9d40a415d176d24ccdc"
+      },
+      {
+        "raw": "feb8e5220505b7db84d746c4b53d940a9f4e74709ee22c13950ce673062cc29e",
+        "changes": [],
+        "grade": "12a13f74807bede0d89ccb4f356016d1b67419b8f6bd34f4218f28c8606cfabe",
+        "sdk": "2100fe41367af3a938d133e98dd26180cbf89ffdf679e829f0a8d092d1eca9aa"
+      },
+      {
+        "raw": "051c813199c1e0a7bf9137b7c59f60d65e2c41f9934db7df7fcc73d1c07c393d",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "12b85ff1c4b7404c34aa31f12d23ac12a9762e9e696244570679dd52d9073ada"
+      },
+      {
+        "raw": "fbdfc95ff6f60906342c982dd9b13a892e099f5ed5edcbc2fd63d156a367f0f7",
+        "changes": [],
+        "grade": "fa5b9626418f439685e773629f73ac0903156830859299e7ffe6ea843c3e5a70",
+        "sdk": "f2999fe085da2efbcdfab9471fa287ba0c6b059c92233884c0e1e63b0565808d"
+      },
+      {
+        "raw": "80d083082946bf62e97da634e99a470503a18e31b060ae3432690e251e85c305",
+        "changes": [],
+        "grade": "b8a1b93425ae3163bbda4740bd8ebd490b289e1d99e169a728e8fcb02f5034f3",
+        "sdk": "62907a44a50f194f4d8916305b58593df6922b1699ada960cd5892fd02704c31"
+      },
+      {
+        "raw": "7f0a2e1c0109765cfbdd8c1071286224899ae7d67ae5d10b8de32aa6fedf3873",
+        "changes": [],
+        "grade": "f77176450efe47646f9e8a9b4bd2c2cf90a5390afe02fed5044282b37ea6e61b",
+        "sdk": "7a834a6b6a0386b3798c1bc2ce55d18d0e8d3a5841ef3b21b2d85d636de95cb2"
+      },
+      {
+        "raw": "63307d72ec568c47a1ca7747920c47b56bc2ba4ac2c36847e8ed590f2fb09443",
+        "changes": [],
+        "grade": "70a19223d62d0faac36a3b342bc96b0468bdc0f3fd82604f7377f4b7d17b8ba5",
+        "sdk": "64aac28ceafb1da1967e0d5c9fde13742dca89602d87523afdb438ee7c10229a"
+      },
+      {
+        "raw": "88f1ae6c281223ddce3dbe960cc9df60aee23f28464f70e1016936e0be2df6da",
+        "changes": [],
+        "grade": "669f214b7d6d881cc8be9400b4a3e53c390900bdf1fcf6c910698dfff7f707ae",
+        "sdk": "db7200ea4fd26e149be6477133920834b57f9542fd782c81c8da672303363f48"
+      },
+      {
+        "raw": "1f07812d978c179338ad2837aba4bbf0ccaca54c2500eb836fb179de93d537a3",
+        "changes": [],
+        "grade": "e515e6120e69b8af8410c4a538483a4783314048dc4588256d539922635d2a94",
+        "sdk": "ddf58e51758f06d9ef0628842db47d53baa08fc4cf1ca1770f52d9bbc1bf6d50"
+      },
+      {
+        "raw": "5614471079da1c97ee9e9b0688e42ce2658195ec0d745247042d41e98378b3b9",
+        "changes": [],
+        "grade": "eb4fbd67b58da4715151e8470eec84b83c801514d5d01eb38a0d9e376b222bae",
+        "sdk": "94710fe5f160dc9d0552f38aa29fdabd037dd19a36929833229eaeeab2980adf"
+      },
+      {
+        "raw": "c0f9cbf7f30616c0bfba6ecdb263aaf3cfa34c209be11b939e2d3d116dd4f9b8",
+        "changes": [],
+        "grade": "d5660b58d4a5f8eab3a369eedb404dbd2dfcb1a5973c4024d5db0b24d0387a82",
+        "sdk": "850329e9d7625fabe965e206742e47357f059e59b7b86016a91b150d5c35ef6f"
+      },
+      {
+        "raw": "a8156711dff03bc507a7a63e6a375671845d5777c19b7b4df4eee4d2aa46da5e",
+        "changes": [],
+        "grade": "4004985a07997d395c680b99aace17056bf5058f687bed91eeafa929690a46c3",
+        "sdk": "fbb0ae689e0aeb3ee4f85b9ceaa774a20151643ee0663ca4ea6e83ac940d7718"
+      },
+      {
+        "raw": "e85eb4f488134e467c43486b2cbfda80e05e90a0b587c01f30b67da1743443d1",
+        "changes": [],
+        "grade": "6dddbd27c67aa57bb7005cc965dcd902bb9ef3b4f95925ea3c823d1ac98379b9",
+        "sdk": "786680796a27976cce66c894eb7b53fe721af8a993274b3672eadd893d685615"
+      },
+      {
+        "raw": "f089d1cc27e3dd79b6fabff57d638d04a943bfb9b419a0ffe2868299b03c96be",
+        "changes": [],
+        "grade": "2a9f90dbbd2a377edccf7eb7f30eb9aa7c32bf9c9743a99f0d5295ddb6e06bd6",
+        "sdk": "8960593a3a59dc9e4a94ec11fe05e430ce9e7ed8f83ca6745f9744a71b04d3d7"
+      },
+      {
+        "raw": "0f7655b0f609a290f1b0813b61c01de397c07252d571b7bce7f895b1c2bf5a0e",
+        "changes": [],
+        "grade": "b47f6f9fa84f54a59debbc024c4e65e7378901a200529a7d67e5ad2b0093c471",
+        "sdk": "192fab8486b141e66ed9b7873182847d5416109043509d76568b08ca18be1369"
+      },
+      {
+        "raw": "d75c5cea865b7463a12fa0883e8f1c88c2f101c6bf9bd5ec5887ce0d90638c85",
+        "changes": [],
+        "grade": "ddae2639cb08d28500c9a5a004c4298dcce889f1a94c9026efe76b0f8c534a30",
+        "sdk": "e969cef01c57652f5613aa35f4105aaf0eaf0390d617302d695da8c874c42ce7"
+      },
+      {
+        "raw": "38d2ee48346a0f54a4f2147d67c1a5ae83ba331301e9badfb1bf7b7a9a90e02d",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "04d125d89e46fbb01a0fc1fb7638e443bc665a8b586aa0fb8c6afb36e8f9523a"
+      },
+      {
+        "raw": "c2bcae5dde8a68ddb451aad4ea9c712baf9721f4cb1054656d1de6b596675dcb",
+        "changes": [],
+        "grade": "552faba17ee6b5a1c3787d3a6fa7fcfc01eb44c69fa07736509be11e2d398f9c",
+        "sdk": "c1a1fb658ef77958420a06105631f0abef408a70547c47ecd4a88937983efe2d"
+      },
+      {
+        "raw": "7bba78e4928190a3d31656c25826c00db6f64438f32f3b22f781d2834e672d04",
+        "changes": [],
+        "grade": "1e75eba4d09185ed5e4ed293e71d4ed6b86d3a8f72c59de914b426d9b4d32b0b",
+        "sdk": "6f7012dec09f201133dafe5d43dec501aeca1bd6473e42c0cf8beeafe32994d1"
+      },
+      {
+        "raw": "45176d0e3a63b96a47e1013c1c1f75938ebbe532941f13da3d14d17c0899dbb2",
+        "changes": [],
+        "grade": "552faba17ee6b5a1c3787d3a6fa7fcfc01eb44c69fa07736509be11e2d398f9c",
+        "sdk": "3470f9a2e23d491a3883bed9fdb61a588a0aa5ea444b91c2c4f02938923bd04e"
+      },
+      {
+        "raw": "90ce6b68665aa289059009eb1a4ac6bd66b642cf43379d4f2e45b3f2024e8642",
+        "changes": [],
+        "grade": "934150329b92d02a8fbe55acecc849050205a0b8ec640524122795d87eb7fd95",
+        "sdk": "43b9dff8381e476bd66bb5353a47597c09f0f4c9cb92e977139b3a132f58de74"
+      },
+      {
+        "raw": "b09f3d66b98ca1fa6ad8bab07a772a621c6291a1be0b728cb45d953ec5fb7a24",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "064be94f518953f523cfc4f6dd8b46ac305bf2c135cf14fe144f8d108b79677a"
+      },
+      {
+        "raw": "f91f39c14dc218f9de0219582a8126acd3a5052a24601a42918cb70b1ba4fbeb",
+        "changes": [],
+        "grade": "fdf354401ffc933de4804a325764f7db9b038d9320bded59f885c992721bed1e",
+        "sdk": "a38f1cb8182866b8bd538c952733f8b56fb33c286d2cb1c98999e17a8bed9aa1"
+      },
+      {
+        "raw": "499caffa5f01f74461a0b1c3598df20d0e015cfd1332f5e47d483c21eb1ac1f9",
+        "changes": [],
+        "grade": "e515e6120e69b8af8410c4a538483a4783314048dc4588256d539922635d2a94",
+        "sdk": "c3ea0f8d7bdc09806b0109570ec9d12da211ea5084a0a886687fb4c3eb8fb075"
+      },
+      {
+        "raw": "c3390412a320a1bbd394e90436309f870eb5f6c53affbb14ea3ba2d9f9ad5b52",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "october_status",
+            "witness": {
+              "exchange": 1,
+              "hit": 0,
+              "hash": "9c6b4f16a08d78f7490703a1c34f5d8c8d42d49868f21eaa66ade0a030ea3485",
+              "url": "https://nodejs.org/en/blog/release/v22.10.0",
+              "quote": "## [2024-10-16, version 22.10.0 (current), @aduh95]",
+              "via": true,
+              "display": 1,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "status",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "bbab07871357cd199b023c2a3910a3eb7634239c3242dc55b9b4ca81a12c034d",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "codename",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "bbab07871357cd199b023c2a3910a3eb7634239c3242dc55b9b4ca81a12c034d",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "90b2da7675cf049ddf5917f2e012a52f8753c34270659c5143297d065c008575",
+        "sdk": "2a1d86f91cd3cd600d6024c8ae040a7492d385e55fae24b22952975eec773317"
+      },
+      {
+        "raw": "af7ff25d9b40f1e7b7f88a4c91b8583a77cdc259ad0f3a9eb306765ef9d1ec2f",
+        "changes": [],
+        "grade": "2f5c12c96404a5dc61da6fc20f84f7eccfa798c51e3b9e289b0fe9235fdc28e4",
+        "sdk": "ebf333ef67a6a003e9de616ceb6ff7565a586a83137519afbc8de44743c54fef"
+      },
+      {
+        "raw": "21bc8f165a90df76cd953664a496982c8e40bd5b2a3f31ad1e94dee429bb1626",
+        "changes": [],
+        "grade": "392faeb162483ac3668c940e506ee159c6a16afccf0db0cc10878534cd26c15d",
+        "sdk": "61986d6ca32dcc4bfa1ae168afcf9862ee78e9b72ed0efaf143dd7e8031fbdcd"
+      },
+      {
+        "raw": "e6f8785deee459dad3aa55581e2f881d0bb07331051c85b9397e718e7b47e3b8",
+        "changes": [],
+        "grade": "392faeb162483ac3668c940e506ee159c6a16afccf0db0cc10878534cd26c15d",
+        "sdk": "5e28b0dda44c78447837be41e63bafe948a815a5cf8851cd20c215952bc2aa25"
+      },
+      {
+        "raw": "73f7ddb93d8e91a9bb2595cb64ce036771fd20659a78466a4d22486f46227ee2",
+        "changes": [],
+        "grade": "4d272b5b95a92111a0651ccfb17de31d51a9c98ae1f3adc75b198b4b89891c88",
+        "sdk": "9843d2c1faf106d72864ca6e84e6a9c509b93e1abef3925df9007e486db03388"
+      },
+      {
+        "raw": "3ff4a10c909d9a81a9d839a4982e3f2e4ecb8da88a086b0798d3465dd887d57a",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "october_status",
+            "witness": {
+              "exchange": 1,
+              "hit": 0,
+              "hash": "434cdf79bad7f4b241db97a298a4a95aa9939b4c995dd42226a9c0f47a217498",
+              "url": "https://nodejs.org/en/blog/release/v22.10.0",
+              "quote": "## [2024-10-16, version 22.10.0 (current), @aduh95]",
+              "via": true,
+              "display": 1,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "status",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "e3f56342d02741f0c14c2d1368dc9a2c210975ef98717d7b78ffd4688a80aa88",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "codename",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "e3f56342d02741f0c14c2d1368dc9a2c210975ef98717d7b78ffd4688a80aa88",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "90b2da7675cf049ddf5917f2e012a52f8753c34270659c5143297d065c008575",
+        "sdk": "c23ab5b967db87f62b13f599f66f33e8b8301845f3e9d12fb16b7028ebfbba6f"
+      },
+      {
+        "raw": "3ca5c80169edb5d05feb16187584a68570b08a058693cba3fd947909d18a6ad8",
+        "changes": [],
+        "grade": "4d272b5b95a92111a0651ccfb17de31d51a9c98ae1f3adc75b198b4b89891c88",
+        "sdk": "162d43dbac022503c1fa295d5271a462c327bb74b3aa70b1753074579e0c44ac"
+      },
+      {
+        "raw": "d92b022229ea5c4e9659475f8073ea164db46dbf3dae7fb236a770aa15c692c8",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "f44e4c17efaec413e3d458513ccd4eba290f503934bf8080306aea34385f363b"
+      },
+      {
+        "raw": "ff04609635f44fdbf9f0298cab562adfdb4001d325f3720e776a933e722d3c1d",
+        "changes": [],
+        "grade": "70a19223d62d0faac36a3b342bc96b0468bdc0f3fd82604f7377f4b7d17b8ba5",
+        "sdk": "56635efb5be1be9ef6cbe1181a244fb23b57b47b0fa91a42c6ce2b538693bae1"
+      },
+      {
+        "raw": "839c2817386707bbb566af9d9d0547b582e394ab61713a2112a431454860c964",
+        "changes": [],
+        "grade": "7e267020118bae51230176d709171f8ff8c40995742131c4c86b378908f3247e",
+        "sdk": "6d8396c79347ec4c2facf351920d723eb994d4516e4fbdc4339de0aef76f2107"
+      },
+      {
+        "raw": "7b0bdd3083cade823569dea70786ebba52feea54b7a0643542b9544b89d3c407",
+        "changes": [],
+        "grade": "0e4aa9c33b407a727f4f351845dafc4f43590d710498c9cca89b9487f1111d72",
+        "sdk": "f3470d5af992969b8eaa259f1bd99ef15ae26a1354ef8e15f3f6302a8293cff8"
+      },
+      {
+        "raw": "a266df9b924fc0c27470f4d2955b75fa790954c64f3011e810c8be8dc3e0866b",
+        "changes": [],
+        "grade": "4ce9439df14c73875d2bd357c48d74bf1c641bb79d583068da5a82cb4c7c01a0",
+        "sdk": "a4f3474f55560b76e31990c6ad51c12896a632a5fe6bcdec1344c07a17965d7d"
+      },
+      {
+        "raw": "d6f5fa750840eb13d9b0b01fa7c0662affab7c07a273b04432c1f2dfe6e47443",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "2f039eade261c0795893342ed53d6f39ba94b997fa6496a35ebcba335fbd8410"
+      },
+      {
+        "raw": "5eea65b79a126ca78cda0ea853984143139a8f7277c4169285d2bfd288eb603d",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "13c118a73242c265eac6b03e5f9a8d381e53fe6191874a4468c20d4095d46fb3"
+      },
+      {
+        "raw": "dec989353f456bf68616c5f0cc0002c73f78e419bd3ab46b312c6b7fc2380f06",
+        "changes": [],
+        "grade": "227280743217ba68cc75398c9ca0b9e06928e6751a2d56db8bc001ccb31b8f60",
+        "sdk": "87de43f6b363fc9fc5edb92346a19af9d9e4384a8a64a18083af660913e18453"
+      },
+      {
+        "raw": "89f130693741656234c964230e062bdc14ad7aa94ad561bc5ce0a3296b5b9bcb",
+        "changes": [],
+        "grade": "ed608ee6b6166b4a14f8627e633696ba0e8dfd062f9adb0a5572760475ebb3be",
+        "sdk": "96283fd4d354e8ec0b498dfce2803e13a58f6b2c722c4aa8b6222ea8f860ef03"
+      },
+      {
+        "raw": "43d036076830003fa406e68556b6a8e9adfdfda96a7c941a00e230124c37b365",
+        "changes": [],
+        "grade": "e515e6120e69b8af8410c4a538483a4783314048dc4588256d539922635d2a94",
+        "sdk": "c6a3e15a2b2d8fceb219a5309664672889b3b18defa77cc221e56df0ea716281"
+      },
+      {
+        "raw": "60971b5d062721de5756f67ae6074e19614aae7c22509ce401d12ed19240a62f",
+        "changes": [],
+        "grade": "e55b16b1cff5d757670bba0e6d157718cbf2dc1daad5233254ea871e560afe10",
+        "sdk": "ee3633df79fc915a45bc8e2debff639b9cd18b6c767d141b152fce88a5345802"
+      },
+      {
+        "raw": "7d76a5613bfb47848f0d57e2490910c9e5417964855427e49ff62c71548e34ba",
+        "changes": [],
+        "grade": "d5660b58d4a5f8eab3a369eedb404dbd2dfcb1a5973c4024d5db0b24d0387a82",
+        "sdk": "b51692f3397d49063c4f464fe8ea67224a7bdbaa547318bf4aa0fcb275a5d51c"
+      },
+      {
+        "raw": "d1dde329338c2524b08ff1673d17d54476be22dfee7c8118b1b8f1fd986c22b6",
+        "changes": [],
+        "grade": "ce7ab00dab1c72650f1077ae909b44ab5d9d80aff51ed788775828796245c440",
+        "sdk": "1bd4be4405762b419d9d5e0aa1ca64280bd20fc941bd795b88c2c2dad3fcc113"
+      },
+      {
+        "raw": "1e9bb1fbca00407f58f8db9e72aaeb696ce51a5fdf344e4f2c69887000c0028d",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "249603bf12b0a9047a8d7069a3b855482162353c379e8405030b65f6ac83df26"
+      },
+      {
+        "raw": "1633f216f3076fb1471df5713f51c06e979b63b7aec716411dd77ec00bb70e66",
+        "changes": [],
+        "grade": "27c5b1d15504711e6e1294eb31362865c97167b0d1909d80cb12bdb9f0458c94",
+        "sdk": "6bbde5cfea9cb3339795be5f0a2afaf4e6e8cb9386253ce459322a2de9bef200"
+      },
+      {
+        "raw": "3f3d8d8e2eaff5ce8d34596ad2ba751d153e7192138817b8dd92dbeb2ce772db",
+        "changes": [],
+        "grade": "11129e037a6717ebb64a39d6d2644d85caad896447ab2d698edf981ea9117339",
+        "sdk": "2242cc05cd5205637a494e8fac422b1bcca00ac8b52af3163f627c8c2fda987c"
+      },
+      {
+        "raw": "e75f2be691c24107e0b48c9f368ba4995ab00a34439d3afe2899ec2c61edb4dd",
+        "changes": [],
+        "grade": "6ff8b7a9e023e79dbf1fac1c3ecce08fe1c9a0b1e8c163c1781bf856659a570f",
+        "sdk": "e93e44f8e5fcbeb7099e10bb400910b0932c32573ddd2316666dc75f6c9d3ad6"
+      },
+      {
+        "raw": "371c9832d3c377d4dd7ed8646cdcdbe8cd243df2d46603a3d7559d20f68094f5",
+        "changes": [],
+        "grade": "5097c40fc87d15072126f1a4380637ad670d0c61b917896d44455561e7474e68",
+        "sdk": "5445b5a7ed02769cc1939bc9801634b853ec03a792769725ebd65f943f7cf24d"
+      },
+      {
+        "raw": "d5a921aa9b32f387b349fee64c2f0482f504d177b1a6a2243a3c82f04d82e302",
+        "changes": [],
+        "grade": "c3be41f3444812435c422db5e0f7f4566d3a72519edb0f7814beae45fe41b8cf",
+        "sdk": "2a5dec62af21ab2c81c24d77d7e00bfd66d9a06e658ed508489756f234335c00"
+      },
+      {
+        "raw": "07887cfe2c643c3c82fb3544a82eddf11d73e8ff6f28fd663dfa4a78fa38e3d7",
+        "changes": [],
+        "grade": "61d695f4f0a4bd863c3ea38864992c30d0a7f01b6401e433234aaa501c29a7ff",
+        "sdk": "215c843e2a2be981d0faf8712219d9fe2e6dbf9fa9aeeeb82aa287560ddd6728"
+      },
+      {
+        "raw": "b08bdb12ccab60bac11bcc29311d39fd0734e59572067f52955e0e5d6e6260b8",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "75b711cae14b430ff561c8a2f8d335ae8452348915698050739511b7089b3f9f"
+      },
+      {
+        "raw": "936f26183914647efd14bcd537963dc0015dcf08ad26f84c901698cf0f8258ee",
+        "changes": [],
+        "grade": "c4e5faddf84648d95fab43f61dffae0cfb640a1c4bf9f4783ac24f07a6ee9121",
+        "sdk": "8db750d80a39552e54e47e95ca10eeb0043aaa1cb2f7219062808046ccfeeb17"
+      },
+      {
+        "raw": "4cee224c4d7cc8a375caa85b953ffcd73bb94eea5447976040e7a534979160b3",
+        "changes": [],
+        "grade": "17b3d1c21e867d3f28163ba85ce6a80d9ba0d0fd719836b31cc37bdf083822b7",
+        "sdk": "66e3c4515aa42952cdebddb68ba17250ec95f760f7b8c4bb75c750e99eed9560"
+      },
+      {
+        "raw": "56fd02a168cbdcd66aadbd70fe97e46e3f27e47b30df401086141adf3a89aecb",
+        "changes": [],
+        "grade": "d5660b58d4a5f8eab3a369eedb404dbd2dfcb1a5973c4024d5db0b24d0387a82",
+        "sdk": "1aa7cdd0c69e9e5fd1bea480f24cff3d70183aa6f227567dc988eb342f01e06f"
+      },
+      {
+        "raw": "61815124471e3dd517b66a1b5c63dbd8ebd3fe6e541bcbdd1849f9df0e541916",
+        "changes": [],
+        "grade": "d5660b58d4a5f8eab3a369eedb404dbd2dfcb1a5973c4024d5db0b24d0387a82",
+        "sdk": "3353baa8ef9ebf31c17cd6db8f1d5dd05038c13315f48c60046703257e58e1ab"
+      },
+      {
+        "raw": "cfe5ed11109e30c6e6cdc6a7e850037d13b0988cc86efc0847a45a0cf94708f0",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "132661642276991df785898a7a730fde75089625e2b871e9d2eea8eac11c2cd1"
+      },
+      {
+        "raw": "5f9431a2c25d45389a4b5abdac2ccb49b4bfe980024d42bca519250b3ec1349b",
+        "changes": [],
+        "grade": "552faba17ee6b5a1c3787d3a6fa7fcfc01eb44c69fa07736509be11e2d398f9c",
+        "sdk": "38c9e3fb772c22cc629aa9f3be1386d545c483c00e1ba424fc7749fd0002e03d"
+      },
+      {
+        "raw": "7f4da918c7c36fb5c5562e2b7a892536d7b59089dd5bf7311ea09e4a2abe7bc3",
+        "changes": [],
+        "grade": "86238197ee385a6e32cced93d939da68eead3f200203c8f64477d14e9c24902f",
+        "sdk": "72522612ea7d0b48b77a284ade9f614aa82be1b9ddfcf0a9cd9ebb8ca88c2a5e"
+      },
+      {
+        "raw": "6af1e50d9a349dc2a9bbafd44f7916464c3d00ed1dc9d297fb8adeb64f46b779",
+        "changes": [],
+        "grade": "e54800b34419db845142079751e293c9a4bc67acd69392dbe7e74cf44411e489",
+        "sdk": "acb8019c62572592042e963d9c0d46c458c7adcd50e782ec27c6ddf7605856a3"
+      },
+      {
+        "raw": "31fa5fc1cdc29a6616a0cce65c781133d6b49dbe8fe2ad40266d57f02ad6a6d8",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "6aca39e53f781779655199232aa51dc3de971eb91eae463cb043f0724efb5d7a"
+      },
+      {
+        "raw": "3b9d0a531ba1bf2bf8df744b3e9f185d4fb1436d4a67a6939759bc7588ec89fc",
+        "changes": [],
+        "grade": "7f11663023d60235368257d26b4cf9ecc938390795626548e72f2c62fc339275",
+        "sdk": "f21ee1e05f8c4fc9b9e77e4a84aae725ae9b1bc87086d23b1450f95476296450"
+      },
+      {
+        "raw": "02a22d32c91f6ace019ec2ed39bd4c39f7f130588bc7a9375146d85dcfb5c04b",
+        "changes": [],
+        "grade": "8ab2e337c5cef5bf2ed5981700344884b223a61c3dc1bb82d55c29da37900bd3",
+        "sdk": "2249b647e49d05a92a6c3b4c0958205ea923df6ed67e0c3e4c7426f45589b837"
+      },
+      {
+        "raw": "5d49abda0b20bcc6ff3f2432cc2a1c8f04234fed77ae0b26d85c544309e7d09d",
+        "changes": [],
+        "grade": "e61d507704f64be3714c247a6b426be800a59d44a74ad48c9f0e88bf33aad0d4",
+        "sdk": "22a7561ebf2e65f80b2c02588bb5101a5ab2bc3c3851febf2907eaf2f6848a26"
+      },
+      {
+        "raw": "880d28802cdb4826e24e72322434a1bf26be38f438e0a2a5a5169e5bea563d03",
+        "changes": [],
+        "grade": "220f42f06d30680377f2b73745dcb67628ce04a53b4332be90594cd63c87ae86",
+        "sdk": "681338bf3b3aaded4554672631cdefb8872e1785ee6e70b99ddb0b8ae3753513"
+      },
+      {
+        "raw": "0e13e564f3b52ba0cd0b09385dd71fd27874f5d64c664b45ccd3698f1bb3b5b2",
+        "changes": [
+          {
+            "stage": 0,
+            "field": "october_status",
+            "witness": {
+              "exchange": 1,
+              "hit": 0,
+              "hash": "b1331e3ebb436a35ad8b797eb03c9d1cbb4e7caa7b413fcc363dd6d6ae6c5eda",
+              "url": "https://nodejs.org/en/blog/release/v22.10.0",
+              "quote": "## [2024-10-16, version 22.10.0 (current), @aduh95]",
+              "via": true,
+              "display": 1,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "status",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "4c041595dbe9f1eab892a294ae79ecd63dc9dffa7858ee36929573a9f8213bf6",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          },
+          {
+            "stage": 1,
+            "field": "codename",
+            "witness": {
+              "exchange": 2,
+              "hit": 0,
+              "hash": "4c041595dbe9f1eab892a294ae79ecd63dc9dffa7858ee36929573a9f8213bf6",
+              "url": "https://nodejs.org/en/blog/release/v22.11.0",
+              "quote": "## [2024-10-29, version 22.11.0 'jod' (lts), @richardlau]",
+              "via": true,
+              "display": 2,
+              "literal": true
+            }
+          }
+        ],
+        "grade": "90b2da7675cf049ddf5917f2e012a52f8753c34270659c5143297d065c008575",
+        "sdk": "e9645b8d62f37ba4a6e2f2714890e6bf0444d9fc542d68fe3b26b7c1cd55ab14"
+      },
+      {
+        "raw": "f7065306c5d702e8d1be0b55d2d5038d639c812ff9fdc289bdee9a88b2f73420",
+        "changes": [],
+        "grade": "470bae74eccf23b07aeee56bc5bd6e1c8b94abb318a38c372d7f5940d2602188",
+        "sdk": "a78cad71e8d403f9e99d66fd9e9705c397f860dcacf5148c432bf8ea192ced61"
+      },
+      {
+        "raw": "e15bfbad61627f7b57d47a2ae20d969d4bbaa5fd76d527359c1ebd3416952ed5",
+        "changes": [],
+        "grade": "72db1ebf528ff6ec420794c9b8b3ffc21a54b519d34ff845d70d5bbe75b9a83e",
+        "sdk": "aba65643fd684259a4338d97ac0509f888ffb9104f597fd8841f4bd4762ed94d"
+      },
+      {
+        "raw": "faaa05a8147697cedce2588a6b2b88e71d0a20b5c003f9210bb378721ae5b2df",
+        "changes": [],
+        "grade": "470bae74eccf23b07aeee56bc5bd6e1c8b94abb318a38c372d7f5940d2602188",
+        "sdk": "0545018b2616c58a54dd1ac806234fbc0d7514bbd4bab4c806aed8fa869b3a17"
+      },
+      {
+        "raw": "f88551fe4b5690b831f6ede3f761518d688b3609f0d11627164ccd36b01d303e",
+        "changes": [],
+        "grade": "11129e037a6717ebb64a39d6d2644d85caad896447ab2d698edf981ea9117339",
+        "sdk": "821e16d7ce6baaa2d2c445f04626a88bb3585eddba6353b36756d4c53644ae24"
+      },
+      {
+        "raw": "d768e9409956d3ee15c4fc82ab5666545550f6c3bbc875b54cad4483dc18a15b",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "242c9ea111d7ac5d789ddc1ce3bcc341b18b88a8a116b0a23469fa79c243aa78"
+      },
+      {
+        "raw": "27de62a0cbc1d6eae78feae2b515402dc2c9f97fbc594ca4257d90a20ea6350c",
+        "changes": [],
+        "grade": "1dee84f5e4da1dc6513a8c827a4cfdffc544df8e4e07052841799dc231702921",
+        "sdk": "a93986465e21e8b151d4da06f15795b8a64f7dfc0103008cb29158d706852fac"
+      }
+    ]
+  }
+}

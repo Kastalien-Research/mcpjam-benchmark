@@ -24,7 +24,20 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
       " output tokens",
   ];
   if (g.issues.length) rows.push(g.issues.join(" · "));
-  if (e.admissionOver > 0)
+  for (const m of e.admissions ?? [])
+    rows.push(
+      "  Before turn " +
+        (m.turn + 1) +
+        " · " +
+        m.used +
+        " prior input + " +
+        m.count +
+        " counted (" +
+        m.forecast +
+        " forecast) · " +
+        (m.turn < e.turns.length ? "confirmed by model usage" : "stopped before generation"),
+    );
+  if (e.admissionOver > 0 && !e.admissions)
     rows.push(
       "Conservative forecast over input admission limit by " +
         e.admissionOver +
@@ -34,8 +47,10 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
     );
   for (const d of e.displaced)
     rows.push("Evidence for " + d.name + " displaced in display " + (d.at + 1));
-  if (pending([e]))
-    rows.push("Includes " + money(pending([e])) + " reserved for unpriced client rejections.");
+  const rejected = pending([e]) - (e.countAllowance ?? 0);
+  if (rejected) rows.push("Includes " + money(rejected) + " reserved for unpriced client rejections.");
+  if (e.countAllowance)
+    rows.push("Includes " + money(e.countAllowance) + " reserved for input measurements.");
   for (const [i, stage] of e.packet.stages.entries()) {
     const brief = i ? task.followup : task.opening;
     const data = parse(stage.answer);
@@ -64,6 +79,8 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
         );
       if (field.delivered)
         rows.push("    Delivered " + show(field.delivered.url) + " · " + show(field.delivered.quote));
+      if (proof.copied?.literal)
+        rows.push("    Literal source match recovered after Markdown normalization.");
       if (!field.supported)
         rows.push(
           "    Required " +

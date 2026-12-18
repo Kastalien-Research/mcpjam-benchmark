@@ -91,8 +91,10 @@ function probes({ job, entry, label }: Result) {
   });
 }
 export type Checks = ReturnType<typeof probes>;
+const eligible = (r: Observation) =>
+  r.cohort === "main" || r.cohort === "fresh" || r.cohort === "measured-control";
 export function compareReplies(rows: Result[], obs: Observation[]) {
-  return rows.filter((r, i) => obs[i].cohort === "main" && r.job.channel === "mcp").flatMap(probes);
+  return rows.filter((r, i) => eligible(obs[i]) && r.job.channel === "mcp").flatMap(probes);
 }
 export function verifyReplies(rows: Result[], obs: Observation[], checks: Checks) {
   const map = new Map(rows.map((r, i) => [r.entry.rawHash, { ...r, observation: obs[i] }]));
@@ -102,7 +104,7 @@ export function verifyReplies(rows: Result[], obs: Observation[], checks: Checks
   const records = checks.map((c) => {
     const src = map.get(c.raw);
     ensure(
-      src && src.observation.cohort === "main" && src.job.channel === "mcp",
+      src && eligible(src.observation) && src.job.channel === "mcp",
       "Unmatched MCP evidence check",
     );
     const { entry: e, label, job } = src;

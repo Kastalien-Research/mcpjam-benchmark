@@ -180,8 +180,8 @@ export class SearchMeter {
   fatal = "";
   provider: Provider;
   backend: Backend;
-  budget: Budget;
-  constructor(p: Provider, backend: Backend, budget: Budget) {
+  budget: Pick<Budget, "reserve">;
+  constructor(p: Provider, backend: Backend, budget: Pick<Budget, "reserve">) {
     this.provider = p;
     this.backend = backend;
     this.budget = budget;
