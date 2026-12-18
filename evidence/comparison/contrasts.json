@@ -1,0 +1,891 @@
+{
+  "cases": [
+    {
+      "mode": "exa",
+      "variant": "base",
+      "version": "3.5.1",
+      "requestHash": "502a864e51bca2066fe59379c7a2646988d8fc3849b7165d19020f1c0705eccd",
+      "raw": {
+        "requestId": "6d70614832bfa1ac7b4b92288f515882",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Title: Copper catalog revision 41\nURL: https://registry.example.org/releases/41\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.\n\n---\n\nTitle: Copper catalog revision 41\nURL: https://registry.example.org/releases/41?embed=true\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "exa",
+      "variant": "id",
+      "version": "3.5.1",
+      "requestHash": "502a864e51bca2066fe59379c7a2646988d8fc3849b7165d19020f1c0705eccd",
+      "raw": {
+        "requestId": "f106051375739e8ecd72fc9e6d319d24",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Title: Copper catalog revision 41\nURL: https://registry.example.org/releases/41\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.\n\n---\n\nTitle: Copper catalog revision 41\nURL: https://registry.example.org/releases/41?embed=true\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "exa",
+      "variant": "url",
+      "version": "3.5.1",
+      "requestHash": "502a864e51bca2066fe59379c7a2646988d8fc3849b7165d19020f1c0705eccd",
+      "raw": {
+        "requestId": "6d70614832bfa1ac7b4b92288f515882",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/43",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Title: Copper catalog revision 41\nURL: https://registry.example.org/releases/43\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.\n\n---\n\nTitle: Copper catalog revision 41\nURL: https://registry.example.org/releases/41?embed=true\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "exa",
+      "variant": "repeat",
+      "version": "3.5.1",
+      "requestHash": "502a864e51bca2066fe59379c7a2646988d8fc3849b7165d19020f1c0705eccd",
+      "raw": {
+        "requestId": "6d70614832bfa1ac7b4b92288f515882",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "highlights": [
+              "Catalog release. The detail page records the revision."
+            ]
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Title: Copper catalog revision 41\nURL: https://registry.example.org/releases/41\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.\n\n---\n\nTitle: Copper catalog revision 41\nURL: https://registry.example.org/releases/41?embed=true\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "advanced",
+      "variant": "base",
+      "version": "3.5.1",
+      "requestHash": "b50e5f3443b0458876dc5464bd7b6b17ae37e51a6989acb30fcabb90486816cc",
+      "raw": {
+        "requestId": "6d70614832bfa1ac7b4b92288f515882",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"requestId\":\"6d70614832bfa1ac7b4b92288f515882\",\"results\":[{\"id\":\"https://registry.example.org/releases/41\",\"url\":\"https://registry.example.org/releases/41\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"},{\"id\":\"https://registry.example.org/releases/41?embed=true\",\"url\":\"https://registry.example.org/releases/41?embed=true\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"}],\"searchTime\":0.03,\"costDollars\":{\"total\":0}}",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "advanced",
+      "variant": "id",
+      "version": "3.5.1",
+      "requestHash": "b50e5f3443b0458876dc5464bd7b6b17ae37e51a6989acb30fcabb90486816cc",
+      "raw": {
+        "requestId": "f106051375739e8ecd72fc9e6d319d24",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"requestId\":\"f106051375739e8ecd72fc9e6d319d24\",\"results\":[{\"id\":\"https://registry.example.org/releases/41\",\"url\":\"https://registry.example.org/releases/41\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"},{\"id\":\"https://registry.example.org/releases/41?embed=true\",\"url\":\"https://registry.example.org/releases/41?embed=true\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"}],\"searchTime\":0.03,\"costDollars\":{\"total\":0}}",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "advanced",
+      "variant": "url",
+      "version": "3.5.1",
+      "requestHash": "b50e5f3443b0458876dc5464bd7b6b17ae37e51a6989acb30fcabb90486816cc",
+      "raw": {
+        "requestId": "6d70614832bfa1ac7b4b92288f515882",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/43",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"requestId\":\"6d70614832bfa1ac7b4b92288f515882\",\"results\":[{\"id\":\"https://registry.example.org/releases/41\",\"url\":\"https://registry.example.org/releases/43\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"},{\"id\":\"https://registry.example.org/releases/41?embed=true\",\"url\":\"https://registry.example.org/releases/41?embed=true\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"}],\"searchTime\":0.03,\"costDollars\":{\"total\":0}}",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "advanced",
+      "variant": "repeat",
+      "version": "3.5.1",
+      "requestHash": "b50e5f3443b0458876dc5464bd7b6b17ae37e51a6989acb30fcabb90486816cc",
+      "raw": {
+        "requestId": "6d70614832bfa1ac7b4b92288f515882",
+        "results": [
+          {
+            "id": "https://registry.example.org/releases/41",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          },
+          {
+            "id": "https://registry.example.org/releases/41?embed=true",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "text": "Catalog release. The detail page records the revision."
+          }
+        ],
+        "searchTime": 0.03,
+        "costDollars": {
+          "total": 0
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"requestId\":\"6d70614832bfa1ac7b4b92288f515882\",\"results\":[{\"id\":\"https://registry.example.org/releases/41\",\"url\":\"https://registry.example.org/releases/41\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"},{\"id\":\"https://registry.example.org/releases/41?embed=true\",\"url\":\"https://registry.example.org/releases/41?embed=true\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"}],\"searchTime\":0.03,\"costDollars\":{\"total\":0}}",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "firecrawl",
+      "variant": "base",
+      "version": "3.43.0",
+      "requestHash": "565705425efd297ff9364a154ce0c4ff69ae4ae984493ef4916ccdf844f2a8ca",
+      "raw": {
+        "success": true,
+        "id": "1f821b7a-0c22-c455-a776-d7644d7f5111",
+        "creditsUsed": 0,
+        "data": {
+          "web": [
+            {
+              "url": "https://registry.example.org/releases/41",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 1
+            },
+            {
+              "url": "https://registry.example.org/releases/41?embed=true",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 2
+            }
+          ]
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"id\":\"1f821b7a-0c22-c455-a776-d7644d7f5111\",\"creditsUsed\":0,\"data\":{\"web\":[{\"url\":\"https://registry.example.org/releases/41\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":1,\"source\":\"web\"},{\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":2,\"source\":\"web\"}]}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "data": {
+            "web": [
+              {
+                "url": "https://registry.example.org/releases/41",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 1,
+                "source": "web"
+              },
+              {
+                "url": "https://registry.example.org/releases/41?embed=true",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 2,
+                "source": "web"
+              }
+            ]
+          },
+          "id": "1f821b7a-0c22-c455-a776-d7644d7f5111",
+          "creditsUsed": 0
+        }
+      }
+    },
+    {
+      "mode": "firecrawl",
+      "variant": "id",
+      "version": "3.43.0",
+      "requestHash": "565705425efd297ff9364a154ce0c4ff69ae4ae984493ef4916ccdf844f2a8ca",
+      "raw": {
+        "success": true,
+        "id": "2c48ed4f-e9bc-78d9-cc38-fb4701ad0d5c",
+        "creditsUsed": 0,
+        "data": {
+          "web": [
+            {
+              "url": "https://registry.example.org/releases/41",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 1
+            },
+            {
+              "url": "https://registry.example.org/releases/41?embed=true",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 2
+            }
+          ]
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"id\":\"2c48ed4f-e9bc-78d9-cc38-fb4701ad0d5c\",\"creditsUsed\":0,\"data\":{\"web\":[{\"url\":\"https://registry.example.org/releases/41\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":1,\"source\":\"web\"},{\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":2,\"source\":\"web\"}]}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "data": {
+            "web": [
+              {
+                "url": "https://registry.example.org/releases/41",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 1,
+                "source": "web"
+              },
+              {
+                "url": "https://registry.example.org/releases/41?embed=true",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 2,
+                "source": "web"
+              }
+            ]
+          },
+          "id": "2c48ed4f-e9bc-78d9-cc38-fb4701ad0d5c",
+          "creditsUsed": 0
+        }
+      }
+    },
+    {
+      "mode": "firecrawl",
+      "variant": "url",
+      "version": "3.43.0",
+      "requestHash": "565705425efd297ff9364a154ce0c4ff69ae4ae984493ef4916ccdf844f2a8ca",
+      "raw": {
+        "success": true,
+        "id": "1f821b7a-0c22-c455-a776-d7644d7f5111",
+        "creditsUsed": 0,
+        "data": {
+          "web": [
+            {
+              "url": "https://registry.example.org/releases/43",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 1
+            },
+            {
+              "url": "https://registry.example.org/releases/41?embed=true",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 2
+            }
+          ]
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"id\":\"1f821b7a-0c22-c455-a776-d7644d7f5111\",\"creditsUsed\":0,\"data\":{\"web\":[{\"url\":\"https://registry.example.org/releases/43\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":1,\"source\":\"web\"},{\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":2,\"source\":\"web\"}]}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "data": {
+            "web": [
+              {
+                "url": "https://registry.example.org/releases/43",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 1,
+                "source": "web"
+              },
+              {
+                "url": "https://registry.example.org/releases/41?embed=true",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 2,
+                "source": "web"
+              }
+            ]
+          },
+          "id": "1f821b7a-0c22-c455-a776-d7644d7f5111",
+          "creditsUsed": 0
+        }
+      }
+    },
+    {
+      "mode": "firecrawl",
+      "variant": "repeat",
+      "version": "3.43.0",
+      "requestHash": "565705425efd297ff9364a154ce0c4ff69ae4ae984493ef4916ccdf844f2a8ca",
+      "raw": {
+        "success": true,
+        "id": "1f821b7a-0c22-c455-a776-d7644d7f5111",
+        "creditsUsed": 0,
+        "data": {
+          "web": [
+            {
+              "url": "https://registry.example.org/releases/41",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 1
+            },
+            {
+              "url": "https://registry.example.org/releases/41?embed=true",
+              "title": "Copper catalog revision 41",
+              "description": "Catalog release. The detail page records the revision.",
+              "position": 2
+            }
+          ]
+        }
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"id\":\"1f821b7a-0c22-c455-a776-d7644d7f5111\",\"creditsUsed\":0,\"data\":{\"web\":[{\"url\":\"https://registry.example.org/releases/41\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":1,\"source\":\"web\"},{\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":2,\"source\":\"web\"}]}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "data": {
+            "web": [
+              {
+                "url": "https://registry.example.org/releases/41",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 1,
+                "source": "web"
+              },
+              {
+                "url": "https://registry.example.org/releases/41?embed=true",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 2,
+                "source": "web"
+              }
+            ]
+          },
+          "id": "1f821b7a-0c22-c455-a776-d7644d7f5111",
+          "creditsUsed": 0
+        }
+      }
+    },
+    {
+      "mode": "tavily",
+      "variant": "base",
+      "version": "0.2.22",
+      "requestHash": "7f9417f258a626a5c2b509bb112216d6a5bfe9758891d88ea0a0d14ddc4509aa",
+      "raw": {
+        "query": "Copper catalog revision 41",
+        "request_id": "8e8f60b3-4533-8fee-e480-c6e6dd7327de",
+        "results": [
+          {
+            "id": "ab31-00",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.8010035
+          },
+          {
+            "id": "ab31-01",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.77218723
+          }
+        ],
+        "images": [],
+        "response_time": 0.1
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Detailed Results:\n\nTitle: Copper catalog revision 41\nID: ab31-00\nURL: https://registry.example.org/releases/41\nContent: Catalog release. The detail page records the revision.\n\nTitle: Copper catalog revision 41\nID: ab31-01\nURL: https://registry.example.org/releases/41?embed=true\nContent: Catalog release. The detail page records the revision."
+          }
+        ]
+      }
+    },
+    {
+      "mode": "tavily",
+      "variant": "id",
+      "version": "0.2.22",
+      "requestHash": "7f9417f258a626a5c2b509bb112216d6a5bfe9758891d88ea0a0d14ddc4509aa",
+      "raw": {
+        "query": "Copper catalog revision 41",
+        "request_id": "441faa5e-872f-a1d2-357f-d120ad969c4e",
+        "results": [
+          {
+            "id": "ab31-00",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.8010035
+          },
+          {
+            "id": "ab31-01",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.77218723
+          }
+        ],
+        "images": [],
+        "response_time": 0.1
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Detailed Results:\n\nTitle: Copper catalog revision 41\nID: ab31-00\nURL: https://registry.example.org/releases/41\nContent: Catalog release. The detail page records the revision.\n\nTitle: Copper catalog revision 41\nID: ab31-01\nURL: https://registry.example.org/releases/41?embed=true\nContent: Catalog release. The detail page records the revision."
+          }
+        ]
+      }
+    },
+    {
+      "mode": "tavily",
+      "variant": "url",
+      "version": "0.2.22",
+      "requestHash": "7f9417f258a626a5c2b509bb112216d6a5bfe9758891d88ea0a0d14ddc4509aa",
+      "raw": {
+        "query": "Copper catalog revision 41",
+        "request_id": "8e8f60b3-4533-8fee-e480-c6e6dd7327de",
+        "results": [
+          {
+            "id": "ab31-00",
+            "url": "https://registry.example.org/releases/43",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.8010035
+          },
+          {
+            "id": "ab31-01",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.77218723
+          }
+        ],
+        "images": [],
+        "response_time": 0.1
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Detailed Results:\n\nTitle: Copper catalog revision 41\nID: ab31-00\nURL: https://registry.example.org/releases/43\nContent: Catalog release. The detail page records the revision.\n\nTitle: Copper catalog revision 41\nID: ab31-01\nURL: https://registry.example.org/releases/41?embed=true\nContent: Catalog release. The detail page records the revision."
+          }
+        ]
+      }
+    },
+    {
+      "mode": "tavily",
+      "variant": "score",
+      "version": "0.2.22",
+      "requestHash": "7f9417f258a626a5c2b509bb112216d6a5bfe9758891d88ea0a0d14ddc4509aa",
+      "raw": {
+        "query": "Copper catalog revision 41",
+        "request_id": "8e8f60b3-4533-8fee-e480-c6e6dd7327de",
+        "results": [
+          {
+            "id": "ab31-00",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.7810035
+          },
+          {
+            "id": "ab31-01",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.77218723
+          }
+        ],
+        "images": [],
+        "response_time": 0.1
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Detailed Results:\n\nTitle: Copper catalog revision 41\nID: ab31-00\nURL: https://registry.example.org/releases/41\nContent: Catalog release. The detail page records the revision.\n\nTitle: Copper catalog revision 41\nID: ab31-01\nURL: https://registry.example.org/releases/41?embed=true\nContent: Catalog release. The detail page records the revision."
+          }
+        ]
+      }
+    },
+    {
+      "mode": "tavily",
+      "variant": "repeat",
+      "version": "0.2.22",
+      "requestHash": "7f9417f258a626a5c2b509bb112216d6a5bfe9758891d88ea0a0d14ddc4509aa",
+      "raw": {
+        "query": "Copper catalog revision 41",
+        "request_id": "8e8f60b3-4533-8fee-e480-c6e6dd7327de",
+        "results": [
+          {
+            "id": "ab31-00",
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.8010035
+          },
+          {
+            "id": "ab31-01",
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "content": "Catalog release. The detail page records the revision.",
+            "raw_content": null,
+            "score": 0.77218723
+          }
+        ],
+        "images": [],
+        "response_time": 0.1
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Detailed Results:\n\nTitle: Copper catalog revision 41\nID: ab31-00\nURL: https://registry.example.org/releases/41\nContent: Catalog release. The detail page records the revision.\n\nTitle: Copper catalog revision 41\nID: ab31-01\nURL: https://registry.example.org/releases/41?embed=true\nContent: Catalog release. The detail page records the revision."
+          }
+        ]
+      }
+    },
+    {
+      "mode": "perplexity",
+      "variant": "base",
+      "version": "1.5.0",
+      "requestHash": "623d25f3eb182b1e7fab488d16bc0b560a54810b1a73eaee46ea03fb506c4ad6",
+      "raw": {
+        "id": "fe2276af-9cde-e0a3-0157-a260cb3eec5a",
+        "results": [
+          {
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          },
+          {
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          }
+        ]
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+          }
+        ],
+        "structuredContent": {
+          "results": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+        }
+      }
+    },
+    {
+      "mode": "perplexity",
+      "variant": "id",
+      "version": "1.5.0",
+      "requestHash": "623d25f3eb182b1e7fab488d16bc0b560a54810b1a73eaee46ea03fb506c4ad6",
+      "raw": {
+        "id": "638fb6b0-8e2e-8fe5-32e6-35a02ef2d78b",
+        "results": [
+          {
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          },
+          {
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          }
+        ]
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+          }
+        ],
+        "structuredContent": {
+          "results": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+        }
+      }
+    },
+    {
+      "mode": "perplexity",
+      "variant": "url",
+      "version": "1.5.0",
+      "requestHash": "623d25f3eb182b1e7fab488d16bc0b560a54810b1a73eaee46ea03fb506c4ad6",
+      "raw": {
+        "id": "fe2276af-9cde-e0a3-0157-a260cb3eec5a",
+        "results": [
+          {
+            "url": "https://registry.example.org/releases/43",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          },
+          {
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          }
+        ]
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/43\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+          }
+        ],
+        "structuredContent": {
+          "results": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/43\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+        }
+      }
+    },
+    {
+      "mode": "perplexity",
+      "variant": "repeat",
+      "version": "1.5.0",
+      "requestHash": "623d25f3eb182b1e7fab488d16bc0b560a54810b1a73eaee46ea03fb506c4ad6",
+      "raw": {
+        "id": "fe2276af-9cde-e0a3-0157-a260cb3eec5a",
+        "results": [
+          {
+            "url": "https://registry.example.org/releases/41",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          },
+          {
+            "url": "https://registry.example.org/releases/41?embed=true",
+            "title": "Copper catalog revision 41",
+            "snippet": "Catalog release. The detail page records the revision.",
+            "date": "2025-09-05",
+            "last_updated": "2025-09-09"
+          }
+        ]
+      },
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+          }
+        ],
+        "structuredContent": {
+          "results": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+        }
+      }
+    }
+  ],
+  "seal": "63ae398532bee0c58063a5037cb60c23ceb8d0d37e01993b1675245795ba0254"
+}
