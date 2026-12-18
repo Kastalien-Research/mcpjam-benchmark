@@ -26,7 +26,7 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
   if (g.issues.length) rows.push(g.issues.join(" · "));
   if (e.admissionOver > 0)
     rows.push(
-      "Next request over admission limit by " +
+      "Conservative forecast over input admission limit by " +
         e.admissionOver +
         " · " +
         e.frames.reduce((s, v) => s + v.overhead, 0) +

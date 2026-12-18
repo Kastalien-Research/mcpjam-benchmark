@@ -66,7 +66,13 @@ function checkPages(dir: string, p: Probe) {
     }
   }
 }
-type Index = { format: 1; batches: { label: string; hash: string }[]; probe?: Probe; charge: number };
+type Index = {
+  format: 1;
+  batches: { label: string; hash: string }[];
+  probe?: Probe;
+  charge: number;
+  supplementHash?: string;
+};
 export function accounting(batches: Batch[], probe = 0) {
   const attempts = batches.reduce((s, b) => s + b.charge, 0),
     held = batches.reduce((s, b) => s + pending(b.entries), 0);
@@ -85,7 +91,13 @@ export function accounting(batches: Batch[], probe = 0) {
     total: settled + uncertain,
   };
 }
-export function buildArchive(path: string, labels: string[], probe?: string, experiment?: Experiment) {
+export function buildArchive(
+  path: string,
+  labels: string[],
+  probe?: string,
+  experiment?: Experiment,
+  supplementHash?: string,
+) {
   ensure(
     !existsSync(path) &&
       labels.length > 0 &&
@@ -94,6 +106,7 @@ export function buildArchive(path: string, labels: string[], probe?: string, exp
     "Use a new directory and distinct local labels",
   );
   const index: Index = { format: 1, batches: [], charge: 0 };
+  if (supplementHash) index.supplementHash = supplementHash;
   if (probe) {
     ensure(isLabel(probe) && !labels.includes(probe), "Bad page check label");
     const dir = join("runs", probe);

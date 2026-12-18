@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { join } from "node:path";
 import { existsSync } from "node:fs";
-import { money } from "../budget.ts";
+import { firstCap, money, spend } from "../budget.ts";
 import { digest, ensure, read, save } from "../core.ts";
 import { isLabel } from "../local.ts";
 import { buildArchive, replayArchive, accounting } from "../passages/archive.ts";
@@ -12,7 +12,8 @@ import { observations, pairs, tables } from "./metrics.ts";
 import { config, providers } from "./providers.ts";
 import { experiment, paired, study } from "./study.ts";
 import type { Exchange, Wire } from "../live/gateway.ts";
-import { authorize } from "./meter.ts";
+import { authorize, maxRequest } from "./meter.ts";
+import { checkCounts, targets, type Measurement } from "./admission.ts";
 
 type Check = {
   p: string;
@@ -67,6 +68,7 @@ function probe(label: string) {
   });
 }
 type Probe = ReturnType<typeof probe>;
+type Counts = { measures: Measurement[]; reserved: number };
 function verifyProbe(checks: Probe) {
   ensure(checks.length === providers.length, "Preflight service count");
   return checks.reduce((total, r, i) => {
@@ -75,6 +77,7 @@ function verifyProbe(checks: Probe) {
       r.provider === providers[i] &&
         r.version === c.version &&
         r.records.length === 2 &&
+        new Set(r.records.map((rec) => rec.tool)).size === 2 &&
         /^[a-f0-9]{64}$/.test(r.hash),
       "Preflight provider",
     );
@@ -86,7 +89,15 @@ function verifyProbe(checks: Probe) {
           !record.error &&
           Number.isSafeInteger(record.cost) &&
           record.cost >= 0 &&
-          record.cost <= 16_000_000 &&
+          record.cost <= maxRequest[r.provider] &&
+          ["estimate", "reported"].includes(record.basis) &&
+          [record.anchor, record.preserved, record.shown].every((v) => typeof v === "boolean") &&
+          (!record.shown || record.preserved) &&
+          (!record.preserved || record.anchor) &&
+          Number.isSafeInteger(record.hits) &&
+          record.hits >= 0 &&
+          Number.isSafeInteger(record.bytes) &&
+          record.bytes >= 0 &&
           [record.requestHash, record.responseHash, record.wireHash].every((s) =>
             /^[0-9a-f]{64}$/.test(s),
           ),
@@ -104,17 +115,22 @@ const { positionals: labels, values: v } = parseArgs({
     csv: { type: "boolean" },
     tables: { type: "boolean" },
     probe: { type: "string" },
+    counts: { type: "string" },
+    admission: { type: "boolean" },
     explain: { type: "string" },
     example: { type: "string" },
   },
 });
 function main() {
   ensure(!v.local || !v.archive, "Choose local or archive");
-  ensure([v.tables, v.csv, v.explain, v.example].filter(Boolean).length <= 1, "Choose one output");
+  ensure(
+    [v.tables, v.csv, v.explain, v.example, v.admission].filter(Boolean).length <= 1,
+    "Choose one output",
+  );
   ensure(
     v.local || v.archive
       ? labels.length > 0 && labels.every(isLabel) && labels.length === new Set(labels).size
-      : !labels.length && !v.probe,
+      : !labels.length && !v.probe && !v.counts,
     "Use distinct local labels with --local or --archive",
   );
   const checked = join(v.dir, "preflight.json");
@@ -124,12 +140,47 @@ function main() {
       ? read<Probe>(checked)
       : undefined;
   const cost = checks ? verifyProbe(checks) : 0;
-  const batches = v.local
-    ? labels.map((l) => localBatch(l, experiment))
-    : (v.archive ? buildArchive(v.dir, labels, undefined, experiment) : replayArchive(v.dir, experiment))
-        .batches;
+  const countFile = join(v.dir, "counts.json");
+  ensure(!v.counts || isLabel(v.counts), "Invalid count label");
+  const counts = v.counts
+    ? read<Counts>(join("runs", v.counts, "summary.json"))
+    : !v.local && !v.archive && existsSync(countFile)
+      ? read<Counts>(countFile)
+      : undefined;
+  const supplementHash = digest({ checks, counts });
+  const archive = v.local
+    ? undefined
+    : v.archive
+      ? buildArchive(v.dir, labels, undefined, experiment, supplementHash)
+      : replayArchive(v.dir, experiment);
+  if (archive)
+    ensure(archive.index.supplementHash === supplementHash, "Preflight or count checksum changed");
+  const batches = archive?.batches ?? labels.map((l) => localBatch(l, experiment));
   if (v.archive && checks) save(checked, checks);
-  const rows = batches.flatMap((b) => verifyBatch(b, experiment));
+  const rows = archive?.rows ?? batches.flatMap((b) => verifyBatch(b, experiment));
+  if (counts) {
+    const results = checkCounts(targets(rows, batches), counts.measures);
+    ensure(
+      Number.isSafeInteger(counts.reserved) &&
+        counts.reserved <= firstCap &&
+        counts.reserved >= results.reduce((s, r) => s + r.allowance, 0) &&
+        (!v.counts || counts.reserved === spend("runs", v.counts).uncertain),
+      "Wrong count reservation",
+    );
+    if (v.archive) save(countFile, counts);
+    if (v.admission) return process.stdout.write(sheet(results));
+    if (!v.csv && !v.tables && !v.example && !v.explain) {
+      console.log(
+        "Separate count allowance",
+        money(counts.reserved),
+        "·",
+        Array.from(
+          Map.groupBy(results, (r) => r.outcome),
+          ([id, g]) => id + " " + g.length,
+        ).join(" · "),
+      );
+    }
+  } else ensure(!v.admission, "No count measurements");
   const obs = observations(rows, batches),
     ps = pairs(obs);
   if (v.explain || v.example) {
@@ -151,7 +202,13 @@ function main() {
         " · " +
         money(p.cost),
     );
-    console.log(study(j).workspace.names.join(", ") + " · " + j.channel);
+    console.log(
+      j.provider +
+        " · " +
+        (j.channel === "mcp"
+          ? "MCP · " + study(j).workspace.names.join(", ")
+          : "direct API · JavaScript"),
+    );
     if (j.task === "runtime")
       console.log(study(j).questions[0].split("For this audit, ")[1]?.split("You may also")[0]);
     console.log(explain(x));

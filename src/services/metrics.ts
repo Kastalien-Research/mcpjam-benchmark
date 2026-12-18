@@ -2,7 +2,7 @@ import { ensure } from "../core.ts";
 import type { Batch } from "../passages/batch.ts";
 import { data } from "../passages/metrics.ts";
 import type { Result } from "../passages/record.ts";
-import { paired } from "./study.ts";
+import { paired, study } from "./study.ts";
 import { credit } from "./meter.ts";
 import { providers } from "./providers.ts";
 
@@ -20,6 +20,15 @@ export function observations(rows: Result[], batches: Batch[]) {
     const live = e.pages.filter((x) => x.basis !== "blocked");
     const settled = live.filter((x) => x.basis !== "reserved").reduce((s, x) => s + x.cost, 0);
     const searches = live.filter((x) => x.info!.operation === "search");
+    const actions = e.turns.flatMap((t) => t.actions);
+    const opening =
+      e.spans
+        .filter((_, i) => !actions[i].skip)
+        .slice(0, e.packet.stages[0].end)
+        .at(-1)?.exchanges[1] ?? 0;
+    const domainPass =
+      m.task === "runtime" ? +(study(paired(job)).check(e.pages, opening).length === 0) : "";
+    ensure(!m.strict || domainPass !== 0, "Pass with missing search constraint");
     // Only these two historical pairs encountered local policy bugs. Selection
     // is immutable with respect to scores, including future reruns by users.
     const revision = batches.find((b) => b.manifest.design.label === m.label)?.manifest.revision;
@@ -47,6 +56,8 @@ export function observations(rows: Result[], batches: Batch[]) {
       channel: m.channel,
       strict: m.strict,
       semantic: m.semantic,
+      twoSubmissions: m.twoSubmissions,
+      unsupportedResult: m.unsupportedResult,
       decision: m.decision,
       allFacts: m.allFacts,
       allSupported: m.allSupported,
@@ -76,10 +87,7 @@ export function observations(rows: Result[], batches: Batch[]) {
       statedUnknown: m.statedUnknown,
       assertedOctober: m.assertedOctober,
       knownUnknown: m.knownUnknown,
-      domainPass:
-        m.task === "runtime"
-          ? +(!m.issues.includes("domain-restricted") && !m.issues.includes("domain restriction"))
-          : "",
+      domainPass,
       restrictedSearches: searches.filter((x) => x.info!.domainRestricted).length,
       outsideResults: searches.reduce((n, x) => n + x.info!.outsideDomain, 0),
       issues: m.issues,
@@ -220,6 +228,32 @@ export function tables(obs: Observation[]) {
           ].join(" | ") +
           " |",
       );
+    out.push(
+      "",
+      "### Research outcomes",
+      "",
+      "Correct requires all values and the derived decision. Evidence gaps count correct answers with at least one missing or ineligible citation under the requested rules. Decision errors have all three claims supported and a wrong or missing conclusion. The last column counts jobs that passed every requirement including structure and search restrictions.",
+      "",
+      "| Service | Path | Jobs | Both submissions | Correct | Evidence gaps among correct | All claims supported | Decision errors with support | Strict passes |",
+      "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+    );
+    for (const g of paths) {
+      out.push(
+        "| " +
+          [
+            g[0].provider,
+            g[0].channel,
+            g.length,
+            sum(g, "twoSubmissions"),
+            sum(g, "semantic"),
+            sum(g, "unsupportedResult"),
+            sum(g, "allSupported"),
+            sum(g, "groundedDecisionError"),
+            sum(g, "strict"),
+          ].join(" | ") +
+          " |",
+      );
+    }
     out.push(
       "",
       "### Full workload by path",
