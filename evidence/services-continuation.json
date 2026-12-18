@@ -1,0 +1,771 @@
+{
+  "summary": {
+    "plan": "c2f73e8ec205d58312ad4ec0433ec3d4e3625a5244d61cc28b1c7794530d2368",
+    "proofs": [
+      {
+        "raw": "6ca5dd4fa4196a997377a8417c0285c1f89c55e706768284cb709ac2d9f91c9b",
+        "request": "2714f88f66acc3b7f0b4f585667829567655fa2116d4f79daf49d2b714433b47",
+        "response": "f79de53d3398bf67fa0a3f15063035841b0fbbca721e989dad547ffeda5fe91b",
+        "ms": 1532,
+        "status": "completed",
+        "usage": {
+          "input": 13376,
+          "output": 128,
+          "cached": 9088
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"status\":{\"value\":\"LTS\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"## 2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau\"},\"codename\":{\"value\":\"Jod\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"## 2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau\"},\"decision\":\"22.11.0\"}",
+          "end": 4,
+          "claims": {
+            "status": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "f8c419e458a63925926f060a925ff84b36c9f1e9bf4c3b26506f4c0e1ab78f78",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "f8c419e458a63925926f060a925ff84b36c9f1e9bf4c3b26506f4c0e1ab78f78",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "## 2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 2
+              }
+            },
+            "codename": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "f8c419e458a63925926f060a925ff84b36c9f1e9bf4c3b26506f4c0e1ab78f78",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "f8c419e458a63925926f060a925ff84b36c9f1e9bf4c3b26506f4c0e1ab78f78",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "## 2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "f716866e38d3c851598b3614ad1c958fb009bbdcc80ed2c83fe54c00db1c73e8",
+        "request": "004ca1693e57a0fa72646a54518d25f4ebd955a6b87ff7c27f16392ff2145cf8",
+        "response": "fdc4f16a3bc5e21d39f01fc369641841148c4aba73b581e3ecf45fce2b5561d7",
+        "ms": 1380,
+        "status": "completed",
+        "usage": {
+          "input": 15073,
+          "output": 127,
+          "cached": 6912
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"fixed_in\":{\"value\":\"3.13.5\",\"url\":\"https://www.python.org/downloads/release/python-3134/\",\"quote\":\"This release contains several unintended regressions, which are fixed in the next 3.13 release, [3.13.5](https://www.python.org/downloads/release/python-3135/).\"},\"fixed_on\":{\"value\":\"2025-06-11\",\"url\":\"https://www.python.org/downloads/release/python-3135/\",\"quote\":\"**Release date:** June 11, 2025\"},\"decision\":\"8\"}",
+          "end": 3,
+          "claims": {
+            "fixed_in": {
+              "required": {
+                "exchange": 0,
+                "hit": 0,
+                "hash": "0583f481be1dcba8733815bb7fd9ccf46a2f92b901591c2a3528231a34f2fcca",
+                "url": "https://www.python.org/downloads/release/python-3134/",
+                "quote": "unintended regressions, which are fixed in the next 3.13 release, 3.13.5",
+                "via": true,
+                "display": 0
+              },
+              "copied": {
+                "exchange": 0,
+                "hit": 0,
+                "hash": "0583f481be1dcba8733815bb7fd9ccf46a2f92b901591c2a3528231a34f2fcca",
+                "url": "https://www.python.org/downloads/release/python-3134/",
+                "quote": "this release contains several unintended regressions, which are fixed in the next 3.13 release, 3.13.5.",
+                "via": true,
+                "display": 0
+              }
+            },
+            "fixed_on": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "30ebf00095d45dd2716e556993f9c575e95dfc85346093fc868751c9718ab4f6",
+                "url": "https://www.python.org/downloads/release/python-3135/",
+                "quote": "release date: june 11, 2025",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "30ebf00095d45dd2716e556993f9c575e95dfc85346093fc868751c9718ab4f6",
+                "url": "https://www.python.org/downloads/release/python-3135/",
+                "quote": "release date: june 11, 2025",
+                "via": true,
+                "display": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "0b7fb35bf4e6e752b0507119693ce8f98a8f46991905ad65f9a867a7def7cc16",
+        "request": "4a28e3a3345841a84016d4f30cc4f91a111aeb471522018a16813b0d0b7a7ec5",
+        "response": "11c17766f08f44990da16c88639dc9a49e2796484777357e8fef23f3ff4c4fd5",
+        "ms": 900,
+        "status": "completed",
+        "usage": {
+          "input": 13220,
+          "output": 62,
+          "cached": 9728
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"fixed_in\":\"3.13.5\",\"fixed_on\":{\"value\":\"2025-06-11\",\"url\":\"https://www.python.org/downloads/release/python-3135/\",\"quote\":\"**Release date:** June 11, 2025\"},\"decision\":\"8\"}",
+          "end": 4,
+          "claims": {
+            "fixed_in": {
+              "required": {
+                "exchange": 0,
+                "hit": 0,
+                "hash": "70b2538e1afc07478931db99dc6f4c94650d0896fdb32111991e19edc64e3481",
+                "url": "https://www.python.org/downloads/release/python-3134/",
+                "quote": "unintended regressions, which are fixed in the next 3.13 release, 3.13.5",
+                "via": true,
+                "display": 0
+              }
+            },
+            "fixed_on": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "2029e1ec473eeb55837317277d4a3292088f87deac94e4343b232e3d5391a6d6",
+                "url": "https://www.python.org/downloads/release/python-3135/",
+                "quote": "release date: june 11, 2025",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "2029e1ec473eeb55837317277d4a3292088f87deac94e4343b232e3d5391a6d6",
+                "url": "https://www.python.org/downloads/release/python-3135/",
+                "quote": "release date: june 11, 2025",
+                "via": true,
+                "display": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "5e41d0aca3be45f7d3611e67afc40d32b260c0e7b027652adbdf9996ff5af356",
+        "request": "d46ce51dd7b79fc0e51ca04edba55752c661d23f6e3620069ad99e5f859ef642",
+        "response": "4a73ca3957d5e977cb6ba90eff788969ea6dee5ceccaa0d80fe186b67fa84073",
+        "ms": 855,
+        "status": "completed",
+        "usage": {
+          "input": 14382,
+          "output": 64,
+          "cached": 14080
+        },
+        "calls": 1
+      },
+      {
+        "raw": "7018732f342e72f0cf5717937678fda79a73b1f073fb97b2d4e7d5dfa5c96805",
+        "request": "2e4391a491d9ce6adb7396f7597568c78f545307b9276f4b7ee337184f758ce8",
+        "response": "e76bbe5eaf69d35a637d8f38c261d187421aba2e1d2ff95f6ca1caaa7abaa3c2",
+        "ms": 1052,
+        "status": "completed",
+        "usage": {
+          "input": 13931,
+          "output": 130,
+          "cached": 8576
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"status\":{\"value\":\"LTS\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"## [2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau]\"},\"codename\":{\"value\":\"Jod\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"## [2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau]\"},\"decision\":\"22.11.0\"}",
+          "end": 4,
+          "claims": {
+            "status": {
+              "required": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "f310445ec71bfa93deb53c916800ead8d26dd72c1e9ad0bfcdacfa97911b19ea",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 3
+              }
+            },
+            "codename": {
+              "required": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "f310445ec71bfa93deb53c916800ead8d26dd72c1e9ad0bfcdacfa97911b19ea",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 3
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "fca8a47e395f71383c980d0452a61bec4227b2bc8930586965932f34b398a53a",
+        "request": "9789d3edb631db4ba19c88eb977bf058b265e84ba6b895d193ae7796c1496542",
+        "response": "1fb2fcfdb34ed15da2b7f0633c302ddb19f5fdb0b2c2bc60db5b86ef10162bb8",
+        "ms": 1365,
+        "status": "completed",
+        "usage": {
+          "input": 16286,
+          "output": 127,
+          "cached": 0
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"date_a\":{\"value\":\"2024-05-23\",\"url\":\"https://www.sqlite.org/releaselog/3_46_0.html\",\"quote\":\"SQLite Release 3.46.0 On 2024-05-23\"},\"date_c\":{\"value\":\"2024-10-21\",\"url\":\"https://www.sqlite.org/releaselog/3_47_0.html\",\"quote\":\"SQLite Release 3.47.0 On 2024-10-21\"},\"decision\":\"3.46.0,3.46.1,3.47.0\"}",
+          "end": 4,
+          "claims": {
+            "date_a": {
+              "required": {
+                "exchange": 1,
+                "hit": 1,
+                "hash": "dc4a10496a41967cafa127d309ddd80b4eff44fc6eb4c941deac4e27dc6524a1",
+                "url": "https://www.sqlite.org/releaselog/3_46_0.html",
+                "quote": "sqlite release 3.46.0 on 2024-05-23",
+                "via": true,
+                "display": 1
+              },
+              "copied": {
+                "exchange": 1,
+                "hit": 1,
+                "hash": "dc4a10496a41967cafa127d309ddd80b4eff44fc6eb4c941deac4e27dc6524a1",
+                "url": "https://www.sqlite.org/releaselog/3_46_0.html",
+                "quote": "sqlite release 3.46.0 on 2024-05-23",
+                "via": true,
+                "display": 1
+              }
+            },
+            "date_c": {
+              "required": {
+                "exchange": 1,
+                "hit": 4,
+                "hash": "30ac38dd3c93a276e4f4f335da9c2b964435941d5984ca794f6e41893a4ae4f9",
+                "url": "https://sqlite.org/releaselog/3_47_0.html",
+                "quote": "sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 1,
+                "hit": 4,
+                "hash": "30ac38dd3c93a276e4f4f335da9c2b964435941d5984ca794f6e41893a4ae4f9",
+                "url": "https://sqlite.org/releaselog/3_47_0.html",
+                "quote": "sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "fe0e634971927d8e9f9a020f940a655f77dd7527ed537f2b1ee1dfea659b21da",
+        "request": "ea10bddfd5aac5468d0aefd56e7ea5ee21c6c7c9336a79c2b8396280eff8f572",
+        "response": "27c84981c9c17b9ee78012de774357b3fb42b10fedad794ae8d22a2e89e16c53",
+        "ms": 1134,
+        "status": "completed",
+        "usage": {
+          "input": 15979,
+          "output": 121,
+          "cached": 5248
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"date_a\":{\"value\":\"2024-05-23\",\"url\":\"https://sqlite.org/releaselog/3_46_0.html\",\"quote\":\"## SQLite Release 3.46.0 On 2024-05-23\"},\"date_c\":{\"value\":\"2024-10-21\",\"url\":\"https://sqlite.org/releaselog/3_47_0.html\",\"quote\":\"## SQLite Release 3.47.0 On 2024-10-21\"},\"decision\":\"3.46.0,3.46.1\"}",
+          "end": 4,
+          "claims": {
+            "date_a": {
+              "required": {
+                "exchange": 1,
+                "hit": 0,
+                "hash": "547da8046f1d56173877e3d91dc670e782a32c4fe758f206432cc0613cc9425e",
+                "url": "https://sqlite.org/releaselog/3_46_0.html",
+                "quote": "sqlite release 3.46.0 on 2024-05-23",
+                "via": true,
+                "display": 1
+              },
+              "copied": {
+                "exchange": 1,
+                "hit": 0,
+                "hash": "547da8046f1d56173877e3d91dc670e782a32c4fe758f206432cc0613cc9425e",
+                "url": "https://sqlite.org/releaselog/3_46_0.html",
+                "quote": "## sqlite release 3.46.0 on 2024-05-23",
+                "via": true,
+                "display": 1
+              }
+            },
+            "date_c": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "1a098de545c3a2bbaa19a6ba93a62a2bbb3ccac44400a84f198d9cd8daafa36a",
+                "url": "https://sqlite.org/releaselog/3_47_0.html",
+                "quote": "sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "1a098de545c3a2bbaa19a6ba93a62a2bbb3ccac44400a84f198d9cd8daafa36a",
+                "url": "https://sqlite.org/releaselog/3_47_0.html",
+                "quote": "## sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "4f6f2f35b04b4eac0029004f93c383b4e6bd3abbc075f6fc0c0249257b2b4fd2",
+        "request": "c0ef511ccb14befca127cabbb0d0330d98adba846dec8adcdead501473388890",
+        "response": "41bba5af7a2ce1ec09d2b06d8cf3d9e751fe62c3ab4bcbc4e7205ce6a2e6cd9f",
+        "ms": 1110,
+        "status": "completed",
+        "usage": {
+          "input": 14845,
+          "output": 127,
+          "cached": 5632
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"date_a\":{\"value\":\"2024-05-23\",\"url\":\"https://sqlite.org/releaselog/3_46_0.html\",\"quote\":\"## SQLite Release 3.46.0 On 2024-05-23\"},\"date_c\":{\"value\":\"2024-10-21\",\"url\":\"https://sqlite.org/releaselog/3_47_0.html\",\"quote\":\"## SQLite Release 3.47.0 On 2024-10-21\"},\"decision\":\"3.46.0,3.46.1,3.47.0\"}",
+          "end": 5,
+          "claims": {
+            "date_a": {
+              "required": {
+                "exchange": 1,
+                "hit": 0,
+                "hash": "3b24b729197b72f28448110e0299242dcb1addc4ad22c59f14d91a8958aa9159",
+                "url": "https://sqlite.org/releaselog/3_46_0.html",
+                "quote": "sqlite release 3.46.0 on 2024-05-23",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 1,
+                "hit": 0,
+                "hash": "3b24b729197b72f28448110e0299242dcb1addc4ad22c59f14d91a8958aa9159",
+                "url": "https://sqlite.org/releaselog/3_46_0.html",
+                "quote": "## sqlite release 3.46.0 on 2024-05-23",
+                "via": true,
+                "display": 2
+              }
+            },
+            "date_c": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "824f0dc629c6faa12faa5bd8b866105aa83e0943779d783600782a36051550d0",
+                "url": "https://sqlite.org/releaselog/3_47_0.html",
+                "quote": "sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 3
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "824f0dc629c6faa12faa5bd8b866105aa83e0943779d783600782a36051550d0",
+                "url": "https://sqlite.org/releaselog/3_47_0.html",
+                "quote": "## sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 3
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "50b1a601ca049f0bec6a3dd909cbbeb468cbd8607665aa190352d460022aa014",
+        "request": "d863f3056b0e0d7c56e3c193906044a473501069e59b445bce2133e398d52800",
+        "response": "62f29c2fec76498b8c41a7acee87c4d0a2ce456a857dbf828878ff5c02822dab",
+        "ms": 1676,
+        "status": "completed",
+        "usage": {
+          "input": 11121,
+          "output": 198,
+          "cached": 7936
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"status\":{\"value\":\"LTS\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"## [2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau](https://nodejs.org/en/blog/release/v22.11.0#2024-10-29-version-22110-jod-lts-richardlau)\"},\"codename\":{\"value\":\"Jod\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"## [2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau](https://nodejs.org/en/blog/release/v22.11.0#2024-10-29-version-22110-jod-lts-richardlau)\"},\"decision\":\"22.11.0\"}",
+          "end": 4,
+          "claims": {
+            "status": {
+              "required": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "7a77c15c8925866073d1a8add92dd3b81a17262ca1b55055f5ce4e537a317ae5",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 3
+              },
+              "copied": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "7a77c15c8925866073d1a8add92dd3b81a17262ca1b55055f5ce4e537a317ae5",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "## 2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 3
+              }
+            },
+            "codename": {
+              "required": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "7a77c15c8925866073d1a8add92dd3b81a17262ca1b55055f5ce4e537a317ae5",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 3
+              },
+              "copied": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "7a77c15c8925866073d1a8add92dd3b81a17262ca1b55055f5ce4e537a317ae5",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "## 2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 3
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "88f1ae6c281223ddce3dbe960cc9df60aee23f28464f70e1016936e0be2df6da",
+        "request": "3695048cb62f5cd1344fe0332deab492f61f4ca918abeda46ab82dcd390cfb8b",
+        "response": "01632810f42448d9b7507cfe99fc77322f2662132c08b53bfba73a075a3aece0",
+        "ms": 1245,
+        "status": "completed",
+        "usage": {
+          "input": 12708,
+          "output": 110,
+          "cached": 9216
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"fixed_in\":{\"value\":\"3.13.5\",\"url\":\"https://www.python.org/downloads/release/python-3135/\",\"quote\":\"3.13.5 is an expedited release to fix a couple of significant issues with the 3.13.4 release:\"},\"fixed_on\":{\"value\":\"2025-06-11\",\"url\":\"https://www.python.org/downloads/release/python-3135/\",\"quote\":\"**Release date:** June 11, 2025\"},\"decision\":\"8\"}",
+          "end": 5,
+          "claims": {
+            "fixed_in": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "6d5a737ab8721b77c68831a03f9e8edaa352635bb00da74d6e4f1cc803cf3e11",
+                "url": "https://www.python.org/downloads/release/python-3134/",
+                "quote": "unintended regressions, which are fixed in the next 3.13 release, 3.13.5",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 4,
+                "hit": 0,
+                "hash": "bc0090368c295613009671866480ac4f31485ef5214177615734571cab1a7f4b",
+                "url": "https://www.python.org/downloads/release/python-3135/",
+                "quote": "3.13.5 is an expedited release to fix a couple of significant issues with the 3.13.4 release:",
+                "via": true
+              }
+            },
+            "fixed_on": {
+              "required": {
+                "exchange": 4,
+                "hit": 0,
+                "hash": "bc0090368c295613009671866480ac4f31485ef5214177615734571cab1a7f4b",
+                "url": "https://www.python.org/downloads/release/python-3135/",
+                "quote": "release date: june 11, 2025",
+                "via": true
+              },
+              "copied": {
+                "exchange": 4,
+                "hit": 0,
+                "hash": "bc0090368c295613009671866480ac4f31485ef5214177615734571cab1a7f4b",
+                "url": "https://www.python.org/downloads/release/python-3135/",
+                "quote": "release date: june 11, 2025",
+                "via": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "90ce6b68665aa289059009eb1a4ac6bd66b642cf43379d4f2e45b3f2024e8642",
+        "request": "52d6bde4fa3ffc27845275388a77e9aed9d614d9da76c79abde1c0e7a0e1a9a6",
+        "response": "69f6cc2b8be8db268c6d5512d111c6c98ec86b221a9fd6acca2cf62185f98555",
+        "ms": 1335,
+        "status": "completed",
+        "usage": {
+          "input": 9450,
+          "output": 167,
+          "cached": 6528
+        },
+        "calls": 1
+      },
+      {
+        "raw": "73f7ddb93d8e91a9bb2595cb64ce036771fd20659a78466a4d22486f46227ee2",
+        "request": "f7210d80b246091f63b9583f71e5fcde60795cfc0864dd65e7daf7d1b3046721",
+        "response": "b4cd6d681da1a7eae3892acb9c2670900da86d5ce7df716f24b6b4ca7a1c899d",
+        "ms": 1141,
+        "status": "completed",
+        "usage": {
+          "input": 10663,
+          "output": 124,
+          "cached": 7424
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"status\":{\"value\":\"LTS\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau\"},\"codename\":{\"value\":\"Jod\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau\"},\"decision\":\"22.11.0\"}",
+          "end": 3,
+          "claims": {
+            "status": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "d05e626057a9b4700e8e5e6d248df17922092f446c8e93651e5d256f2cfdadc4",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "d05e626057a9b4700e8e5e6d248df17922092f446c8e93651e5d256f2cfdadc4",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 2
+              }
+            },
+            "codename": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "d05e626057a9b4700e8e5e6d248df17922092f446c8e93651e5d256f2cfdadc4",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "d05e626057a9b4700e8e5e6d248df17922092f446c8e93651e5d256f2cfdadc4",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "3ca5c80169edb5d05feb16187584a68570b08a058693cba3fd947909d18a6ad8",
+        "request": "eebf5a2d2251054604d4ea9a86e674ecfe23c25c9f20513ae639546b505e223f",
+        "response": "c7c95953fdb0f81b1d7ae3e065d5bdfd6f5f440f41f8b09e23e05025774cccb3",
+        "ms": 1160,
+        "status": "completed",
+        "usage": {
+          "input": 14306,
+          "output": 124,
+          "cached": 9984
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"status\":{\"value\":\"LTS\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau\"},\"codename\":{\"value\":\"Jod\",\"url\":\"https://nodejs.org/en/blog/release/v22.11.0\",\"quote\":\"2024-10-29, Version 22.11.0 'Jod' (LTS), @richardlau\"},\"decision\":\"22.11.0\"}",
+          "end": 4,
+          "claims": {
+            "status": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "3491d5fef006f2a7292a3e2746e03831748281f3173f56d73fc8e69ce764e2e7",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "3491d5fef006f2a7292a3e2746e03831748281f3173f56d73fc8e69ce764e2e7",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 2
+              }
+            },
+            "codename": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "3491d5fef006f2a7292a3e2746e03831748281f3173f56d73fc8e69ce764e2e7",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts)",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "3491d5fef006f2a7292a3e2746e03831748281f3173f56d73fc8e69ce764e2e7",
+                "url": "https://nodejs.org/en/blog/release/v22.11.0",
+                "quote": "2024-10-29, version 22.11.0 'jod' (lts), @richardlau",
+                "via": true,
+                "display": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "a266df9b924fc0c27470f4d2955b75fa790954c64f3011e810c8be8dc3e0866b",
+        "request": "f812a634a2ab5b9cc43c8e3fa9270eeae749a168b3a981680a2b7643e44692f8",
+        "response": "4b98653a977bab5d7c656bc653dd126733823ddc7dad6523b3e3cf0b373d6956",
+        "ms": 809,
+        "status": "completed",
+        "usage": {
+          "input": 11709,
+          "output": 64,
+          "cached": 11392
+        },
+        "calls": 1
+      },
+      {
+        "raw": "371c9832d3c377d4dd7ed8646cdcdbe8cd243df2d46603a3d7559d20f68094f5",
+        "request": "6c260f37b64041ee23aa5fadf77565716e41bae6a174bb35cf69d5ff1963bdf4",
+        "response": "353a287ed3ed5b66e1796a6b0d109c8c72111cc4ab214048d4d4dce3ba9e4ee5",
+        "ms": 979,
+        "status": "completed",
+        "usage": {
+          "input": 10761,
+          "output": 147,
+          "cached": 7808
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"october\":{\"value\":null,\"url\":\"https://www.bls.gov/news.release/archives/empsit_12162025.htm\",\"quote\":\"There are no household survey estimates for October 2025. Household survey data were not collected for October 2025 due to the lapse in appropriations and were not collected retroactively.\"},\"november\":{\"value\":\"4.6\",\"url\":\"https://www.bls.gov/news.release/archives/empsit_12162025.htm\",\"quote\":\"In November, both the unemployment rate, at 4.6 percent, and the number of unemployed people, at 7.8 million, were little changed from September.\"},\"decision\":\"0.2\"}",
+          "end": 4,
+          "claims": {
+            "october": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "a6aa4fe03f8f0781c3cbb806bc7ebdcde609f8067d3a384c6c7a86e29716a2f9",
+                "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+                "quote": "household survey data for october 2025 were not collected",
+                "via": true,
+                "display": 2
+              }
+            },
+            "november": {
+              "required": {
+                "exchange": 2,
+                "hit": 0,
+                "hash": "a6aa4fe03f8f0781c3cbb806bc7ebdcde609f8067d3a384c6c7a86e29716a2f9",
+                "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+                "quote": "unemployment rate, at 4.6 percent",
+                "via": true,
+                "display": 2
+              },
+              "copied": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "ae066a10ababed4876ee6a293a609ba61beef80f0360c5ccf3476758d2f5c29b",
+                "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+                "quote": "in november, both the unemployment rate, at 4.6 percent, and the number of unemployed people, at 7.8 million, were little changed from september.",
+                "via": true,
+                "display": 3
+              }
+            }
+          }
+        }
+      },
+      {
+        "raw": "936f26183914647efd14bcd537963dc0015dcf08ad26f84c901698cf0f8258ee",
+        "request": "474e42e1dd5351d531e3b09d626a66ac99fad9d2ad338b0bc7441e2b3fda668f",
+        "response": "6cf5e279db0b0266e836f4ee3d161efc7e3b64cd93bbb8c795f67b3a7579c2cc",
+        "ms": 1002,
+        "status": "completed",
+        "usage": {
+          "input": 15334,
+          "output": 52,
+          "cached": 11520
+        },
+        "calls": 1
+      },
+      {
+        "raw": "4cee224c4d7cc8a375caa85b953ffcd73bb94eea5447976040e7a534979160b3",
+        "request": "1af214ef5d3cf7b0c3873f2390e1d4e41ea388bde932f3a4777351352ab4353a",
+        "response": "4375d5922cc8cc13722daee71606327c09efc490dadcae7609a2bd440df7fad4",
+        "ms": 954,
+        "status": "completed",
+        "usage": {
+          "input": 12699,
+          "output": 120,
+          "cached": 5120
+        },
+        "calls": 0,
+        "stage": {
+          "answer": "{\"date_a\":{\"value\":\"2024-05-23\",\"url\":\"https://sqlite.org/releaselog/3_46_0.html\",\"quote\":\"SQLite Release 3.46.0 On 2024-05-23\"},\"date_c\":{\"value\":\"2024-10-21\",\"url\":\"https://www.sqlite.org/releaselog/3_47_0.html\",\"quote\":\"SQLite Release 3.47.0 On 2024-10-21\"},\"decision\":\"3.46.0,3.46.1\"}",
+          "end": 4,
+          "claims": {
+            "date_a": {},
+            "date_c": {
+              "required": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "5da22316d9ad3b626bf5acbee77843c245f529a3ebff3d9b885fb420c90f38c3",
+                "url": "https://www.sqlite.org/releaselog/3_47_0.html",
+                "quote": "sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 3
+              },
+              "copied": {
+                "exchange": 3,
+                "hit": 0,
+                "hash": "5da22316d9ad3b626bf5acbee77843c245f529a3ebff3d9b885fb420c90f38c3",
+                "url": "https://www.sqlite.org/releaselog/3_47_0.html",
+                "quote": "sqlite release 3.47.0 on 2024-10-21",
+                "via": true,
+                "display": 3
+              }
+            }
+          }
+        }
+      }
+    ],
+    "held": 0,
+    "settled": 86416650
+  },
+  "hash": "54110061ded4b87718a3eddb8133cb27ec096ffe1d20df742722678e186c184c"
+}

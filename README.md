@@ -2,7 +2,30 @@
 
 **What does a search MCP server add over using the same service's API?** Give an agent the same research job, permissions and budget through each path. Check whether it returns the right answers with evidence a recipient can verify. Count what it costs to get there.
 
-The first pilot compares Exa MCP 3.5.1 with Exa's API, tests interrupted research on a controlled server and isolates an information loss mechanism on a captured response. The follow-up tests passage references throughout a live research job. The tasks are development cases. No provider ranking or release score is implied.
+## Four servers, 48 matched pairs
+
+[Read the findings](reports/services.md) · [Change task weights offline](reports/services-mix.html) · [Reproduce the experiment](docs/services-reproduction.md) · [Inspect individual attempts](reports/services.csv)
+
+The agent delivered a fully supported answer on 24 of 48 API attempts and 17 of 48 MCP attempts. Our runner declined 17 model requests that would have fit the actual token budget. In a separate test, one more model turn at those exact stopping points recovered five MCP jobs and one API job without another search. That brings the comparison to 25 and 22. These are four repeated development questions on one host.
+
+| Server report | API passes | MCP passes | A finding worth investigating |
+|---|---:|---:|---|
+| [Exa](reports/services/exa.md) | 9/12 | 7/12 | Binding a quotation to the right release and document type |
+| [Firecrawl](reports/services/firecrawl.md) | 6/12 | 1/12 | Early host stops and incorrect date cutoffs after verified citations |
+| [Tavily](reports/services/tavily.md) | 2/12 | 4/12 | Two gains on a domain-restricted task and a recurring gap in extracts |
+| [Perplexity](reports/services/perplexity.md) | 7/12 | 5/12 | A long text field can push the source URL past the display limit |
+
+Use Node.js 24.12 or newer. No credentials or paid calls are needed for these checks. Open the HTML report locally for interactive controls.
+
+```sh
+npm ci --ignore-scripts
+npm run verify
+npm run services:replay -- --explain sv-audits-r1/firecrawl-registry-mcp
+npm run services:continue
+npm run services -- plan check --seed validation-2
+```
+
+The clean installation ran the separate 16-attempt check for $0.3569 including reservations, with a $2.848 ceiling. The [experimental plan](docs/services-plan.md) records every pilot, policy correction and exclusion. The [delivery audit](reports/passages.md#delivery-correction-from-the-four-service-pilot) corrects the earlier distinction between evidence a host prepared and evidence a model actually received.
 
 ## Can the agent point to evidence instead of copying it?
 
@@ -17,7 +40,7 @@ npm run passages -- plan small
 
 `npm run passages:replay` verifies 240 assignments in 11 batches, separately from the original pilot below. The [fresh 24-attempt check](reports/passages.md#replication-and-spending) used $0.5844 with a $3.792 ceiling. The [optional review command](docs/passages-reproduction.md#review-outcomes-with-the-labels-hidden) hides interface names and scores.
 
-## Start with a real failure
+## Inspect an earlier Exa failure
 
 Use Node.js 24.12 or newer and npm. After installing dependencies the checks need no API keys. The tests run a local MCP server against a loopback fixture.
 
@@ -45,7 +68,7 @@ In this job the agent identified the last Python 3.12 version with binary instal
 
 The original live comparison includes two distinct tasks. Repeats show variability within those jobs. The controlled results apply to their fixtures. The [decision log](docs/experiment-log.md) records predictions, changes, a grading correction and negative findings. The follow-up has its [own plan and change log](docs/passages-plan.md).
 
-## Try a new run
+## Try the original Exa pilot
 
 ```sh
 npm run bench -- plan quick

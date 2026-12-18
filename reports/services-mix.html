@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What does MCP change? · Web search · MCPJam</title>
+<style>
+:root{--ink:#192925;--paper:#faf9f5;--rule:#d3d7cd;--muted:#505f5c;--green:#00705e;--warm:#b04624;--tint:#ebeee8;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next",Avenir,"Gill Sans","Segoe UI",sans-serif;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+main{max-width:1232px;margin:auto;padding:0 clamp(20px,4.5vw,64px) 42px}
+header,.line,.controls,.summary,footer,.mode,.choices{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0 14px;border-bottom:1.6px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;letter-spacing:-.5px}
+.icon{display:grid;width:30px;height:26px;align-items:center;gap:3px;transform:skewX(-14deg);padding:1px 3px}
+.icon i{height:5px;background:var(--green);width:20px;display:block}.icon i:first-child{margin-left:6px}.icon i:last-child{margin-left:-6px}
+.over,.tag,.sumLabel,th,.badge{font:600 11px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.tag{color:var(--muted);text-align:right}
+h1,h2,p{margin:0}
+.hero{padding:34px 0 26px}
+h1{font:normal clamp(38px,4.5vw,64px)/1.06 var(--serif);letter-spacing:-.052em;text-wrap:balance}
+.hero p{color:var(--muted);margin-top:12px;max-width:790px;font-size:17px}
+.controls{border-block:1px solid var(--ink);padding:13px 0;align-items:center;margin-bottom:30px}
+.mode{flex-shrink:0;justify-content:start;gap:0}
+button{border:1px solid var(--ink);color:var(--ink);background:transparent;padding:9px 13px;line-height:1.3;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;border-radius:2px}
+.mode button+button{margin-left:-1px}
+button:hover{background:var(--tint)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ce7c22;outline-offset:4px;position:relative;z-index:1}
+button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+#modeNote{font-size:13px;max-width:585px;color:var(--muted);line-height:1.45}
+.study{display:grid;grid-template-columns:minmax(235px,.72fr) 1.72fr;gap:clamp(28px,4vw,64px)}
+h2{font:normal 29px/1.2 var(--serif);letter-spacing:-.035em}
+.help{color:var(--muted);font-size:13px;margin:6px 0 14px}
+.choices{flex-wrap:wrap;justify-content:flex-start;gap:6px}
+.choices button{font-size:12px;padding:6px 8px;border-color:#a9b4af}
+.choices button[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.weight{border-top:1px solid var(--rule);padding:12px 0 9px}
+#weights{margin-top:16px}
+label{font-size:14px;font-weight:600}
+output{font:600 14px var(--mono);color:var(--green)}
+input[type=range]{margin:7px 0 0;accent-color:var(--green);width:100%;cursor:pointer}
+.summary{display:grid;grid-template-columns:1.2fr 1fr 1fr;background:var(--tint);gap:0;margin-bottom:18px;padding:20px 0}
+.summary>div{padding:0 clamp(14px,1.8vw,26px)}.summary>div+div{border-left:1px solid #bcc8bf}
+.num{font:normal clamp(32px,3.9vw,55px)/1.22 var(--serif);letter-spacing:-.05em;white-space:nowrap;display:block}
+.num small{font:12px var(--mono);letter-spacing:0}
+.summary p{font-size:12px;color:var(--muted)}
+.chart .row{display:grid;grid-template-columns:96px 1fr 63px 57px 57px;align-items:center;gap:9px;min-height:48px;border-bottom:1px solid var(--rule);font-size:14px}
+.row span:not(:first-child){text-align:right;font-family:var(--mono);font-size:13px}
+.row .service{font-weight:600}.chart .scale{min-height:32px;color:var(--muted);font-family:var(--mono);font-size:11px;text-transform:uppercase}
+.scale span:not(:first-child){font-size:11px}
+.plot{height:100%;position:relative;background:linear-gradient(to right,transparent 49.75%,#9fa9a2 49.75%,#9fa9a2 50.25%,transparent 50.25%)}
+.bar{background:currentColor;position:absolute;top:50%;height:9px;transform:translateY(-50%);transition:width .2s,left .2s}
+.bar:after{content:"";width:13px;height:13px;background:currentColor;position:absolute;right:-5px;top:-2px;border-radius:100%}
+.bar.negative:after{right:auto;left:-5px}
+.scale div{display:flex;justify-content:space-between;font-size:10px}
+.plus{color:var(--green)}.minus{color:var(--warm)}
+#mixNote{margin:13px 0 0;font-size:13px;color:var(--muted);min-height:38px}
+details{border-top:1px solid var(--ink);padding:15px 0;margin:24px 0 10px}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{text-align:right;padding:8px 3px;border-bottom:1px solid var(--rule)}
+td{font-size:14px}th:first-child,td:first-child{text-align:left}th{color:var(--muted);letter-spacing:.02em}
+.caption{max-width:840px;font-size:13px;color:var(--muted);margin-top:10px}
+footer{padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);align-items:start}
+footer p{font-size:12px;max-width:800px}.badge{white-space:nowrap;font-size:10px}
+[hidden]{display:none!important}
+@media(max-width:880px){
+.study{grid-template-columns:1fr;gap:21px}
+#weights{display:grid;grid-template-columns:1fr 1fr;column-gap:25px}
+.controls{align-items:start;flex-direction:column;margin-bottom:20px}
+#modeNote{max-width:none}
+}
+@media(max-width:570px){
+header{padding-top:16px}.brand{font-size:16px}.brand .over{display:none}.tag{font-size:9px;max-width:130px}
+.hero{padding:24px 0 20px}.hero p{font-size:15px}
+h2{font-size:25px}
+.summary{padding:15px 0;grid-template-columns:1.05fr 1fr 1fr}
+.summary>div{padding:0 8px}.sumLabel{font-size:9px;letter-spacing:.02em}.num{font-size:clamp(21px,6.9vw,35px)}.num small{font-size:10px}
+.summary p{font-size:10px;line-height:1.3}
+.chart .row{grid-template-columns:77px 1fr 46px 43px 43px;gap:5px;font-size:12px;min-height:44px}
+.row span:not(:first-child){font-size:11px}
+.chart .scale,.scale span:not(:first-child){font-size:10px}
+.scale div{font-size:0}
+#weights{grid-template-columns:1fr;gap:0}
+.weight{padding:7px 0 5px}input[type=range]{margin-top:4px}
+.mode{width:100%}.mode button{flex:1;padding:10px 2px}
+th,td{font-size:11px;letter-spacing:0}
+footer{display:block}
+}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+@media print{.mode button[aria-pressed=false],.choices,input{display:none}body{background:white}main{padding:0}.study{grid-template-columns:1fr 2fr}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="icon" aria-hidden="true"><i></i><i></i><i></i></span>MCPJam <span class="over"> / Web search</span></div><div class="tag">Development study · 17 Dec 2026</div></header>
+<section class="hero">
+<h1>What does MCP change?</h1>
+<p>Compare each search server with its own API. A job passes when the agent delivers the right facts, supporting passages and decision within the task rules.</p>
+</section>
+<noscript>Enable JavaScript for the local calculations, or see the companion Markdown tables.</noscript>
+<div class="controls">
+<div role="group" class="mode" aria-label="Admission policy">
+<button id="observed" aria-pressed="true">Recorded runs</button>
+<button id="sensitivity" aria-pressed="false">One extra turn</button>
+</div>
+<p id="modeNote"></p>
+</div>
+<section class="study">
+<aside>
+<h2>Which tasks matter?</h2>
+<p class="help">Adjust relative weights. The percentages show each task’s share of the mix.</p>
+<div class="choices" role="group" aria-label="Task mix presets">
+<button data-preset="1,1,1,1">Equal</button><button data-preset="1,1,1,0">Software only</button><button data-preset="0,0,0,1">Survey only</button>
+</div>
+<div id="weights"></div>
+</aside>
+<div>
+<div class="summary" aria-live="polite" aria-atomic="true">
+<div><div class="sumLabel">MCP − API</div><strong class="num" id="difference"></strong><p>Percentage points</p></div>
+<div><div class="sumLabel">Direct API</div><strong class="num" id="apiRate"></strong><p id="apiCost"></p></div>
+<div><div class="sumLabel">MCP server</div><strong class="num" id="mcpRate"></strong><p id="mcpCost"></p></div>
+</div>
+<div class="chart">
+<div class="row scale" aria-hidden="true"><span>Service</span><div><b class="minus">← API</b><b class="plus">MCP →</b></div><span>Δ pp</span><span>API</span><span>MCP</span></div>
+<div id="rows" role="list" aria-label="Weighted completion by service"></div>
+</div>
+<p id="mixNote"></p>
+</div>
+</section>
+<details>
+<summary>Inspect the unweighted results by task</summary>
+<p class="caption">Each cell shows passes for the direct API first and MCP second, out of three attempts each. The selected admission policy applies here. Weights only affect the summary above.</p>
+<table aria-label="API passes and MCP passes by task"><thead><tr><th scope="col">Service</th><th scope="col">Node.js</th><th scope="col">Python</th><th scope="col">SQLite</th><th scope="col">Survey</th></tr></thead><tbody id="matrix"></tbody></table>
+</details>
+<footer><p>Each provider has equal weight in the overall result. These are 48 matched pairs on four repeated tasks with GPT-5.4 mini. Rates describe this sample. Dollar estimates include failed attempts and held search charges, excluding the separate token-count audit, subscriptions and human review.</p><span class="badge">48 pairs · Offline</span></footer>
+</main>
+<script type="application/json" id="study-data">{"exa":[[[3,3,69679650,78702600],[3,3,69679650,78702600]],[[1,2,76207200,81763200],[1,2,76207200,81763200]],[[2,2,91465000,103965900],[3,2,100451350,111869550]],[[3,0,23020350,43185000],[3,0,23020350,43185000]]],"firecrawl":[[[1,0,119629350,92926150],[1,2,119629350,105589600]],[[0,0,103084050,73987850],[0,1,106889250,81198500]],[[2,1,131912400,68217450],[2,1,131912400,68217450]],[[3,0,44697000,49507350],[3,0,44697000,52939950]]],"tavily":[[[0,2,136567500,106170200],[0,2,136567500,106170200]],[[1,2,173673100,88457350],[1,2,176623750,88457350]],[[1,0,158442900,144352300],[1,0,162401400,163746550]],[[0,0,71765700,88939500],[0,0,71765700,88939500]]],"perplexity":[[[3,1,73583550,68258850],[3,3,73583550,77280750]],[[1,0,58075200,61178900],[1,0,58075200,64806500]],[[3,3,67098200,61959100],[3,3,67098200,61959100]],[[0,1,33129250,31634200],[0,1,33129250,35096050]]]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('study-data').textContent);
+const tasks=["Node.js · Domain filter","Python · Regression","SQLite · Cutoff date","Survey · Missing month"];
+const presets=[...document.querySelectorAll("[data-preset]")];
+let extra=false;
+const pct=x=>(x*100).toFixed(1)+"%";
+const signed=x=>(Math.abs(x)<.0005?"0.0":(x>0?"+":"−")+Math.abs(x*100).toFixed(1));
+const color=x=>Math.abs(x)<.0005?"":x>0?"plus":"minus";
+const inputs=tasks.map((name,i)=>{
+  const p=document.createElement("div");
+  p.className="weight";
+  p.innerHTML='<div class="line"><label for="w'+i+'">'+name+'</label><output id="s'+i+'" for="w'+i+'"></output></div><input type="range" id="w'+i+'" value="25" min="0" max="100" step="1">';
+  $("weights").append(p);
+  const slider=$("w"+i);
+  slider.addEventListener("input",render);
+  return slider;
+});
+const services=Object.keys(data);
+const plots=services.map((key,i)=>{
+  const row=document.createElement("div");
+  row.className="row";
+  row.setAttribute("role","listitem");
+  const name=key[0].toUpperCase()+key.slice(1);
+  row.innerHTML='<span class="service">'+name+'</span><div class="plot" aria-hidden="true"><div class="bar"></div></div><span></span><span></span><span></span>';
+  $("rows").append(row);
+  return row;
+});
+function render(){
+  const values=inputs.map(s=>Number(s.value));
+  const sum=values.reduce((a,b)=>a+b,0);
+  const weights=values.map(v=>sum?v/sum:0);
+  for(const [i,w] of weights.entries()){
+    $("s"+i).textContent=sum?pct(w):"—";
+    inputs[i].setAttribute("aria-valuetext",sum?pct(w)+" of workload":"No tasks selected");
+  }
+  presets.forEach(b=>{
+    const group=b.dataset.preset.split(",").map(Number),total=group.reduce((a,b)=>a+b,0);
+    b.setAttribute("aria-pressed",String(weights.every((w,i)=>Math.abs(w-group[i]/total)<1e-7)));
+  });
+  $("observed").setAttribute("aria-pressed",String(!extra));
+  $("sensitivity").setAttribute("aria-pressed",String(extra));
+  $("modeNote").textContent=extra?
+    "The 17 stopped jobs received one more model turn each. No further tools ran. Five MCP attempts and one API attempt recovered.":
+    "The original runner estimated input size from bytes. It stopped 17 jobs whose next request fit the actual token limit.";
+  const avg=[0,0],cost=[0,0],mode=extra?1:0;
+  $("matrix").replaceChildren();
+  services.forEach((service,i)=>{
+    const results=data[service];
+    const row=plots[i], line=document.createElement("tr");
+    const rate=[0,0];
+    line.innerHTML="<th scope='row'>"+row.firstChild.textContent+"</th>";
+    results.forEach((cell,j)=>{
+      const item=cell[mode];
+      for(let path=0;path<2;path++){
+        rate[path]+=weights[j]*item[path]/3;
+        cost[path]+=weights[j]*item[2+path]/(3*services.length*1e9);
+      }
+      const pair=document.createElement("td");
+      pair.textContent=item[0]+" / "+item[1];
+      line.append(pair);
+    });
+    $("matrix").append(line);
+    const gap=rate[1]-rate[0];
+    const bar=row.querySelector(".bar");
+    bar.className="bar "+color(gap)+(gap<0?" negative":"");
+    bar.hidden=!sum;
+    bar.style.width=(50*Math.abs(gap))+"%";
+    bar.style.left=(50+50*Math.min(gap,0))+"%";
+    row.children[2].textContent=sum?signed(gap):"—";
+    row.children[2].className=color(gap);
+    rate.forEach((n,k)=>{row.children[k+3].textContent=sum?pct(n):"—";avg[k]+=n/services.length});
+    row.setAttribute("aria-label",row.firstChild.textContent+(sum?" API "+pct(rate[0])+", MCP "+pct(rate[1])+", difference "+signed(gap)+" percentage points":", no weights"));
+  });
+  const d=avg[1]-avg[0];
+  $("difference").className="num "+color(d);
+  $("difference").textContent=sum?signed(d):"—";
+  ["api","mcp"].forEach((id,i)=>{
+    $(id+"Rate").textContent=sum?pct(avg[i]):"—";
+    $(id+"Cost").textContent=sum?"$"+cost[i].toFixed(4)+" per job":"No weights";
+  });
+  $("mixNote").textContent=!sum?"Set at least one task above zero to compare the two paths.":
+    "The bars show the change in fully supported completion, in percentage points. The scale runs from −100 to +100. "+(extra?"Four attempts asked for another tool and remain unfinished.":"Each path had 48 attempts, including failures.");
+}
+presets.forEach(b=>b.addEventListener("click",()=>{
+  b.dataset.preset.split(",").forEach((n,i)=>inputs[i].value=25*Number(n));
+  render();
+}));
+$("observed").addEventListener("click",()=>{extra=false;render()});
+$("sensitivity").addEventListener("click",()=>{extra=true;render()});
+render();
+</script>
+</body>
+</html>

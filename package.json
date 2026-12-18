@@ -24,7 +24,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src test",
     "check": "npm run typecheck && npm test",
-    "verify": "npm run check && npm run replay && npm run passages:replay"
+    "verify": "npm run check && npm run replay && npm run passages:replay && npm run services:replay && npm run services:continue"
   },
   "dependencies": {
     "@mcpjam/sdk": "12.5.0",
