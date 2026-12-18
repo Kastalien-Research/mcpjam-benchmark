@@ -41,8 +41,15 @@ export function authorize(p: Provider, path: string, b: Args): number {
         if (
           !only(
             b,
-            "query limit sources tbs filter location country includeDomains excludeDomains domainTools toolDetail origin",
+            "query highlights limit sources tbs filter location country includeDomains excludeDomains domainTools toolDetail origin",
           ) ||
+          (b.highlights !== undefined &&
+            typeof b.highlights !== "boolean" &&
+            !(
+              record(b.highlights) &&
+              only(b.highlights, "maxCharacters") &&
+              Number.isSafeInteger(b.highlights.maxCharacters)
+            )) ||
           !formats(b.sources, ["web", "alexandria"])
         )
           return 0;

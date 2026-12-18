@@ -213,3 +213,26 @@ test("Markdown-equivalent text across services, with the original pilot fixed", 
   assert.equal(v2("3_46_1 rc_a_b_c first_last"), "3_46_1 rc_a_b_c first_last");
   assert.equal(v2("unpaired _v2 text"), "unpaired _v2 text");
 });
+
+test("Firecrawl default highlights and the corrected pair remain inside the fixed search limit", () => {
+  const args = {
+    query: "release",
+    highlights: true,
+    limit: 5,
+    includeDomains: ["nodejs.org"],
+    sources: ["web", "alexandria"],
+    domainTools: true,
+    toolDetail: "compact",
+    origin: "mcp-mcpjam-benchmark@3.43.0",
+  };
+  assert.equal(authorize("firecrawl", "/v2/search", args), 10_000_000);
+  assert.equal(authorize("firecrawl", "/v2/search", { ...args, highlights: false }), 10_000_000);
+  assert.equal(authorize("firecrawl", "/v2/search", { ...args, scrapeOptions: {} }), 0);
+  const repeat = design("again", "filter", 1, "seed");
+  assert.deepEqual(
+    repeat.jobs,
+    design("first", "releases", 1, "seed").jobs.filter(
+      (j) => j.provider === "firecrawl" && j.task === "runtime",
+    ),
+  );
+});

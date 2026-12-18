@@ -133,6 +133,7 @@ export function study(job: PairJob): Study {
 export const suites: Record<string, Task[]> = {
   pilot: ["twins"], // Development only
   releases: ["runtime", "repair"],
+  filter: ["runtime"], // Repeat only the pair affected by the local highlights denial.
   audits: ["registry", "gap"],
   check: ["runtime", "gap"], // Separate clean reproduction
 };
@@ -144,9 +145,13 @@ export function design(label: string, suite: string, round: number, seed: string
       Number.isInteger(round) &&
       round >= 1 &&
       round <= 3,
-    "Use pilot, releases, audits or check with round 1–3, safe seed and label",
+    "Use pilot, releases, audits, filter or check with round 1–3, safe seed and label",
   );
-  const pairs = suites[suite].flatMap((task) => providers.map((provider) => ({ provider, task })));
+  const pairs = suites[suite].flatMap((task) =>
+    providers
+      .filter((p) => suite !== "filter" || p === "firecrawl")
+      .map((provider) => ({ provider, task })),
+  );
   const jobs: PairJob[] = [];
   for (const { provider, task } of shuffled(pairs, seed + suite + round)) {
     const channels = shuffled(["api", "mcp"] as const, seed + provider + task);

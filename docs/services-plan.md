@@ -56,3 +56,9 @@ The pilot used $0.283652 including $0.016 held against two HTTP 400 responses fr
 The grader recognized asterisk emphasis but treated paired underscores around words as content. Firecrawl returned Markdown using the second style. We kept the pilot at its original revision and added the same paired-underscore normalization to all main and check paths before those calls. Embedded underscores in names and tokens survive. A private replay of all eight recordings under that single change recognized two more service passages per Firecrawl path and two more visible fields on MCP. It changed zero supported fields and zero job outcomes. No other pilot path changed. Appearance on the service side still cannot rescue a missing display or submission.
 
 Keep the original admission and quote budgets. Show when they bind. Do not treat their impact as evidence that the backend failed. Freeze the workloads and evaluation settings for the main blocks.
+
+## Local admission correction after the first releases batch
+
+In `sv-releases-r1/firecrawl-runtime-mcp`, the runner denied the server's valid web request with `highlights: true`. The [Firecrawl search documentation](https://docs.firecrawl.dev/features/search) and pinned schema describe this as a standard setting. We added the switch to the shared policy on both paths. The other 14 assignments in that batch were unaffected by this defect. This was the only local denial in that batch.
+
+Before the replacement, we designated both members of that pair as affected, kept their original grades, costs and traces separately, and scheduled the same two jobs in their original order with the original seed in the filter batch. The original API run passed and the MCP run failed. The MCP agent also supplied extra fields and hit the input limit. Removing the denial alone cannot establish that it would have passed. Keep the replacement whether it helps or hurts.
