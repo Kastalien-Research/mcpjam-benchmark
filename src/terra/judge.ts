@@ -116,9 +116,26 @@ function words(value: string, task: FreshTask) {
   s = s.toLowerCase().split(/\s+/u).join(" ");
   return task === "employment" ? s.replaceAll(" | | ", " ") : s;
 }
-export function support(task: FreshTask, key: string, s: string) {
+// Secondary sensitivity analysis only. A status can be established
+// without a release date or a codename. The codename still needs its own
+// full witness. Exclude SQLite headings about changes in a prior patch.
+const alternateHeadings: Record<string, Record<string, string>> = {
+  node22: { first_status: "Node.js 22.9.0 (Current)", status: "Node.js 22.12.0 (LTS)" },
+  node24: { first_status: "Node.js 24.9.0 (Current)", status: "Node.js 24.11.0 (LTS)" },
+  sqlite49: {
+    date_b: "Changes in this specific patch release, version 3.49.1 (2025-02-18)",
+    date_c: "Changes in this specific patch release, version 3.49.2 (2025-05-07)",
+  },
+  sqlite43: {
+    date_b: "Changes in this specific patch release, version 3.43.1 (2023-09-11)",
+    date_c: "Changes in this specific patch release, version 3.43.2 (2023-10-10)",
+  },
+};
+export function support(task: FreshTask, key: string, s: string, review = false) {
   const text = words(s, task);
-  for (const candidate of markers(task, key)) {
+  const alternate = review && alternateHeadings[task]?.[key];
+  const accepted = markers(task, key);
+  for (const candidate of alternate ? [...accepted, alternate] : accepted) {
     const marker = candidate.toLowerCase();
     let pos = text.indexOf(marker);
     while (pos >= 0) {
@@ -130,22 +147,35 @@ export function support(task: FreshTask, key: string, s: string) {
   }
 }
 
-function check(p: Provider, task: FreshTask, key: string, url: string, r: Receipt | undefined) {
+function check(
+  p: Provider,
+  task: FreshTask,
+  key: string,
+  url: string,
+  r: Receipt | undefined,
+  review: boolean,
+) {
   if (!r) return { defect: "missing, unknown or late reference" };
   if (!page(url) || page(r.url) !== page(url)) return { defect: "wrong source" };
-  const fragment = support(task, key, r.text);
+  const fragment = support(task, key, r.text, review);
   if (!fragment) return { defect: "passage does not establish this fact" };
   // Require the same accepted fragment from a single field of the same page.
   const source = r.upstream.find(
     (item) =>
       page(sourceURL(item)) === page(url) &&
-      sections(p, item).some((section) => support(task, key, section) === fragment),
+      sections(p, item).some((section) => support(task, key, section, review) === fragment),
   );
   if (!source) return { defect: "no matching upstream record" };
   return { defect: "", fragment, sourceHash: digest(source) };
 }
 
-export function grade(p: Provider, task: FreshTask, delivered: Receipt[][], submissions: Submission[]) {
+export function grade(
+  p: Provider,
+  task: FreshTask,
+  delivered: Receipt[][],
+  submissions: Submission[],
+  review = false,
+) {
   ensure(
     submissions.length === 2 &&
       submissions[0].end <= submissions[1].end &&
@@ -165,7 +195,7 @@ export function grade(p: Provider, task: FreshTask, delivered: Receipt[][], subm
     return Object.entries(brief(task, stage).facts).map(([key, rule]) => {
       const c = parsed.claims[key],
         r = c.ref ? book.get(c.ref) : undefined;
-      const result = check(p, task, key, rule.url, r);
+      const result = check(p, task, key, rule.url, r, review);
       const correct = c.value === rule.value;
       values[key] = c.value;
       return {

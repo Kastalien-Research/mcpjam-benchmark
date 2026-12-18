@@ -315,3 +315,25 @@ test("pair order reverses by round and schedule rejects duplicate or unsafe jobs
   assert.throws(() => schedule("t", "frozen", ["exa"], ["python39"], 1));
   assert.throws(() => schedule("t", "live", ["exa", "exa"], ["prices"], 1));
 });
+
+test("secondary SQLite analysis recognizes only the matching patch and date on both sides", () => {
+  const key = "date_b";
+  const phrase = "Changes in this specific patch release, version 3.49.1 (2025-02-18)";
+  assert.equal(support("sqlite49", key, phrase), undefined);
+  assert.equal(support("sqlite49", key, phrase, true), phrase);
+  assert.equal(support("sqlite49", key, phrase.replace("2025-02-18", "2025-02-17"), true), undefined);
+  assert.equal(support("sqlite49", key, phrase.replace("3.49.1", "3.49.2"), true), undefined);
+  assert.equal(
+    support("sqlite49", key, "Prior changes from version 3.49.1 (2025-02-18)", true),
+    undefined,
+  );
+});
+
+test("the Node title can establish its own status only in the sensitivity check and never its codename", () => {
+  const title = "Node.js — Node.js 22.12.0 (LTS)";
+  assert.equal(support("node22", "status", title), undefined);
+  assert.ok(support("node22", "status", title, true));
+  assert.equal(support("node22", "codename", title, true), undefined);
+  assert.equal(support("node22", "first_status", title, true), undefined);
+  assert.equal(support("node22", "status", title.replace("22.12.0", "22.10.0"), true), undefined);
+});
