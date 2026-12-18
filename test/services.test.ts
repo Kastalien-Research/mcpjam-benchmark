@@ -1,4 +1,6 @@
 import { matchingText } from "../src/passages/grade.ts";
+import { checkCounts, reconstruct } from "../src/services/admission.ts";
+import { windows } from "../src/services/fidelity.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -189,7 +191,21 @@ for (const p of providers)
           assert.ok(scored.pass, JSON.stringify(scored.issues));
           assert.equal(sdk.passed, true);
           assert.equal(entry.pages[0].info?.operation, "search");
-          assert.ok(verifyEntry(entry, job, label, spec).verdict.pass);
+          const verified = verifyEntry(entry, job, label, spec);
+          assert.ok(verified.verdict.pass);
+          const target = { ...verified, kind: "control" as const };
+          const { proof, body } = reconstruct(target, trial.trace);
+          assert.equal(proof.requestHash, trial.trace.turns.at(-1)?.requestHash);
+          const last = body.input.at(-1)!;
+          assert.ok("type" in last && last.type === "function_call_output");
+          assert.ok(!("max_output_tokens" in body) && !("store" in body));
+          const count = { ...proof, count: 500 };
+          assert.equal(checkCounts([target], [count])[0].outcome, "exact");
+          assert.throws(
+            () => checkCounts([target], [{ ...count, requestHash: digest(false) }]),
+            /Invalid token/,
+          );
+          assert.throws(() => checkCounts([target], []), /Incomplete count/);
           const altered = structuredClone(entry);
           altered.pages[0].info!.domainRestricted = false;
           assert.throws(() => verifyEntry(altered, job, label, spec), /verdict/);
@@ -212,6 +228,20 @@ test("Markdown-equivalent text across services, with the original pilot fixed", 
   assert.equal(v2("a _bugfix release_ with __installers__"), "a bugfix release with installers");
   assert.equal(v2("3_46_1 rc_a_b_c first_last"), "3_46_1 rc_a_b_c first_last");
   assert.equal(v2("unpaired _v2 text"), "unpaired _v2 text");
+});
+
+test("reply probes sample the longest eligible section at three fixed offsets", () => {
+  const words = Array.from({ length: 60 }, (_, i) => String(i));
+  assert.deepEqual(windows(["", words.slice(1).join(" ")]), []);
+  const points = windows(["title", words.join(" "), "shorter section"]);
+  assert.deepEqual(
+    points.map((p) => p.index),
+    [1, 1, 1],
+  );
+  assert.deepEqual(
+    points.map((p) => p.fragment),
+    [0, 24, 48].map((i) => words.slice(i, i + 12).join(" ")),
+  );
 });
 
 test("Firecrawl default highlights and the corrected pair remain inside the fixed search limit", () => {

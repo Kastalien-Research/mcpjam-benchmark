@@ -96,7 +96,7 @@ export function buildArchive(
   labels: string[],
   probe?: string,
   experiment?: Experiment,
-  supplementHash?: string,
+  supplementHash?: (batches: Batch[]) => string,
 ) {
   ensure(
     !existsSync(path) &&
@@ -106,7 +106,6 @@ export function buildArchive(
     "Use a new directory and distinct local labels",
   );
   const index: Index = { format: 1, batches: [], charge: 0 };
-  if (supplementHash) index.supplementHash = supplementHash;
   if (probe) {
     ensure(isLabel(probe) && !labels.includes(probe), "Bad page check label");
     const dir = join("runs", probe);
@@ -118,6 +117,7 @@ export function buildArchive(
     index.charge += p.charge;
   }
   const batches = labels.map((label) => (experiment ? localBatch(label, experiment) : local(label)));
+  if (supplementHash) index.supplementHash = supplementHash(batches);
   mkdirSync(path, { recursive: true });
   for (const batch of batches) {
     const { manifest, entries, charge, finish } = batch;

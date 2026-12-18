@@ -14,6 +14,7 @@ import { experiment, paired, study } from "./study.ts";
 import type { Exchange, Wire } from "../live/gateway.ts";
 import { authorize, maxRequest } from "./meter.ts";
 import { checkCounts, targets, type Measurement } from "./admission.ts";
+import { compareReplies, verifyReplies, type Checks } from "./fidelity.ts";
 
 type Check = {
   p: string;
@@ -117,6 +118,7 @@ const { positionals: labels, values: v } = parseArgs({
     probe: { type: "string" },
     counts: { type: "string" },
     admission: { type: "boolean" },
+    fidelity: { type: "boolean" },
     explain: { type: "string" },
     example: { type: "string" },
   },
@@ -124,7 +126,7 @@ const { positionals: labels, values: v } = parseArgs({
 function main() {
   ensure(!v.local || !v.archive, "Choose local or archive");
   ensure(
-    [v.tables, v.csv, v.explain, v.example, v.admission].filter(Boolean).length <= 1,
+    [v.tables, v.csv, v.explain, v.example, v.admission, v.fidelity].filter(Boolean).length <= 1,
     "Choose one output",
   );
   ensure(
@@ -147,17 +149,27 @@ function main() {
     : !v.local && !v.archive && existsSync(countFile)
       ? read<Counts>(countFile)
       : undefined;
-  const supplementHash = digest({ checks, counts });
+  const fidelityFile = join(v.dir, "fidelity.json");
+  let samples: Checks = v.local || v.archive ? [] : read<Checks>(fidelityFile);
+  const checksum = () => digest({ checks, counts, samples });
   const archive = v.local
     ? undefined
     : v.archive
-      ? buildArchive(v.dir, labels, undefined, experiment, supplementHash)
+      ? buildArchive(v.dir, labels, undefined, experiment, (bs) => {
+          const rs = bs.flatMap((b) => verifyBatch(b, experiment));
+          samples = compareReplies(rs, observations(rs, bs));
+          return checksum();
+        })
       : replayArchive(v.dir, experiment);
-  if (archive)
-    ensure(archive.index.supplementHash === supplementHash, "Preflight or count checksum changed");
+  if (archive) ensure(archive.index.supplementHash === checksum(), "Supplement checksum changed");
   const batches = archive?.batches ?? labels.map((l) => localBatch(l, experiment));
   if (v.archive && checks) save(checked, checks);
   const rows = archive?.rows ?? batches.flatMap((b) => verifyBatch(b, experiment));
+  const obs = observations(rows, batches),
+    ps = pairs(obs);
+  if (v.local && v.fidelity) samples = compareReplies(rows, obs);
+  const recovered = verifyReplies(rows, obs, samples);
+  if (v.archive) save(fidelityFile, samples);
   if (counts) {
     const results = checkCounts(targets(rows, batches), counts.measures);
     ensure(
@@ -169,7 +181,7 @@ function main() {
     );
     if (v.archive) save(countFile, counts);
     if (v.admission) return process.stdout.write(sheet(results));
-    if (!v.csv && !v.tables && !v.example && !v.explain) {
+    if (!v.csv && !v.tables && !v.example && !v.explain && !v.fidelity) {
       console.log(
         "Separate count allowance",
         money(counts.reserved),
@@ -181,8 +193,10 @@ function main() {
       );
     }
   } else ensure(!v.admission, "No count measurements");
-  const obs = observations(rows, batches),
-    ps = pairs(obs);
+  if (v.fidelity) {
+    ensure(recovered.length > 0, "No comparable main MCP results");
+    return process.stdout.write(sheet(recovered));
+  }
   if (v.explain || v.example) {
     const x = rows.find((r) => r.label + "/" + r.job.id === (v.explain ?? v.example));
     ensure(x, "Select a batch/trial from the CSV");
