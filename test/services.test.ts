@@ -1,5 +1,7 @@
 import { matchingText } from "../src/passages/grade.ts";
 import { checkCounts, reconstruct } from "../src/services/admission.ts";
+import { sourcesFirst } from "../src/services/order.ts";
+import { visible } from "../src/agent.ts";
 import { windows } from "../src/services/fidelity.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -285,4 +287,21 @@ test("a tool output at admission stop was prepared, not delivered", async () => 
   const r = deliverySummary(all.rows.filter((x) => main.has(x.label)));
   assert.deepEqual([r.attempts, r.allPrepared, r.allReceived, r.passes], [144, 142, 132, 71]);
   assert.deepEqual([r.fields, r.prepared, r.received], [432, 429, 413]);
+});
+
+test("moving a URL ahead of a long page restores its position under the same display cap", () => {
+  const url = urls.after;
+  const data = {
+    results: [
+      { markdown: "November 4.6 percent " + "x".repeat(12500), url, metadata: { name: "item" } },
+      { url: urls.before },
+    ],
+  };
+  const original = JSON.stringify(data);
+  const moved = sourcesFirst(data);
+  assert.equal(original.length, moved.length);
+  assert.deepEqual(JSON.parse(moved), data);
+  assert.ok(!visible(original, 12288).includes(url));
+  assert.ok(visible(moved, 12288).includes(url));
+  assert.ok(visible(moved, 12288).includes("November 4.6 percent"));
 });

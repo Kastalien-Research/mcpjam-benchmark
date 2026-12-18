@@ -39,6 +39,7 @@ export function reconstruct(target: Target, trace: Trace) {
   const body = { model, instructions, input, reasoning, parallel_tool_calls, tools };
   return {
     body,
+    req,
     proof: {
       rawHash: entry.rawHash,
       kind,

@@ -84,3 +84,17 @@ After seeing both text and structured replies in round two, we chose an offline 
 These are probes of literal recoverability. A common passage may occur elsewhere in a multi-document reply, and a host can recover text outside the initial display through JavaScript. A missing window may reflect a useful transformation. A retained window need never have been useful. These counts describe the sampled responses and give no extra credit, impose no penalty and make no prediction about a future model.
 
 The first diagnostic pass found one apparent missing Tavily window in `sv-releases-r1/tavily-repair-mcp`. The entire 10,224-character source section occurred verbatim in the reply. It ended midway through a Markdown link, which the normalizer closed using a later result. For window checks only, also accept the entire original section present verbatim or JSON-escaped. No task grades or target matching rules changed.
+
+## URL placement in API output
+
+The three Perplexity API survey attempts returned large pages without visible URLs. As an exploratory test, select main API actions with one successful upstream request, a subsequent model turn, and exactly the display produced by serializing the full JSON response and applying the host cap. The displayed prefix establishes eligibility. A clipped prefix alone cannot prove what code ran past that boundary. Retain every eligible action across providers, including those that would not be clipped.
+
+Move existing URL, sourceURL and metadata fields to the front of each object. Check parsed equality and identical UTF-8 length. Reapply the same cap and count the task's URL and target matches within the same action before and after. Include gains and losses. No change is made to the preceding transcript or any grade. This test addresses presentation and cannot tell us what an agent would do with a different display.
+
+## One additional model turn, separate from the published attempts
+
+The count diagnostic matched the model receipts on all eight controls. All 17 denied requests would have fit, with 13,925 to 36,943 cumulative input tokens to spare after the proposed call. The 96 main attempts and 16 clean check attempts are now closed. The runner stopped 12 MCP attempts and five API attempts early. The difference of seven is also the main pass difference. That coincidence motivates a separate intervention.
+
+Before generating any extra answers, fix the sample to the entire set of 17 primary stops. Submit exactly the denied request with the original tools, follow-up boundary, instructions, response limit and model. Verify the request hash against its earlier measurement and its input receipt against the token count. The maximum extra reservation is $0.821585 at the original prices. Charge every request. No new retrievals, tool execution, nudges, substitutions, repeated completed answers or additional turns are allowed. Preserve any request for more tools as an unfinished job.
+
+A recovery requires a final answer with the frozen opening submission, both original evidence deadlines, correct procedure, the same grading rules, and cumulative usage including the new turn within the original limits. Sum recorded active time across the two segments. This omits the delay between runs and time for the separate count audit. Report immediate recoveries, failures and unfinished jobs by path, plus the implied pass counts under this single change. This conditional experiment cannot estimate a full rerun with a different admission policy.

@@ -14,6 +14,7 @@ import { experiment, paired, study } from "./study.ts";
 import type { Exchange, Wire } from "../live/gateway.ts";
 import { authorize, maxRequest } from "./meter.ts";
 import { checkCounts, targets, type Measurement } from "./admission.ts";
+import { compareOrder, verifyOrder, type Order } from "./order.ts";
 import { compareReplies, verifyReplies, type Checks } from "./fidelity.ts";
 
 type Check = {
@@ -119,6 +120,7 @@ const { positionals: labels, values: v } = parseArgs({
     counts: { type: "string" },
     admission: { type: "boolean" },
     fidelity: { type: "boolean" },
+    order: { type: "boolean" },
     explain: { type: "string" },
     example: { type: "string" },
   },
@@ -126,7 +128,8 @@ const { positionals: labels, values: v } = parseArgs({
 function main() {
   ensure(!v.local || !v.archive, "Choose local or archive");
   ensure(
-    [v.tables, v.csv, v.explain, v.example, v.admission, v.fidelity].filter(Boolean).length <= 1,
+    [v.tables, v.csv, v.explain, v.example, v.admission, v.fidelity, v.order].filter(Boolean).length <=
+      1,
     "Choose one output",
   );
   ensure(
@@ -151,13 +154,17 @@ function main() {
       : undefined;
   const fidelityFile = join(v.dir, "fidelity.json");
   let samples: Checks = v.local || v.archive ? [] : read<Checks>(fidelityFile);
-  const checksum = () => digest({ checks, counts, samples });
+  const orderFile = join(v.dir, "order.json");
+  let order: Order = v.local || v.archive ? [] : read<Order>(orderFile);
+  const checksum = () => digest({ checks, counts, samples, order });
   const archive = v.local
     ? undefined
     : v.archive
       ? buildArchive(v.dir, labels, undefined, experiment, (bs) => {
           const rs = bs.flatMap((b) => verifyBatch(b, experiment));
-          samples = compareReplies(rs, observations(rs, bs));
+          const obs = observations(rs, bs);
+          samples = compareReplies(rs, obs);
+          order = compareOrder(rs, obs);
           return checksum();
         })
       : replayArchive(v.dir, experiment);
@@ -169,7 +176,12 @@ function main() {
     ps = pairs(obs);
   if (v.local && v.fidelity) samples = compareReplies(rows, obs);
   const recovered = verifyReplies(rows, obs, samples);
-  if (v.archive) save(fidelityFile, samples);
+  if (v.local && v.order) order = compareOrder(rows, obs);
+  const comparisons = verifyOrder(rows, obs, order);
+  if (v.archive) {
+    save(fidelityFile, samples);
+    save(orderFile, order);
+  }
   if (counts) {
     const results = checkCounts(targets(rows, batches), counts.measures);
     ensure(
@@ -181,7 +193,7 @@ function main() {
     );
     if (v.archive) save(countFile, counts);
     if (v.admission) return process.stdout.write(sheet(results));
-    if (!v.csv && !v.tables && !v.example && !v.explain && !v.fidelity) {
+    if (!v.csv && !v.tables && !v.example && !v.explain && !v.fidelity && !v.order) {
       console.log(
         "Separate count allowance",
         money(counts.reserved),
@@ -193,6 +205,10 @@ function main() {
       );
     }
   } else ensure(!v.admission, "No count measurements");
+  if (v.order) {
+    ensure(comparisons.length > 0, "No matching raw responses");
+    return process.stdout.write(sheet(comparisons));
+  }
   if (v.fidelity) {
     ensure(recovered.length > 0, "No comparable main MCP results");
     return process.stdout.write(sheet(recovered));

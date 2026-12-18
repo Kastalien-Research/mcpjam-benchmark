@@ -70,36 +70,39 @@ export function findWitness(views: View[], url: string, needle: string | RegExp,
   return closest;
 }
 
+// Bind one submission to the displays available at its own deadline.
+export function bindStage(job: Job, views: View[], i: number, answer: string, end: number): Stage {
+  const task = jobCase(job.task),
+    normalize = matchingText(job);
+  const facts = (i === 0 ? task.opening : task.followup).facts;
+  const observations = views.slice(0, end),
+    cards = observations.flatMap((v) => v.rows);
+  const input = parse(answer),
+    claims: Record<string, Evidence> = {};
+  for (const [k, rule] of Object.entries(facts)) {
+    const raw = input[k],
+      c = record(raw) ? raw : {};
+    const required = findWitness(observations, rule.url, rule.anchor, normalize);
+    const offered = cards.find(
+      (r) => page(r.url) === page(rule.url) && rule.anchor.test(normalize(r.quote)),
+    );
+    const selected = cards.find((r) => r.id === c.ref);
+    const copied =
+      typeof c.url === "string" && typeof c.quote === "string"
+        ? findWitness(observations, c.url, normalize(c.quote), normalize)
+        : undefined;
+    claims[k] = { required, offered, selected, copied };
+  }
+  return { answer, end, claims };
+}
+
 export function project(job: Job, label: string, t: Workflow, spec?: WorkflowSpec) {
-  const normalize = matchingText(job);
   const { views, stages } = auditWorkflow(job, label, t, spec);
-  const task = jobCase(job.task);
   ensure(t.trace.status !== "invalid", "Invalid trace");
   const packet: Packet = {
     status: t.trace.status,
     reason: t.trace.reason,
-    stages: stages.map(({ answer, end }, i) => {
-      const facts = (i === 0 ? task.opening : task.followup).facts;
-      const observations = views.slice(0, end),
-        cards = observations.flatMap((v) => v.rows);
-      const input = parse(answer),
-        claims: Record<string, Evidence> = {};
-      for (const [k, rule] of Object.entries(facts)) {
-        const raw = input[k],
-          c = record(raw) ? raw : {};
-        const required = findWitness(observations, rule.url, rule.anchor, normalize);
-        const offered = cards.find(
-          (r) => page(r.url) === page(rule.url) && rule.anchor.test(normalize(r.quote)),
-        );
-        const selected = cards.find((r) => r.id === c.ref);
-        const copied =
-          typeof c.url === "string" && typeof c.quote === "string"
-            ? findWitness(observations, c.url, normalize(c.quote), normalize)
-            : undefined;
-        claims[k] = { required, offered, selected, copied };
-      }
-      return { answer, end, claims };
-    }),
+    stages: stages.map(({ answer, end }, i) => bindStage(job, views, i, answer, end)),
   };
   return { packet, views };
 }
