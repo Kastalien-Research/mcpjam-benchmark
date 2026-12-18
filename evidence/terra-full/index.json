@@ -1,0 +1,34 @@
+[
+  {
+    "label": "terra-full-sqlite43-r1",
+    "hash": "2726f9c4c416d808154f10adc8020e677ec2212b150cd32e95d4a1da3ca1ccea"
+  },
+  {
+    "label": "terra-full-node24-r1",
+    "hash": "9645f8566931388d75aba629b1d11a935bdd86fe20727e27a45c3895c65dd63d"
+  },
+  {
+    "label": "terra-full-python39-r1",
+    "hash": "5e140a887ab3c418da4b0c21f697e9689a38c885de5168ff064d0d52a9601dfc"
+  },
+  {
+    "label": "terra-full-prices-r1",
+    "hash": "8dc30fa928b357b90938c16d28be98cae1a08c44b6317d32ff0540214c6be9f1"
+  },
+  {
+    "label": "terra-full-sqlite43-r2",
+    "hash": "b6cea08d421cec53ede1d4a164244229c13fde1f83fdd8f814538058e743a0b7"
+  },
+  {
+    "label": "terra-full-node24-r2",
+    "hash": "4a64b00e4190fec94640461044a0a1a6dabc49335f4d598da8e96bc8ce355fad"
+  },
+  {
+    "label": "terra-full-python39-r2",
+    "hash": "706a02f410866ac8f05e193d236e57fc50980ed9c4651225fb730b320e39dfe5"
+  },
+  {
+    "label": "terra-full-prices-r2",
+    "hash": "b5501104d63c45a05900dba8e5cd86f9e302a3033369af248e83ad514e5fc4b6"
+  }
+]

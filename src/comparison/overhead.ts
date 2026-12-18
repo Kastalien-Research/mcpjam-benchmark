@@ -172,6 +172,13 @@ export function replayOverhead(data: Overhead, prior: Archive[], records: Invent
   );
   return { firstTurns, deliveries };
 }
+// Verify the stored menu evidence with its own controls. Only return research
+// openings to the study, one row for each real API/MCP pair.
+export function researchOpenings(research: Archive[]) {
+  const data = read<Overhead>("evidence/comparison/overhead.json");
+  const { firstTurns } = replayOverhead(data, research, batches());
+  return firstTurns.filter((turn) => turn.task !== "inventory");
+}
 if (import.meta.main) {
   const op = process.argv[2],
     file = "evidence/comparison/overhead.json",

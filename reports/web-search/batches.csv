@@ -1,0 +1,16 @@
+batch,source,round,attempts,usd,completionHash
+terra-fire-r1,evidence/terra/terra-fire-r1.json,1,2,0.05135365,ffb0446abba91474c030fc996b07949e8afb15bc8fec2f0d008baaf998b0b612
+terra-sql-r1,evidence/terra/terra-sql-r1.json,1,6,0.207825,10526f6c253f07b5022cffee38ed3df28014156555fe0e90ebbbc6a90db73a8b
+terra-node-r1,evidence/terra/terra-node-r1.json,1,8,0.3413156,477bfdb9afd34f6145fa5b2e9def780d50d0e679f6ed9a54c2bf96033f6643f8
+terra-python-r1,evidence/terra/terra-python-r1.json,1,8,0.28679665,1d6759b1514c97163fe30944e7deec654379c43e27adc4f9f4045a66536f4db7
+terra-bls-r1,evidence/terra/terra-bls-r1.json,1,8,0.57787945,6e4f45ea627e29ac7c3dee209c98405b71088f641909d97c8210156f5420edc9
+terra-core-r2,evidence/terra/terra-core-r2.json,2,16,0.5113542,73068559a78c5e0e7540f79500babd1384de19bbe03c7e38337ee4064433c0d3
+terra-extension-r2,evidence/terra/terra-extension-r2.json,2,16,1.11519225,e541f4bdd10413e58a009b7ff086c0c4e19ddb2f632414794fe9eb83b72b9037
+terra-full-sqlite43-r1,evidence/terra-full/terra-full-sqlite43-r1.json,1,8,0.25734255,e510b43419fc42685b51a55fd69f9c040acf3711d03409327dcdce3b029d12c3
+terra-full-node24-r1,evidence/terra-full/terra-full-node24-r1.json,1,8,0.32511305,ac7d3beb080d201c812295e6af5d6631588376553d971d5c1e50e060a869216c
+terra-full-python39-r1,evidence/terra-full/terra-full-python39-r1.json,1,8,0.1908739,20be0280f1278ea177e980adf3f2d2e8756fd78c5c39fee22c105f135f4f582f
+terra-full-prices-r1,evidence/terra-full/terra-full-prices-r1.json,1,8,0.9715462,fa1643777af4abf3665eebb8d2949aa9a4b29411a34f94950a4cca87f1bbb2e6
+terra-full-sqlite43-r2,evidence/terra-full/terra-full-sqlite43-r2.json,2,8,0.2209126,1bc1ec3e9a86cd425395ab580d31c481273a23e845571ca988b44c5e3a63cc90
+terra-full-node24-r2,evidence/terra-full/terra-full-node24-r2.json,2,8,0.26026265,82639bb071af738dcf6c0dddc1c4363631cf834fe214d4e13e479a4a5437bc90
+terra-full-python39-r2,evidence/terra-full/terra-full-python39-r2.json,2,8,0.2034479,a6348351e23347ec68913fe48675f25a1d9a2e64df7377c6d222a4bd47380508
+terra-full-prices-r2,evidence/terra-full/terra-full-prices-r2.json,2,8,1.08640415,2d13164421687bba40356ed1bc1dfb9076113acf44553caff191ac53c3eb391e

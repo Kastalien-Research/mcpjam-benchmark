@@ -1,60 +1,47 @@
 # Web search through MCP
 
-**What can an agent still verify when the question changes, and what does it cost to get there?** This benchmark compares each search server with its own service's API. It gives GPT-6.1 Terra the same research objective and permissions on both paths. It also holds search responses fixed so a missing field can be traced to a particular interface.
+**How often can the same agent deliver a correct, verifiable research decision through a search server compared with its direct API?** GPT-6.1 Terra ran eight two-stage research tasks on Exa, Firecrawl, Tavily and Perplexity. Each task ran twice per service, with the API and MCP taking turns going first. All 128 live attempts are included.
 
-[Four-page brief](reports/comparison/brief.pdf) · [Interactive report](reports/comparison/index.html) · [Results and trial data](reports/comparison/README.md) · [Reproduction guide](docs/comparison.md) · [Experiment plan](docs/comparison-plan.md)
+[Three-page brief](reports/web-search/brief.pdf) · [Interactive report](reports/web-search/index.html) · [Adjust task weights](reports/web-search/services-mix.html) · [Results and evidence](reports/web-search/README.md) · [Reproduction](docs/terra-full.md)
 
-## What changed the outcome?
+## What changed?
 
-**Two different Tavily responses required different decisions but produced the same MCP reply.** In a local fixture, we changed only the first score from 0.8010035 to 0.7810035. At a 0.79 review threshold, the correct queue went from one result to none. The serialized native tool result and the entire host presentation stayed identical. No model could distinguish the two from that reply alone. Changing a URL did change both views.
+The original evidence rule passed **54/64 API** and **59/64 MCP** attempts, a difference of **+7.8 percentage points** for MCP. Both passed in 53 pairs, the API alone passed in 1, MCP alone passed in 6, and neither passed in 4.
 
-We also tested all seven saved Tavily lists with multiple hits from our earlier pilot. Each job asked Terra for the exact positions to review using the original scores. The list itself stayed fixed. New searches were disallowed.
+The [expanded rule](docs/terra-review.md) accepted equivalent headings and table entries in the same selected citations. This gave **61/64 API** and **64/64 MCP**. Before checking citations and search policy, **128/128** attempts had correct values and decisions.
 
-| View of the same search | Correct count and receipt | Supported queue | Abstentions |
-|---|---:|---:|---:|
-| Direct API rendering | 7/7 | 7/7 | 0 |
-| Native MCP | 7/7 | 0/7 | 7 |
-| MCP with an experimental tool to reopen the original | 7/7 | 7/7 | 0 |
+**All three remaining misses came from source URL checks on the [Tavily API path](reports/web-search/tavily.md#review-of-every-miss).** One Python citation used HTTP, a Node.js URL omitted the English-language path and a BLS archive URL carried a query string. The selected passages contained the requested facts. The recorded completion gap therefore depends on the citation policy. It gives no evidence that any of these servers removed a required fact.
 
-Terra appropriately abstained whenever the scores were unavailable. The enhanced path added about **$0.00448 per recovered decision** in inference over native MCP. It uses a benchmark-provided tool. Storage and access costs are additional. This [targeted diagnostic](docs/queue-plan.md) tests a known omission and a hypothetical review rule. It cannot tell us how frequently customers need those scores.
+## Each server against its own API
 
-## What happened on each server?
+| Service | API | MCP | API expanded | MCP expanded | API cost | MCP cost | Extra MCP input tokens at opening |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Exa](reports/web-search/exa.md) | 14/16 | 14/16 | 16/16 | 16/16 | $0.7144 | $0.4281 | 846 |
+| [Firecrawl](reports/web-search/firecrawl.md) | 13/16 | 15/16 | 16/16 | 16/16 | $1.5165 | $1.7763 | 2,261 |
+| [Tavily](reports/web-search/tavily.md) | 12/16 | 15/16 | 13/16 | 16/16 | $0.7934 | $0.5905 | 470 |
+| [Perplexity](reports/web-search/perplexity.md) | 15/16 | 15/16 | 16/16 | 16/16 | $0.4865 | $0.3020 | 1,053 |
+| **All** | 54/64 | 59/64 | 61/64 | 64/64 | $3.5108 | $3.0968 | — |
 
-All 16 live attempts passed a two-stage inventory audit with six supported claims and two correct decisions each. The second run reversed which path went first. Below, costs are per completed live job. The last column comes from separate checks that hold inputs fixed.
+The last column measures an interface difference before retrieval. Only the tool definitions differed within each [opening pair](reports/web-search/openings.csv). The cost columns include the complete sessions, which can take different routes. The live workload totaled **$6.6076** at reference rates, with 168 service charges estimated. The gateway blocked 0 requests.
 
-| Report | Mean API cost | Mean MCP cost | What the interface preserved |
-|---|---:|---:|---|
-| [Exa](reports/comparison/exa.md) | $0.05535 | $0.02812 | Advanced search retained 4/4 search IDs and forwarded both filters. Basic search retained 0/12 IDs and exposed neither filter. |
-| [Firecrawl](reports/comparison/firecrawl.md) | $0.03815 | $0.04600 | All eight search IDs survived, including four empty replies. |
-| [Tavily](reports/comparison/tavily.md) | $0.04731 | $0.08137 | All 66 result URLs survived. None of their scores did. |
-| [Perplexity](reports/comparison/perplexity.md) | $0.03579 | $0.03062 | All 36 URLs survived. The package omitted all 17 search IDs and lacked the tested absolute date controls. |
+## Did a required fact disappear?
 
-**Before the first search**, MCP added 846 input tokens on Exa, 2,261 on Firecrawl, 470 on Tavily and 1,053 on Perplexity. Each difference repeated exactly in [ten pairs per service](reports/comparison/openings.csv), including the earlier pilot. Only the tools differed within each opening request. These numbers depend on the installed menus and the host's direct API descriptions.
+For the 179 successful MCP calls we rendered the exact same service responses for the direct client. By the time each claim was due, the source records contained 192/192 required facts. The direct rendering exposed **192/192** and the server path exposed **192/192** under the expanded check. A fact can reach the agent even if the agent cites a different passage or the checker rejects its source address.
 
-The live cost difference changed sign across orders on two services. Removing one Tavily pair would change the sign of the pooled cost difference. We kept it. These eight pairs repeat one case and cannot support a provider ranking.
-
-A separate **recovery experiment** resumed four interrupted investigations under two source lifetimes. With history cleared, adding history tools and exact reopening saved 15 duplicate fetches on repeatable sources. On one-shot sources the basic design completed 0/4 and the recovery design 4/4. Both are controlled designs, independent of the provider results.
-
-The extension ran **99 Terra sessions** on 18 December 2026 for **$1.0382** at recorded reference rates. That includes $0.7254 in live work and $0.3128 for the controlled trials and saved handoffs. Thirty of 62 live operations used estimated service charges. See the [batch ledger](reports/comparison/batches.csv), [all live attempts](reports/comparison/inventory.csv), [citations](reports/comparison/claims.csv) and [model and pricing assumptions](docs/terra.md#limits-and-money).
+The study covers two tasks each for SQLite, Node.js, Python and U.S. labor statistics. Repeated questions share sources. These observations describe the tested packages, host and model. They cannot establish provider rankings or isolate a protocol-wide effect.
 
 ## Verify without credentials
 
-Use Node.js 24.12 or later. Install once, then run the checks without model calls or search charges. The package tests use loopback sockets. Download the HTML file to explore it locally.
+Use Node.js 24.12 or newer. Download the HTML files to use their controls offline. After installation, verification requires no paid calls. Package tests use local loopback sockets.
 
 ```sh
 npm ci --ignore-scripts
-npm run comparison:check
-npm run comparison:contrast
+npm run research:check
 npm run verify
 ```
 
-- `comparison:check` regrades the published evidence, reconciles costs and checks the generated reports.
-- `comparison:contrast` runs the one-field changes against five real tools from the four pinned packages. In its table, `true` means the output **changed**. Use `npm run comparison:packages` to also repeat the support and filter fixtures.
-- `verify` runs the complete test suite and replays the current and earlier experiments. The [guide](docs/comparison.md) explains the limits of reproducing captured responses without private account records.
-- To preview the new live inventory schedule, run `node src/comparison/live.ts plan 1`. See [running another batch](docs/comparison.md#running-another-batch) for paid replication and budget controls.
+The [research check](src/terra/full.ts) rejects missing assignments, duplicate traces and incorrect repeat order. It replays the [live batches](reports/web-search/batches.csv), checks opening requests and compares the generated tables with the published [attempts](reports/web-search/runs.csv). Each local live run also creates private MCPJam SDK evaluations.
 
-## Architecture and earlier evidence
+## Scope and earlier work
 
-The model receives structured tasks, a persistent code workspace and access to one service. The host keeps native replies intact, attaches references to actual passages and verifies strict JSON submissions against evidence delivered before each decision. The observer can inspect both sides of the interface. The model can only use its assigned side. [Live sessions](src/comparison/live.ts) produce local MCPJam SDK evaluations. Private responses and exports stay under the ignored `runs/` directory.
-
-The [32-pair Terra pilot](reports/terra/README.md) passed 27/32 per path under its original evidence checker and 32/32 per path under the [expanded rule](docs/terra-review.md). A separate [replay of eight earlier questions](reports/comparison/history.csv) checked the same 200 saved calls through both current views. Each retained all 184 target facts recognized upstream. That checks evidence availability only. The [archived studies](CALIBRATION.md) retain their original models, host limits and grading policies. Their scores remain excluded from current claims.
+The [first four Terra tasks](reports/terra/README.md) supply 32 of these 64 pairs. The [completion plan](docs/terra-full-plan.md) added the remaining four tasks under the same grading rules. The [inventory and recovery experiments](reports/comparison/README.md) investigate other interface effects, including the consequences of dropping result scores. Those diagnostics, the frozen control and [earlier model studies](CALIBRATION.md) are excluded from every total here.

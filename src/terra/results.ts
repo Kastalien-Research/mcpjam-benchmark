@@ -37,6 +37,16 @@ function assignment(packet: Packet) {
       expected: original.value,
       ref: f.ref,
       url: f.url && authority(f.url, true) ? f.url : null,
+      // Describe rejected addresses without following or accepting them.
+      ...(f.url?.startsWith("http://") &&
+      authority("https:" + f.url.slice(5), true) === authority(original.url, true)
+        ? { httpSource: true }
+        : {}),
+      ...(original.url.startsWith("https://nodejs.org/en/") &&
+      f.url === original.url.replace("/en/blog/", "/blog/")
+        ? { missingLocale: true }
+        : {}),
+      ...(f.url?.startsWith(original.url + "?") && !authority(f.url, true) ? { querySource: true } : {}),
       authority: original.url,
       primary: f.supported,
       reviewed: reviewed.fields[i].supported,
@@ -187,13 +197,13 @@ export function summary(data: Pair[], rule: "primary" | "reviewed" = "primary") 
   };
 }
 export const dollars = (n: number) => "$" + (n / USD).toFixed(4);
-export function csv(data: Pair[]) {
+export function csv(data: Pair[], full = false) {
   const rows = data.flatMap((d) =>
     (["api", "mcp"] as const).map((channel) => {
       const a = d[channel];
       return {
         session: a.session,
-        cohort: d.cohort,
+        cohort: full ? (d.batch.startsWith("terra-full-") ? "remaining-four" : "first-four") : d.cohort,
         provider: d.provider,
         mcpVersion: a.version,
         task: d.task,

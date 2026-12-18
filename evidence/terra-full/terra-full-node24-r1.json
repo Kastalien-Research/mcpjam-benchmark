@@ -1,0 +1,2907 @@
+{
+  "manifest": {
+    "design": {
+      "label": "terra-full-node24-r1",
+      "protocol": "terra-1",
+      "model": "gpt-6.1-terra",
+      "native": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "effort": "medium"
+      },
+      "mode": "live",
+      "ps": [
+        "exa",
+        "firecrawl",
+        "tavily",
+        "perplexity"
+      ],
+      "tasks": [
+        "node24"
+      ],
+      "round": 1,
+      "jobs": [
+        {
+          "session": "terra-full-node24-r1-exa-node24-mcp",
+          "mode": "live",
+          "provider": "exa",
+          "task": "node24",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-node24-r1-exa-node24-api",
+          "mode": "live",
+          "provider": "exa",
+          "task": "node24",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-node24-r1-firecrawl-node24-api",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "node24",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-node24-r1-firecrawl-node24-mcp",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "node24",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-node24-r1-tavily-node24-mcp",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "node24",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-node24-r1-tavily-node24-api",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "node24",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-node24-r1-perplexity-node24-api",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "node24",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-node24-r1-perplexity-node24-mcp",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "node24",
+          "channel": "mcp"
+        }
+      ]
+    },
+    "start": "2026-12-18T19:44:38.808Z",
+    "node": "v26.5.1",
+    "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+    "ceiling": 5000000000
+  },
+  "complete": {
+    "end": "2026-12-18T19:46:16.781Z",
+    "hash": "ac7d3beb080d201c812295e6af5d6631588376553d971d5c1e50e060a869216c",
+    "charge": 325113050
+  },
+  "packets": [
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-exa-node24-mcp",
+        "mode": "live",
+        "provider": "exa",
+        "task": "node24",
+        "channel": "mcp",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 49374,
+        "output": 207,
+        "cached": 16164,
+        "written": 33198,
+        "reasoning": 25,
+        "peakInput": 18749,
+        "ms": 7852,
+        "inferenceNanoUSD": 43352700,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "8c1cadab1482ffe1c1b599a6fa5c15cd031142c2ea1da9edd187ee49af516c4a",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ea5a5103c2ee85802",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0",
+              "path": [
+                "value",
+                0,
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "2e28a32f274cd0637392f5507f65f77a4e9435b9f175b9a47fe4451e53ac62c9",
+              "passageHash": "52b2f84977d2ebef6f6ea82464d89c820a38833ff198c1df82debd2de4034496",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "57f26ddf661ff706a022d1075c4b3d06f20ab24841a8a74706ff5b9b3deccf95"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eb885bd31fee226da",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                0,
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "b56570c92c3639577afb996dff54b49b6644e50b6af5e192711f8cfc88a5940d",
+              "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eb885bd31fee226da",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                0,
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "b56570c92c3639577afb996dff54b49b6644e50b6af5e192711f8cfc88a5940d",
+              "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "07e66d8d65a98796b762bf66fc76ecaf5fe4d2a383aa866f6e396133f1463e57",
+          "usage": {
+            "input": 1593,
+            "output": 63,
+            "cached": 0,
+            "written": 1590,
+            "reasoning": 14
+          },
+          "ms": 1624,
+          "calls": [
+            {
+              "name": "web_search_advanced_exa",
+              "callHash": "cc55d2132588d3047585cf9531b9b1ff8ab72b59e6e3fcc3788f048ea5762505",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 701,
+                  "restricted": true,
+                  "requestHash": "59816f4a61f7230f8f0f6833421aec430fac6103ce6ca643faf9dc085077cc38",
+                  "responseHash": "4ca04423204f8d9154bbb1aa8be910e530818a09f9c57712d9cf4056313fb6eb",
+                  "responseBytes": 31272
+                }
+              ],
+              "ms": 758,
+              "cited": [
+                {
+                  "ref": "ea5a5103c2ee85802",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                  "path": [
+                    "value",
+                    0,
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "52b2f84977d2ebef6f6ea82464d89c820a38833ff198c1df82debd2de4034496",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "57f26ddf661ff706a022d1075c4b3d06f20ab24841a8a74706ff5b9b3deccf95"
+                    },
+                    {
+                      "url": "https://nodejs.org/ja/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "8d475f1b49b63cbf846119288bce0b07e0be1442b953d147cbc50ce058761db1"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 32243,
+              "deliveryHash": "2e28a32f274cd0637392f5507f65f77a4e9435b9f175b9a47fe4451e53ac62c9",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 32237,
+                "mcpBytes": 32243,
+                "nativeBytes": 31995,
+                "directHash": "05a49b52e7f9e8e7835fe92cbb826517b945fbfea5b6f5baa984d82309453d8e",
+                "mcpHash": "2e28a32f274cd0637392f5507f65f77a4e9435b9f175b9a47fe4451e53ac62c9",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 24.9.0 (Current)",
+                        "sourceHash": "57f26ddf661ff706a022d1075c4b3d06f20ab24841a8a74706ff5b9b3deccf95"
+                      },
+                      {
+                        "marker": "2025-09-25, Version 24.9.0 (Current)",
+                        "sourceHash": "57f26ddf661ff706a022d1075c4b3d06f20ab24841a8a74706ff5b9b3deccf95"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eda0fd95775d1724a",
+                      "marker": "Node.js 24.9.0 (Current)",
+                      "sourceHash": "57f26ddf661ff706a022d1075c4b3d06f20ab24841a8a74706ff5b9b3deccf95"
+                    },
+                    "mcp": {
+                      "ref": "e841403c50ee31229",
+                      "marker": "Node.js 24.9.0 (Current)",
+                      "sourceHash": "57f26ddf661ff706a022d1075c4b3d06f20ab24841a8a74706ff5b9b3deccf95"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "ff6d78843738dd9f3416f97e222bf246ccc83c1b213d145a97456f856e695d25",
+          "usage": {
+            "input": 14455,
+            "output": 28,
+            "cached": 1590,
+            "written": 12862,
+            "reasoning": 0
+          },
+          "ms": 1227,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"ea5a5103c2ee85802\"}}"
+        },
+        {
+          "requestHash": "b7f0197a61329e140587defc46b13c4371970d9a26bc30ab42668433a0504aec",
+          "usage": {
+            "input": 14577,
+            "output": 62,
+            "cached": 0,
+            "written": 14574,
+            "reasoning": 11
+          },
+          "ms": 1489,
+          "calls": [
+            {
+              "name": "web_search_advanced_exa",
+              "callHash": "c18832e24e396c47c8e91bb6e2f378b91b157b05e4e7f3105dd084a41286e617",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 641,
+                  "restricted": true,
+                  "requestHash": "cdac2dbc22e70357c1a6ec434000b3d98a33a680943f3dbdeecc2d4fa2e5dfa3",
+                  "responseHash": "05ebd14f966c366208d2b4a3a1f708e08db0b1b260bd22e6734b34d617e3882b",
+                  "responseBytes": 8711
+                }
+              ],
+              "ms": 649,
+              "cited": [
+                {
+                  "ref": "eb885bd31fee226da",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    0,
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                    }
+                  ]
+                },
+                {
+                  "ref": "eb885bd31fee226da",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    0,
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 9254,
+              "deliveryHash": "b56570c92c3639577afb996dff54b49b6644e50b6af5e192711f8cfc88a5940d",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 9248,
+                "mcpBytes": 9254,
+                "nativeBytes": 9093,
+                "directHash": "339f19623e1f3a78336419eaf59d255f8086fbc31f906ab2a98143ab08d21a85",
+                "mcpHash": "b56570c92c3639577afb996dff54b49b6644e50b6af5e192711f8cfc88a5940d",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 24.11.0 (LTS)",
+                        "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                      },
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e39bdb152709a4382",
+                      "marker": "Node.js 24.11.0 (LTS)",
+                      "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                    },
+                    "mcp": {
+                      "ref": "eff998f0889682533",
+                      "marker": "Node.js 24.11.0 (LTS)",
+                      "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e24a1a02648d84c53",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                    },
+                    "mcp": {
+                      "ref": "eb885bd31fee226da",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "c6ef795fabf21d69a5c35bd0bfb83fef74256b09d1e9cb92ee5f83322aa2066c"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "8b9f6cdb3f8b8331da8373453a293deb43ba73aee313521d265f2298c9e0f2c7",
+          "usage": {
+            "input": 18749,
+            "output": 54,
+            "cached": 14574,
+            "written": 4172,
+            "reasoning": 0
+          },
+          "ms": 2057,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"eb885bd31fee226da\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"eb885bd31fee226da\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-exa-node24-api",
+        "mode": "live",
+        "provider": "exa",
+        "task": "node24",
+        "channel": "api",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 20632,
+        "output": 231,
+        "cached": 4931,
+        "written": 14945,
+        "reasoning": 18,
+        "peakInput": 10138,
+        "ms": 7213,
+        "inferenceNanoUSD": 20838800,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "ab9ae19e18a224e823c4b79131f993ddc160a781040105c3327836ec6dcc269e",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4d56418487ed32cc",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "787f522801a93c3792ca727abac907a09e54df94a906e586180419f71f03cd71",
+              "passageHash": "d1e5b69f3175c3e4fa8d1c196757185fead916afe0c958e97ce7566d1c75944f",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "f81ac50e87853b91d491064fe2e82e76f7d0fc9fde348488a7c6b8957f965464"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e26a0fcffbcd4060a",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "5e1a12af983eb7afaf2385953529f61c50cbd6595b8890eab704c02da68967ab",
+              "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "e5f360c7fbb8073ade44ee81a42e9cc806c44a0b53c1b2852688f7755f8fc7e8"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e26a0fcffbcd4060a",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "5e1a12af983eb7afaf2385953529f61c50cbd6595b8890eab704c02da68967ab",
+              "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "e5f360c7fbb8073ade44ee81a42e9cc806c44a0b53c1b2852688f7755f8fc7e8"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "39e915f2a94cb41e0b73b7c052c0c04f5cba1276b56d2fd186ab4a844f980406",
+          "usage": {
+            "input": 747,
+            "output": 69,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 9
+          },
+          "ms": 1591,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "dbb58123c8a10c81d423137f46e3c5e94705f655e12e14f9823f8ddda62daf8c",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 415,
+                  "restricted": true,
+                  "requestHash": "011ac659b3bccc0167097a9baeaa937fcd9b00756796bab0fcc62f75f9581022",
+                  "responseHash": "f98c098853fdbe26a8d8f6aae12ec3809735fd2a849f16e07a506d87ae093ed7",
+                  "responseBytes": 11123
+                }
+              ],
+              "ms": 415,
+              "cited": [
+                {
+                  "ref": "e4d56418487ed32cc",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "d1e5b69f3175c3e4fa8d1c196757185fead916afe0c958e97ce7566d1c75944f",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "f81ac50e87853b91d491064fe2e82e76f7d0fc9fde348488a7c6b8957f965464"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 11784,
+              "deliveryHash": "787f522801a93c3792ca727abac907a09e54df94a906e586180419f71f03cd71"
+            }
+          ]
+        },
+        {
+          "requestHash": "21bf001aef02977f08f28134cbcbc5bd377b8abed648ee1276e50880341f0332",
+          "usage": {
+            "input": 4813,
+            "output": 27,
+            "cached": 0,
+            "written": 4810,
+            "reasoning": 0
+          },
+          "ms": 1107,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e4d56418487ed32cc\"}}"
+        },
+        {
+          "requestHash": "3ba6ce6ca327449473b58c7b97911f0c43fed2636a472d3ef7e407392b0138d6",
+          "usage": {
+            "input": 4934,
+            "output": 73,
+            "cached": 0,
+            "written": 4931,
+            "reasoning": 9
+          },
+          "ms": 1580,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "837f4f09ae59d0e2846fe26f869184f3211e0c95ca73c6df72aa59870ff8f957",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 533,
+                  "restricted": true,
+                  "requestHash": "64d61329a5c7fe7bbcb7c61255e141708d7dba02f81790cf29c62298c3ec0c9d",
+                  "responseHash": "631ca16bd26fb04b389068988ffa2b0bbcbabf4098793bd8b60d6d1b54396780",
+                  "responseBytes": 13758
+                }
+              ],
+              "ms": 533,
+              "cited": [
+                {
+                  "ref": "e26a0fcffbcd4060a",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "e5f360c7fbb8073ade44ee81a42e9cc806c44a0b53c1b2852688f7755f8fc7e8"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e26a0fcffbcd4060a",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "6841a3dc43f56bac5b882c67ef743f0396245ad2756c01d8f30fdf4ee9f99020",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "e5f360c7fbb8073ade44ee81a42e9cc806c44a0b53c1b2852688f7755f8fc7e8"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 14571,
+              "deliveryHash": "5e1a12af983eb7afaf2385953529f61c50cbd6595b8890eab704c02da68967ab"
+            }
+          ]
+        },
+        {
+          "requestHash": "fa479afc44be994c0d2a4f0a3a2909ce3d81d507cf0470106cf41e9b806ece13",
+          "usage": {
+            "input": 10138,
+            "output": 62,
+            "cached": 4931,
+            "written": 5204,
+            "reasoning": 0
+          },
+          "ms": 1946,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e26a0fcffbcd4060a\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"e26a0fcffbcd4060a\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-firecrawl-node24-api",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "node24",
+        "channel": "api",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 38057,
+        "output": 299,
+        "cached": 12938,
+        "written": 24422,
+        "reasoning": 53,
+        "peakInput": 13076,
+        "ms": 17712,
+        "inferenceNanoUSD": 33366400,
+        "serviceNanoUSD": 25000000,
+        "traceHash": "91601d54e2465b28d697734d597e290e7ade65628ad573feb4c18dda9d1a6a1d",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed1fc29a26f5cd766",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "3b5f9276fc18c36e6082e67264dc083e502e66206038488ab3c6c06930b9f27a",
+              "passageHash": "fb6c53ab954b318a250eca6d7e73c082e88a8dc046477812dcc4833efca353d7",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "a1dbed4c6f3763ab3c580ccc17eca4d0e2223b67d55438787cf82f980ae4a979"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e98c89c67111ac9fc",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "5121b1922941c62d13f7bf68abfd9a883612ce2492a59f28204ae1d67196ca32",
+              "passageHash": "2bccd3eef272ebfd39be59172ee019c0109f3597489c0512b611713c43c01877",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "198e922714a563582a9c62f836f2a6c960e4afc004f412819c768a12dba9e367"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e98c89c67111ac9fc",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "5121b1922941c62d13f7bf68abfd9a883612ce2492a59f28204ae1d67196ca32",
+              "passageHash": "2bccd3eef272ebfd39be59172ee019c0109f3597489c0512b611713c43c01877",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "198e922714a563582a9c62f836f2a6c960e4afc004f412819c768a12dba9e367"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "073b87a0edd25b3fd21469cfe14bf29419a6afa264ab693d1ce805ad0826e63a",
+          "usage": {
+            "input": 685,
+            "output": 64,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 14
+          },
+          "ms": 1385,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "a0d77283c7b03f4c20af85397eef9770a2493b7100106d0dbeb83fc53ac90c2e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 3598,
+                  "restricted": true,
+                  "requestHash": "b31cdd24e5eb01a06f7c525d532ae7e4d4413cff5230c942dac7b85c7e7865e6",
+                  "responseHash": "fc156640b774483565f51c9261281b9ad481a0fc96d7b0d0c1fb206f04df8b86",
+                  "responseBytes": 1888
+                }
+              ],
+              "ms": 3598,
+              "cited": [],
+              "representation": "api",
+              "bytes": 2435,
+              "deliveryHash": "e26fa7298738fc197ab39e23dc78f83f54f33e7e0d03dcf6c5d85af6f91d7110"
+            }
+          ]
+        },
+        {
+          "requestHash": "18095f431ccfbe68f09bf9b8fbbcea38d3d7fff69f4ee39066e3d9935814e84c",
+          "usage": {
+            "input": 1470,
+            "output": 69,
+            "cached": 0,
+            "written": 1467,
+            "reasoning": 13
+          },
+          "ms": 1712,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "c0e72b6c6e2d11c1a04b81c4e359f1a9a92d30a7eb48bd5fdb9ac9a06c79c616",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 276,
+                  "restricted": false,
+                  "requestHash": "d46d3d5ad7aea4f5888c34319146b1b35bd49dc490c86896c1fcaf283ecdc084",
+                  "responseHash": "aed89071d2545dc83d86aba02480232dc871b3daa3619f5580013990039c9dd6",
+                  "responseBytes": 25431
+                }
+              ],
+              "ms": 276,
+              "cited": [
+                {
+                  "ref": "ed1fc29a26f5cd766",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "fb6c53ab954b318a250eca6d7e73c082e88a8dc046477812dcc4833efca353d7",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "a1dbed4c6f3763ab3c580ccc17eca4d0e2223b67d55438787cf82f980ae4a979"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 25794,
+              "deliveryHash": "3b5f9276fc18c36e6082e67264dc083e502e66206038488ab3c6c06930b9f27a"
+            }
+          ]
+        },
+        {
+          "requestHash": "caef1e965792234dbb949591980299acf6d03bacdd8d5be2ef0263e40555bb29",
+          "usage": {
+            "input": 11352,
+            "output": 28,
+            "cached": 1467,
+            "written": 9882,
+            "reasoning": 0
+          },
+          "ms": 1242,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"ed1fc29a26f5cd766\"}}"
+        },
+        {
+          "requestHash": "98dadf0b2667b4a9a7a833a58f0aa66e63411061d7b25ed1ebebf1c8cf04dfd5",
+          "usage": {
+            "input": 11474,
+            "output": 58,
+            "cached": 0,
+            "written": 11471,
+            "reasoning": 8
+          },
+          "ms": 1871,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "06dbf621cf01e6855df95b3b7b12a9001ff8912bd74863dad22cf71601e37a1d",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 5231,
+                  "restricted": true,
+                  "requestHash": "aa35cbf7e9a4dc796c6654d5e52722b8cc4898fb9ae8720ae4407d4c30ddc851",
+                  "responseHash": "3d00637feef51f71ee6c729babf8af98034ee5b89c5da8be94fda9801ed79a5b",
+                  "responseBytes": 3633
+                }
+              ],
+              "ms": 5231,
+              "cited": [
+                {
+                  "ref": "e98c89c67111ac9fc",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "2bccd3eef272ebfd39be59172ee019c0109f3597489c0512b611713c43c01877",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "198e922714a563582a9c62f836f2a6c960e4afc004f412819c768a12dba9e367"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e98c89c67111ac9fc",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "2bccd3eef272ebfd39be59172ee019c0109f3597489c0512b611713c43c01877",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "198e922714a563582a9c62f836f2a6c960e4afc004f412819c768a12dba9e367"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 4218,
+              "deliveryHash": "5121b1922941c62d13f7bf68abfd9a883612ce2492a59f28204ae1d67196ca32"
+            }
+          ]
+        },
+        {
+          "requestHash": "71b0e571b02b25b398b4c38179d617e3ddaf237d196754fb9c5f17833322aaca",
+          "usage": {
+            "input": 13076,
+            "output": 80,
+            "cached": 11471,
+            "written": 1602,
+            "reasoning": 18
+          },
+          "ms": 2336,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e98c89c67111ac9fc\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"e98c89c67111ac9fc\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-firecrawl-node24-mcp",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "node24",
+        "channel": "mcp",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 49802,
+        "output": 264,
+        "cached": 20911,
+        "written": 28876,
+        "reasoning": 47,
+        "peakInput": 15039,
+        "ms": 22332,
+        "inferenceNanoUSD": 38475550,
+        "serviceNanoUSD": 25000000,
+        "traceHash": "571bb47d71a6b219a1df10699f8a514219efcc2bd9862b9fb22612844a1021c0",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eca32874c6c7d9373",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "73897bcf1cd1a540d6905b340aec3e7dc1680a346ee66910430e78badc74383e",
+              "passageHash": "fb6c53ab954b318a250eca6d7e73c082e88a8dc046477812dcc4833efca353d7",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "192f6c791f81186489e73bea6138e1b6a0d2296fbd4f4ee6521a91b7d7404f68"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e5696500e91a5491b",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "acb60d38b2afb24a8325f29f6421edce2d84065a8467119fc8a3df8a2c829d8f",
+              "passageHash": "6eb8fe2c0d9a8a6d90d956f7667c7fe968a522963548bb9f588d5a64b658b60e",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e5696500e91a5491b",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "acb60d38b2afb24a8325f29f6421edce2d84065a8467119fc8a3df8a2c829d8f",
+              "passageHash": "6eb8fe2c0d9a8a6d90d956f7667c7fe968a522963548bb9f588d5a64b658b60e",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "1235fb076f643904d7215e7d55e2237c5fa825049b01e27d3220578e80779da3",
+          "usage": {
+            "input": 2946,
+            "output": 56,
+            "cached": 0,
+            "written": 2943,
+            "reasoning": 14
+          },
+          "ms": 1463,
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "callHash": "58ef50ab46b33d496edb9f413641497d159e929e7d3695ef0e8b93825ea3cb64",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 6317,
+                  "restricted": true,
+                  "requestHash": "50919b7835c65b97ea3de12a44fd564afce66574bf35f1f6be14901e78389a31",
+                  "responseHash": "902b92180c04bf8be8eb3a524d43a43af62f3f806d4e595cceb77959bf974aeb",
+                  "responseBytes": 3087
+                }
+              ],
+              "ms": 6344,
+              "cited": [],
+              "representation": "structured+extras",
+              "bytes": 3733,
+              "deliveryHash": "a67a12e9a3d4b29391e0c1411757fa5153d423cf6cac52c978b7b7e10659b1dc",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 3634,
+                "mcpBytes": 3733,
+                "nativeBytes": 6507,
+                "directHash": "69fee20f5980f5afe198cfb122b5de1a576ba27f14665d7eeed05256e44f916e",
+                "mcpHash": "a67a12e9a3d4b29391e0c1411757fa5153d423cf6cac52c978b7b7e10659b1dc",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "3693ec111d27e785f28f88d529c7021e86b227f35d145ba2a49c3b4a586c7ce6",
+          "usage": {
+            "input": 4009,
+            "output": 39,
+            "cached": 2943,
+            "written": 1063,
+            "reasoning": 0
+          },
+          "ms": 1577,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "3e7ddbc258510daffcd4ace76fd08784a279ceead62ca428c0a678217ee438d2",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 248,
+                  "restricted": false,
+                  "requestHash": "33ba95ae93de665ab217cf8bf827cfbaba3226f5b3d8fd9009eb83455159ffa8",
+                  "responseHash": "3844ffaa598a8e17866877d55de2044f03726a4f436c82e985482ee4665dfbc6",
+                  "responseBytes": 25431
+                }
+              ],
+              "ms": 257,
+              "cited": [
+                {
+                  "ref": "eca32874c6c7d9373",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "fb6c53ab954b318a250eca6d7e73c082e88a8dc046477812dcc4833efca353d7",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "192f6c791f81186489e73bea6138e1b6a0d2296fbd4f4ee6521a91b7d7404f68"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 25777,
+              "deliveryHash": "73897bcf1cd1a540d6905b340aec3e7dc1680a346ee66910430e78badc74383e",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 25794,
+                "mcpBytes": 25777,
+                "nativeBytes": 52891,
+                "directHash": "ecba0c3a82fad6025f11c893529d738af94002f2a3e6361043e7bf9c3125ee0d",
+                "mcpHash": "73897bcf1cd1a540d6905b340aec3e7dc1680a346ee66910430e78badc74383e",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "2025-09-25, Version 24.9.0 (Current)",
+                        "sourceHash": "192f6c791f81186489e73bea6138e1b6a0d2296fbd4f4ee6521a91b7d7404f68"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e23333e514a422d10",
+                      "marker": "2025-09-25, Version 24.9.0 (Current)",
+                      "sourceHash": "192f6c791f81186489e73bea6138e1b6a0d2296fbd4f4ee6521a91b7d7404f68"
+                    },
+                    "mcp": {
+                      "ref": "eca32874c6c7d9373",
+                      "marker": "2025-09-25, Version 24.9.0 (Current)",
+                      "sourceHash": "192f6c791f81186489e73bea6138e1b6a0d2296fbd4f4ee6521a91b7d7404f68"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "4193d432f52071fc83707ccef467cdbd4d55fb2a5fed29f79cfca02ae145836d",
+          "usage": {
+            "input": 13843,
+            "output": 28,
+            "cached": 4006,
+            "written": 9834,
+            "reasoning": 0
+          },
+          "ms": 3716,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"eca32874c6c7d9373\"}}"
+        },
+        {
+          "requestHash": "5c80eefc2b00f9998e2995fabe834b9887d39a4e20934e052971ee7b0e831eb3",
+          "usage": {
+            "input": 13965,
+            "output": 54,
+            "cached": 0,
+            "written": 13962,
+            "reasoning": 8
+          },
+          "ms": 2288,
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "callHash": "a27e178107be51e0743cd40083fd77a78ede7118089c76b46412ceaab7e0f8a6",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 4025,
+                  "restricted": true,
+                  "requestHash": "7137c95d0bad5a588e499fc839d3c6ae0cce02491fd8414e7564b00a1ee31049",
+                  "responseHash": "2755d1bc1ec12d4e2291a1df3669565901645eb8ec7792f8ba70996048f5c798",
+                  "responseBytes": 2780
+                }
+              ],
+              "ms": 4035,
+              "cited": [
+                {
+                  "ref": "e5696500e91a5491b",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "6eb8fe2c0d9a8a6d90d956f7667c7fe968a522963548bb9f588d5a64b658b60e",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e5696500e91a5491b",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "6eb8fe2c0d9a8a6d90d956f7667c7fe968a522963548bb9f588d5a64b658b60e",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured+extras",
+              "bytes": 3426,
+              "deliveryHash": "acb60d38b2afb24a8325f29f6421edce2d84065a8467119fc8a3df8a2c829d8f",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 3327,
+                "mcpBytes": 3426,
+                "nativeBytes": 5892,
+                "directHash": "b3e0a560ce9448b47d8acde83181bce13c9ae7fe6deae8e6a74c18bad92e3b7b",
+                "mcpHash": "acb60d38b2afb24a8325f29f6421edce2d84065a8467119fc8a3df8a2c829d8f",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 24.11.0 (LTS)",
+                        "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                      },
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ed9b2a39c379ea2ad",
+                      "marker": "Node.js 24.11.0 (LTS)",
+                      "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                    },
+                    "mcp": {
+                      "ref": "ed9b2a39c379ea2ad",
+                      "marker": "Node.js 24.11.0 (LTS)",
+                      "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e5696500e91a5491b",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                    },
+                    "mcp": {
+                      "ref": "e5696500e91a5491b",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "de14455322fd1f508931875ea247ff9d18483d252e242af67257c35cd391e213"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "d6148fd9ff9a1965b89b83a18d419d5e1fa2645eef301147b31c86b3284fbd2a",
+          "usage": {
+            "input": 15039,
+            "output": 87,
+            "cached": 13962,
+            "written": 1074,
+            "reasoning": 25
+          },
+          "ms": 2597,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e5696500e91a5491b\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"e5696500e91a5491b\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-tavily-node24-mcp",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "node24",
+        "channel": "mcp",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 14602,
+        "output": 206,
+        "cached": 4832,
+        "written": 9758,
+        "reasoning": 20,
+        "peakInput": 6212,
+        "ms": 7576,
+        "inferenceNanoUSD": 13481100,
+        "serviceNanoUSD": 16000000,
+        "traceHash": "e7675c0184b344e7d59c9ad132d5a1723ed59791779f11ee9d0da59d838d1448",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e8a877710080ead30",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0#notable-changes",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "3b8ba43fdb183bd1c120a4f94336b4409bb5f27f8b255dd3e0b2ea22413a1bfa",
+              "passageHash": "548d71afc7becb3142f89c2b2df3fcc90c420505649f6649b0952be7a0fa2b6a",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "bb5e4c42fbb1ab46b5615a74cfbacc14fc194bcda17a517d90da3aaaa3f7a0d0"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ee6968f2bd35540cb",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                0,
+                2
+              ],
+              "offset": 0,
+              "deliveryHash": "85da9ee6fe4ec3b771b0935022f619a0f87264dae6f821acd3bf9d10633916a5",
+              "passageHash": "e7636afc20e7a131668e1ba97a45d53d05ba2c73bf73c8a931b67e07be458cec",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ee6968f2bd35540cb",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                0,
+                2
+              ],
+              "offset": 0,
+              "deliveryHash": "85da9ee6fe4ec3b771b0935022f619a0f87264dae6f821acd3bf9d10633916a5",
+              "passageHash": "e7636afc20e7a131668e1ba97a45d53d05ba2c73bf73c8a931b67e07be458cec",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "0def33e960500e4a27cafdb2bc29c4d47980c826b684b887ffedef371684e327",
+          "usage": {
+            "input": 1166,
+            "output": 61,
+            "cached": 0,
+            "written": 1163,
+            "reasoning": 12
+          },
+          "ms": 1982,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "1a6e522d7666633de138dc22480a1ccea4e8eb9ce4961fd90eaa0212b536f25d",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 659,
+                  "restricted": true,
+                  "requestHash": "508adb86bdc1947149913d381c8730fdec3eb681724ec801554ce18dad054933",
+                  "responseHash": "03c4e22da5ccd9ad35af38a208a934d2119bc56e42672377dd3401eabe7d26e9",
+                  "responseBytes": 6312
+                }
+              ],
+              "ms": 678,
+              "cited": [
+                {
+                  "ref": "e8a877710080ead30",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0#notable-changes",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "548d71afc7becb3142f89c2b2df3fcc90c420505649f6649b0952be7a0fa2b6a",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0#notable-changes",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "bb5e4c42fbb1ab46b5615a74cfbacc14fc194bcda17a517d90da3aaaa3f7a0d0"
+                    },
+                    {
+                      "url": "https://nodejs.org/es/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "99da72cebcdd05027def8b9aa6dfc21b4f8e304d4c8f42d84e6435041d29ef50"
+                    },
+                    {
+                      "url": "https://nodejs.org/ta/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "ca35763219eb610542603caac343ee3c1f1c3ea91de9fef42e96e25eb47fd317"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 6600,
+              "deliveryHash": "3b8ba43fdb183bd1c120a4f94336b4409bb5f27f8b255dd3e0b2ea22413a1bfa",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 6859,
+                "mcpBytes": 6600,
+                "nativeBytes": 5964,
+                "directHash": "f3883c227f6513b1d8515ddfb9c4ca340ac47e2b65b7802ffb9c350a45e6079c",
+                "mcpHash": "3b8ba43fdb183bd1c120a4f94336b4409bb5f27f8b255dd3e0b2ea22413a1bfa",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 24.9.0 (Current)",
+                        "sourceHash": "bb5e4c42fbb1ab46b5615a74cfbacc14fc194bcda17a517d90da3aaaa3f7a0d0"
+                      },
+                      {
+                        "marker": "2025-09-25, Version 24.9.0 (Current)",
+                        "sourceHash": "bb5e4c42fbb1ab46b5615a74cfbacc14fc194bcda17a517d90da3aaaa3f7a0d0"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e94bb0e9b03109e22",
+                      "marker": "Node.js 24.9.0 (Current)",
+                      "sourceHash": "bb5e4c42fbb1ab46b5615a74cfbacc14fc194bcda17a517d90da3aaaa3f7a0d0"
+                    },
+                    "mcp": {
+                      "ref": "e8a877710080ead30",
+                      "marker": "2025-09-25, Version 24.9.0 (Current)",
+                      "sourceHash": "bb5e4c42fbb1ab46b5615a74cfbacc14fc194bcda17a517d90da3aaaa3f7a0d0"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "72aa1a3da5fe58cceb020de32cfd9f90460ab4c76b83d94bf3a3993723ebcb2e",
+          "usage": {
+            "input": 3552,
+            "output": 26,
+            "cached": 1163,
+            "written": 2386,
+            "reasoning": 0
+          },
+          "ms": 1068,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e8a877710080ead30\"}}"
+        },
+        {
+          "requestHash": "dd427a05b81ac684c2a8e6691f759ec459d1d6f7def6296e794ea3b40db6d34b",
+          "usage": {
+            "input": 3672,
+            "output": 61,
+            "cached": 0,
+            "written": 3669,
+            "reasoning": 8
+          },
+          "ms": 1510,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "2bd1965682134323b2c67b57ffdd89ea701da5553ae2b313b7159d22806cf647",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 673,
+                  "restricted": true,
+                  "requestHash": "af0c293ffd5affc95c05f6f253f3475dc148db00da5d09390911362f7fdcebd3",
+                  "responseHash": "e8c72bb49f2ca9af93d2d76ae6578529510065808674ca603accf610852f8692",
+                  "responseBytes": 6216
+                }
+              ],
+              "ms": 681,
+              "cited": [
+                {
+                  "ref": "ee6968f2bd35540cb",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    0,
+                    2
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "e7636afc20e7a131668e1ba97a45d53d05ba2c73bf73c8a931b67e07be458cec",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "9ef5f37752c0ace24549cabc2cfeb5c4198f1e16ae9aa0611d404ac18d7ebf72"
+                    },
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ee6968f2bd35540cb",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    0,
+                    2
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "e7636afc20e7a131668e1ba97a45d53d05ba2c73bf73c8a931b67e07be458cec",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "9ef5f37752c0ace24549cabc2cfeb5c4198f1e16ae9aa0611d404ac18d7ebf72"
+                    },
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 6488,
+              "deliveryHash": "85da9ee6fe4ec3b771b0935022f619a0f87264dae6f821acd3bf9d10633916a5",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 6763,
+                "mcpBytes": 6488,
+                "nativeBytes": 5854,
+                "directHash": "202b95fd06ca9a5d3ffb6867ee675b13837faa45e6e7785ad8653748128f61d2",
+                "mcpHash": "85da9ee6fe4ec3b771b0935022f619a0f87264dae6f821acd3bf9d10633916a5",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 24.11.0 (LTS)",
+                        "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                      },
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eadce82f30115e3a1",
+                      "marker": "Node.js 24.11.0 (LTS)",
+                      "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                    },
+                    "mcp": {
+                      "ref": "ee6968f2bd35540cb",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e80d914eda5973285",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                    },
+                    "mcp": {
+                      "ref": "ee6968f2bd35540cb",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "af59506ccf2237384f1e204f3899611918038bdff836dd5957484269bbe22291"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "80a89d21528c0c79e5c2e63118cecd267f5d09723e7a6342dd1d43ce8112bec0",
+          "usage": {
+            "input": 6212,
+            "output": 58,
+            "cached": 3669,
+            "written": 2540,
+            "reasoning": 0
+          },
+          "ms": 1610,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"ee6968f2bd35540cb\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"ee6968f2bd35540cb\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-tavily-node24-api",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "node24",
+        "channel": "api",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 13128,
+        "output": 196,
+        "cached": 3298,
+        "written": 9125,
+        "reasoning": 12,
+        "peakInput": 5952,
+        "ms": 18755,
+        "inferenceNanoUSD": 13256150,
+        "serviceNanoUSD": 16000000,
+        "traceHash": "efc55b1ce60cdc143d6275360c708c2936deca59bdddc1a616064685f3fea5cf",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "efb76822bc43dd1d9",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0#notable-changes",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "4fdcd08d8746575739b4606e07cf41b0a4f8d4325a29c5ade8b5133081501027",
+              "passageHash": "994466e716fc3a79d00dbbc6ff6ae222a2447f8ce82747baa726f3772eb9fbfe",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "bac8f01fb59070b47be76d15597b96a67a6d76581f44abebca25042b7b478ba6"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e047b04093b325885",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                1,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "522cf9710f73ececf4fb12c4bc32f18caad593e8798716efc35e9c357c6814ed",
+              "passageHash": "7d959cb1ff174a6ff9124fc833745ef2279c9ac6ce6a1150d095d1521495bfe6",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "0311039e3170bd74f4104000913573aef08798dfcd0fb6193fe45d29f3ca5c47"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e047b04093b325885",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                1,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "522cf9710f73ececf4fb12c4bc32f18caad593e8798716efc35e9c357c6814ed",
+              "passageHash": "7d959cb1ff174a6ff9124fc833745ef2279c9ac6ce6a1150d095d1521495bfe6",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "0311039e3170bd74f4104000913573aef08798dfcd0fb6193fe45d29f3ca5c47"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "a6ef047da4ae1c0bb6f1413cf399abd466566d94f0c289e9af335c350841ca83",
+          "usage": {
+            "input": 696,
+            "output": 47,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1475,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "bf70ebc70ae8e342584cacd256d34123d52176a5585009a6b71335b1958270ce",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 68,
+                  "restricted": true,
+                  "requestHash": "7f57e738dfa472b63de22708b5a02db71af144151eccc50442767620cf786882",
+                  "responseHash": "39ac4934c64e8e9646cf0d81de4387b6a30016a20794aabad268e0587e90043f",
+                  "responseBytes": 6312
+                }
+              ],
+              "ms": 68,
+              "cited": [
+                {
+                  "ref": "efb76822bc43dd1d9",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0#notable-changes",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "994466e716fc3a79d00dbbc6ff6ae222a2447f8ce82747baa726f3772eb9fbfe",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0#notable-changes",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "bac8f01fb59070b47be76d15597b96a67a6d76581f44abebca25042b7b478ba6"
+                    },
+                    {
+                      "url": "https://nodejs.org/es/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "72a43086c41e98b80b4ad9e355befdf3fd5b2ce6c84415d49b878a6bd40abc59"
+                    },
+                    {
+                      "url": "https://nodejs.org/ta/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "d8f21c27c3e9dcc75c6b8dfaf7594d1260ccaf180fc28037d22b4aee7192070b"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 6859,
+              "deliveryHash": "4fdcd08d8746575739b4606e07cf41b0a4f8d4325a29c5ade8b5133081501027"
+            }
+          ]
+        },
+        {
+          "requestHash": "02b71dc71f90606acf79a1ced7c7eee33169127ac2095a24878dd1b006e46eb5",
+          "usage": {
+            "input": 3179,
+            "output": 28,
+            "cached": 0,
+            "written": 3176,
+            "reasoning": 0
+          },
+          "ms": 13892,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"efb76822bc43dd1d9\"}}"
+        },
+        {
+          "requestHash": "60c95ccfd321c06329a222ffb61d5a6ae5b719d64fc2d0fba3b370ed856d583c",
+          "usage": {
+            "input": 3301,
+            "output": 65,
+            "cached": 0,
+            "written": 3298,
+            "reasoning": 12
+          },
+          "ms": 1712,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "bb5a96552093f4cc355a2789d891df5ffe4673be6c098f3c639831343827fc89",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 98,
+                  "restricted": true,
+                  "requestHash": "40fc507867a23de32b00c5fbdaa64e94917b782045afe05bb73eb9fe9e503fa4",
+                  "responseHash": "068d4e0fd436f80c10140e8604e1a5bfe2bba03d9e4e1be5cd4a2404245e3c77",
+                  "responseBytes": 6216
+                }
+              ],
+              "ms": 98,
+              "cited": [
+                {
+                  "ref": "e047b04093b325885",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "7d959cb1ff174a6ff9124fc833745ef2279c9ac6ce6a1150d095d1521495bfe6",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "f391fc270733871d04f42523f8eae64150dd87dfbe1e7c59e72f4939d05af4b2"
+                    },
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "0311039e3170bd74f4104000913573aef08798dfcd0fb6193fe45d29f3ca5c47"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e047b04093b325885",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "7d959cb1ff174a6ff9124fc833745ef2279c9ac6ce6a1150d095d1521495bfe6",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "f391fc270733871d04f42523f8eae64150dd87dfbe1e7c59e72f4939d05af4b2"
+                    },
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "0311039e3170bd74f4104000913573aef08798dfcd0fb6193fe45d29f3ca5c47"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 6763,
+              "deliveryHash": "522cf9710f73ececf4fb12c4bc32f18caad593e8798716efc35e9c357c6814ed"
+            }
+          ]
+        },
+        {
+          "requestHash": "fac4674393f4209007d72a48241592c7116bb0f536205e84e81c5f12487158e4",
+          "usage": {
+            "input": 5952,
+            "output": 56,
+            "cached": 3298,
+            "written": 2651,
+            "reasoning": 0
+          },
+          "ms": 1471,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e047b04093b325885\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"e047b04093b325885\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-perplexity-node24-api",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "node24",
+        "channel": "api",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 18315,
+        "output": 213,
+        "cached": 5029,
+        "written": 12592,
+        "reasoning": 17,
+        "peakInput": 7688,
+        "ms": 7249,
+        "inferenceNanoUSD": 17750450,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "c34af9fd63ffa9c85348260b6a943f3ee2c2344d702cfcb7149b0670fc4bc5a2",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e02e9afd29feca2dc",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "40aa0adbdfdc29de5e7e6511f735d6ea967ba7edc893882449e397dbb200321c",
+              "passageHash": "e2aed1ad3afbf518bc8b4b79934cac9f200a2158e01aa9d30d12c78a626fa680",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "d616982ae342f0a3dea368968f070acee3f55b83f6558ca77aea133ffbcc190a"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e625d59f7d2f2dcfe",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "e5ed6b024c659584a2b89beead40a41c2ff24f3a674534f50737dfbe3350ddac",
+              "passageHash": "d9e1274f0a429f905fdf6a2274ecb7c363f2e3c05282ee9c3f8469f26e53ca3f",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "2278ad1ca5fc836458f4f76eb14d20674631b8cf44ac04525d41f1dfa62777be"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e625d59f7d2f2dcfe",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "e5ed6b024c659584a2b89beead40a41c2ff24f3a674534f50737dfbe3350ddac",
+              "passageHash": "d9e1274f0a429f905fdf6a2274ecb7c363f2e3c05282ee9c3f8469f26e53ca3f",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "2278ad1ca5fc836458f4f76eb14d20674631b8cf44ac04525d41f1dfa62777be"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "22ba3800709f0b8ef0b81ed46cc57572132dcc80195f763745f1e593cc75e789",
+          "usage": {
+            "input": 685,
+            "output": 59,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 9
+          },
+          "ms": 1619,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "1efa4f4ca5386eb25ea306fbaeada88efcb3eb7f8463960ebe727a116416ea69",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 649,
+                  "restricted": true,
+                  "requestHash": "d8d3db14cda95e9c6df0e3416a98fcfe12d05991da33067f03384873ff34084a",
+                  "responseHash": "7abc59e0786e24656484a1b8d62939750dd5258d2141a6d19ae1e5ecda712cb4",
+                  "responseBytes": 10859
+                }
+              ],
+              "ms": 649,
+              "cited": [
+                {
+                  "ref": "e02e9afd29feca2dc",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "e2aed1ad3afbf518bc8b4b79934cac9f200a2158e01aa9d30d12c78a626fa680",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "d616982ae342f0a3dea368968f070acee3f55b83f6558ca77aea133ffbcc190a"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 11406,
+              "deliveryHash": "40aa0adbdfdc29de5e7e6511f735d6ea967ba7edc893882449e397dbb200321c"
+            }
+          ]
+        },
+        {
+          "requestHash": "8373a7e82b90c7a492b8e21a01ad07473a80de1064d4af211848288e8025a4de",
+          "usage": {
+            "input": 4910,
+            "output": 28,
+            "cached": 0,
+            "written": 4907,
+            "reasoning": 0
+          },
+          "ms": 1241,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e02e9afd29feca2dc\"}}"
+        },
+        {
+          "requestHash": "49446c303941c4e1347206099637b79a77ef8203a7a0bb3c5b25138e80f6b9d6",
+          "usage": {
+            "input": 5032,
+            "output": 62,
+            "cached": 0,
+            "written": 5029,
+            "reasoning": 8
+          },
+          "ms": 1527,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "a919fe8e02984bfccf7501a46bc9aa751199560c322d9fdb49891e0ef602b283",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 711,
+                  "restricted": true,
+                  "requestHash": "2675ddfb718e925ee2c708665ae2e50018423d9a866fccba5f81d5e991f8d60f",
+                  "responseHash": "eb4d0497fd16021a1fb8e413e866a87f2364910c8b0dc3e497417c8dd76613e5",
+                  "responseBytes": 6033
+                }
+              ],
+              "ms": 711,
+              "cited": [
+                {
+                  "ref": "e625d59f7d2f2dcfe",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "d9e1274f0a429f905fdf6a2274ecb7c363f2e3c05282ee9c3f8469f26e53ca3f",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "2278ad1ca5fc836458f4f76eb14d20674631b8cf44ac04525d41f1dfa62777be"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e625d59f7d2f2dcfe",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "d9e1274f0a429f905fdf6a2274ecb7c363f2e3c05282ee9c3f8469f26e53ca3f",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "2278ad1ca5fc836458f4f76eb14d20674631b8cf44ac04525d41f1dfa62777be"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 6580,
+              "deliveryHash": "e5ed6b024c659584a2b89beead40a41c2ff24f3a674534f50737dfbe3350ddac"
+            }
+          ]
+        },
+        {
+          "requestHash": "2246a8938f3c818b67fbd14e7162dddc24fd6d795f63206392057c56cae4e5a0",
+          "usage": {
+            "input": 7688,
+            "output": 64,
+            "cached": 5029,
+            "written": 2656,
+            "reasoning": 0
+          },
+          "ms": 1456,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e625d59f7d2f2dcfe\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"e625d59f7d2f2dcfe\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-node24-r1-perplexity-node24-mcp",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "node24",
+        "channel": "mcp",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 16654,
+        "output": 201,
+        "cached": 6023,
+        "written": 10619,
+        "reasoning": 17,
+        "peakInput": 6458,
+        "ms": 8299,
+        "inferenceNanoUSD": 14591900,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "188a3351dc174e14d2f41594570900b28558567305bda1192cd20715a313a043",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef6521a7c2f13ce9a",
+              "url": "https://nodejs.org/en/blog/release/v24.9.0",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "19fdafbc68c2041f7b877a0b016b84311029886c324c3abb0c04f8b3030cc851",
+              "passageHash": "e90177daee2e726f9f5da9eb59f75847b48bebf2bf1040b51f680184d03aed64",
+              "defect": "",
+              "fragment": "2025-09-25, Version 24.9.0 (Current)",
+              "sourceHash": "815dc1ec052737091cb2d36d36dfc4a2cd062e7fd34d2d9aaa087378e66cfb21"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed82e596e1c30fdbe",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "da058d1dc03b0c8d2ee5614686fc7989f226d0ff3bed3dc588eb20aaa1828ce0",
+              "passageHash": "df52e6539b333ca60cd5b038832af0fc547687b9500016c44076dbef7a0d59f6",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Krypton",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed82e596e1c30fdbe",
+              "url": "https://nodejs.org/en/blog/release/v24.11.0",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "da058d1dc03b0c8d2ee5614686fc7989f226d0ff3bed3dc588eb20aaa1828ce0",
+              "passageHash": "df52e6539b333ca60cd5b038832af0fc547687b9500016c44076dbef7a0d59f6",
+              "defect": "",
+              "fragment": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+              "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+            }
+          ],
+          "submitted": "24.11.0",
+          "expected": "24.11.0",
+          "derived": "24.11.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "f26b8fd152eddf5d69c8abca8812b24ac99488aaf415a2fc3c9593aca7528722",
+          "usage": {
+            "input": 1738,
+            "output": 55,
+            "cached": 0,
+            "written": 1735,
+            "reasoning": 10
+          },
+          "ms": 1445,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "92311a3da68aefe1482c75c50fe26a43e58d0561778895080376456a133391ee",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 656,
+                  "restricted": true,
+                  "requestHash": "7f8b41150a48ad423a196c83dfb369e3f543c01fc64587a8c4d0ff9b5c7d035f",
+                  "responseHash": "ca199a4cfe0974a9365f7a214e8be01a2d7053a3220eee375dfbf149ff9a31e7",
+                  "responseBytes": 5579
+                }
+              ],
+              "ms": 691,
+              "cited": [
+                {
+                  "ref": "ef6521a7c2f13ce9a",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2025-09-25, Version 24.9.0 (Current)",
+                  "passageHash": "e90177daee2e726f9f5da9eb59f75847b48bebf2bf1040b51f680184d03aed64",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.9.0",
+                      "spans": [
+                        "2025-09-25, Version 24.9.0 (Current)"
+                      ],
+                      "hash": "815dc1ec052737091cb2d36d36dfc4a2cd062e7fd34d2d9aaa087378e66cfb21"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 6171,
+              "deliveryHash": "19fdafbc68c2041f7b877a0b016b84311029886c324c3abb0c04f8b3030cc851",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 6126,
+                "mcpBytes": 6171,
+                "nativeBytes": 11100,
+                "directHash": "0b45339fe453694c35c7314d5b269d2c4d5ff0b77db3bf54d798b577524e10c3",
+                "mcpHash": "19fdafbc68c2041f7b877a0b016b84311029886c324c3abb0c04f8b3030cc851",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 24.9.0 (Current)",
+                        "sourceHash": "815dc1ec052737091cb2d36d36dfc4a2cd062e7fd34d2d9aaa087378e66cfb21"
+                      },
+                      {
+                        "marker": "2025-09-25, Version 24.9.0 (Current)",
+                        "sourceHash": "815dc1ec052737091cb2d36d36dfc4a2cd062e7fd34d2d9aaa087378e66cfb21"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e27fdaf7c2194a53d",
+                      "marker": "Node.js 24.9.0 (Current)",
+                      "sourceHash": "815dc1ec052737091cb2d36d36dfc4a2cd062e7fd34d2d9aaa087378e66cfb21"
+                    },
+                    "mcp": {
+                      "ref": "ef6521a7c2f13ce9a",
+                      "marker": "2025-09-25, Version 24.9.0 (Current)",
+                      "sourceHash": "815dc1ec052737091cb2d36d36dfc4a2cd062e7fd34d2d9aaa087378e66cfb21"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "7cee58304005cb13506d92bc719364072eca71468525128b7134d8269662f477",
+          "usage": {
+            "input": 4167,
+            "output": 30,
+            "cached": 1735,
+            "written": 2429,
+            "reasoning": 0
+          },
+          "ms": 1471,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"ef6521a7c2f13ce9a\"}}"
+        },
+        {
+          "requestHash": "7d6239a7a137cac951b45068c75375993cd51b6194a9db3f7ae6f7dde0080647",
+          "usage": {
+            "input": 4291,
+            "output": 56,
+            "cached": 0,
+            "written": 4288,
+            "reasoning": 7
+          },
+          "ms": 1539,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "1d4889241a03d2eb7cb166882b121616d7b00d0db227714d9fec980ba7b5ac81",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 671,
+                  "restricted": true,
+                  "requestHash": "7b480fee8341f10985ebba8cd493e134befe639c6ef740d6f92285ed9b6fcfa6",
+                  "responseHash": "e03d2dd0c2862d019eb4aa9a85d1c32220913ba0e40164592e2b9cbc8bd7fe84",
+                  "responseBytes": 4644
+                }
+              ],
+              "ms": 678,
+              "cited": [
+                {
+                  "ref": "ed82e596e1c30fdbe",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "df52e6539b333ca60cd5b038832af0fc547687b9500016c44076dbef7a0d59f6",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ed82e596e1c30fdbe",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                  "passageHash": "df52e6539b333ca60cd5b038832af0fc547687b9500016c44076dbef7a0d59f6",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v24.11.0",
+                      "spans": [
+                        "2025-10-28, Version 24.11.0 'Krypton' (LTS)"
+                      ],
+                      "hash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 5258,
+              "deliveryHash": "da058d1dc03b0c8d2ee5614686fc7989f226d0ff3bed3dc588eb20aaa1828ce0",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 5191,
+                "mcpBytes": 5258,
+                "nativeBytes": 9232,
+                "directHash": "12ffe32a2c1410c44a357657c0f8ca704a32f5373a314f7a3891fd7bb7a5ee31",
+                "mcpHash": "da058d1dc03b0c8d2ee5614686fc7989f226d0ff3bed3dc588eb20aaa1828ce0",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 24.11.0 (LTS)",
+                        "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                      },
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e30d1ff63a4e5c77e",
+                      "marker": "Node.js 24.11.0 (LTS)",
+                      "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                    },
+                    "mcp": {
+                      "ref": "ed82e596e1c30fdbe",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                        "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e0455d436eb2846f8",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                    },
+                    "mcp": {
+                      "ref": "ed82e596e1c30fdbe",
+                      "marker": "2025-10-28, Version 24.11.0 'Krypton' (LTS)",
+                      "sourceHash": "4e810e5460265fd8a05ad852da40f654360b435a717927adcf9ca61a7ed66865"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "3654ce8d4399e5ac7a94291288d52c7cd7b7568d605133759b695fba2b584d3e",
+          "usage": {
+            "input": 6458,
+            "output": 60,
+            "cached": 4288,
+            "written": 2167,
+            "reasoning": 0
+          },
+          "ms": 2434,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"ed82e596e1c30fdbe\"},\"codename\":{\"value\":\"Krypton\",\"ref\":\"ed82e596e1c30fdbe\"},\"decision\":\"24.11.0\"}"
+        }
+      ]
+    }
+  ]
+}

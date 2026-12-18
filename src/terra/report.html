@@ -458,6 +458,19 @@
       [hidden] {
         display: none !important;
       }
+      #research .meta {
+        margin-top: 8px;
+      }
+      #research h2:not(:first-child) {
+        margin-top: 22px;
+      }
+      #research .note {
+        color: var(--muted);
+      }
+      #research .summary {
+        font-weight: 650;
+        border-top: 1px solid var(--ink);
+      }
       @media (max-width: 800px) {
         .intro,
         .scoregrid,
@@ -638,13 +651,35 @@
         .scroll {
           overflow: visible;
         }
-        #methods {
+        #methods,
+        #research {
           break-before: page;
           border: 0;
           padding: 0;
         }
+        #research .meta {
+          font-size: 10pt;
+        }
+        #research td {
+          padding-block: 8px;
+        }
+        #research .link {
+          padding: 0;
+          min-height: unset;
+        }
+        #research h2:not(:first-child) {
+          margin-top: 25px;
+        }
+        #research .tip {
+          font-size: 10pt;
+          margin-top: 16px;
+        }
+        #research .spread {
+          margin-bottom: 10px;
+        }
         #methods .meta {
-          font-size: 11pt;
+          font-size: 10.5pt;
+          line-height: 1.4;
         }
         #methods h3 {
           margin-top: 15px;
@@ -654,7 +689,8 @@
         }
         #methods .tip {
           font-size: 10pt;
-          margin-top: 18px;
+          margin-top: 14px;
+          break-inside: avoid;
         }
       }
     </style>
@@ -681,7 +717,7 @@
     <main class="wrap">
       <noscript
         >This offline report requires JavaScript. A plain text summary is also available in the source
-        archive under reports/terra/README.md.</noscript
+        archive under reports/.</noscript
       >
       <div class="toolbar">
         <label
@@ -749,6 +785,58 @@
         <p class="meta" id="delivery"></p>
         <p class="tip" id="takeaway"></p>
       </section>
+      <section class="part" id="research" hidden>
+        <div class="spread">
+          <h2>Research tasks</h2>
+          <span class="eyebrow" id="scope"></span>
+        </div>
+        <p class="meta">
+          The same answers are checked twice. The expanded rule also recognizes specific equivalent
+          headings and table entries. Each row compares the two paths on the same questions.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Pairs</th>
+                <th>API</th>
+                <th>MCP</th>
+                <th>API expanded</th>
+                <th>MCP expanded</th>
+                <th>Cost</th>
+              </tr>
+            </thead>
+            <tbody id="taskRows"></tbody>
+          </table>
+        </div>
+        <p class="meta">
+          SQLite tests an inclusive release cutoff. Node.js requires a domain-restricted search and an
+          LTS decision. Python asks for elapsed days since a prior installer release. Both BLS tasks
+          require evidence that October data were never collected.
+        </p>
+        <h2>What did one supported decision cost?</h2>
+        <p class="meta">
+          We divide total inference and service cost on each path, including misses, by its number of
+          supported completions. Both rules use the same spend. A dash means no completion qualified.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>API</th>
+                <th>MCP</th>
+                <th>API expanded</th>
+                <th>MCP expanded</th>
+              </tr>
+            </thead>
+            <tbody id="units"></tbody>
+          </table>
+        </div>
+        <p class="meta" id="usage"></p>
+        <p class="tip" id="resourceNote"></p>
+      </section>
       <section class="part" id="detail">
         <div class="spread">
           <h2>Inspect one pair</h2>
@@ -765,6 +853,7 @@
       <section class="part" id="methods">
         <h2>How to read this pilot</h2>
         <div id="methodText"></div>
+        <p class="meta" id="openingNote" hidden></p>
         <h3>What counts as a pass?</h3>
         <p class="meta">
           Terra answers an opening question before seeing a follow-up. A pass requires all three correct
@@ -817,7 +906,7 @@
     </script>
     <script>
       "use strict";
-      const { rows, services, taskNames, prompts, frozenCost } = JSON.parse(
+      const { rows, services, taskNames, prompts, frozenCost, tasks, menu } = JSON.parse(
         document.getElementById("data").textContent,
       );
       const by = (id) => document.getElementById(id);
@@ -833,6 +922,26 @@
       const total = (list, f) => list.reduce((s, r) => s + Number(f(r)), 0);
       const option = (id, value, name) => by(id).add(new Option(name, value));
       for (const p of Object.keys(services)) option("provider", p, services[p]);
+      if (tasks) {
+        if (menu) {
+          by("openingNote").hidden = false;
+          by("openingNote").textContent =
+            "Only the tool definitions differed within each opening pair. Before retrieval, MCP added " +
+            Object.entries(menu)
+              .map(([p, n]) => n + " input tokens on " + services[p])
+              .join(", ") +
+            ".";
+        }
+        document.querySelector(".rail small").textContent = "Web search benchmark · 18 Dec 2026";
+        document.querySelector(".intro p").textContent =
+          "GPT-6.1 Terra tackled eight research tasks on four services. Each task ran through the API and MCP twice, reversing the order. Every claim needed a verifiable source.";
+        by("research").hidden = false;
+        by("methods").querySelector("h2").textContent = "How to read the benchmark";
+        by("cohort").replaceChildren(new Option("All research tasks", "all"));
+        option("cohort", "1", "Round 1");
+        option("cohort", "2", "Reversed order");
+        for (const t of tasks) option("cohort", t, taskNames[t]);
+      }
       let rule = "primary",
         visible = [],
         index = 0;
@@ -863,6 +972,62 @@
           mCost: total(list, (d) => d.mcp.charge),
         };
       }
+      function showResearch(all) {
+        by("scope").textContent =
+          by("provider").selectedOptions[0].text + " · " + visible.length + " pairs";
+        const breakdown = (name, list, unit = false, overall = false) => {
+          if (!list.length) return "";
+          const a = stats(list, "primary"),
+            b = stats(list, "reviewed");
+          const passCost = (cost, n) => (n ? dollars(cost / n) : "—");
+          const values = unit
+            ? [
+                passCost(a.aCost, a.api),
+                passCost(a.mCost, a.mcp),
+                passCost(a.aCost, b.api),
+                passCost(a.mCost, b.mcp),
+              ]
+            : [a.n, a.api, a.mcp, b.api, b.mcp, dollars(a.aCost + a.mCost)];
+          return `<tr class="${overall ? "summary" : ""}"><td>${name}</td>${values.map((v) => `<td>${v}</td>`).join("")}</tr>`;
+        };
+        by("taskRows").innerHTML =
+          tasks
+            .map((t) =>
+              breakdown(
+                `<button class="link" data-task="${esc(t)}">${esc(taskNames[t])}</button>`,
+                visible.filter((d) => d.task === t),
+              ),
+            )
+            .join("") + breakdown("Total", visible, false, true);
+        by("units").innerHTML =
+          Object.keys(services)
+            .map((p) =>
+              breakdown(
+                esc(services[p]),
+                visible.filter((d) => d.provider === p),
+                true,
+              ),
+            )
+            .join("") + breakdown("Pooled", visible, true, true);
+        const usage = (c) => {
+          const path = visible.map((d) => d[c]);
+          return (
+            c.toUpperCase() +
+            " used " +
+            num(total(path, (a) => a.requests)) +
+            " upstream requests and " +
+            num(total(path, (a) => a.input)) +
+            " input tokens, including repeated context."
+          );
+        };
+        by("usage").textContent = usage("api") + " " + usage("mcp");
+        by("resourceNote").textContent =
+          "The host delivered " +
+          total(all, (a) => a.large) +
+          " tool messages above the previous 12 KiB threshold. The largest single model input was " +
+          num(Math.max(...all.map((a) => a.peak))) +
+          " tokens. Live costs include retrieval choices, repeated inputs, cache use and reasoning. They do not isolate the cost of the protocol.";
+      }
       function block(name, n, max, style, unit) {
         const w = max ? (100 * n) / max : 0;
         return (
@@ -884,7 +1049,10 @@
         visible = rows.filter(
           (d) =>
             (by("provider").value === "all" || by("provider").value === d.provider) &&
-            (by("cohort").value === "all" || by("cohort").value === d.cohort),
+            (by("cohort").value === "all" ||
+              (tasks
+                ? [d.task, String(d.round)].includes(by("cohort").value)
+                : by("cohort").value === d.cohort)),
         );
         const s = stats(visible),
           base = stats(visible, "primary"),
@@ -901,7 +1069,31 @@
           block("Direct API", s.api, n, "api", " / " + n) + block("MCP", s.mcp, n, "mcp", " / " + n);
         const effect = (s.delta > 0 ? "+" : "") + s.delta.toFixed(1);
         const recovered = total(all, (a) => !a.primary && a.reviewed);
+        const rejected = all.filter(
+          (a) =>
+            a.correct &&
+            a.policy &&
+            !a.reviewed &&
+            a.claims
+              .filter((c) => !c.reviewed)
+              .every((c) => c.httpSource || c.missingLocale || c.querySource),
+        );
+        const reasons = [
+          ...(rejected.some((a) => a.claims.some((c) => c.httpSource))
+            ? ["an HTTP citation where HTTPS was required"]
+            : []),
+          ...(rejected.some((a) => a.claims.some((c) => c.missingLocale))
+            ? ["a Node.js URL missing /en/"]
+            : []),
+          ...(rejected.some((a) => a.claims.some((c) => c.querySource))
+            ? ["a BLS archive URL with a query string"]
+            : []),
+        ];
+        const loss = m.flatMap((c) => c.fields).filter((f) => f.direct && !f.mcp).length;
         by("takeaway").textContent =
+          (tasks && us && !loss
+            ? "Every required fact visible to the direct client on these replies also reached the MCP client. "
+            : "") +
           (recovered
             ? "The expanded rule accepts " +
               recovered +
@@ -909,9 +1101,13 @@
               (recovered === 1 ? "answer" : "answers") +
               " without changing a citation. "
             : "") +
-          (alt.api === n && alt.mcp === n
-            ? "Both paths reach the ceiling on this sample. Harder tasks are needed to distinguish them. "
-            : "Review individual cases before attributing a miss to an interface. ") +
+          (reasons.length
+            ? "Both checks rejected " +
+              new Intl.ListFormat("en").format(reasons) +
+              " despite correct values. "
+            : alt.api === n && alt.mcp === n
+              ? "Both paths pass every case under the expanded rule. "
+              : "Review individual cases before attributing a miss to an interface. ") +
           "The API sessions cost " +
           dollars(s.aCost) +
           " and MCP sessions cost " +
@@ -1018,15 +1214,18 @@
         detail();
         const preset = stats(rows, "primary"),
           after = stats(rows, "reviewed");
-        const numbered = ["core", "extension", "reversed"]
+        if (tasks) showResearch(all);
+        const numbered = (tasks ? [1, 2] : ["core", "extension", "reversed"])
           .map((g, i) => {
-            const list = rows.filter((d) => d.cohort === g);
+            const list = rows.filter((d) => (tasks ? d.round === g : d.cohort === g));
             if (!list.length) return "";
             const a = stats(list, "primary"),
               b = stats(list, "reviewed");
             return (
               "<tr><td>" +
-              ["SQLite and Node.js", "Python and BLS", "Reversed order"][i] +
+              (tasks
+                ? ["Round 1", "Reversed order"]
+                : ["SQLite and Node.js", "Python and BLS", "Reversed order"])[i] +
               "</td><td>" +
               a.n +
               "</td><td>" +
@@ -1044,7 +1243,7 @@
           })
           .join("");
         by("methodText").innerHTML =
-          '<p class="meta" style="margin:10px 0">Full pilot, independent of the filters above. Cells show passes in API / MCP order. We kept the original score and evaluated a second rule on the same data. We froze the expanded rule before the reversed runs.</p><div class="scroll"><table><thead><tr><th>Live sample</th><th>Pairs</th><th>Original</th><th>Expanded</th><th>Cost</th></tr></thead><tbody>' +
+          '<p class="meta" style="margin:10px 0">All live pairs, independent of the filters above. Cells show passes in API / MCP order. We calibrated the expanded check on the first 16 pairs and froze it before reversing their order.</p><div class="scroll"><table><thead><tr><th>Live sample</th><th>Pairs</th><th>Original</th><th>Expanded</th><th>Cost</th></tr></thead><tbody>' +
           numbered +
           "<tr><td>All live</td><td>" +
           rows.length +
@@ -1108,7 +1307,13 @@
               ? '<a href="' +
                 esc(f.url) +
                 '" target="_blank" rel="noopener noreferrer">Open cited source ↗</a>'
-              : "No eligible source link") +
+              : f.httpSource
+                ? "HTTP source rejected. Both checks require HTTPS."
+                : f.missingLocale
+                  ? "The Node.js URL omitted the required /en/ path segment."
+                  : f.querySource
+                    ? "The archive URL had a query string outside the accepted source list."
+                    : "No eligible source link") +
             " &nbsp;·&nbsp; <code>" +
             esc(f.ref || "No reference") +
             "</code></small>";
@@ -1233,7 +1438,16 @@
         refresh();
         by("detail").scrollIntoView();
       };
-      if (!rows.some((d) => d.cohort === "reversed"))
+      by("taskRows").onclick = (e) => {
+        const task = e.target.dataset.task;
+        if (!task) return;
+        const first = visible.findIndex((d) => d.task === task);
+        if (first < 0) return;
+        index = first;
+        detail();
+        by("detail").scrollIntoView();
+      };
+      if (!tasks && !rows.some((d) => d.cohort === "reversed"))
         by("cohort").querySelector('[value="reversed"]').remove();
       refresh();
     </script>
