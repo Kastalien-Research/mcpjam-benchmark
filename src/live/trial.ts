@@ -1,4 +1,13 @@
-import { actions, audit, instructions, runAgent, visible, type Infer, type Trace } from "../agent.ts";
+import {
+  actions,
+  audit,
+  instructions,
+  runAgent,
+  visible,
+  type Infer,
+  type Trace,
+  type Opening,
+} from "../agent.ts";
 import { digest, elapsed, ensure, now, record, type Tools } from "../core.ts";
 import type { Model } from "../budget.ts";
 import type { Counter } from "../counting.ts";
@@ -61,11 +70,23 @@ export async function searchSession(
   setup: Pick<Trace, "instructions" | "input" | "followup" | "maxBytes">,
   present?: Present,
   count?: Counter,
+  opening?: Opening,
 ): Promise<Session> {
   const start = now();
   const spans: Span[] = [];
   const direct = cond.channel === "api";
-  const server = direct ? undefined : await (cond.workspace?.start ?? exaServer)(gateway);
+  let restoring = !!opening;
+  ensure(!restoring || !direct, "Cannot restore API dispatch");
+  const guarded: Meter = opening
+    ? {
+        ...gateway,
+        post: async (path, body) => {
+          ensure(!restoring, "Replayed validation reached service");
+          return gateway.post(path, body);
+        },
+      }
+    : gateway;
+  const server = direct ? undefined : await (cond.workspace?.start ?? exaServer)(guarded);
   try {
     const js = await sandbox(direct ? (path, body) => gateway.post(path, body) : undefined);
     const tools: Tools = {
@@ -78,6 +99,18 @@ export async function searchSession(
           server && call.name !== "execute_js"
             ? await server.invoke(call)
             : await js.run(call.args.code);
+        if (restoring) {
+          const reply = gateway.wire[0]?.reply;
+          ensure(
+            result.error &&
+              gateway.wire.length === 1 &&
+              gateway.exchanges.length === 0 &&
+              record(reply) &&
+              reply.protocolError === -32602,
+            "Parameter rejection did not reproduce",
+          );
+          restoring = false;
+        }
         if (server && call.name !== "execute_js" && !js.remember(result.output))
           throw new Error("Cache unavailable");
         spans.push({ exchanges: [e, gateway.exchanges.length], wire: [w, gateway.wire.length] });
@@ -92,7 +125,7 @@ export async function searchSession(
     };
     const startupMs = elapsed(start);
     try {
-      const trace = await runAgent({ model, tools: tools.list, ...setup }, tools, infer, count);
+      const trace = await runAgent({ model, tools: tools.list, ...setup }, tools, infer, count, opening);
       for (const [i, a] of actions(trace).entries()) {
         if (!a.rejected) continue;
         const last = spans[i - 1];
@@ -173,6 +206,11 @@ export function auditSession(
       if (!direct) ensure(e === span.exchanges[1], "Raw fallback in MCP condition");
     } else {
       const reply = wire[w]?.reply;
+      if (record(reply) && Object.hasOwn(reply, "protocolError"))
+        ensure(
+          reply.protocolError === -32602 && reply.isError === true && e === span.exchanges[1] && a.error,
+          "Invalid parameter response",
+        );
       ensure(
         !direct &&
           record(reply) &&

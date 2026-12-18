@@ -46,6 +46,7 @@ export type Turn = Reply & {
   actions: Action[];
   forecastInput?: number;
 };
+export type Opening = { turn: Turn; elapsedMs: number };
 export type Setup = {
   model: Model;
   instructions: string;
@@ -199,9 +200,12 @@ export async function runAgent(
   tools: Tools,
   infer: Infer,
   count?: Counter,
+  opening?: Opening,
 ): Promise<Trace> {
   ensure(digest(tools.list) === digest(setup.tools), "Unexpected tool catalogue");
-  const start = now();
+  // A failed dispatch can leave a paid first generation with no executed
+  // tools. Restore its actual latency and usage, never a new sample.
+  const start = now() - (opening?.elapsedMs ?? 0);
   const turns: Turn[] = [];
   const admissions: Admission[] = [];
   const input = [...setup.input];
@@ -255,11 +259,20 @@ export async function runAgent(
       const ms = limits.ms - elapsed(start);
       if (ms <= 0) return end("exhausted", "time");
       const tic = now();
-      const reply = await infer(req, cap, ms);
+      const restored = turns.length === 0 ? opening?.turn : undefined;
+      if (restored)
+        ensure(
+          restored.requestHash === digest(req) &&
+            restored.forecastInput === forecastInput &&
+            !restored.actions.length &&
+            !threatened,
+          "Opening replay mismatch",
+        );
+      const reply = restored ?? (await infer(req, cap, ms));
       if (threatened && reply.usage.input !== cap.input) return end("invalid", "Input count mismatch");
       const t: Turn = {
         ...reply,
-        ms: elapsed(tic),
+        ms: restored?.ms ?? elapsed(tic),
         requestHash: digest(req),
         actions: [],
         ...(count ? { forecastInput } : {}),

@@ -19,6 +19,25 @@ export type Exchange = {
   basis: "reported" | "estimate" | "reserved" | "blocked";
 };
 export type Wire = { call: Call; reply: unknown };
+
+// Invalid arguments are part of an interaction. Only wrap an explicit
+// server rejection before any upstream operation. Preserve the SDK's own
+// text and tag this as a protocol error, distinct from returned content.
+export function parameterError(error: unknown) {
+  if (
+    !(error instanceof Error) ||
+    error.name !== "McpError" ||
+    !("code" in error) ||
+    error.code !== -32602 ||
+    !error.message
+  )
+    return;
+  return {
+    protocolError: -32602 as const,
+    isError: true as const,
+    content: [{ type: "text", text: error.message }],
+  };
+}
 export type Backend = (path: string, body: Args) => Promise<{ status: number; response: unknown }>;
 const searchFields =
   "query type numResults category includeDomains excludeDomains startPublishedDate endPublishedDate startCrawlDate endCrawlDate includeText excludeText additionalQueries userLocation moderation contents".split(
@@ -262,9 +281,25 @@ export async function stdioServer(gateway: Meter, spec: PackageSpec) {
     return {
       ...client,
       list,
-      invoke: (call: Call) => {
+      invoke: async (call: Call) => {
         ensure(spec.names.includes(call.name), "Tool outside study");
-        return client.invoke(call);
+        const before = gateway.exchanges.length,
+          prior = gateway.wire.length;
+        try {
+          return await client.invoke(call);
+        } catch (error) {
+          const reply = parameterError(error);
+          if (
+            !reply ||
+            gateway.exchanges.length !== before ||
+            gateway.wire.length !== prior ||
+            gateway.fatal
+          )
+            throw error;
+          ensure(!reply.content[0].text.includes(nonce), "Local authorization reflected");
+          gateway.wire.push({ call, reply });
+          return { output: reply.content[0].text, error: true };
+        }
       },
       close: async () => {
         try {

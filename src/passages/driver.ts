@@ -4,7 +4,8 @@ import { parseArgs } from "node:util";
 import { responses } from "../agent.ts";
 import { counter } from "../counting.ts";
 import { Budget, cumulativeCap, money, spend } from "../budget.ts";
-import { digest, ensure, save } from "../core.ts";
+import { digest, ensure, save, read } from "../core.ts";
+import { restoreOpening, type InterruptedOpening } from "./restore.ts";
 import { secret } from "../credentials.ts";
 import type { Meter } from "../live/gateway.ts";
 import { localBatch, prefix, pending, interruptions, type Resume, type Experiment } from "./batch.ts";
@@ -56,9 +57,16 @@ export async function execute(experiment: Driver) {
       "Use the same suite, round, label and seed",
     );
   const completed = checkpoint?.entries ?? [];
-  const paid = completed.reduce((s, e) => s + e.charge, 0);
   const open = pending(completed);
   const jobs = d.jobs.slice(completed.length);
+  const recovered =
+    checkpoint && reason === "tool-parameters"
+      ? restoreOpening(
+          read<InterruptedOpening>(dir + "/invalid-" + (checkpoint.resumes.length + 1) + ".json"),
+          jobs[0],
+        )
+      : undefined;
+  const paid = completed.reduce((s, e) => s + e.charge, 0) + (recovered?.proof.charge ?? 0);
   const progress = spend("runs", label);
   const work = jobs.reduce((s, j) => s + j.cap, 0);
   const ceiling = jobs.some((j) => j.measured) ? d.cap - progress.total : work;
@@ -106,6 +114,7 @@ export async function execute(experiment: Driver) {
         revision,
         next: jobs[0].id,
         reason,
+        ...(recovered ? { restored: recovered.proof } : {}),
         settledOverhead: progress.settled - (paid - open),
         uncertain: progress.uncertain - open,
       };
@@ -122,8 +131,9 @@ export async function execute(experiment: Driver) {
     }
     const infer = responses(openai, budget);
     for (const job of jobs) {
+      const saved = job === jobs[0] ? recovered : undefined;
       const before = budget.bills.length,
-        started = new Date().toISOString();
+        started = saved?.started ?? new Date().toISOString();
       const gateway = access.connect(job, budget);
       const spec = experiment.spec?.(job);
       const trial = await runWorkflow(
@@ -135,7 +145,12 @@ export async function execute(experiment: Driver) {
         job.measured ? counter(openai, budget) : undefined,
         job.measured
           ? (session) => {
-              const record = { job, started, session, bills: budget.bills.slice(before) };
+              const record = {
+                job,
+                started,
+                session,
+                bills: [...(saved?.bills ?? []), ...budget.bills.slice(before)],
+              };
               const json = JSON.stringify(record);
               ensure(
                 !json.includes(openai) && access.keys.every((k) => !json.includes(k)),
@@ -144,8 +159,9 @@ export async function execute(experiment: Driver) {
               save(dir + "/invalid-" + ((checkpoint?.resumes.length ?? -1) + 2) + ".json", record);
             }
           : undefined,
+        saved?.opening,
       );
-      const bills = budget.bills.slice(before),
+      const bills = [...(saved?.bills ?? []), ...budget.bills.slice(before)],
         file = dir + "/" + job.id;
       const raw = { job, trial, started, bills, hash: digest(trial) };
       const text = JSON.stringify(raw);

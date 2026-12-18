@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { existsSync, readdirSync } from "node:fs";
-import { firstCap, rates, limits } from "../budget.ts";
+import { firstCap, rates, limits, inferenceCost } from "../budget.ts";
+import type { restoreOpening } from "./restore.ts";
 import { digest, ensure, read, save } from "../core.ts";
 import { isLabel } from "../local.ts";
 import { designHash, policy, prompts } from "./tasks.ts";
@@ -35,7 +36,14 @@ export type Manifest = {
   revision: string;
   node: string;
 };
-export const interruptions = ["openai-503", "service-5xx", "transport", "rate-limit", "export"] as const;
+export const interruptions = [
+  "openai-503",
+  "service-5xx",
+  "transport",
+  "rate-limit",
+  "export",
+  "tool-parameters",
+] as const;
 export function pending(entries: Entry[]) {
   return (
     entries
@@ -49,6 +57,7 @@ export type Resume = {
   revision: string;
   next: string;
   reason: (typeof interruptions)[number];
+  restored?: ReturnType<typeof restoreOpening>["proof"];
   settledOverhead: number;
   uncertain: number;
 };
@@ -83,6 +92,31 @@ export function verifyBatch(b: Batch, experiment: Experiment) {
     reservations = 0;
   for (const r of b.resumes ?? []) {
     const pos = d.jobs.findIndex((j) => j.id === r.next);
+    if (r.reason === "tool-parameters") {
+      const saved = r.restored,
+        e = b.entries[pos],
+        first = e?.turns[0],
+        action = first?.actions[0];
+      ensure(
+        saved &&
+          e?.admissions &&
+          d.jobs[pos].channel === "mcp" &&
+          first &&
+          action &&
+          /^[0-9a-f]{64}$/.test(saved.hash) &&
+          first.request === saved.request &&
+          first.actions.length === 1 &&
+          action.error &&
+          !action.skip &&
+          action.tool === saved.tool &&
+          e.spans[0].wire[1] === 1 &&
+          e.spans[0].exchanges[1] === 0 &&
+          first.ms <= saved.elapsedMs &&
+          saved.elapsedMs <= e.ms &&
+          saved.charge === inferenceCost(d.jobs[pos].model, first.usage),
+        "Invalid restored opening",
+      );
+    } else ensure(!r.restored, "Unexpected restored turn");
     ensure(
       pos >= 0 &&
         pos >= prior &&

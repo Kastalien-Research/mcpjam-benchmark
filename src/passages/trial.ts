@@ -1,4 +1,4 @@
-import { actions, instructions, submissions, type Infer } from "../agent.ts";
+import { actions, instructions, submissions, type Infer, type Opening } from "../agent.ts";
 import { bytes, digest, ensure, now, record, type Input } from "../core.ts";
 import { auditSession, searchSession, type Session, type Workspace } from "../live/trial.ts";
 import { type Meter } from "../live/gateway.ts";
@@ -66,6 +66,7 @@ export async function runWorkflow(
   spec?: WorkflowSpec,
   count?: Counter,
   onInvalid?: (session: Session) => void,
+  opening?: Opening,
 ): Promise<Workflow> {
   ensure(!!job.measured === !!count, "Unexpected admission policy");
   const frames: Frame[] = [],
@@ -90,6 +91,7 @@ export async function runWorkflow(
       return view.text;
     },
     count,
+    opening,
   );
   if (session.trace.status === "invalid") onInvalid?.(session);
   ensure(
