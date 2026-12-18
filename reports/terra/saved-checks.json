@@ -1,0 +1,15 @@
+{
+  "protocol": "terra-1",
+  "trials": 128,
+  "apiResponses": 202,
+  "wireReplies": 205,
+  "structured": 99,
+  "over12KiB": 35,
+  "references": 8697,
+  "witnesses": 373,
+  "rejectedSource": 373,
+  "rejectedPrivate": 373,
+  "rejectedLate": 127,
+  "rejectedText": 373,
+  "deliveryDigest": "fe5df460695bdf17a100207d1d5256ac0b630de52dce5795d52ac86cab23a019"
+}

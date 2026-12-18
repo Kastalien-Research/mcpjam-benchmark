@@ -1,0 +1,2930 @@
+{
+  "manifest": {
+    "design": {
+      "label": "terra-node-r1",
+      "protocol": "terra-1",
+      "model": "gpt-6.1-terra",
+      "native": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "effort": "medium"
+      },
+      "mode": "live",
+      "ps": [
+        "firecrawl",
+        "exa",
+        "tavily",
+        "perplexity"
+      ],
+      "tasks": [
+        "node22"
+      ],
+      "round": 1,
+      "jobs": [
+        {
+          "session": "terra-node-r1-firecrawl-node22-mcp",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "node22",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-node-r1-firecrawl-node22-api",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "node22",
+          "channel": "api"
+        },
+        {
+          "session": "terra-node-r1-exa-node22-api",
+          "mode": "live",
+          "provider": "exa",
+          "task": "node22",
+          "channel": "api"
+        },
+        {
+          "session": "terra-node-r1-exa-node22-mcp",
+          "mode": "live",
+          "provider": "exa",
+          "task": "node22",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-node-r1-tavily-node22-api",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "node22",
+          "channel": "api"
+        },
+        {
+          "session": "terra-node-r1-tavily-node22-mcp",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "node22",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-node-r1-perplexity-node22-mcp",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "node22",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-node-r1-perplexity-node22-api",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "node22",
+          "channel": "api"
+        }
+      ]
+    },
+    "start": "2026-12-18T17:44:39.888Z",
+    "node": "v26.5.1",
+    "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+    "ceiling": 5000000000
+  },
+  "complete": {
+    "end": "2026-12-18T17:47:10.474Z",
+    "hash": "477bfdb9afd34f6145fa5b2e9def780d50d0e679f6ed9a54c2bf96033f6643f8",
+    "charge": 341315600
+  },
+  "packets": [
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-firecrawl-node22-mcp",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "node22",
+        "channel": "mcp",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 73256,
+        "output": 282,
+        "cached": 28243,
+        "written": 44998,
+        "reasoning": 64,
+        "peakInput": 23677,
+        "ms": 69895,
+        "inferenceNanoUSD": 59084650,
+        "serviceNanoUSD": 25000000,
+        "traceHash": "bfd94fa3d0af7ffd9da291f11d9bc1054e239eb001001404daadd51efc8c95de",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e8c5e4a59d142e0fb",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "ef4e42bd6760282d14fdf269e4a34344be9b44f9469bb087fcc2f7f3d221dc78",
+              "passageHash": "c5a91648771a4b01cc366fce472c611ceaa32289584d9dc41f31a732272ea0ac",
+              "defect": "",
+              "fragment": "2024-09-17, Version 22.9.0 (Current)",
+              "sourceHash": "d5460c5941d83ee92ab2c13772c1f6358e57406bddc374910ffd97ea6a3bc87b"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0c0916bcc828d798",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "7904c1c4c6c1eef93c1fa9333936a6fe8bcb6be2852c4b57f348cc4d3ec30533",
+              "passageHash": "e6f2b8ba68b504280d13e68346a5a04351f71e75e2321dfda8d3244bb916ec32",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0c0916bcc828d798",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "7904c1c4c6c1eef93c1fa9333936a6fe8bcb6be2852c4b57f348cc4d3ec30533",
+              "passageHash": "e6f2b8ba68b504280d13e68346a5a04351f71e75e2321dfda8d3244bb916ec32",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "a1399cf3fce8c9ba52958b844c7682afb2a8869c71aa6f46bfbe39d4421301c6",
+          "usage": {
+            "input": 2946,
+            "output": 56,
+            "cached": 0,
+            "written": 2943,
+            "reasoning": 14
+          },
+          "ms": 47753,
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "callHash": "c33a3e14a711306840c7ba1c4202a1fd523ce33ae71a6eeaa6fa2d347ad86a80",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 4451,
+                  "restricted": true,
+                  "requestHash": "f67a52cb7ab17cf80a9131077a4ea6c44b7d7733306d10e229dad805b48fc756",
+                  "responseHash": "a6bada3dcd72964337e950f2965495404da64441b67d3be8e076d09ca5971496",
+                  "responseBytes": 2608
+                }
+              ],
+              "ms": 4477,
+              "cited": [],
+              "representation": "structured+extras",
+              "bytes": 3254,
+              "deliveryHash": "852dbb7865c03277e29daa734d210e65a21926575eaf0868878549f1228c9dc3",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 3155,
+                "mcpBytes": 3254,
+                "nativeBytes": 5541,
+                "directHash": "70bb163542889678ad96005eb516e4c7867d8ab30fc25feeb1abdb23d9fa6a3a",
+                "mcpHash": "852dbb7865c03277e29daa734d210e65a21926575eaf0868878549f1228c9dc3",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.9.0 (Current)",
+                        "sourceHash": "3dc89f83a83e887dc3888f25dc38c801926604ae5b0eec25539420f2bfee1583"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e828ff7b9193f1aa6",
+                      "marker": "Node.js 22.9.0 (Current)",
+                      "sourceHash": "3dc89f83a83e887dc3888f25dc38c801926604ae5b0eec25539420f2bfee1583"
+                    },
+                    "mcp": {
+                      "ref": "e828ff7b9193f1aa6",
+                      "marker": "Node.js 22.9.0 (Current)",
+                      "sourceHash": "3dc89f83a83e887dc3888f25dc38c801926604ae5b0eec25539420f2bfee1583"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "fcf6c7503a79be6e83ad9a8c70005fa4a1834abbbcbde5d479e569bdf805847a",
+          "usage": {
+            "input": 3854,
+            "output": 53,
+            "cached": 2943,
+            "written": 908,
+            "reasoning": 12
+          },
+          "ms": 2041,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "b776f5000e10bb2658eebaa3b41373113f1011b9973635b5a01cde61b87e40a7",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 420,
+                  "restricted": false,
+                  "requestHash": "ded9ead7d0462a14ca45bc0dcceb04d93177dca599261ccf42b52bee459cf616",
+                  "responseHash": "bbee1e50636a8542ff3c415cbadaf9dd55fb62c31a0d48d955922ea5ffc7c59b",
+                  "responseBytes": 46408
+                }
+              ],
+              "ms": 429,
+              "cited": [
+                {
+                  "ref": "e8c5e4a59d142e0fb",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "2024-09-17, Version 22.9.0 (Current)",
+                  "passageHash": "c5a91648771a4b01cc366fce472c611ceaa32289584d9dc41f31a732272ea0ac",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "d5460c5941d83ee92ab2c13772c1f6358e57406bddc374910ffd97ea6a3bc87b"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 46906,
+              "deliveryHash": "ef4e42bd6760282d14fdf269e4a34344be9b44f9469bb087fcc2f7f3d221dc78",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 46923,
+                "mcpBytes": 46906,
+                "nativeBytes": 95764,
+                "directHash": "aed8d55cd270c0c296c279e3a24bc4910f563ccf337c065478615965d5ec4dba",
+                "mcpHash": "ef4e42bd6760282d14fdf269e4a34344be9b44f9469bb087fcc2f7f3d221dc78",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "2024-09-17, Version 22.9.0 (Current)",
+                        "sourceHash": "d5460c5941d83ee92ab2c13772c1f6358e57406bddc374910ffd97ea6a3bc87b"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e6288f5f80372e97a",
+                      "marker": "2024-09-17, Version 22.9.0 (Current)",
+                      "sourceHash": "d5460c5941d83ee92ab2c13772c1f6358e57406bddc374910ffd97ea6a3bc87b"
+                    },
+                    "mcp": {
+                      "ref": "e8c5e4a59d142e0fb",
+                      "marker": "2024-09-17, Version 22.9.0 (Current)",
+                      "sourceHash": "d5460c5941d83ee92ab2c13772c1f6358e57406bddc374910ffd97ea6a3bc87b"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "e845b8794d0d7c977f7906aa05bd8d0a31ddd8eae206979667c1c4c46a7206d7",
+          "usage": {
+            "input": 21327,
+            "output": 31,
+            "cached": 3851,
+            "written": 17473,
+            "reasoning": 0
+          },
+          "ms": 2151,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e8c5e4a59d142e0fb\"}}"
+        },
+        {
+          "requestHash": "12ac2c07ccf24b1931fe42530ae53baaab98b5f99900f14a1e454bcef2a906b5",
+          "usage": {
+            "input": 21452,
+            "output": 53,
+            "cached": 0,
+            "written": 21449,
+            "reasoning": 9
+          },
+          "ms": 2522,
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "callHash": "e80c02ae9e8d0bcee723c8d5d628ccdb36a6fd985ccffb90e71cd06f77a7546e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 7185,
+                  "restricted": true,
+                  "requestHash": "c052e9f60aa3732485cb8e538c3a5ed9bb79dd667bad1b80f2c375171a6b094a",
+                  "responseHash": "f7bcd24ca6ae1f981ad4094483140a6c55d2bb0c82b6478bc6eb9c186e4c5978",
+                  "responseBytes": 6123
+                }
+              ],
+              "ms": 7193,
+              "cited": [
+                {
+                  "ref": "e0c0916bcc828d798",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "e6f2b8ba68b504280d13e68346a5a04351f71e75e2321dfda8d3244bb916ec32",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e0c0916bcc828d798",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "e6f2b8ba68b504280d13e68346a5a04351f71e75e2321dfda8d3244bb916ec32",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured+extras",
+              "bytes": 6807,
+              "deliveryHash": "7904c1c4c6c1eef93c1fa9333936a6fe8bcb6be2852c4b57f348cc4d3ec30533",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 6708,
+                "mcpBytes": 6807,
+                "nativeBytes": 12610,
+                "directHash": "306b5a007693ddd445cfbf74c2d54b7254a738ceb8521be7835d12cde1418223",
+                "mcpHash": "7904c1c4c6c1eef93c1fa9333936a6fe8bcb6be2852c4b57f348cc4d3ec30533",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.12.0 (LTS)",
+                        "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                      },
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e381a8feda53028fb",
+                      "marker": "Node.js 22.12.0 (LTS)",
+                      "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    },
+                    "mcp": {
+                      "ref": "e381a8feda53028fb",
+                      "marker": "Node.js 22.12.0 (LTS)",
+                      "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e0c0916bcc828d798",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    },
+                    "mcp": {
+                      "ref": "e0c0916bcc828d798",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "92d45d95cf41ec7fb4f8ac0f8e22420a16104691be6e1abea847987a3b524000",
+          "usage": {
+            "input": 23677,
+            "output": 89,
+            "cached": 21449,
+            "written": 2225,
+            "reasoning": 29
+          },
+          "ms": 3229,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e0c0916bcc828d798\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"e0c0916bcc828d798\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-firecrawl-node22-api",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "node22",
+        "channel": "api",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 7082,
+        "output": 207,
+        "cached": 1502,
+        "written": 4886,
+        "reasoning": 15,
+        "peakInput": 3511,
+        "ms": 10694,
+        "inferenceNanoUSD": 7911600,
+        "serviceNanoUSD": 20000000,
+        "traceHash": "d0c81fe4e328d13185f9b2dba1070bf93507a650bfd3a6f776881ef88e74d519",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": false,
+              "reason": "passage does not establish this fact",
+              "ref": "e1ad8bd8c6376fc8f",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "title"
+              ],
+              "offset": 0,
+              "deliveryHash": "0862b0701a2e887c8eff2b7a66d5a34749c01a0a51433beba28882314de09fda",
+              "passageHash": "73f02349c230f1226b95edad0569a03cc94017829045c5a368bdbbc19c00c8b3",
+              "defect": "passage does not establish this fact"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": false,
+              "reason": "passage does not establish this fact",
+              "ref": "e143a1a3aff9c312c",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "title"
+              ],
+              "offset": 0,
+              "deliveryHash": "46630fda53f30d1ac31fcf83ec5ec7f00c4f68d5e8812bdc35133b738f7f7351",
+              "passageHash": "27f1a5b424e7eadb30ffe8a44fb19409fd64d213138697bab4e53407464bafca",
+              "defect": "passage does not establish this fact"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef2ba3fdee0cf77d0",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "data",
+                "web",
+                0,
+                "description"
+              ],
+              "offset": 0,
+              "deliveryHash": "46630fda53f30d1ac31fcf83ec5ec7f00c4f68d5e8812bdc35133b738f7f7351",
+              "passageHash": "e6f2b8ba68b504280d13e68346a5a04351f71e75e2321dfda8d3244bb916ec32",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "e17519e2f632af098fd31bb6f521bd2a1e2506c5e3e672540f27ac414761ac23",
+          "usage": {
+            "input": 685,
+            "output": 48,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2653,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "935f1d8dc10f9ef9c9829965c86d31d62442ea69655d601aa359c2037129fe3f",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 279,
+                  "restricted": true,
+                  "requestHash": "fb26d8866f6d4758729d2ec5e002b872c3cafd4de469831944ae460ebd34afd8",
+                  "responseHash": "254d1424e727bf97f524c8b2eeb706ef0ff4488c9ea4bbd4653864fc2f0d715c",
+                  "responseBytes": 1744
+                }
+              ],
+              "ms": 279,
+              "cited": [
+                {
+                  "ref": "e1ad8bd8c6376fc8f",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "title"
+                  ],
+                  "offset": 0,
+                  "text": "Node.js 22.9.0 (Current)",
+                  "passageHash": "73f02349c230f1226b95edad0569a03cc94017829045c5a368bdbbc19c00c8b3",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "Node.js 22.9.0 (Current)"
+                      ],
+                      "hash": "3dc89f83a83e887dc3888f25dc38c801926604ae5b0eec25539420f2bfee1583"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 2291,
+              "deliveryHash": "0862b0701a2e887c8eff2b7a66d5a34749c01a0a51433beba28882314de09fda"
+            }
+          ]
+        },
+        {
+          "requestHash": "d75c31ea1965a0064f25f075aad4925021533b9c9b8f8a02d55e895600782ac1",
+          "usage": {
+            "input": 1381,
+            "output": 30,
+            "cached": 0,
+            "written": 1378,
+            "reasoning": 0
+          },
+          "ms": 3290,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e1ad8bd8c6376fc8f\"}}"
+        },
+        {
+          "requestHash": "e28816dd95970507e4c7692825d9437508f86ec4032a4b9f5b27f28907574053",
+          "usage": {
+            "input": 1505,
+            "output": 67,
+            "cached": 0,
+            "written": 1502,
+            "reasoning": 15
+          },
+          "ms": 2124,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "07af14693024a565c844a7ade014482a2b7904953cdc2326849490d219779f68",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 306,
+                  "restricted": true,
+                  "requestHash": "1e0176c4483bf5249cc91dd54391ee8bd6a9e6fbdbeac452dc62fb14ed13748c",
+                  "responseHash": "0505bfda03519c36d7d7de82a9e02678b48bff53cf2675e9b2949fd036fe3fc3",
+                  "responseBytes": 5136
+                }
+              ],
+              "ms": 306,
+              "cited": [
+                {
+                  "ref": "e143a1a3aff9c312c",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "title"
+                  ],
+                  "offset": 0,
+                  "text": "Node.js 22.12.0 (LTS)",
+                  "passageHash": "27f1a5b424e7eadb30ffe8a44fb19409fd64d213138697bab4e53407464bafca",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "Node.js 22.12.0 (LTS)",
+                        "Node.js 22.12.0 (LTS)"
+                      ],
+                      "hash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ef2ba3fdee0cf77d0",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "data",
+                    "web",
+                    0,
+                    "description"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "e6f2b8ba68b504280d13e68346a5a04351f71e75e2321dfda8d3244bb916ec32",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "1705a62c7cc327582b5fcea7166be1fd23628ba54e4491ff164c076d5361656a"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 5721,
+              "deliveryHash": "46630fda53f30d1ac31fcf83ec5ec7f00c4f68d5e8812bdc35133b738f7f7351"
+            }
+          ]
+        },
+        {
+          "requestHash": "6b4afd8d61b0c112f8ccc2a62018b739ab7ea11a11be691f8f7a8918c0068c6a",
+          "usage": {
+            "input": 3511,
+            "output": 62,
+            "cached": 1502,
+            "written": 2006,
+            "reasoning": 0
+          },
+          "ms": 1992,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e143a1a3aff9c312c\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"ef2ba3fdee0cf77d0\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-exa-node22-api",
+        "mode": "live",
+        "provider": "exa",
+        "task": "node22",
+        "channel": "api",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 25066,
+        "output": 211,
+        "cached": 6539,
+        "written": 17771,
+        "reasoning": 0,
+        "peakInput": 11358,
+        "ms": 11403,
+        "inferenceNanoUSD": 24351700,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "fcc9b1fa67419e492240d204ad2da53a401fa033d9dc442f2932f46be0d4bf79",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e7fec1b90fa7eb1df",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "de6eba37b954a0e2148b0368565893a5565df6e755b09204a33de0d25ca43a4e",
+              "passageHash": "6ad26c4465c82af7d762cce9b95f7306890664b58119d6b67814165cea755719",
+              "defect": "",
+              "fragment": "2024-09-17, Version 22.9.0 (Current)",
+              "sourceHash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eab3e390654a9dcd7",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "723881af0a732d5eb2f7ea0511cdb65d2e4842620fcb4e35cfc1f1320f5c34b1",
+              "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "59b49316342b49c2d3a9c626135fcf6f874f9dcd8cd0c2c7f8f2c6a02f5998da"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eab3e390654a9dcd7",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "723881af0a732d5eb2f7ea0511cdb65d2e4842620fcb4e35cfc1f1320f5c34b1",
+              "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "59b49316342b49c2d3a9c626135fcf6f874f9dcd8cd0c2c7f8f2c6a02f5998da"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "fa40e8f876c3f394f25a365e25c215b4b7971b4848d668e9e12bfd3e53e8c26d",
+          "usage": {
+            "input": 747,
+            "output": 58,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 4242,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "8afbfb19b1e47fac9c8edac547a53ffd63a30e140c2bd0088991957973484e29",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 607,
+                  "restricted": true,
+                  "requestHash": "110b6f4db94b51fc63cbaafa22a1ff42a0380d0c9af507227e947dfb29080c9c",
+                  "responseHash": "a4eac121fad15b85c59cb87521f882a2a42ef889635fe86ab05444efa653bf5b",
+                  "responseBytes": 14454
+                }
+              ],
+              "ms": 607,
+              "cited": [
+                {
+                  "ref": "e7fec1b90fa7eb1df",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2024-09-17, Version 22.9.0 (Current)",
+                  "passageHash": "6ad26c4465c82af7d762cce9b95f7306890664b58119d6b67814165cea755719",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 15141,
+              "deliveryHash": "de6eba37b954a0e2148b0368565893a5565df6e755b09204a33de0d25ca43a4e"
+            }
+          ]
+        },
+        {
+          "requestHash": "5c334a5a2e214c1d64df57234594e8accb1e03dde27b55796a16a53e31339b77",
+          "usage": {
+            "input": 6419,
+            "output": 29,
+            "cached": 0,
+            "written": 6416,
+            "reasoning": 0
+          },
+          "ms": 1833,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e7fec1b90fa7eb1df\"}}"
+        },
+        {
+          "requestHash": "bbb14d66a9f732db49d02fbbaf4584f98ac7f54c14a2662aeefb2a417d0f63a3",
+          "usage": {
+            "input": 6542,
+            "output": 62,
+            "cached": 0,
+            "written": 6539,
+            "reasoning": 0
+          },
+          "ms": 1965,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "9e2c811cd807d1ec5a146603c3f218589abd774826e667c2b35b48f7341d95a8",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 739,
+                  "restricted": true,
+                  "requestHash": "2c8160e57ae87c33f84086cfa19d43cc87f876f625017b6d5563ebdd9731f1db",
+                  "responseHash": "93d3b0f4c3f193608e575225eba6bcb904ccc0547e376d2150231a858852f8c0",
+                  "responseBytes": 13310
+                }
+              ],
+              "ms": 739,
+              "cited": [
+                {
+                  "ref": "eab3e390654a9dcd7",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "59b49316342b49c2d3a9c626135fcf6f874f9dcd8cd0c2c7f8f2c6a02f5998da"
+                    }
+                  ]
+                },
+                {
+                  "ref": "eab3e390654a9dcd7",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "59b49316342b49c2d3a9c626135fcf6f874f9dcd8cd0c2c7f8f2c6a02f5998da"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 14123,
+              "deliveryHash": "723881af0a732d5eb2f7ea0511cdb65d2e4842620fcb4e35cfc1f1320f5c34b1"
+            }
+          ]
+        },
+        {
+          "requestHash": "875c338bf1f7347c25f4fb92f599c9709f90b7d2d2e3b9ac778949199c28f978",
+          "usage": {
+            "input": 11358,
+            "output": 62,
+            "cached": 6539,
+            "written": 4816,
+            "reasoning": 0
+          },
+          "ms": 1972,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"eab3e390654a9dcd7\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"eab3e390654a9dcd7\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-exa-node22-mcp",
+        "mode": "live",
+        "provider": "exa",
+        "task": "node22",
+        "channel": "mcp",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 24112,
+        "output": 222,
+        "cached": 7382,
+        "written": 16718,
+        "reasoning": 18,
+        "peakInput": 11052,
+        "ms": 8757,
+        "inferenceNanoUSD": 22388600,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "deb0ae73f218bc1e6f1868c52c5dba8980a07b11640c27daeaac3fc4b67588ea",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e034a869b8d0c89ff",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                0,
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "e478bafddda29ac827f632a1f13c79d26d1dda1456a3905e4618904796962853",
+              "passageHash": "6ad26c4465c82af7d762cce9b95f7306890664b58119d6b67814165cea755719",
+              "defect": "",
+              "fragment": "2024-09-17, Version 22.9.0 (Current)",
+              "sourceHash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e60662f88b60be02f",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                0,
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "4c55a317d64c3ef2ab23ed45a9a696d1acd72ec7a5b5e43a0abdbd4f8915ccb8",
+              "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e60662f88b60be02f",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                0,
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "4c55a317d64c3ef2ab23ed45a9a696d1acd72ec7a5b5e43a0abdbd4f8915ccb8",
+              "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "37ba92f55566c791519b68cdb93b850acbe34781fc53d898dfdb490d4219d97a",
+          "usage": {
+            "input": 1593,
+            "output": 65,
+            "cached": 0,
+            "written": 1590,
+            "reasoning": 10
+          },
+          "ms": 2327,
+          "calls": [
+            {
+              "name": "web_search_advanced_exa",
+              "callHash": "d08bb786fdc9ce480c320c942da298c866c48d2005fca3b879da108cb17ec619",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 800,
+                  "restricted": true,
+                  "requestHash": "8ea80d84f22f59a75aa4b270b91ca28ed8c27e27a824668bd1d222d5a82570e0",
+                  "responseHash": "3ab915a099c4eaf9d4c63d4197e68d63dde472b5af632e37f2c146dac00c824a",
+                  "responseBytes": 11502
+                }
+              ],
+              "ms": 856,
+              "cited": [
+                {
+                  "ref": "e034a869b8d0c89ff",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    0,
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2024-09-17, Version 22.9.0 (Current)",
+                  "passageHash": "6ad26c4465c82af7d762cce9b95f7306890664b58119d6b67814165cea755719",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 12245,
+              "deliveryHash": "e478bafddda29ac827f632a1f13c79d26d1dda1456a3905e4618904796962853",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 12239,
+                "mcpBytes": 12245,
+                "nativeBytes": 11975,
+                "directHash": "ccd02e49da98d382b4fe8ff4489544b57092d420ceb112499d696e4c169e50bd",
+                "mcpHash": "e478bafddda29ac827f632a1f13c79d26d1dda1456a3905e4618904796962853",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.9.0 (Current)",
+                        "sourceHash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+                      },
+                      {
+                        "marker": "2024-09-17, Version 22.9.0 (Current)",
+                        "sourceHash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e0423679ae1fdaeaa",
+                      "marker": "Node.js 22.9.0 (Current)",
+                      "sourceHash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+                    },
+                    "mcp": {
+                      "ref": "edd65d3ca5925a78d",
+                      "marker": "Node.js 22.9.0 (Current)",
+                      "sourceHash": "2088d5b9ed1fae5fecce8e8e081583ff61ad5b0d736c13be50654bed22387caa"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "085cea3af36010b3beb052bedd9b9e54cb2614c28f87f4c33e4c6a9a25e0bdd5",
+          "usage": {
+            "input": 5672,
+            "output": 29,
+            "cached": 1590,
+            "written": 4079,
+            "reasoning": 0
+          },
+          "ms": 1469,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e034a869b8d0c89ff\"}}"
+        },
+        {
+          "requestHash": "e32865ce1b890c8de1237488fc646ebaea3a6f568663cfdcab4357be0a119d95",
+          "usage": {
+            "input": 5795,
+            "output": 68,
+            "cached": 0,
+            "written": 5792,
+            "reasoning": 8
+          },
+          "ms": 1940,
+          "calls": [
+            {
+              "name": "web_search_advanced_exa",
+              "callHash": "bb90724ffb0072735a8d59d25017fc6cc3d98032c8ff9c08e7409514c67624b7",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 688,
+                  "restricted": true,
+                  "requestHash": "b2564e067802e4e60bb8d4d21226f86f1497b455331c5a23d48d8a03e0995aea",
+                  "responseHash": "8042d81475ae53e3bcd45d887c7f335d85b7e45c73cae31351a55dded257dff6",
+                  "responseBytes": 14321
+                }
+              ],
+              "ms": 696,
+              "cited": [
+                {
+                  "ref": "e60662f88b60be02f",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    0,
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e60662f88b60be02f",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    0,
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "adfed5e2b6ed3f2a9c4c4a18a3f006f638cc9c18c8a12f948599a7e6173c6af2",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 15178,
+              "deliveryHash": "4c55a317d64c3ef2ab23ed45a9a696d1acd72ec7a5b5e43a0abdbd4f8915ccb8",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 15172,
+                "mcpBytes": 15178,
+                "nativeBytes": 14818,
+                "directHash": "bba51b11587e8eed44c5fed67739c5935c85f053197cbe9bfd9c3f020ad5972a",
+                "mcpHash": "4c55a317d64c3ef2ab23ed45a9a696d1acd72ec7a5b5e43a0abdbd4f8915ccb8",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.12.0 (LTS)",
+                        "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                      },
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "edbe15a955f446337",
+                      "marker": "Node.js 22.12.0 (LTS)",
+                      "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                    },
+                    "mcp": {
+                      "ref": "ed16c620fd52d0ddc",
+                      "marker": "Node.js 22.12.0 (LTS)",
+                      "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e80f34330d991169c",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                    },
+                    "mcp": {
+                      "ref": "e60662f88b60be02f",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "59af0c561df6d65bd48daddd3b2ca85b29215b030092ccf2e24d38394baff7a5"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "f75be14f6ce88ecf667adb1542ebf3cab81620b7d3ad5a3606dbb0de1e45f727",
+          "usage": {
+            "input": 11052,
+            "output": 60,
+            "cached": 5792,
+            "written": 5257,
+            "reasoning": 0
+          },
+          "ms": 1422,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e60662f88b60be02f\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"e60662f88b60be02f\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-tavily-node22-api",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "node22",
+        "channel": "api",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 3,
+        "input": 45701,
+        "output": 267,
+        "cached": 11344,
+        "written": 33649,
+        "reasoning": 31,
+        "peakInput": 30155,
+        "ms": 13731,
+        "inferenceNanoUSD": 44671450,
+        "serviceNanoUSD": 24000000,
+        "traceHash": "2e229bfe079a9ed60b44e2248a18f824a339f57af7bf91b8d86a164197087775",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e39ee8c335b81ce06",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                "results",
+                3,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "d79fbec4f93dbec666325487e25149a79908ead47debb424a2f4d7c2ad5efd74",
+              "passageHash": "8cf2508b17878e811b54aa2ad4761514cc644698d818cf0390d31eb291c3783e",
+              "defect": "",
+              "fragment": "2024-09-17, Version 22.9.0 (Current)",
+              "sourceHash": "7d66a8b51e06d33cddaeddfa35edb919861c6f7d154382f8b83c660b7b896f98"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ee0926ea53c3131d0",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "raw_content"
+              ],
+              "offset": 0,
+              "deliveryHash": "1d43b0cd4942ca6090632291a6c1054654e05c5369d8b517a9d1d8f029d7c17d",
+              "passageHash": "2d627acb001bac693ca77705ece1d1b04581c2b00d36b0f39369301a6a23862c",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "2c6527099c14a3d6ab86d32097bc5d808b996f2327f5f16780c3cb95ed6d55ae"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ee0926ea53c3131d0",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "raw_content"
+              ],
+              "offset": 0,
+              "deliveryHash": "1d43b0cd4942ca6090632291a6c1054654e05c5369d8b517a9d1d8f029d7c17d",
+              "passageHash": "2d627acb001bac693ca77705ece1d1b04581c2b00d36b0f39369301a6a23862c",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "2c6527099c14a3d6ab86d32097bc5d808b996f2327f5f16780c3cb95ed6d55ae"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "6dc0945576440bd87fcbd17ca67356ec6da9a59675f3d96526bef2113ec9e14a",
+          "usage": {
+            "input": 696,
+            "output": 62,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 13
+          },
+          "ms": 1691,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "161264b599e28451e5372b9257400fef64b65cb6299dc6b80ca954a8937dc99c",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 650,
+                  "restricted": true,
+                  "requestHash": "255e55c4cd9d2440b85bed23e31878f2832f71bfa1ea20658df847cad0925e5c",
+                  "responseHash": "1c155fd58fde8d1c92c37afc1ea94d6ffa280d33bc67b332d0ebc2cf62229de6",
+                  "responseBytes": 7755
+                }
+              ],
+              "ms": 650,
+              "cited": [
+                {
+                  "ref": "e39ee8c335b81ce06",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    "results",
+                    3,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "2024-09-17, Version 22.9.0 (Current)",
+                  "passageHash": "8cf2508b17878e811b54aa2ad4761514cc644698d818cf0390d31eb291c3783e",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/ta/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "8484ef16761915a24c960b6022fd493b682c6e7222fdf26e56c35ca7812b7064"
+                    },
+                    {
+                      "url": "https://nodejs.org/uk/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "ead3ff66403a4a5cce548ba627fefd42131aa874c4fadc937db9ed2c2f43a3a7"
+                    },
+                    {
+                      "url": "https://nodejs.org/pt-br/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "f6a0b9bdcf1137d5cf7c9bf81afb320718a1d305b1c800616af3dcf5cde51a2d"
+                    },
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "7d66a8b51e06d33cddaeddfa35edb919861c6f7d154382f8b83c660b7b896f98"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 8340,
+              "deliveryHash": "d79fbec4f93dbec666325487e25149a79908ead47debb424a2f4d7c2ad5efd74"
+            }
+          ]
+        },
+        {
+          "requestHash": "1b3bdb975cff08b621b8a26f44601276243c9d76b97b8003c8dc9a2a9b2b8f8b",
+          "usage": {
+            "input": 3500,
+            "output": 28,
+            "cached": 0,
+            "written": 3497,
+            "reasoning": 0
+          },
+          "ms": 3862,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e39ee8c335b81ce06\"}}"
+        },
+        {
+          "requestHash": "790c208172cb3a9e27f33cf6adb671dd994ff81f3be9031fb3538e078d887d6b",
+          "usage": {
+            "input": 3622,
+            "output": 63,
+            "cached": 0,
+            "written": 3619,
+            "reasoning": 10
+          },
+          "ms": 1788,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "f27d273201153953e2d3ebaef54e63f1b873d5a28fa773908c75d5b0d6ee667f",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 743,
+                  "restricted": true,
+                  "requestHash": "edbb9955e3a9774c352e6702ecbadd05cafba8eb34f27837668b83be818c4d2e",
+                  "responseHash": "506d66eb9c937c3dfe3f1415aee1755554c755cc340d1ae20133ad246c3cefea",
+                  "responseBytes": 10230
+                }
+              ],
+              "ms": 743,
+              "cited": [],
+              "representation": "api",
+              "bytes": 11153,
+              "deliveryHash": "c906da85eb11015edf2e8f8e17ed49a2ef9cb2ce14dbb912225a46c9d495ec9e"
+            }
+          ]
+        },
+        {
+          "requestHash": "538db957ebf87107e673c26537deb070bbaf81833194bcc05f10f46f11ac8bdd",
+          "usage": {
+            "input": 7728,
+            "output": 54,
+            "cached": 3619,
+            "written": 4106,
+            "reasoning": 8
+          },
+          "ms": 2000,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "894087074316f4cc5fa5439402afce53b11b9b412fffef279c341e05b6383b6b",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 100,
+                  "restricted": false,
+                  "requestHash": "f8a76ad1ecd3b0beeff9978a778273fbeb6d4726ac9ac71ff0ac5d6c6878a9e7",
+                  "responseHash": "0ad1a18ecfb0fd28d522f8f3ea80f08f005eaf9e8109fb7c978bbda3f46ec21b",
+                  "responseBytes": 59012
+                }
+              ],
+              "ms": 101,
+              "cited": [
+                {
+                  "ref": "ee0926ea53c3131d0",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "raw_content"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "2d627acb001bac693ca77705ece1d1b04581c2b00d36b0f39369301a6a23862c",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "2c6527099c14a3d6ab86d32097bc5d808b996f2327f5f16780c3cb95ed6d55ae"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ee0926ea53c3131d0",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "raw_content"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "2d627acb001bac693ca77705ece1d1b04581c2b00d36b0f39369301a6a23862c",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "2c6527099c14a3d6ab86d32097bc5d808b996f2327f5f16780c3cb95ed6d55ae"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 59425,
+              "deliveryHash": "1d43b0cd4942ca6090632291a6c1054654e05c5369d8b517a9d1d8f029d7c17d"
+            }
+          ]
+        },
+        {
+          "requestHash": "f46413ac6b25134d6e846814dd5ed6b53fcb37a4985843109d7a1fa3d818aa1d",
+          "usage": {
+            "input": 30155,
+            "output": 60,
+            "cached": 7725,
+            "written": 22427,
+            "reasoning": 0
+          },
+          "ms": 2836,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"ee0926ea53c3131d0\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"ee0926ea53c3131d0\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-tavily-node22-mcp",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "node22",
+        "channel": "mcp",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 23004,
+        "output": 201,
+        "cached": 6904,
+        "written": 16088,
+        "reasoning": 22,
+        "peakInput": 10470,
+        "ms": 10052,
+        "inferenceNanoUSD": 21472200,
+        "serviceNanoUSD": 16000000,
+        "traceHash": "bb8622eca9aada1ef9820995c9348e5090b96145b70fd688c3147e5e86bd0524",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "efcac13d39b327842",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                0,
+                4
+              ],
+              "offset": 0,
+              "deliveryHash": "b634e5b5783be1e431e482cce567d4600e01b2092185616ea92403b3a7113ed1",
+              "passageHash": "3d56446c7d143139934b2144f65d4006f480758a5e1f9b8914c31a02b86242af",
+              "defect": "",
+              "fragment": "2024-09-17, Version 22.9.0 (Current)",
+              "sourceHash": "260be0f8b8a08561a762223745d2ab55b45251a9822ce578db890e81d4fcb904"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4cc9fadee81801d6",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "0891f0bab3edbfc4babe5db11ef93fef176d5dc955af98bb8233b1efed1a7a99",
+              "passageHash": "12ecd69c847df6ac3354a36d13cdf3c3556cbfd761286f4b3ad405f6d85d6635",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4cc9fadee81801d6",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "0891f0bab3edbfc4babe5db11ef93fef176d5dc955af98bb8233b1efed1a7a99",
+              "passageHash": "12ecd69c847df6ac3354a36d13cdf3c3556cbfd761286f4b3ad405f6d85d6635",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "0205555362a1028c865c067a33a709d7a9c6d5344a42a6f42b5e302e26d50dcd",
+          "usage": {
+            "input": 1166,
+            "output": 58,
+            "cached": 0,
+            "written": 1163,
+            "reasoning": 14
+          },
+          "ms": 2170,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "c5a3711215cf542ae4af826c3869f89d18dba842c021c4ccf829a83fd014e0c2",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 665,
+                  "restricted": true,
+                  "requestHash": "11fa35a3acbc93bf8a1d2d9976b07f0efa102ec6d4f431c8e3d2d2bda0434ce2",
+                  "responseHash": "6c7899e24fb942752e0966f3db376ea75df09a0c87196cb779c5fb8680cf41b8",
+                  "responseBytes": 13086
+                }
+              ],
+              "ms": 684,
+              "cited": [
+                {
+                  "ref": "efcac13d39b327842",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    0,
+                    4
+                  ],
+                  "offset": 0,
+                  "text": "2024-09-17, Version 22.9.0 (Current)",
+                  "passageHash": "3d56446c7d143139934b2144f65d4006f480758a5e1f9b8914c31a02b86242af",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/ta/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "471cad897e043209bcae0670447b8aa32c7fb23f3e07f4552f601d94cb224a4a"
+                    },
+                    {
+                      "url": "https://nodejs.org/uk/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "278b15fb2a48665331ac3136d8cefa39891d9df2fb4e31456b2fa03eeebd6a28"
+                    },
+                    {
+                      "url": "https://nodejs.org/pt-br/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "e72279982b34dc292d7cc34bba3a26f961fa7ac5a481fb4fd380784bf1900727"
+                    },
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "260be0f8b8a08561a762223745d2ab55b45251a9822ce578db890e81d4fcb904"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 13847,
+              "deliveryHash": "b634e5b5783be1e431e482cce567d4600e01b2092185616ea92403b3a7113ed1",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 14209,
+                "mcpBytes": 13847,
+                "nativeBytes": 12512,
+                "directHash": "4163585fedda46beea19e7e84018784e011608c4f69b878bdc32110bde7c4244",
+                "mcpHash": "b634e5b5783be1e431e482cce567d4600e01b2092185616ea92403b3a7113ed1",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.9.0 (Current)",
+                        "sourceHash": "260be0f8b8a08561a762223745d2ab55b45251a9822ce578db890e81d4fcb904"
+                      },
+                      {
+                        "marker": "2024-09-17, Version 22.9.0 (Current)",
+                        "sourceHash": "260be0f8b8a08561a762223745d2ab55b45251a9822ce578db890e81d4fcb904"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e29fd1880d8092275",
+                      "marker": "Node.js 22.9.0 (Current)",
+                      "sourceHash": "260be0f8b8a08561a762223745d2ab55b45251a9822ce578db890e81d4fcb904"
+                    },
+                    "mcp": {
+                      "ref": "efcac13d39b327842",
+                      "marker": "2024-09-17, Version 22.9.0 (Current)",
+                      "sourceHash": "260be0f8b8a08561a762223745d2ab55b45251a9822ce578db890e81d4fcb904"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "53f54f5a5f281db2864f05c51e387aa55a0d1ebeb7252f12c27e22ee0c98248a",
+          "usage": {
+            "input": 5624,
+            "output": 26,
+            "cached": 1163,
+            "written": 4458,
+            "reasoning": 0
+          },
+          "ms": 2423,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"efcac13d39b327842\"}}"
+        },
+        {
+          "requestHash": "bcac2878881cb600dc6446629f0a8a818e679dc990bf3b2a7cf7075f7e72b3cf",
+          "usage": {
+            "input": 5744,
+            "output": 57,
+            "cached": 0,
+            "written": 5741,
+            "reasoning": 8
+          },
+          "ms": 2101,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "3faa7841b4127b4191c59c772dc2938ac337fd52d8245ca6f1b626b112d8030e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 720,
+                  "restricted": true,
+                  "requestHash": "49fba25581f487ff64a4165d6730313e6d1b1150df045342803569fd767e39dc",
+                  "responseHash": "b2cacb8cb4be31e67704427e55d32a058e42d7adfb8db5bfd117062914380d2b",
+                  "responseBytes": 12755
+                }
+              ],
+              "ms": 727,
+              "cited": [
+                {
+                  "ref": "e4cc9fadee81801d6",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "12ecd69c847df6ac3354a36d13cdf3c3556cbfd761286f4b3ad405f6d85d6635",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                    },
+                    {
+                      "url": "https://nodejs.org/ta/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "afb77f8191f661f420f1ae126fccfcdcc3e895b3e69e2f238470800e7b3b1041"
+                    },
+                    {
+                      "url": "https://nodejs.org/uk/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "1a5746f1b23e6286642d3d9785d3b512ee44ca52b4212192ee2adb58e17f38af"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e4cc9fadee81801d6",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "12ecd69c847df6ac3354a36d13cdf3c3556cbfd761286f4b3ad405f6d85d6635",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                    },
+                    {
+                      "url": "https://nodejs.org/ta/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "afb77f8191f661f420f1ae126fccfcdcc3e895b3e69e2f238470800e7b3b1041"
+                    },
+                    {
+                      "url": "https://nodejs.org/uk/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "1a5746f1b23e6286642d3d9785d3b512ee44ca52b4212192ee2adb58e17f38af"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 13460,
+              "deliveryHash": "0891f0bab3edbfc4babe5db11ef93fef176d5dc955af98bb8233b1efed1a7a99",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 13916,
+                "mcpBytes": 13460,
+                "nativeBytes": 12157,
+                "directHash": "d82e2164d96be1a6a8a10c389dacbc849caa945321e890a9d13a47ba67aeaf9b",
+                "mcpHash": "0891f0bab3edbfc4babe5db11ef93fef176d5dc955af98bb8233b1efed1a7a99",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.12.0 (LTS)",
+                        "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                      },
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ef3d119ad533b2ce9",
+                      "marker": "Node.js 22.12.0 (LTS)",
+                      "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                    },
+                    "mcp": {
+                      "ref": "e4cc9fadee81801d6",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e5312f4590b2144c3",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                    },
+                    "mcp": {
+                      "ref": "e4cc9fadee81801d6",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "2da57079bc964e07cf61d496c3739f90ae7095bba5340e2498d6e5d9080f13d9"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "9879d03230079986da8282c58109929b1fa6388b2aa75f510af3cd47adc7c41e",
+          "usage": {
+            "input": 10470,
+            "output": 60,
+            "cached": 5741,
+            "written": 4726,
+            "reasoning": 0
+          },
+          "ms": 1896,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"e4cc9fadee81801d6\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"e4cc9fadee81801d6\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-perplexity-node22-mcp",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "node22",
+        "channel": "mcp",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 13051,
+        "output": 193,
+        "cached": 4879,
+        "written": 8160,
+        "reasoning": 10,
+        "peakInput": 5142,
+        "ms": 12087,
+        "inferenceNanoUSD": 11420950,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "7bc97f62d6e3c361320fa4f8f06eeb66db4023f671d129b00560ae30e3241d48",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4bf9cd1ba3ce4971",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "241df8c8bb7ff5747bf88cd09221a893e2ae86e974ef660e36a2f2d2d1895ac6",
+              "passageHash": "7054f335267b6ed695dd67be70db57fd58a889155bff62769002ca3f06a76784",
+              "defect": "",
+              "fragment": "2024-09-17, Version 22.9.0 (Current)",
+              "sourceHash": "8757ba07c5f2d5b5e88659916f3afab5b4cfa5a020af40970626022eacd8d080"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ec8f3ab3122792f2b",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "3190473557de3938ede48fa09a22ad655b164dfce16f6efad61c3230b8505051",
+              "passageHash": "4c499dbd231983475db83262d1ea88f2d0778b32ecaa3ad6b7d59834ee6cffd0",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ec8f3ab3122792f2b",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "3190473557de3938ede48fa09a22ad655b164dfce16f6efad61c3230b8505051",
+              "passageHash": "4c499dbd231983475db83262d1ea88f2d0778b32ecaa3ad6b7d59834ee6cffd0",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "2123f5a645412793f9799e833f78090cfc621af54c25c4e08770510ca08b726b",
+          "usage": {
+            "input": 1738,
+            "output": 43,
+            "cached": 0,
+            "written": 1735,
+            "reasoning": 0
+          },
+          "ms": 1736,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "054c108be7e414cc80a949456d7b8a77829a22c7aa4a501b81243d826f31c037",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 662,
+                  "restricted": true,
+                  "requestHash": "fb355c0e7a23b42c4f6696165514728307e0a5a2cbf72ccd659701a91ee3aa7b",
+                  "responseHash": "8ec27c9e81cf56aba2009d080593b1bdedebaa6719340b25d28a4b2fc70383f9",
+                  "responseBytes": 2923
+                }
+              ],
+              "ms": 695,
+              "cited": [
+                {
+                  "ref": "e4bf9cd1ba3ce4971",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2024-09-17, Version 22.9.0 (Current)",
+                  "passageHash": "7054f335267b6ed695dd67be70db57fd58a889155bff62769002ca3f06a76784",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "8757ba07c5f2d5b5e88659916f3afab5b4cfa5a020af40970626022eacd8d080"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 3511,
+              "deliveryHash": "241df8c8bb7ff5747bf88cd09221a893e2ae86e974ef660e36a2f2d2d1895ac6",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 3470,
+                "mcpBytes": 3511,
+                "nativeBytes": 5786,
+                "directHash": "90caa00612ed7939401ab838224e4dc2f363859abb70f978247414a2994778a6",
+                "mcpHash": "241df8c8bb7ff5747bf88cd09221a893e2ae86e974ef660e36a2f2d2d1895ac6",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.9.0 (Current)",
+                        "sourceHash": "8757ba07c5f2d5b5e88659916f3afab5b4cfa5a020af40970626022eacd8d080"
+                      },
+                      {
+                        "marker": "2024-09-17, Version 22.9.0 (Current)",
+                        "sourceHash": "8757ba07c5f2d5b5e88659916f3afab5b4cfa5a020af40970626022eacd8d080"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e701662f2460e3466",
+                      "marker": "Node.js 22.9.0 (Current)",
+                      "sourceHash": "8757ba07c5f2d5b5e88659916f3afab5b4cfa5a020af40970626022eacd8d080"
+                    },
+                    "mcp": {
+                      "ref": "e4bf9cd1ba3ce4971",
+                      "marker": "2024-09-17, Version 22.9.0 (Current)",
+                      "sourceHash": "8757ba07c5f2d5b5e88659916f3afab5b4cfa5a020af40970626022eacd8d080"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "b95fa233d31f9a38f76b4f2d894118e15386af220d79c5c3ced84e7d5c7d6c63",
+          "usage": {
+            "input": 3024,
+            "output": 29,
+            "cached": 1735,
+            "written": 1286,
+            "reasoning": 0
+          },
+          "ms": 1588,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"e4bf9cd1ba3ce4971\"}}"
+        },
+        {
+          "requestHash": "32ca91df5cef3e53edcc55b8ad1d71f8ebbc977e788c722a03d46a2a5b55de72",
+          "usage": {
+            "input": 3147,
+            "output": 59,
+            "cached": 0,
+            "written": 3144,
+            "reasoning": 10
+          },
+          "ms": 4021,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "d4bffb2da97b14c93718e4515d09ccfeccddc23a9b72521c52e9a062d4eedcce",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 767,
+                  "restricted": true,
+                  "requestHash": "edcfd95564b68d8f7d9fa4654a15e45f302619f9a47d67747d8c695dbd9d2427",
+                  "responseHash": "cae7b9239b5621fb32fb435a2a42a83a6a96eaeff5f60387a41fc3517d5a4bd1",
+                  "responseBytes": 4038
+                }
+              ],
+              "ms": 773,
+              "cited": [
+                {
+                  "ref": "ec8f3ab3122792f2b",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "4c499dbd231983475db83262d1ea88f2d0778b32ecaa3ad6b7d59834ee6cffd0",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ec8f3ab3122792f2b",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "4c499dbd231983475db83262d1ea88f2d0778b32ecaa3ad6b7d59834ee6cffd0",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 4641,
+              "deliveryHash": "3190473557de3938ede48fa09a22ad655b164dfce16f6efad61c3230b8505051",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 4585,
+                "mcpBytes": 4641,
+                "nativeBytes": 8020,
+                "directHash": "d949b8e0517feb0cb1d3d5dd6c4f7963d92aaa119e0de5806b47ad14f7d516a1",
+                "mcpHash": "3190473557de3938ede48fa09a22ad655b164dfce16f6efad61c3230b8505051",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "first_status",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "status",
+                    "originals": [
+                      {
+                        "marker": "Node.js 22.12.0 (LTS)",
+                        "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                      },
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e4cba480cbab9cd3a",
+                      "marker": "Node.js 22.12.0 (LTS)",
+                      "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                    },
+                    "mcp": {
+                      "ref": "ec8f3ab3122792f2b",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "codename",
+                    "originals": [
+                      {
+                        "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                        "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e8357acb0b91622ec",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                    },
+                    "mcp": {
+                      "ref": "ec8f3ab3122792f2b",
+                      "marker": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                      "sourceHash": "32ac45c956f40df43e11c9c0822e740235793880e36636178e38708aa9ec0d5d"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "b1afd6005b2333ff17185ed5cc8aa1fd1058069fc59f9e629d28e68fc6f66b64",
+          "usage": {
+            "input": 5142,
+            "output": 62,
+            "cached": 3144,
+            "written": 1995,
+            "reasoning": 0
+          },
+          "ms": 3229,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"ec8f3ab3122792f2b\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"ec8f3ab3122792f2b\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-node-r1-perplexity-node22-api",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "node22",
+        "channel": "api",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 1,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 17227,
+        "output": 201,
+        "cached": 4459,
+        "written": 12074,
+        "reasoning": 11,
+        "peakInput": 7740,
+        "ms": 12883,
+        "inferenceNanoUSD": 17014450,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "28aa06426c210eccb90a589b307e5b01bba11e03cb0148af4ba537a0ea4a32b8",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "first_status",
+              "value": "Current",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ede1f47ce6233a4bf",
+              "url": "https://nodejs.org/en/blog/release/v22.9.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "f7a3479e1bb1c7eedb6efed00357ceaa870750179c8cac0b7287a490ce6a9e55",
+              "passageHash": "ceaf97b530ff6c3fa343c109adcd73ef4d6993627a66cb62bae347a57eeaba4d",
+              "defect": "",
+              "fragment": "2024-09-17, Version 22.9.0 (Current)",
+              "sourceHash": "71db2d51dd2d382740c93f6895503b52faf63786b490839bd6f4926a806625cf"
+            },
+            {
+              "stage": 1,
+              "key": "status",
+              "value": "LTS",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef6ad5102ae2b3691",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "b11d1c618a9dd7cefa08219275a5272c07e86c09186caba1d202d9c4668ee02e",
+              "passageHash": "3661e79d0acc092941c69a1b307743422c25632664541c6711d8420db246737e",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "ab83c7f40c36cc8b8462e2db50db0a9a0d9d6105fb78152c5775c4a164c0d66c"
+            },
+            {
+              "stage": 1,
+              "key": "codename",
+              "value": "Jod",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef6ad5102ae2b3691",
+              "url": "https://nodejs.org/en/blog/release/v22.12.0",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "b11d1c618a9dd7cefa08219275a5272c07e86c09186caba1d202d9c4668ee02e",
+              "passageHash": "3661e79d0acc092941c69a1b307743422c25632664541c6711d8420db246737e",
+              "defect": "",
+              "fragment": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+              "sourceHash": "ab83c7f40c36cc8b8462e2db50db0a9a0d9d6105fb78152c5775c4a164c0d66c"
+            }
+          ],
+          "submitted": "22.12.0",
+          "expected": "22.12.0",
+          "derived": "22.12.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "8af17d43cdc0067f07753d195f7b9be44d1f245dd600d9da7e9e64352d61ed19",
+          "usage": {
+            "input": 685,
+            "output": 48,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 4326,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "3c34dbdeb942196e3b955e2a9de4b22791c2ba10676c2912cd24c39a8ca954c5",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 712,
+                  "restricted": true,
+                  "requestHash": "be7872b07ff5ff9f1d1427a2a9aa86b2b42730845c9470cd12e3ecce821a1443",
+                  "responseHash": "0a916b3da279f5f33e690000d964371eb6de5e055b3453ca7a1875d6a518274a",
+                  "responseBytes": 8751
+                }
+              ],
+              "ms": 712,
+              "cited": [
+                {
+                  "ref": "ede1f47ce6233a4bf",
+                  "key": "first_status",
+                  "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "2024-09-17, Version 22.9.0 (Current)",
+                  "passageHash": "ceaf97b530ff6c3fa343c109adcd73ef4d6993627a66cb62bae347a57eeaba4d",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.9.0",
+                      "spans": [
+                        "2024-09-17, Version 22.9.0 (Current)"
+                      ],
+                      "hash": "71db2d51dd2d382740c93f6895503b52faf63786b490839bd6f4926a806625cf"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 9298,
+              "deliveryHash": "f7a3479e1bb1c7eedb6efed00357ceaa870750179c8cac0b7287a490ce6a9e55"
+            }
+          ]
+        },
+        {
+          "requestHash": "67e70536c8d01307471da503d6edbaea0b55a87aab9270afce60adc2b638a845",
+          "usage": {
+            "input": 4340,
+            "output": 28,
+            "cached": 0,
+            "written": 4337,
+            "reasoning": 0
+          },
+          "ms": 2836,
+          "calls": [],
+          "answer": "{\"first_status\":{\"value\":\"Current\",\"ref\":\"ede1f47ce6233a4bf\"}}"
+        },
+        {
+          "requestHash": "a4c757f0e80e209d90c46c40f4973e4302a03c829f27ce1b4145869e5b02dc09",
+          "usage": {
+            "input": 4462,
+            "output": 65,
+            "cached": 0,
+            "written": 4459,
+            "reasoning": 11
+          },
+          "ms": 2213,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "3f767a0e2261a4fcf16f4e0e605c43c5c41067c066987e60d07956b6b817fc0b",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 719,
+                  "restricted": true,
+                  "requestHash": "4d580da35fb5041ccdb822c95c4c298512ccc821963aeac7afb07dbd6fd3e069",
+                  "responseHash": "5f39f110e1603736af4ec8e6c43831772138057c1408e4a890e8ca796d9dfa32",
+                  "responseBytes": 7253
+                }
+              ],
+              "ms": 719,
+              "cited": [
+                {
+                  "ref": "ef6ad5102ae2b3691",
+                  "key": "status",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "3661e79d0acc092941c69a1b307743422c25632664541c6711d8420db246737e",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "ab83c7f40c36cc8b8462e2db50db0a9a0d9d6105fb78152c5775c4a164c0d66c"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ef6ad5102ae2b3691",
+                  "key": "codename",
+                  "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "2024-12-03, Version 22.12.0 'Jod' (LTS)",
+                  "passageHash": "3661e79d0acc092941c69a1b307743422c25632664541c6711d8420db246737e",
+                  "sources": [
+                    {
+                      "url": "https://nodejs.org/en/blog/release/v22.12.0",
+                      "spans": [
+                        "2024-12-03, Version 22.12.0 'Jod' (LTS)"
+                      ],
+                      "hash": "ab83c7f40c36cc8b8462e2db50db0a9a0d9d6105fb78152c5775c4a164c0d66c"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 7800,
+              "deliveryHash": "b11d1c618a9dd7cefa08219275a5272c07e86c09186caba1d202d9c4668ee02e"
+            }
+          ]
+        },
+        {
+          "requestHash": "8d47ede09e4fe322282472c3bb237f1c1d71fc9de84cc8fc4b0afc6fcca83124",
+          "usage": {
+            "input": 7740,
+            "output": 60,
+            "cached": 4459,
+            "written": 3278,
+            "reasoning": 0
+          },
+          "ms": 2032,
+          "calls": [],
+          "answer": "{\"status\":{\"value\":\"LTS\",\"ref\":\"ef6ad5102ae2b3691\"},\"codename\":{\"value\":\"Jod\",\"ref\":\"ef6ad5102ae2b3691\"},\"decision\":\"22.12.0\"}"
+        }
+      ]
+    }
+  ]
+}

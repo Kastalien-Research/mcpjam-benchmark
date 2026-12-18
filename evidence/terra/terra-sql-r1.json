@@ -1,0 +1,2641 @@
+{
+  "manifest": {
+    "design": {
+      "label": "terra-sql-r1",
+      "protocol": "terra-1",
+      "model": "gpt-6.1-terra",
+      "native": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "effort": "medium"
+      },
+      "mode": "live",
+      "ps": [
+        "exa",
+        "tavily",
+        "perplexity"
+      ],
+      "tasks": [
+        "sqlite49"
+      ],
+      "round": 1,
+      "jobs": [
+        {
+          "session": "terra-sql-r1-exa-sqlite49-mcp",
+          "mode": "live",
+          "provider": "exa",
+          "task": "sqlite49",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-sql-r1-exa-sqlite49-api",
+          "mode": "live",
+          "provider": "exa",
+          "task": "sqlite49",
+          "channel": "api"
+        },
+        {
+          "session": "terra-sql-r1-tavily-sqlite49-mcp",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "sqlite49",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-sql-r1-tavily-sqlite49-api",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "sqlite49",
+          "channel": "api"
+        },
+        {
+          "session": "terra-sql-r1-perplexity-sqlite49-api",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "sqlite49",
+          "channel": "api"
+        },
+        {
+          "session": "terra-sql-r1-perplexity-sqlite49-mcp",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "sqlite49",
+          "channel": "mcp"
+        }
+      ]
+    },
+    "start": "2026-12-18T17:43:19.908Z",
+    "node": "v26.5.1",
+    "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+    "ceiling": 5000000000
+  },
+  "complete": {
+    "end": "2026-12-18T17:44:27.932Z",
+    "hash": "10526f6c253f07b5022cffee38ed3df28014156555fe0e90ebbbc6a90db73a8b",
+    "charge": 207825000
+  },
+  "packets": [
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-sql-r1-exa-sqlite49-mcp",
+        "mode": "live",
+        "provider": "exa",
+        "task": "sqlite49",
+        "channel": "mcp",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 4,
+        "requests": 4,
+        "searches": 3,
+        "restrictedOpening": 0,
+        "unrestricted": 3,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 12488,
+        "output": 293,
+        "cached": 4117,
+        "written": 8359,
+        "reasoning": 0,
+        "peakInput": 5944,
+        "ms": 9475,
+        "inferenceNanoUSD": 12131600,
+        "serviceNanoUSD": 23000000,
+        "traceHash": "4e0af6fd58343755da738582e85b74ee3285ac9ed4e513e6428acd526db82427",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "date_b",
+              "value": "2025-02-18",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e76d43df451613973",
+              "url": "https://sqlite.org/releaselog/3_49_1.html",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "f2c40dd311092d06b62521e91cda67d960f671afcbaedc17306ae0544d345a66",
+              "passageHash": "8b5fa0cc453894955d3516ecfda334e85541499f888320917d8b277252a8e01b",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.1 On 2025-02-18",
+              "sourceHash": "4b344a22099b2564821841d12df4cc71dabb27ab6b854ce0aeffbd8fe773744d"
+            },
+            {
+              "stage": 1,
+              "key": "date_a",
+              "value": "2025-02-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e011d7ce2c53f4547",
+              "url": "https://sqlite.org/releaselog/3_49_0.html",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "1376e8780991b4d1a5a3dea43ab767ecba087faab98de3fb9ee736ba58e702a5",
+              "passageHash": "2e5301f06643c0b697676c278409fc9177c016beab77d51341868635e4fc3b42",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.0 On 2025-02-06",
+              "sourceHash": "9b4fcc2b7ef690f980748d5f4061a7721ee436faeefeeb14a74eea2b165c0df0"
+            },
+            {
+              "stage": 1,
+              "key": "date_c",
+              "value": "2025-05-07",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ec1364645697cec9a",
+              "url": "https://sqlite.org/releaselog/3_49_2.html",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "1376e8780991b4d1a5a3dea43ab767ecba087faab98de3fb9ee736ba58e702a5",
+              "passageHash": "72aaf25172999a70ef0f0b98240599479de32d85805a2b6a257e5c47166255fc",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.2 On 2025-05-07",
+              "sourceHash": "af2a7d3e39c4e6305eab0d5ea2ddd0fe98404c9e5d5d555315cbd832f93c1490"
+            }
+          ],
+          "submitted": "3.49.0",
+          "expected": "3.49.0",
+          "derived": "3.49.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "9c295385fe04873b84d009f59925bf2ce6598710d5ee0db41bbaa14a75481652",
+          "usage": {
+            "input": 1536,
+            "output": 43,
+            "cached": 0,
+            "written": 1533,
+            "reasoning": 0
+          },
+          "ms": 1749,
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "callHash": "69cc0d17e62f93bcfa7c615383c982a467538ecede565a1f26a275ea3864bdf5",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 667,
+                  "restricted": false,
+                  "requestHash": "afa67044d433f379f839971168f775dee0ca2aa766e8e2b9b63c6c0812187ffc",
+                  "responseHash": "640d685d2370b0ef4e30231e03241b046fdbb4b40e75d05fb3e75d52d4f33dad",
+                  "responseBytes": 1799
+                }
+              ],
+              "ms": 708,
+              "cited": [
+                {
+                  "ref": "e76d43df451613973",
+                  "key": "date_b",
+                  "url": "https://sqlite.org/releaselog/3_49_1.html",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.1 On 2025-02-18",
+                  "passageHash": "8b5fa0cc453894955d3516ecfda334e85541499f888320917d8b277252a8e01b",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "4b344a22099b2564821841d12df4cc71dabb27ab6b854ce0aeffbd8fe773744d"
+                    },
+                    {
+                      "url": "https://www3.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "63d10d065b8ff521c0a01c46ed87d049753aed9c190932531ebc67b2de68ee52"
+                    },
+                    {
+                      "url": "https://www2.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "ab8203a0b1412b0b8e78d8629675f05a2668875ebcf9777b14dbb816ed903457"
+                    },
+                    {
+                      "url": "https://a1.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "0fc1f2575b3f69ce3492dadec58bfb273dbf2f21d8c4fa7db455129bea7f70cf"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 2062,
+              "deliveryHash": "f2c40dd311092d06b62521e91cda67d960f671afcbaedc17306ae0544d345a66",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 2246,
+                "mcpBytes": 2062,
+                "nativeBytes": 1604,
+                "directHash": "1cf4b690a4382d51c6b47376f3c6f7d093242c2e17a354fc75c95eccd093dbab",
+                "mcpHash": "f2c40dd311092d06b62521e91cda67d960f671afcbaedc17306ae0544d345a66",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                        "sourceHash": "4b344a22099b2564821841d12df4cc71dabb27ab6b854ce0aeffbd8fe773744d"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                        "sourceHash": "4b344a22099b2564821841d12df4cc71dabb27ab6b854ce0aeffbd8fe773744d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ec06b49c30a71242b",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "4b344a22099b2564821841d12df4cc71dabb27ab6b854ce0aeffbd8fe773744d"
+                    },
+                    "mcp": {
+                      "ref": "e76d43df451613973",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "4b344a22099b2564821841d12df4cc71dabb27ab6b854ce0aeffbd8fe773744d"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "6f354ea235f9fe5523cd6aa91cdb81360419a5ccee993a9d1ec46664935e6017",
+          "usage": {
+            "input": 2421,
+            "output": 31,
+            "cached": 1533,
+            "written": 885,
+            "reasoning": 0
+          },
+          "ms": 1370,
+          "calls": [],
+          "answer": "{\"date_b\":{\"value\":\"2025-02-18\",\"ref\":\"e76d43df451613973\"}}"
+        },
+        {
+          "requestHash": "09192629a0e9ae46a13b58587d71e28b30e487885830bd58e7a20d87bc9651cb",
+          "usage": {
+            "input": 2587,
+            "output": 151,
+            "cached": 0,
+            "written": 2584,
+            "reasoning": 0
+          },
+          "ms": 2791,
+          "calls": [
+            {
+              "name": "web_fetch_exa",
+              "callHash": "c4fdf997ee99523581e6c367f1f14e63bd89eb178c1c58bb91b2f54c61d58306",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 2000000,
+                  "basis": "reported",
+                  "ms": 142,
+                  "restricted": false,
+                  "requestHash": "b66dfe87e85664a02abe2f9cf4487bf7f62d4ba89ed3f9b000aac397d5128140",
+                  "responseHash": "734d9c80c92bf0e079969f27a49144aa9ddf90105f2d79351b61a9cce93568d1",
+                  "responseBytes": 4723
+                }
+              ],
+              "ms": 148,
+              "cited": [
+                {
+                  "ref": "e011d7ce2c53f4547",
+                  "key": "date_a",
+                  "url": "https://sqlite.org/releaselog/3_49_0.html",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.0 On 2025-02-06",
+                  "passageHash": "2e5301f06643c0b697676c278409fc9177c016beab77d51341868635e4fc3b42",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_0.html",
+                      "spans": [
+                        "SQLite Release 3.49.0 On 2025-02-06",
+                        "SQLite Release 3.49.0 On 2025-02-06"
+                      ],
+                      "hash": "9b4fcc2b7ef690f980748d5f4061a7721ee436faeefeeb14a74eea2b165c0df0"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ec1364645697cec9a",
+                  "key": "date_c",
+                  "url": "https://sqlite.org/releaselog/3_49_2.html",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.2 On 2025-05-07",
+                  "passageHash": "72aaf25172999a70ef0f0b98240599479de32d85805a2b6a257e5c47166255fc",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_2.html",
+                      "spans": [
+                        "SQLite Release 3.49.2 On 2025-05-07",
+                        "SQLite Release 3.49.2 On 2025-05-07"
+                      ],
+                      "hash": "af2a7d3e39c4e6305eab0d5ea2ddd0fe98404c9e5d5d555315cbd832f93c1490"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 4676,
+              "deliveryHash": "1376e8780991b4d1a5a3dea43ab767ecba087faab98de3fb9ee736ba58e702a5",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 5122,
+                "mcpBytes": 4676,
+                "nativeBytes": 4307,
+                "directHash": "0de351f81fa1262850830967e11f675148517d494bdb71ae980c7733144001c3",
+                "mcpHash": "1376e8780991b4d1a5a3dea43ab767ecba087faab98de3fb9ee736ba58e702a5",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "9b4fcc2b7ef690f980748d5f4061a7721ee436faeefeeb14a74eea2b165c0df0"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "9b4fcc2b7ef690f980748d5f4061a7721ee436faeefeeb14a74eea2b165c0df0"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ea6dd6ab39610397c",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "9b4fcc2b7ef690f980748d5f4061a7721ee436faeefeeb14a74eea2b165c0df0"
+                    },
+                    "mcp": {
+                      "ref": "e011d7ce2c53f4547",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "9b4fcc2b7ef690f980748d5f4061a7721ee436faeefeeb14a74eea2b165c0df0"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "af2a7d3e39c4e6305eab0d5ea2ddd0fe98404c9e5d5d555315cbd832f93c1490"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "af2a7d3e39c4e6305eab0d5ea2ddd0fe98404c9e5d5d555315cbd832f93c1490"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e98e461c463b7da11",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "af2a7d3e39c4e6305eab0d5ea2ddd0fe98404c9e5d5d555315cbd832f93c1490"
+                    },
+                    "mcp": {
+                      "ref": "ec1364645697cec9a",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "af2a7d3e39c4e6305eab0d5ea2ddd0fe98404c9e5d5d555315cbd832f93c1490"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "web_search_exa",
+              "callHash": "39b5c28735db33b3a254623b52c923c126bc2b715873f8478aada6bf88d112f0",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 669,
+                  "restricted": false,
+                  "requestHash": "eab69407d883b4719403a237c7dc4ab07da64376919e867dda77af8682a601be",
+                  "responseHash": "749a13e4fd456f1c753ed5e739f28a486f279b5f1f8af31deafb6bf4c11d247e",
+                  "responseBytes": 1910
+                }
+              ],
+              "ms": 830,
+              "cited": [],
+              "representation": "content",
+              "bytes": 2173,
+              "deliveryHash": "f9bec221d0954b42ff9cedb80e944f8fc7786cbe5feeff9dd58a02b7be082ad6",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 2357,
+                "mcpBytes": 2173,
+                "nativeBytes": 1715,
+                "directHash": "09a1daccc8329ee9fb70490776aa3b4bcfa4a7d98aae0b4ed683ceefe9d8d0bc",
+                "mcpHash": "f9bec221d0954b42ff9cedb80e944f8fc7786cbe5feeff9dd58a02b7be082ad6",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "c7a4aa25317e41744be745d73ef91d44cc8c9d5f0390a605b09ce3b3388465dc"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "c7a4aa25317e41744be745d73ef91d44cc8c9d5f0390a605b09ce3b3388465dc"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ef5a9235817c5f135",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "c7a4aa25317e41744be745d73ef91d44cc8c9d5f0390a605b09ce3b3388465dc"
+                    },
+                    "mcp": {
+                      "ref": "e373bc33defb0676f",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "c7a4aa25317e41744be745d73ef91d44cc8c9d5f0390a605b09ce3b3388465dc"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": []
+                  }
+                ]
+              }
+            },
+            {
+              "name": "web_search_exa",
+              "callHash": "db6fced796eb5512d5344ddd0447394618715a453f3e6c53c1b978a18b2c74b1",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 657,
+                  "restricted": false,
+                  "requestHash": "e078fa1eaea84aef5271ba923f6e5bcebdd1cd6d04c2eaa0547e51687390bfa3",
+                  "responseHash": "3c322b30addb087dc91c90339926e40b14f4641c7e0326401927a48eaad2f88f",
+                  "responseBytes": 2276
+                }
+              ],
+              "ms": 819,
+              "cited": [],
+              "representation": "content",
+              "bytes": 2577,
+              "deliveryHash": "5346572d3470da3fea4c8453e379f233c1619092cc14145ea8783cb461cd2b3a",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 2761,
+                "mcpBytes": 2577,
+                "nativeBytes": 2077,
+                "directHash": "37f3e52e1f99357dc504ff7cf6e1b14e90c28c8f4bc746227ad8df81d33fcdc7",
+                "mcpHash": "5346572d3470da3fea4c8453e379f233c1619092cc14145ea8783cb461cd2b3a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "6c4db69525b90054434054c0b98cbf182a5e0476d6d24e9c17b16b23fd0e8067"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "6c4db69525b90054434054c0b98cbf182a5e0476d6d24e9c17b16b23fd0e8067"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e8a12d65cc7d9d566",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "6c4db69525b90054434054c0b98cbf182a5e0476d6d24e9c17b16b23fd0e8067"
+                    },
+                    "mcp": {
+                      "ref": "e40678dd4df77a5ed",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "6c4db69525b90054434054c0b98cbf182a5e0476d6d24e9c17b16b23fd0e8067"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "ce30c01f4140d024f6af1622fec8f841a0be81290cf500b731e0d910932515c5",
+          "usage": {
+            "input": 5944,
+            "output": 68,
+            "cached": 2584,
+            "written": 3357,
+            "reasoning": 0
+          },
+          "ms": 1980,
+          "calls": [],
+          "answer": "{\"date_a\":{\"value\":\"2025-02-06\",\"ref\":\"e011d7ce2c53f4547\"},\"date_c\":{\"value\":\"2025-05-07\",\"ref\":\"ec1364645697cec9a\"},\"decision\":\"3.49.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-sql-r1-exa-sqlite49-api",
+        "mode": "live",
+        "provider": "exa",
+        "task": "sqlite49",
+        "channel": "api",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 4,
+        "requests": 4,
+        "searches": 3,
+        "restrictedOpening": 0,
+        "unrestricted": 3,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 21130,
+        "output": 355,
+        "cached": 4416,
+        "written": 16015,
+        "reasoning": 0,
+        "peakInput": 11772,
+        "ms": 12116,
+        "inferenceNanoUSD": 22713550,
+        "serviceNanoUSD": 23000000,
+        "traceHash": "710fef305e60a5545cfd6e8727076e2f8d30c1ce32a0a1075789388c14f1f973",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "date_b",
+              "value": "2025-02-18",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e35d9dd0c876f81d2",
+              "url": "https://sqlite.org/releaselog/3_49_1.html",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "29c545efd9ab5dcf4fa082ace7f833d361cbadacc568bf0e71a0d52e2d9f3abd",
+              "passageHash": "1d6c4cecbf300efeb079286543b7a6adb3174431d5704e8d2c85fb4ebe6fd97c",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.1 On 2025-02-18",
+              "sourceHash": "a13241c6153ec0be423f1736e8cfc09dd3c638fc14686d4648a38598c97e2dd7"
+            },
+            {
+              "stage": 1,
+              "key": "date_a",
+              "value": "2025-02-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e8832912592fa6f47",
+              "url": "https://sqlite.org/releaselog/3_49_0.html",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "4589fbcb896af1ea87b860688d0724a5e20e47131071e8af0526446a3d7a3e5c",
+              "passageHash": "6ab3aaf006f3fea00836714fd7d89dda47f261181be6cdc1699008da8d222faa",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.0 On 2025-02-06",
+              "sourceHash": "e42d05ec96b2ba9b1dadb514fadea6d0d16487b05eb3ad8deb628fbbfdbb17cd"
+            },
+            {
+              "stage": 1,
+              "key": "date_c",
+              "value": "2025-05-07",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e12c84fc1ef81e8a4",
+              "url": "https://sqlite.org/releaselog/3_49_2.html",
+              "path": [
+                "value",
+                "results",
+                1,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "4589fbcb896af1ea87b860688d0724a5e20e47131071e8af0526446a3d7a3e5c",
+              "passageHash": "0fbb5dbd45e888faa87b9854654269ff150f3388e00e9c6659c8b35b13b41ea8",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.2 On 2025-05-07",
+              "sourceHash": "e73656360b701a5e1de39b78d79e5abfe5f8e943309b91e2d76c672391967b8b"
+            }
+          ],
+          "submitted": "3.49.0",
+          "expected": "3.49.0",
+          "derived": "3.49.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "8e4849826ee35397ffc803384c72f05bd3938b426f4d2a0787fc3406849c0680",
+          "usage": {
+            "input": 690,
+            "output": 60,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1925,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "2c713d10b4b56c50b98cd4f5d83fb46944032072d46630f32114e79971c90aa6",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 582,
+                  "restricted": false,
+                  "requestHash": "e13f07ff461a81abef140dbf4696bf2d4df5cc122c850946a9046119d7d30c12",
+                  "responseHash": "ff81bcf472f1f124f2ad23e06dbea4196bf2d0c321fad9423e7dd0f4977103dd",
+                  "responseBytes": 11323
+                }
+              ],
+              "ms": 582,
+              "cited": [
+                {
+                  "ref": "e35d9dd0c876f81d2",
+                  "key": "date_b",
+                  "url": "https://sqlite.org/releaselog/3_49_1.html",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.1 On 2025-02-18",
+                  "passageHash": "1d6c4cecbf300efeb079286543b7a6adb3174431d5704e8d2c85fb4ebe6fd97c",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "a13241c6153ec0be423f1736e8cfc09dd3c638fc14686d4648a38598c97e2dd7"
+                    },
+                    {
+                      "url": "https://www3.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "e4c3d3d1082c947dd19db59367f1a8ae6dc3758514bda3bcb3772a5cfc14f947"
+                    },
+                    {
+                      "url": "https://www2.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "3a5e5a671d4e46b02240b3724b1547e2d92c733b78d50eec90de23d8f76858d1"
+                    },
+                    {
+                      "url": "https://a1.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "e7b0a247254bcc399bc390251ef8dac4be1212309425da69c1cb273e07a9669d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 12226,
+              "deliveryHash": "29c545efd9ab5dcf4fa082ace7f833d361cbadacc568bf0e71a0d52e2d9f3abd"
+            }
+          ]
+        },
+        {
+          "requestHash": "9757b9066afb7261272de88112293389fff5a0e6f1ade233987df14c441cc005",
+          "usage": {
+            "input": 4249,
+            "output": 35,
+            "cached": 0,
+            "written": 4246,
+            "reasoning": 0
+          },
+          "ms": 1927,
+          "calls": [],
+          "answer": "{\"date_b\":{\"value\":\"2025-02-18\",\"ref\":\"e35d9dd0c876f81d2\"}}"
+        },
+        {
+          "requestHash": "8e5cc2e4857acb5a0fadaad4d3e9df7d5719c34a18148cde4c212a737cdf247e",
+          "usage": {
+            "input": 4419,
+            "output": 190,
+            "cached": 0,
+            "written": 4416,
+            "reasoning": 0
+          },
+          "ms": 3969,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "ae622f89954f13974b3e36151c277ea0c9edc9f7cfeeb4dc602b857ff0644e93",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 2000000,
+                  "basis": "reported",
+                  "ms": 221,
+                  "restricted": false,
+                  "requestHash": "a1ddf78d5080d03f5f4253b8a1e0f89073e8d11b38abca89f540e75414c93052",
+                  "responseHash": "1440604b741c4e61acd357bfb198d6252668781932ceb643bd91b93292a405d5",
+                  "responseBytes": 6048
+                }
+              ],
+              "ms": 221,
+              "cited": [
+                {
+                  "ref": "e8832912592fa6f47",
+                  "key": "date_a",
+                  "url": "https://sqlite.org/releaselog/3_49_0.html",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.0 On 2025-02-06",
+                  "passageHash": "6ab3aaf006f3fea00836714fd7d89dda47f261181be6cdc1699008da8d222faa",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_0.html",
+                      "spans": [
+                        "SQLite Release 3.49.0 On 2025-02-06",
+                        "SQLite Release 3.49.0 On 2025-02-06"
+                      ],
+                      "hash": "e42d05ec96b2ba9b1dadb514fadea6d0d16487b05eb3ad8deb628fbbfdbb17cd"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e12c84fc1ef81e8a4",
+                  "key": "date_c",
+                  "url": "https://sqlite.org/releaselog/3_49_2.html",
+                  "path": [
+                    "value",
+                    "results",
+                    1,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.2 On 2025-05-07",
+                  "passageHash": "0fbb5dbd45e888faa87b9854654269ff150f3388e00e9c6659c8b35b13b41ea8",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_2.html",
+                      "spans": [
+                        "SQLite Release 3.49.2 On 2025-05-07",
+                        "SQLite Release 3.49.2 On 2025-05-07"
+                      ],
+                      "hash": "e73656360b701a5e1de39b78d79e5abfe5f8e943309b91e2d76c672391967b8b"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 6485,
+              "deliveryHash": "4589fbcb896af1ea87b860688d0724a5e20e47131071e8af0526446a3d7a3e5c"
+            },
+            {
+              "name": "api_post",
+              "callHash": "2205b11635d3aab6b3760f58536823303c4c29b58fee13334bce1ec07935879b",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 648,
+                  "restricted": false,
+                  "requestHash": "fee42194963341b6b229fcdccf0f4163579c54cc85f2a005a17e95515fa2e622",
+                  "responseHash": "daf401271ab6855b5b79b367bcc2887732dea25c48d9f02f1ea5eb02cac1da47",
+                  "responseBytes": 7037
+                }
+              ],
+              "ms": 653,
+              "cited": [],
+              "representation": "api",
+              "bytes": 7612,
+              "deliveryHash": "dfc3a92fd4e37eb98f7e2bec2a3d7bb2b89dc2d893135fd15aaf3d3a1a802ce6"
+            },
+            {
+              "name": "api_post",
+              "callHash": "7d46781402221faffddf0e52315e5c0d7ecf747958cbfbb304ce459fbc072add",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 596,
+                  "restricted": false,
+                  "requestHash": "00ae21d1224750c19436ee2d86a261febd5fed7ca5a33dddf81f14acafa40e73",
+                  "responseHash": "7f70c60392141750ea865ec4f91594c08130a6436af18c869e2695ee60bb3908",
+                  "responseBytes": 10374
+                }
+              ],
+              "ms": 607,
+              "cited": [],
+              "representation": "api",
+              "bytes": 11063,
+              "deliveryHash": "4c1d9111566dfa642dd71310b5729838f6e185d8a5ef52ebcdebe4b0dd8b3359"
+            }
+          ]
+        },
+        {
+          "requestHash": "bc90ae61068fbc3fcd42e2cb59589e72d6d16891196e371507e255988886ad77",
+          "usage": {
+            "input": 11772,
+            "output": 70,
+            "cached": 4416,
+            "written": 7353,
+            "reasoning": 0
+          },
+          "ms": 3015,
+          "calls": [],
+          "answer": "{\"date_a\":{\"value\":\"2025-02-06\",\"ref\":\"e8832912592fa6f47\"},\"date_c\":{\"value\":\"2025-05-07\",\"ref\":\"e12c84fc1ef81e8a4\"},\"decision\":\"3.49.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-sql-r1-tavily-sqlite49-mcp",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "sqlite49",
+        "channel": "mcp",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 5,
+        "actions": 4,
+        "requests": 4,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 4,
+        "input": 14139,
+        "output": 289,
+        "cached": 5759,
+        "written": 8365,
+        "reasoning": 11,
+        "peakInput": 5500,
+        "ms": 17372,
+        "inferenceNanoUSD": 12204200,
+        "serviceNanoUSD": 32000000,
+        "traceHash": "f18e6bd84ebd6ea6678edf99468609b11a06e5a77691852c88814c91384647f7",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "date_b",
+              "value": "2025-02-18",
+              "correct": true,
+              "supported": false,
+              "reason": "passage does not establish this fact",
+              "ref": "e637dab901b1a9fa0",
+              "url": "https://www.sqlite.org/releaselog/3_49_1.html",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 2571,
+              "deliveryHash": "48ff9ae691373c33896c98eff4dfb0d2f2bdc1dacbb14845bc90d7177bea61a4",
+              "passageHash": "2f7faf5e25f40f9826af54e2baf868ab4eceeb10b223ddd3d8cc0355776524c8",
+              "defect": "passage does not establish this fact"
+            },
+            {
+              "stage": 1,
+              "key": "date_a",
+              "value": "2025-02-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e85693a3e42bf80dd",
+              "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "ebd3b5d9b8f57e651042098acf3dc249d69a61211153fb401b669aa006c0f14d",
+              "passageHash": "3e90b1e2c41556dc26047be855a3cf8361a0e440c8a0875de0a10ee94ba4fc9c",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.0 On 2025-02-06",
+              "sourceHash": "9ce1d55682240817950100da2dd59a1f6778c1bb366abf56a001a799da1f830c"
+            },
+            {
+              "stage": 1,
+              "key": "date_c",
+              "value": "2025-05-07",
+              "correct": true,
+              "supported": false,
+              "reason": "passage does not establish this fact",
+              "ref": "edee5dfc925cfd283",
+              "url": "https://www.sqlite.org/releaselog/3_49_2.html",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 3212,
+              "deliveryHash": "2d6cdbdcfe6aa8723c8f306d6ccd0606a2e44bf36e0ced6ac518a8e8ab52a4fc",
+              "passageHash": "9c7c72070af5f3013ed8abdd2851e620f46e17c90c88ceb6f4772639ebec1bd9",
+              "defect": "passage does not establish this fact"
+            }
+          ],
+          "submitted": "3.49.0",
+          "expected": "3.49.0",
+          "derived": "3.49.0",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "837f7588ac6fd22905e4b22b320585a7128643baa607fa5e3360bca949be3a6f",
+          "usage": {
+            "input": 1109,
+            "output": 43,
+            "cached": 0,
+            "written": 1106,
+            "reasoning": 0
+          },
+          "ms": 2794,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "25eda602f4e57f3bad8d1df363a1dec79d763e8d57368e3d8c4ee6af25265841",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 443,
+                  "restricted": false,
+                  "requestHash": "88fdac8a4fa30235f69e6885dd4a492c6d207eeb0642f5bf502ea396c83a9746",
+                  "responseHash": "b4a00711f07bda2de3f857d091a88e2658c46f7d0e7b790176202c9aa4c2041a",
+                  "responseBytes": 1480
+                }
+              ],
+              "ms": 466,
+              "cited": [],
+              "representation": "content",
+              "bytes": 1478,
+              "deliveryHash": "2253de7053d3c68abb56861971d6b7144ed46e51bae969180e2a26f1f3d64ea2",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 1627,
+                "mcpBytes": 1478,
+                "nativeBytes": 1315,
+                "directHash": "ae60ebecf869d1202b5eba7b20e51cb39953dd978116adeb31d28267b0d73387",
+                "mcpHash": "2253de7053d3c68abb56861971d6b7144ed46e51bae969180e2a26f1f3d64ea2",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                        "sourceHash": "932f7c50937bcc328d185cdc1ef51ee4fb1e49bfba1a5313603b404100897121"
+                      },
+                      {
+                        "marker": "Changes in this specific patch release, version 3.49.1 (2025-02-18)",
+                        "sourceHash": "932f7c50937bcc328d185cdc1ef51ee4fb1e49bfba1a5313603b404100897121"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e0c200ab3d57c5094",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "932f7c50937bcc328d185cdc1ef51ee4fb1e49bfba1a5313603b404100897121"
+                    },
+                    "mcp": {
+                      "ref": "e007bc78201d9e9d7",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "932f7c50937bcc328d185cdc1ef51ee4fb1e49bfba1a5313603b404100897121"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "36318b8bbc459d32a082bd37bfbd8cb1752327aebfeafbe7ad71de466613c82f",
+          "usage": {
+            "input": 1620,
+            "output": 53,
+            "cached": 1106,
+            "written": 511,
+            "reasoning": 11
+          },
+          "ms": 2881,
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "callHash": "1cdca3a3fc5173bb0d9516b29fd918cc91e7b0ae1c1ae2a0cf1164c4e2db0101",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 85,
+                  "restricted": false,
+                  "requestHash": "77731abe8fd9154c6791b9e92e456380fdaff4b3f37206881ed0dab0f4eb5d10",
+                  "responseHash": "b6a968849288e7a92e8763810803d94d4b8e5e8ee61b93dc6218010eac627fed",
+                  "responseBytes": 3915
+                }
+              ],
+              "ms": 91,
+              "cited": [
+                {
+                  "ref": "e637dab901b1a9fa0",
+                  "key": "date_b",
+                  "url": "https://www.sqlite.org/releaselog/3_49_1.html",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 2571,
+                  "text": "Changes in this specific patch release, version 3.49.1 (2025-02-18)",
+                  "passageHash": "2f7faf5e25f40f9826af54e2baf868ab4eceeb10b223ddd3d8cc0355776524c8",
+                  "sources": [
+                    {
+                      "url": "https://www.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "Changes in this specific patch release, version 3.49.1 (2025-02-18)"
+                      ],
+                      "hash": "8ab9100593a6147dc2397ab9e637ed4b3b6e4dc545489f23c7923d7aa296c4f3"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 4106,
+              "deliveryHash": "48ff9ae691373c33896c98eff4dfb0d2f2bdc1dacbb14845bc90d7177bea61a4",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 4138,
+                "mcpBytes": 4106,
+                "nativeBytes": 3867,
+                "directHash": "25404a0c695b8abce8a680f7dccf78bdad35053477b1330a8d032251c2645c91",
+                "mcpHash": "48ff9ae691373c33896c98eff4dfb0d2f2bdc1dacbb14845bc90d7177bea61a4",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                        "sourceHash": "8ab9100593a6147dc2397ab9e637ed4b3b6e4dc545489f23c7923d7aa296c4f3"
+                      },
+                      {
+                        "marker": "Changes in this specific patch release, version 3.49.1 (2025-02-18)",
+                        "sourceHash": "8ab9100593a6147dc2397ab9e637ed4b3b6e4dc545489f23c7923d7aa296c4f3"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e630a75dacc0b6d0e",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "8ab9100593a6147dc2397ab9e637ed4b3b6e4dc545489f23c7923d7aa296c4f3"
+                    },
+                    "mcp": {
+                      "ref": "ef3d838c54ee06ff4",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "8ab9100593a6147dc2397ab9e637ed4b3b6e4dc545489f23c7923d7aa296c4f3"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "5d546b37df43fe575458f38d4223a222bce707d439b042329150e5ad098de1aa",
+          "usage": {
+            "input": 2871,
+            "output": 33,
+            "cached": 1617,
+            "written": 1251,
+            "reasoning": 0
+          },
+          "ms": 2688,
+          "calls": [],
+          "answer": "{\"date_b\":{\"value\":\"2025-02-18\",\"ref\":\"e637dab901b1a9fa0\"}}"
+        },
+        {
+          "requestHash": "eb10188419c315d039e3514c3d2f416f3dbe1b3d75f37a63d49c9b36a7165196",
+          "usage": {
+            "input": 3039,
+            "output": 92,
+            "cached": 0,
+            "written": 3036,
+            "reasoning": 0
+          },
+          "ms": 4060,
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "callHash": "2377b31d408687ffc4c24ba139a57bfcf43a0214f25c5aed3cd796ae265954b3",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 169,
+                  "restricted": false,
+                  "requestHash": "0476b830546d53727f03588ebf2c22803eeb3282c68063e386ab651453ee3b4e",
+                  "responseHash": "288ff815d7154613f25879ef4c45586eb3bc20ff4ed4c4b9cc9823acea8023fd",
+                  "responseBytes": 3203
+                }
+              ],
+              "ms": 173,
+              "cited": [
+                {
+                  "ref": "e85693a3e42bf80dd",
+                  "key": "date_a",
+                  "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.0 On 2025-02-06",
+                  "passageHash": "3e90b1e2c41556dc26047be855a3cf8361a0e440c8a0875de0a10ee94ba4fc9c",
+                  "sources": [
+                    {
+                      "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+                      "spans": [
+                        "SQLite Release 3.49.0 On 2025-02-06"
+                      ],
+                      "hash": "9ce1d55682240817950100da2dd59a1f6778c1bb366abf56a001a799da1f830c"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 3356,
+              "deliveryHash": "ebd3b5d9b8f57e651042098acf3dc249d69a61211153fb401b669aa006c0f14d",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 3388,
+                "mcpBytes": 3356,
+                "nativeBytes": 3155,
+                "directHash": "c3c30567e7b17cc7ee70230d5206a9bab620d278ff36a2e06eb4c4d65bcd9ce9",
+                "mcpHash": "ebd3b5d9b8f57e651042098acf3dc249d69a61211153fb401b669aa006c0f14d",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "9ce1d55682240817950100da2dd59a1f6778c1bb366abf56a001a799da1f830c"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e6636bd1f4c5f87ba",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "9ce1d55682240817950100da2dd59a1f6778c1bb366abf56a001a799da1f830c"
+                    },
+                    "mcp": {
+                      "ref": "e85693a3e42bf80dd",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "9ce1d55682240817950100da2dd59a1f6778c1bb366abf56a001a799da1f830c"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": []
+                  }
+                ]
+              }
+            },
+            {
+              "name": "tavily_extract",
+              "callHash": "a395bab3f26fa3fefcc9afdb17257872c1e2e2fdd7c01f2a6e17ed31beea783e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 112,
+                  "restricted": false,
+                  "requestHash": "a939f67c1b54d7e6295910c691760cdec865e373d536313e6b135aad6f2b51a6",
+                  "responseHash": "c1e909133d236ece2c4d0cef559e7007cf5ca69b095407461be7212c49378ff0",
+                  "responseBytes": 4583
+                }
+              ],
+              "ms": 325,
+              "cited": [
+                {
+                  "ref": "edee5dfc925cfd283",
+                  "key": "date_c",
+                  "url": "https://www.sqlite.org/releaselog/3_49_2.html",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 3212,
+                  "text": "Changes in this specific patch release, version 3.49.2 (2025-05-07)",
+                  "passageHash": "9c7c72070af5f3013ed8abdd2851e620f46e17c90c88ceb6f4772639ebec1bd9",
+                  "sources": [
+                    {
+                      "url": "https://www.sqlite.org/releaselog/3_49_2.html",
+                      "spans": [
+                        "Changes in this specific patch release, version 3.49.2 (2025-05-07)"
+                      ],
+                      "hash": "76246196fabea3dd93ba848633a15e1fae7d5e8e7fc4dcd6c116f54e371b3998"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 4812,
+              "deliveryHash": "2d6cdbdcfe6aa8723c8f306d6ccd0606a2e44bf36e0ced6ac518a8e8ab52a4fc",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 4844,
+                "mcpBytes": 4812,
+                "nativeBytes": 4535,
+                "directHash": "2ec18d520fa7f6f71dd74789f1309be19d661152320c3cbde5094420e60e6722",
+                "mcpHash": "2d6cdbdcfe6aa8723c8f306d6ccd0606a2e44bf36e0ced6ac518a8e8ab52a4fc",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "76246196fabea3dd93ba848633a15e1fae7d5e8e7fc4dcd6c116f54e371b3998"
+                      },
+                      {
+                        "marker": "Changes in this specific patch release, version 3.49.2 (2025-05-07)",
+                        "sourceHash": "76246196fabea3dd93ba848633a15e1fae7d5e8e7fc4dcd6c116f54e371b3998"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ec4166d7b33bc5b84",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "76246196fabea3dd93ba848633a15e1fae7d5e8e7fc4dcd6c116f54e371b3998"
+                    },
+                    "mcp": {
+                      "ref": "ed34f525774b8a3db",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "76246196fabea3dd93ba848633a15e1fae7d5e8e7fc4dcd6c116f54e371b3998"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "7828d74bea9fc0e4ccf235b129db0f00804afd895a87998066846d03303df6f8",
+          "usage": {
+            "input": 5500,
+            "output": 68,
+            "cached": 3036,
+            "written": 2461,
+            "reasoning": 0
+          },
+          "ms": 4012,
+          "calls": [],
+          "answer": "{\"date_a\":{\"value\":\"2025-02-06\",\"ref\":\"e85693a3e42bf80dd\"},\"date_c\":{\"value\":\"2025-05-07\",\"ref\":\"edee5dfc925cfd283\"},\"decision\":\"3.49.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-sql-r1-tavily-sqlite49-api",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "sqlite49",
+        "channel": "api",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 3,
+        "input": 12116,
+        "output": 299,
+        "cached": 3881,
+        "written": 7584,
+        "reasoning": 16,
+        "peakInput": 5089,
+        "ms": 10557,
+        "inferenceNanoUSD": 11820050,
+        "serviceNanoUSD": 24000000,
+        "traceHash": "013be2251d8daa4b696b6c87fd64530dacb538e943067d573953e0602c4252c2",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "date_b",
+              "value": "2025-02-18",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e54b09c25db3e5c40",
+              "url": "https://www.sqlite.org/releaselog/3_49_1.html",
+              "path": [
+                "value",
+                "results",
+                0,
+                "title"
+              ],
+              "offset": 0,
+              "deliveryHash": "4e9a2bfcb2a2f80cdee85a88d8ec20ccc41ae015136a4dde68088d3e1262c54d",
+              "passageHash": "ca9cf2fb82faf65718287d3a91f9fdc123099bab9237a12e6a2afc4fc65c02bb",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.1 On 2025-02-18",
+              "sourceHash": "8ab9100593a6147dc2397ab9e637ed4b3b6e4dc545489f23c7923d7aa296c4f3"
+            },
+            {
+              "stage": 1,
+              "key": "date_a",
+              "value": "2025-02-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e158948ad0c3f3222",
+              "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+              "path": [
+                "value",
+                "results",
+                0,
+                "title"
+              ],
+              "offset": 0,
+              "deliveryHash": "91894e173505610cbc2c0d6517b1db7f56e46e84fcd78bc5f348d3491715bf7f",
+              "passageHash": "7d770a8b0a5d0a0c1e7556e940338b6ebf37b732d6394ad265bf911d77ba91c4",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.0 On 2025-02-06",
+              "sourceHash": "9ce1d55682240817950100da2dd59a1f6778c1bb366abf56a001a799da1f830c"
+            },
+            {
+              "stage": 1,
+              "key": "date_c",
+              "value": "2025-05-07",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ebe6ebed45b5b1102",
+              "url": "https://www.sqlite.org/releaselog/3_49_2.html",
+              "path": [
+                "value",
+                "results",
+                1,
+                "title"
+              ],
+              "offset": 0,
+              "deliveryHash": "91894e173505610cbc2c0d6517b1db7f56e46e84fcd78bc5f348d3491715bf7f",
+              "passageHash": "bad5dbdd93ba40848553a7793828de27b4be34ff286faef8f5ab3dab0ab4ed21",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.2 On 2025-05-07",
+              "sourceHash": "76246196fabea3dd93ba848633a15e1fae7d5e8e7fc4dcd6c116f54e371b3998"
+            }
+          ],
+          "submitted": "3.49.0",
+          "expected": "3.49.0",
+          "derived": "3.49.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "424af522a0d0ceee0bdb59c0c7a3e308b9a0f71156cb1f40abcc5fc7ec88a6e2",
+          "usage": {
+            "input": 639,
+            "output": 53,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2798,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "3445839902fcc175dc97e183b6aae135466611bf76973bddea1b59c6e5e9c7c1",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 337,
+                  "restricted": false,
+                  "requestHash": "1612e09201625b864ba32186d32fcbaf538c9b7690d6289649d4a1bed7035d37",
+                  "responseHash": "35b78a5cfcdd1f3f2aa75240ddbe906fe25c755e5606f04018352ca03448cb3a",
+                  "responseBytes": 1480
+                }
+              ],
+              "ms": 337,
+              "cited": [],
+              "representation": "api",
+              "bytes": 1627,
+              "deliveryHash": "0b0e44013ff1096ad4402cb892afbee655b85739df6a3d9805c329bf414c497e"
+            }
+          ]
+        },
+        {
+          "requestHash": "2ac34568894b0130a1eed94bc208d1c2d30095bd9f112824fd667ac5c74f84d9",
+          "usage": {
+            "input": 1216,
+            "output": 63,
+            "cached": 0,
+            "written": 1213,
+            "reasoning": 16
+          },
+          "ms": 2025,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "ad994afb56d52130eb9a3e41de53c06ed914c7019a0cbf9fb51d3cec22eccd20",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 135,
+                  "restricted": false,
+                  "requestHash": "77731abe8fd9154c6791b9e92e456380fdaff4b3f37206881ed0dab0f4eb5d10",
+                  "responseHash": "5aaf6661ad2355826ba3628212b4633e7121c3363274913850f282bef91f1765",
+                  "responseBytes": 3915
+                }
+              ],
+              "ms": 135,
+              "cited": [
+                {
+                  "ref": "e54b09c25db3e5c40",
+                  "key": "date_b",
+                  "url": "https://www.sqlite.org/releaselog/3_49_1.html",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "title"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.1 On 2025-02-18",
+                  "passageHash": "ca9cf2fb82faf65718287d3a91f9fdc123099bab9237a12e6a2afc4fc65c02bb",
+                  "sources": [
+                    {
+                      "url": "https://www.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "8ab9100593a6147dc2397ab9e637ed4b3b6e4dc545489f23c7923d7aa296c4f3"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 4138,
+              "deliveryHash": "4e9a2bfcb2a2f80cdee85a88d8ec20ccc41ae015136a4dde68088d3e1262c54d"
+            }
+          ]
+        },
+        {
+          "requestHash": "a68fd09525209d5bd3269893d356c68278a5a100afcb40bd9a942c452521faac",
+          "usage": {
+            "input": 2501,
+            "output": 35,
+            "cached": 1213,
+            "written": 1285,
+            "reasoning": 0
+          },
+          "ms": 1307,
+          "calls": [],
+          "answer": "{\"date_b\":{\"value\":\"2025-02-18\",\"ref\":\"e54b09c25db3e5c40\"}}"
+        },
+        {
+          "requestHash": "b2ffe389c1a07f8723fd2c138be15f0620553b86d6fd44c3bf99acf69ea19012",
+          "usage": {
+            "input": 2671,
+            "output": 79,
+            "cached": 0,
+            "written": 2668,
+            "reasoning": 0
+          },
+          "ms": 1969,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "0ed6ff8e794b98f1552866e6d63d85ca833ef8b8a790313d3f5f8a07a543a332",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 104,
+                  "restricted": false,
+                  "requestHash": "ca1a605cb91717561a8c71d36916f5531c2cb02c62c40e7100b00325bc54fcae",
+                  "responseHash": "86bef194f5b576848f56380a469da366b126847396545d7d107a00bc1e52e03c",
+                  "responseBytes": 7680
+                }
+              ],
+              "ms": 104,
+              "cited": [
+                {
+                  "ref": "e158948ad0c3f3222",
+                  "key": "date_a",
+                  "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "title"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.0 On 2025-02-06",
+                  "passageHash": "7d770a8b0a5d0a0c1e7556e940338b6ebf37b732d6394ad265bf911d77ba91c4",
+                  "sources": [
+                    {
+                      "url": "https://www.sqlite.org/releaselog/3_49_0.html",
+                      "spans": [
+                        "SQLite Release 3.49.0 On 2025-02-06"
+                      ],
+                      "hash": "9ce1d55682240817950100da2dd59a1f6778c1bb366abf56a001a799da1f830c"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ebe6ebed45b5b1102",
+                  "key": "date_c",
+                  "url": "https://www.sqlite.org/releaselog/3_49_2.html",
+                  "path": [
+                    "value",
+                    "results",
+                    1,
+                    "title"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.2 On 2025-05-07",
+                  "passageHash": "bad5dbdd93ba40848553a7793828de27b4be34ff286faef8f5ab3dab0ab4ed21",
+                  "sources": [
+                    {
+                      "url": "https://www.sqlite.org/releaselog/3_49_2.html",
+                      "spans": [
+                        "SQLite Release 3.49.2 On 2025-05-07"
+                      ],
+                      "hash": "76246196fabea3dd93ba848633a15e1fae7d5e8e7fc4dcd6c116f54e371b3998"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 8079,
+              "deliveryHash": "91894e173505610cbc2c0d6517b1db7f56e46e84fcd78bc5f348d3491715bf7f"
+            }
+          ]
+        },
+        {
+          "requestHash": "c61ab5a5d14b871ff475ed73979f5a1b1a197acd5e8c027479cf55dff75b7a89",
+          "usage": {
+            "input": 5089,
+            "output": 69,
+            "cached": 2668,
+            "written": 2418,
+            "reasoning": 0
+          },
+          "ms": 1827,
+          "calls": [],
+          "answer": "{\"date_a\":{\"value\":\"2025-02-06\",\"ref\":\"e158948ad0c3f3222\"},\"date_c\":{\"value\":\"2025-05-07\",\"ref\":\"ebe6ebed45b5b1102\"},\"decision\":\"3.49.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-sql-r1-perplexity-sqlite49-api",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "sqlite49",
+        "channel": "api",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 4,
+        "requests": 4,
+        "searches": 3,
+        "restrictedOpening": 0,
+        "unrestricted": 3,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 3,
+        "input": 9400,
+        "output": 331,
+        "cached": 1707,
+        "written": 7056,
+        "reasoning": 0,
+        "peakInput": 5517,
+        "ms": 9391,
+        "inferenceNanoUSD": 11197350,
+        "serviceNanoUSD": 17000000,
+        "traceHash": "9758bda86ed98f67ca8d5e568e4561f3fc695ae88a1b63502d0b4b3ab87d79cb",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "date_b",
+              "value": "2025-02-18",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ebe843126f6520451",
+              "url": "https://sqlite.org/releaselog/3_49_1.html",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "5d0d38d6696b730a5300d5f72fb556192be446af9beaf26c2b0fe452bf15a9fc",
+              "passageHash": "ff8ee83123b9e86203d252f4cb747e6cd69a14f4b881b297dc0b157c596fe7f7",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.1 On 2025-02-18",
+              "sourceHash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+            },
+            {
+              "stage": 1,
+              "key": "date_a",
+              "value": "2025-02-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4b2b368dc0b51339",
+              "url": "https://sqlite.org/releaselog/3_49_0.html",
+              "path": [
+                "value",
+                "results",
+                0,
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "0333dcf57f46fe6c798ce94f1954d9a7dc7460e9493a752708157eff607adfbc",
+              "passageHash": "0281a91b9495326dd58a357c9cca19d268c59bf141efa50c2f1d4abb942801ce",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.0 On 2025-02-06",
+              "sourceHash": "ecccb256896b8aa637b44d816935b37d65e43712de117ec314aac2b3803eff56"
+            },
+            {
+              "stage": 1,
+              "key": "date_c",
+              "value": "2025-05-07",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed566c363f9046054",
+              "url": "https://sqlite.org/releaselog/3_49_2.html",
+              "path": [
+                "value",
+                "results",
+                1,
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "0333dcf57f46fe6c798ce94f1954d9a7dc7460e9493a752708157eff607adfbc",
+              "passageHash": "094f22c71127fdd6565412f0f51bee1a43e4ed839b222ca9acaae19e29eb25c0",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.2 On 2025-05-07",
+              "sourceHash": "e53a8e8afc021334e31b265c0433c370d6fc4d7134fd8edf2da5329abad3a4fc"
+            }
+          ],
+          "submitted": "3.49.0",
+          "expected": "3.49.0",
+          "derived": "3.49.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "71ff319a1f662dad20578f3babe1cbfba921b91b1efae117f9f65eb8724887b1",
+          "usage": {
+            "input": 628,
+            "output": 53,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1783,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "27170dbe1fbc8e7a6c6a540d525d77d611ac38753431084f23ad304bd5863eab",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 520,
+                  "restricted": false,
+                  "requestHash": "bb2063cbd08e9933c86709d3f5ce6b906c6e75828bf4fe8769680fec4877e87e",
+                  "responseHash": "a12e5b0ac70de449e38d4f679fa7cbf582c8615947a57e36eb58e9d7c0f18869",
+                  "responseBytes": 2835
+                }
+              ],
+              "ms": 520,
+              "cited": [
+                {
+                  "ref": "ebe843126f6520451",
+                  "key": "date_b",
+                  "url": "https://sqlite.org/releaselog/3_49_1.html",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.1 On 2025-02-18",
+                  "passageHash": "ff8ee83123b9e86203d252f4cb747e6cd69a14f4b881b297dc0b157c596fe7f7",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 2982,
+              "deliveryHash": "5d0d38d6696b730a5300d5f72fb556192be446af9beaf26c2b0fe452bf15a9fc"
+            }
+          ]
+        },
+        {
+          "requestHash": "3d1a17d0e34b33c5449e4734f20a3c9492289a6463af5868bb9d61c7f7425860",
+          "usage": {
+            "input": 1545,
+            "output": 30,
+            "cached": 0,
+            "written": 1542,
+            "reasoning": 0
+          },
+          "ms": 1529,
+          "calls": [],
+          "answer": "{\"date_b\":{\"value\":\"2025-02-18\",\"ref\":\"ebe843126f6520451\"}}"
+        },
+        {
+          "requestHash": "4f3e6a73d799e904983a10347e14631f7efa9e58bcd572aa2b08f7b152735da3",
+          "usage": {
+            "input": 1710,
+            "output": 180,
+            "cached": 0,
+            "written": 1707,
+            "reasoning": 0
+          },
+          "ms": 3228,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "1eefdfe15513a9e0b648bfc354e52c0f8a88eb9a5a25e4dafd4e11806073860c",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v1/context",
+                  "status": 200,
+                  "cost": 2000000,
+                  "basis": "reported",
+                  "ms": 282,
+                  "restricted": false,
+                  "requestHash": "3417af219f509c5e8c38776812740e7d90223a01982cd91908155a39526f5814",
+                  "responseHash": "5edab95f5adf46545f168089cfd0870eb2332fd1d4bbbc43a99f38128fc41022",
+                  "responseBytes": 6348
+                }
+              ],
+              "ms": 282,
+              "cited": [
+                {
+                  "ref": "e4b2b368dc0b51339",
+                  "key": "date_a",
+                  "url": "https://sqlite.org/releaselog/3_49_0.html",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.0 On 2025-02-06",
+                  "passageHash": "0281a91b9495326dd58a357c9cca19d268c59bf141efa50c2f1d4abb942801ce",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_0.html",
+                      "spans": [
+                        "SQLite Release 3.49.0 On 2025-02-06"
+                      ],
+                      "hash": "ecccb256896b8aa637b44d816935b37d65e43712de117ec314aac2b3803eff56"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ed566c363f9046054",
+                  "key": "date_c",
+                  "url": "https://sqlite.org/releaselog/3_49_2.html",
+                  "path": [
+                    "value",
+                    "results",
+                    1,
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.2 On 2025-05-07",
+                  "passageHash": "094f22c71127fdd6565412f0f51bee1a43e4ed839b222ca9acaae19e29eb25c0",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_2.html",
+                      "spans": [
+                        "SQLite Release 3.49.2 On 2025-05-07"
+                      ],
+                      "hash": "e53a8e8afc021334e31b265c0433c370d6fc4d7134fd8edf2da5329abad3a4fc"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 6609,
+              "deliveryHash": "0333dcf57f46fe6c798ce94f1954d9a7dc7460e9493a752708157eff607adfbc"
+            },
+            {
+              "name": "api_post",
+              "callHash": "de3747e83482e45a9af5e3ddcd8f86d311af62031aa7fd9d52c17fbf9ecf7f0f",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 491,
+                  "restricted": false,
+                  "requestHash": "2c24e9e013dfaaf61a57fc07ed5b83fe6886b538beaf4e6c7a0d8291b0c5fc8b",
+                  "responseHash": "aa03b3dfcaeb52a34cf4491003e643947b9bb95e7c251e2ca4c250c3b89eb284",
+                  "responseBytes": 2344
+                }
+              ],
+              "ms": 496,
+              "cited": [],
+              "representation": "api",
+              "bytes": 2491,
+              "deliveryHash": "f57982e47162c4f14899030725adb49e15c872e21d580fb26ad5be5a88d371f3"
+            },
+            {
+              "name": "api_post",
+              "callHash": "1a53a6fa2fb0146750512d2b16274ae9299333da33c6b9dd0bb91760253710b8",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 497,
+                  "restricted": false,
+                  "requestHash": "62940c905dfaffa9919bdf5d09adb4cfd88451a3fdc357fdddf0412bd6cb56cc",
+                  "responseHash": "2f2c4baa04ddcebc11c14918b54aa7d0ebe0a66294055507cc8a5d0da06c9b82",
+                  "responseBytes": 3441
+                }
+              ],
+              "ms": 507,
+              "cited": [],
+              "representation": "api",
+              "bytes": 3588,
+              "deliveryHash": "f292d5be84227fd25c1fb60c7317fe7fd35758a3e1cbd4f6aecb1d1b9e1f1e62"
+            }
+          ]
+        },
+        {
+          "requestHash": "4f9bc6ceae3fd84a55d63aafb5f6db6631ceb75582094b0b467d57202f9f0d2f",
+          "usage": {
+            "input": 5517,
+            "output": 68,
+            "cached": 1707,
+            "written": 3807,
+            "reasoning": 0
+          },
+          "ms": 1781,
+          "calls": [],
+          "answer": "{\"date_a\":{\"value\":\"2025-02-06\",\"ref\":\"e4b2b368dc0b51339\"},\"date_c\":{\"value\":\"2025-05-07\",\"ref\":\"ed566c363f9046054\"},\"decision\":\"3.49.0\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-sql-r1-perplexity-sqlite49-mcp",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "sqlite49",
+        "channel": "mcp",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 4,
+        "requests": 4,
+        "searches": 3,
+        "restrictedOpening": 0,
+        "unrestricted": 3,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 3,
+        "input": 14165,
+        "output": 315,
+        "cached": 4600,
+        "written": 9553,
+        "reasoning": 0,
+        "peakInput": 6804,
+        "ms": 8497,
+        "inferenceNanoUSD": 13758250,
+        "serviceNanoUSD": 5000000,
+        "traceHash": "37306260fa5fb9ed172a03aa12e6713940c66091791c540840bd3efd3af70246",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "date_b",
+              "value": "2025-02-18",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e66e9d8324f81e4ca",
+              "url": "https://sqlite.org/releaselog/3_49_1.html",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "31c8b9b8a273f6da77f481510ea07f8650ec0a4c6d05ff12aa390f268a345b11",
+              "passageHash": "93e7cbdde3e0fdae0de172095d02167e63d3ad03941ac64c2cf30a7ca0f65b05",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.1 On 2025-02-18",
+              "sourceHash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+            },
+            {
+              "stage": 1,
+              "key": "date_a",
+              "value": "2025-02-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e03147dd8c595f83b",
+              "url": "https://sqlite.org/releaselog/3_49_0.html",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "4ee32eac41763a0eb4feb561f027dc742b43f2229656d728fe913aefe5b75bec",
+              "passageHash": "114049d8ba6785d73fc328e9fca18102f0bb5ec3f7e292d71d05d6065d52b214",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.0 On 2025-02-06",
+              "sourceHash": "ecccb256896b8aa637b44d816935b37d65e43712de117ec314aac2b3803eff56"
+            },
+            {
+              "stage": 1,
+              "key": "date_c",
+              "value": "2025-05-07",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eb99d5b87e3420e81",
+              "url": "https://sqlite.org/releaselog/3_49_2.html",
+              "path": [
+                "value",
+                "results",
+                2
+              ],
+              "offset": 0,
+              "deliveryHash": "4ee32eac41763a0eb4feb561f027dc742b43f2229656d728fe913aefe5b75bec",
+              "passageHash": "c4e68d867e2fb507c1b95dccad8f193353d9e7a1c0b4ba6b800c7dff4492e559",
+              "defect": "",
+              "fragment": "SQLite Release 3.49.2 On 2025-05-07",
+              "sourceHash": "e53a8e8afc021334e31b265c0433c370d6fc4d7134fd8edf2da5329abad3a4fc"
+            }
+          ],
+          "submitted": "3.49.0",
+          "expected": "3.49.0",
+          "derived": "3.49.0",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "33c545eaf144216b91964c49dd1d17939b8addc69b8c4e4801e92271651a8609",
+          "usage": {
+            "input": 1681,
+            "output": 48,
+            "cached": 0,
+            "written": 1678,
+            "reasoning": 0
+          },
+          "ms": 1509,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "a7430f61a39f3f2c24b21e0bc8daf563fb8ed8d287e3b83dc11d5306919f8d56",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "estimate",
+                  "ms": 149,
+                  "restricted": false,
+                  "requestHash": "afccf51ec0f9b05901be1817cfc2e4b737bda7100cdc73a427d5c532cb2332f6",
+                  "responseHash": "330828500ef5769b08866ac251ee20eeab95ea82541252accea61004504231c0",
+                  "responseBytes": 3124
+                }
+              ],
+              "ms": 174,
+              "cited": [
+                {
+                  "ref": "e66e9d8324f81e4ca",
+                  "key": "date_b",
+                  "url": "https://sqlite.org/releaselog/3_49_1.html",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.1 On 2025-02-18",
+                  "passageHash": "93e7cbdde3e0fdae0de172095d02167e63d3ad03941ac64c2cf30a7ca0f65b05",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18",
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+                    },
+                    {
+                      "url": "https://www2.sqlite.org/releaselog/3_49_1.html",
+                      "spans": [
+                        "SQLite Release 3.49.1 On 2025-02-18"
+                      ],
+                      "hash": "38302b68192ce38f92fc85d5916c9c6557ae7103dbb00280ceb28c5b0b5044fa"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 3408,
+              "deliveryHash": "31c8b9b8a273f6da77f481510ea07f8650ec0a4c6d05ff12aa390f268a345b11",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 3371,
+                "mcpBytes": 3408,
+                "nativeBytes": 6234,
+                "directHash": "1392daaec2cda45e6dc85676afa58665637e3d349aeafc5f53822a39fb4718b2",
+                "mcpHash": "31c8b9b8a273f6da77f481510ea07f8650ec0a4c6d05ff12aa390f268a345b11",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                        "sourceHash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                        "sourceHash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eee817c8db8aea893",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+                    },
+                    "mcp": {
+                      "ref": "e66e9d8324f81e4ca",
+                      "marker": "SQLite Release 3.49.1 On 2025-02-18",
+                      "sourceHash": "55b7074eded450e92abb7259d60b351cd92e66afffcb33a649ae08466f660bac"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "edc5dbbaa1b89e6d3a5a0110145abe1347b88e0812d52faf082efb2ca6392c33",
+          "usage": {
+            "input": 2755,
+            "output": 35,
+            "cached": 1678,
+            "written": 1074,
+            "reasoning": 0
+          },
+          "ms": 1545,
+          "calls": [],
+          "answer": "{\"date_b\":{\"value\":\"2025-02-18\",\"ref\":\"e66e9d8324f81e4ca\"}}"
+        },
+        {
+          "requestHash": "820dc245f97025f8d4bb875bffe15780742d6e954baabe2071907cbfc70c7974",
+          "usage": {
+            "input": 2925,
+            "output": 162,
+            "cached": 0,
+            "written": 2922,
+            "reasoning": 0
+          },
+          "ms": 2941,
+          "calls": [
+            {
+              "name": "perplexity_context",
+              "callHash": "43f7931dd85d8c518a9ed5158f325d658edfd1084ea034a2df61ee2f1f3f91ab",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v1/context",
+                  "status": 200,
+                  "cost": 2000000,
+                  "basis": "reported",
+                  "ms": 187,
+                  "restricted": false,
+                  "requestHash": "3417af219f509c5e8c38776812740e7d90223a01982cd91908155a39526f5814",
+                  "responseHash": "466e8a0776f0dbac3ecdcfce69c582b4e25a837f6babf5c30e9b34335df0c738",
+                  "responseBytes": 6348
+                }
+              ],
+              "ms": 191,
+              "cited": [
+                {
+                  "ref": "e03147dd8c595f83b",
+                  "key": "date_a",
+                  "url": "https://sqlite.org/releaselog/3_49_0.html",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.0 On 2025-02-06",
+                  "passageHash": "114049d8ba6785d73fc328e9fca18102f0bb5ec3f7e292d71d05d6065d52b214",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_0.html",
+                      "spans": [
+                        "SQLite Release 3.49.0 On 2025-02-06"
+                      ],
+                      "hash": "ecccb256896b8aa637b44d816935b37d65e43712de117ec314aac2b3803eff56"
+                    }
+                  ]
+                },
+                {
+                  "ref": "eb99d5b87e3420e81",
+                  "key": "date_c",
+                  "url": "https://sqlite.org/releaselog/3_49_2.html",
+                  "path": [
+                    "value",
+                    "results",
+                    2
+                  ],
+                  "offset": 0,
+                  "text": "SQLite Release 3.49.2 On 2025-05-07",
+                  "passageHash": "c4e68d867e2fb507c1b95dccad8f193353d9e7a1c0b4ba6b800c7dff4492e559",
+                  "sources": [
+                    {
+                      "url": "https://sqlite.org/releaselog/3_49_2.html",
+                      "spans": [
+                        "SQLite Release 3.49.2 On 2025-05-07"
+                      ],
+                      "hash": "e53a8e8afc021334e31b265c0433c370d6fc4d7134fd8edf2da5329abad3a4fc"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 6802,
+              "deliveryHash": "4ee32eac41763a0eb4feb561f027dc742b43f2229656d728fe913aefe5b75bec",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 6609,
+                "mcpBytes": 6802,
+                "nativeBytes": 12804,
+                "directHash": "f22b159e7d155a7f9f8cb261047164e34119c8073331b5f9f7c56017dbf44091",
+                "mcpHash": "4ee32eac41763a0eb4feb561f027dc742b43f2229656d728fe913aefe5b75bec",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "ecccb256896b8aa637b44d816935b37d65e43712de117ec314aac2b3803eff56"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e2edcdde5d22f3c0d",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "ecccb256896b8aa637b44d816935b37d65e43712de117ec314aac2b3803eff56"
+                    },
+                    "mcp": {
+                      "ref": "e03147dd8c595f83b",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "ecccb256896b8aa637b44d816935b37d65e43712de117ec314aac2b3803eff56"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "e53a8e8afc021334e31b265c0433c370d6fc4d7134fd8edf2da5329abad3a4fc"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eaf6913f14bf5b0ad",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "e53a8e8afc021334e31b265c0433c370d6fc4d7134fd8edf2da5329abad3a4fc"
+                    },
+                    "mcp": {
+                      "ref": "eb99d5b87e3420e81",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "e53a8e8afc021334e31b265c0433c370d6fc4d7134fd8edf2da5329abad3a4fc"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "perplexity_search",
+              "callHash": "630984bf58e1a9141b3966a3da1dfbed852f52ed96e4c77cfd7bd6b1de8d6eb4",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "estimate",
+                  "ms": 123,
+                  "restricted": false,
+                  "requestHash": "cd1af4e91db8373a531c24e35da9a15957e5703f4c2afc3f62469065307a3805",
+                  "responseHash": "7721a001312b0e704a21befb4337438ba4e7120c1f910d6e3303da632aa9f51e",
+                  "responseBytes": 2344
+                }
+              ],
+              "ms": 330,
+              "cited": [],
+              "representation": "structured",
+              "bytes": 2522,
+              "deliveryHash": "b3a97c9d18ed0c602334a9999dc5b85d50926cc00a73fb8dec328ce3955c4aa7",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 2491,
+                "mcpBytes": 2522,
+                "nativeBytes": 4688,
+                "directHash": "a891956e75aac39fa03b8f934790efe99a993a76876a78486aa8c3cb830254de",
+                "mcpHash": "b3a97c9d18ed0c602334a9999dc5b85d50926cc00a73fb8dec328ce3955c4aa7",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "e6504b23bbed2b08b92bf32a0e6c69ec3749ca9a9e584522ecdb5da0776ce4bf"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                        "sourceHash": "e6504b23bbed2b08b92bf32a0e6c69ec3749ca9a9e584522ecdb5da0776ce4bf"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e23052d487214dbaa",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "e6504b23bbed2b08b92bf32a0e6c69ec3749ca9a9e584522ecdb5da0776ce4bf"
+                    },
+                    "mcp": {
+                      "ref": "e41e42a21bf0c7319",
+                      "marker": "SQLite Release 3.49.0 On 2025-02-06",
+                      "sourceHash": "e6504b23bbed2b08b92bf32a0e6c69ec3749ca9a9e584522ecdb5da0776ce4bf"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": []
+                  }
+                ]
+              }
+            },
+            {
+              "name": "perplexity_search",
+              "callHash": "b2230a8cc0c28589adad01757887f46eebce4d8a1fcafd4a202633f9c6add43b",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "estimate",
+                  "ms": 123,
+                  "restricted": false,
+                  "requestHash": "d79d818a4922b963c1d693d1beeb049b40f6ed987c4952c24fb7124e36f9a5a0",
+                  "responseHash": "1a604dc42e3bdd9608fb7bf756dde1151e28442bdd5fcb76600f8d41cef1f694",
+                  "responseBytes": 3441
+                }
+              ],
+              "ms": 325,
+              "cited": [],
+              "representation": "structured",
+              "bytes": 3615,
+              "deliveryHash": "3d4bbf4d92ca7a62c23cc4f34cdccc3959c5f55140f0b19b912d883593427a59",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 3588,
+                "mcpBytes": 3615,
+                "nativeBytes": 6882,
+                "directHash": "db5d48131b3f325b090e4aa5d9250cc55685a1881d03db731a0ae34455296499",
+                "mcpHash": "3d4bbf4d92ca7a62c23cc4f34cdccc3959c5f55140f0b19b912d883593427a59",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "date_b",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_a",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "date_c",
+                    "originals": [
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "c4c5682bb921270144bf81dc30eb806453e54fd98b469e55b4f22ca2723012cb"
+                      },
+                      {
+                        "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                        "sourceHash": "c4c5682bb921270144bf81dc30eb806453e54fd98b469e55b4f22ca2723012cb"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eff092a31ad57d4ff",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "c4c5682bb921270144bf81dc30eb806453e54fd98b469e55b4f22ca2723012cb"
+                    },
+                    "mcp": {
+                      "ref": "e243b3d2f98e6cf35",
+                      "marker": "SQLite Release 3.49.2 On 2025-05-07",
+                      "sourceHash": "c4c5682bb921270144bf81dc30eb806453e54fd98b469e55b4f22ca2723012cb"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "84bbe03c2379a640422ac2083237a352bbf2a3567800c0b1d15d1c727bc6bdb0",
+          "usage": {
+            "input": 6804,
+            "output": 70,
+            "cached": 2922,
+            "written": 3879,
+            "reasoning": 0
+          },
+          "ms": 1954,
+          "calls": [],
+          "answer": "{\"date_a\":{\"value\":\"2025-02-06\",\"ref\":\"e03147dd8c595f83b\"},\"date_c\":{\"value\":\"2025-05-07\",\"ref\":\"eb99d5b87e3420e81\"},\"decision\":\"3.49.0\"}"
+        }
+      ]
+    }
+  ]
+}

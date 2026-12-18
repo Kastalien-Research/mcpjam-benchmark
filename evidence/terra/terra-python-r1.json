@@ -1,0 +1,3201 @@
+{
+  "manifest": {
+    "design": {
+      "label": "terra-python-r1",
+      "protocol": "terra-1",
+      "model": "gpt-6.1-terra",
+      "native": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "effort": "medium"
+      },
+      "mode": "live",
+      "ps": [
+        "firecrawl",
+        "exa",
+        "tavily",
+        "perplexity"
+      ],
+      "tasks": [
+        "python312"
+      ],
+      "round": 1,
+      "jobs": [
+        {
+          "session": "terra-python-r1-firecrawl-python312-api",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "python312",
+          "channel": "api"
+        },
+        {
+          "session": "terra-python-r1-firecrawl-python312-mcp",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "python312",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-python-r1-exa-python312-mcp",
+          "mode": "live",
+          "provider": "exa",
+          "task": "python312",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-python-r1-exa-python312-api",
+          "mode": "live",
+          "provider": "exa",
+          "task": "python312",
+          "channel": "api"
+        },
+        {
+          "session": "terra-python-r1-tavily-python312-mcp",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "python312",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-python-r1-tavily-python312-api",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "python312",
+          "channel": "api"
+        },
+        {
+          "session": "terra-python-r1-perplexity-python312-api",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "python312",
+          "channel": "api"
+        },
+        {
+          "session": "terra-python-r1-perplexity-python312-mcp",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "python312",
+          "channel": "mcp"
+        }
+      ]
+    },
+    "start": "2026-12-18T17:47:19.148Z",
+    "node": "v26.5.1",
+    "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+    "ceiling": 5000000000
+  },
+  "complete": {
+    "end": "2026-12-18T17:49:08.982Z",
+    "hash": "1d6759b1514c97163fe30944e7deec654379c43e27adc4f9f4045a66536f4db7",
+    "charge": 286796650
+  },
+  "packets": [
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-firecrawl-python312-api",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "python312",
+        "channel": "api",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 6,
+        "actions": 4,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 23893,
+        "output": 302,
+        "cached": 11289,
+        "written": 11209,
+        "reasoning": 0,
+        "peakInput": 7682,
+        "ms": 11630,
+        "inferenceNanoUSD": 17480700,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "b22facb138feb0a9d196c1c852aaf88153c1b1b1868094d6cbf0c8de48e23805",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef91bffea28292c45",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "58b0b7cf7505df2f84bcf502eae9ae8702661fdda0797213df0025f70b1b2ddf",
+              "passageHash": "e095cb247c2ab81963d1b90fe4ea3b1428d1fc65fa7fb7b2c9d5b5e4b7225ee2",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "88a837ae1c869660091334de846b1f39b9f7b30c9b00bb12af6ad987619af341"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e860bd8eb5c6ef2e5",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 4429,
+              "deliveryHash": "58b0b7cf7505df2f84bcf502eae9ae8702661fdda0797213df0025f70b1b2ddf",
+              "passageHash": "e9ba8c356a14d4a8760e7c8446024e7d550afc6d58a4b04ee9fb3e394a61c5b9",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "88a837ae1c869660091334de846b1f39b9f7b30c9b00bb12af6ad987619af341"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6109c0aed2c69719",
+              "url": "https://www.python.org/downloads/release/python-31210/",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "970296fa354ceb0a37bd31adea30423deb65c22ebc060cbff6c5a24f7a848746",
+              "passageHash": "c66a9e100bd161de133f674960f5591e5ad9d565812353f47247b0c50be3e965",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "14640a682093f2e5ae6af61d61d7e832de8987bf9f9ec1bb086f28d91dbc8a03"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "9583901a85757926beee7c8df35cb16ba5ba6390ae1ddf03538faac3e03033e3",
+          "usage": {
+            "input": 625,
+            "output": 52,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1492,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "4faf9bab09c16ce9258df803d1bbbd1a015b658462dc9cb4c8ceecef35632db2",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 1315,
+                  "restricted": false,
+                  "requestHash": "7779f920e2871351e8b01b98fb7e21f6cbb90e43e62a7d5123426b9a5b365072",
+                  "responseHash": "1b35d359fe043004ba3467b29580a8636e136dfb2a7c0dc69a440903af613ee2",
+                  "responseBytes": 155
+                }
+              ],
+              "ms": 1315,
+              "cited": [],
+              "representation": "api",
+              "bytes": 202,
+              "deliveryHash": "435ed7aeb791ed304ce44ccf8e0be154e8703c1fa13eaf16781990072594b5e8"
+            }
+          ]
+        },
+        {
+          "requestHash": "5c51571b8142375aa22e4a03164a9c85f8216a80ad07b05b26d332eda62d4180",
+          "usage": {
+            "input": 758,
+            "output": 53,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1570,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "0e0e6c76ed56001a12c4b4a3229252028dd067f88dbe2d41c3bfe8ed688986da",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 249,
+                  "restricted": false,
+                  "requestHash": "12a1f065fb71ee20d44e9efe19273ec09cfba014ce1b76b8fa1f970bb567a64c",
+                  "responseHash": "1e83a9c7a6a75a2a3bab355d5de2b1c3506fb14bc511f1d0f002b75369968a2d",
+                  "responseBytes": 9829
+                }
+              ],
+              "ms": 249,
+              "cited": [
+                {
+                  "ref": "ef91bffea28292c45",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Oct. 9, 2025",
+                  "passageHash": "e095cb247c2ab81963d1b90fe4ea3b1428d1fc65fa7fb7b2c9d5b5e4b7225ee2",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Release date:** Oct. 9, 2025"
+                      ],
+                      "hash": "88a837ae1c869660091334de846b1f39b9f7b30c9b00bb12af6ad987619af341"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e860bd8eb5c6ef2e5",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 4429,
+                  "text": "**Python 3.12.10** was the last full _bugfix release_ of Python 3.12 with binary installers",
+                  "passageHash": "e9ba8c356a14d4a8760e7c8446024e7d550afc6d58a4b04ee9fb3e394a61c5b9",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Python 3.12.10** was the last full _bugfix release_ of Python 3.12 with binary installers"
+                      ],
+                      "hash": "88a837ae1c869660091334de846b1f39b9f7b30c9b00bb12af6ad987619af341"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 10040,
+              "deliveryHash": "58b0b7cf7505df2f84bcf502eae9ae8702661fdda0797213df0025f70b1b2ddf"
+            }
+          ]
+        },
+        {
+          "requestHash": "63d4ad07bbd7a32860e1ecc54d49acd96481037fdb68673117a9533a25d878a2",
+          "usage": {
+            "input": 3533,
+            "output": 32,
+            "cached": 0,
+            "written": 3530,
+            "reasoning": 0
+          },
+          "ms": 1593,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"ef91bffea28292c45\"}}"
+        },
+        {
+          "requestHash": "f46e2bab6d0defb5c7420ff3333ff546b8d8a0d81f100763140d58decf68fa46",
+          "usage": {
+            "input": 3678,
+            "output": 53,
+            "cached": 0,
+            "written": 3675,
+            "reasoning": 0
+          },
+          "ms": 1509,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "b14f6e9b7f41dba86674bcd88dd6567ee35a0e47d21a10d3cc2864c326a91489",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 273,
+                  "restricted": false,
+                  "requestHash": "67cee455ab82e7f94c3904cac77c82bac462bbf144fb0458522a333c9680d983",
+                  "responseHash": "c298b4c3c988d3682847c4f47a404969c83666d59e6e50ebc01ccfce2e144817",
+                  "responseBytes": 12243
+                }
+              ],
+              "ms": 273,
+              "cited": [
+                {
+                  "ref": "e6109c0aed2c69719",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-31210/",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** April 8, 2025",
+                  "passageHash": "c66a9e100bd161de133f674960f5591e5ad9d565812353f47247b0c50be3e965",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31210/",
+                      "spans": [
+                        "**Release date:** April 8, 2025"
+                      ],
+                      "hash": "14640a682093f2e5ae6af61d61d7e832de8987bf9f9ec1bb086f28d91dbc8a03"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 12454,
+              "deliveryHash": "970296fa354ceb0a37bd31adea30423deb65c22ebc060cbff6c5a24f7a848746"
+            }
+          ]
+        },
+        {
+          "requestHash": "1b7c6188efc0d3e6e0720ff3d0cac0b3a8114fdb26af9ac1e082c2c113867d9f",
+          "usage": {
+            "input": 7617,
+            "output": 46,
+            "cached": 3675,
+            "written": 3939,
+            "reasoning": 0
+          },
+          "ms": 1353,
+          "calls": [
+            {
+              "name": "execute_js",
+              "callHash": "2c992fd87705795e7db67e501b4ca18573205fb376eb103247435a6546464e5c",
+              "failed": false,
+              "requests": [],
+              "ms": 1,
+              "cited": [],
+              "representation": "workspace",
+              "bytes": 32,
+              "deliveryHash": "d8d18761f88ca0401e4dd1158df0236327a0d896502c1106537161ec479d0d22"
+            }
+          ]
+        },
+        {
+          "requestHash": "be8b8db9b2ab48cebad3e741e9e3ea6bc7468afa4d46b71b9cac97a404819371",
+          "usage": {
+            "input": 7682,
+            "output": 66,
+            "cached": 7614,
+            "written": 65,
+            "reasoning": 0
+          },
+          "ms": 2195,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"e860bd8eb5c6ef2e5\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"e6109c0aed2c69719\"},\"decision\":\"184\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-firecrawl-python312-mcp",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "python312",
+        "channel": "mcp",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 29653,
+        "output": 303,
+        "cached": 12909,
+        "written": 16729,
+        "reasoning": 85,
+        "peakInput": 10410,
+        "ms": 16120,
+        "inferenceNanoUSD": 23086700,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "977e869a365b8a352e9350d09b9b56dee59a498f121349f5676ff75c2ab0045f",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ee18e7f27228e9f17",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "2df37b12d4f9882a052298e594a30f7e2a0d1e1de8c56b2777dcf350859ed95b",
+              "passageHash": "e095cb247c2ab81963d1b90fe4ea3b1428d1fc65fa7fb7b2c9d5b5e4b7225ee2",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed7edc2cdd00e4f59",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 4429,
+              "deliveryHash": "2df37b12d4f9882a052298e594a30f7e2a0d1e1de8c56b2777dcf350859ed95b",
+              "passageHash": "e9ba8c356a14d4a8760e7c8446024e7d550afc6d58a4b04ee9fb3e394a61c5b9",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eb14139a866035e18",
+              "url": "https://www.python.org/downloads/release/python-31210/",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "2c6e03632dfdbcd763bda879d02a5972ca74c7d5f7ea862cb8346b9f299ebb08",
+              "passageHash": "c66a9e100bd161de133f674960f5591e5ad9d565812353f47247b0c50be3e965",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "00090a58bf8611a3e82eadc8d704380a57a5cff2fc2e59cc4405f5e171d473b9"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "ba58c0d264a7f85b25763a2cadd41f21ec4c00b8893c32ceee95e5909c2d0920",
+          "usage": {
+            "input": 2886,
+            "output": 40,
+            "cached": 0,
+            "written": 2883,
+            "reasoning": 0
+          },
+          "ms": 2627,
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "callHash": "71e111a8f1ee4b7d542918fa33aa179a729608c7ef5f95ebcfebc838d7f6f1ae",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 2567,
+                  "restricted": false,
+                  "requestHash": "9bed57dc25eb32751a51e9fef8a2541531250801f5df3c3564d8eede664a50d5",
+                  "responseHash": "76c3771e0a87b32ce457fce81d33ad99953265a2ba8264c7f4787122977cfd19",
+                  "responseBytes": 2666
+                }
+              ],
+              "ms": 2582,
+              "cited": [],
+              "representation": "structured+extras",
+              "bytes": 2737,
+              "deliveryHash": "817a9d89da72c42ac69d8fbf430b4b90270efdd81cb8f2a419f00cc61684b250",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 2713,
+                "mcpBytes": 2737,
+                "nativeBytes": 5493,
+                "directHash": "6a19c93c5dbbde6bc4d2f420f99eaa39ba4903a868465a186b16b4c81559697b",
+                "mcpHash": "817a9d89da72c42ac69d8fbf430b4b90270efdd81cb8f2a419f00cc61684b250",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "3c287ab039da6f7f1d730bc738dd75f88183c1c811027a7db8197c4994962516",
+          "usage": {
+            "input": 3560,
+            "output": 38,
+            "cached": 2883,
+            "written": 674,
+            "reasoning": 0
+          },
+          "ms": 2304,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "706732cb23c724f88486fb745f514e0919d01735f5558e828fd5c8fab1e267f2",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 270,
+                  "restricted": false,
+                  "requestHash": "cadfe5d350c350618569882c400b705ab701a21ab90bcfaa9e3e211ea674b35a",
+                  "responseHash": "dd02300b3b6a1539de8ada67b192a487098e74843b8d7baca48ce53898e367c1",
+                  "responseBytes": 9829
+                }
+              ],
+              "ms": 281,
+              "cited": [
+                {
+                  "ref": "ee18e7f27228e9f17",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Oct. 9, 2025",
+                  "passageHash": "e095cb247c2ab81963d1b90fe4ea3b1428d1fc65fa7fb7b2c9d5b5e4b7225ee2",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Release date:** Oct. 9, 2025"
+                      ],
+                      "hash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ed7edc2cdd00e4f59",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 4429,
+                  "text": "**Python 3.12.10** was the last full _bugfix release_ of Python 3.12 with binary installers",
+                  "passageHash": "e9ba8c356a14d4a8760e7c8446024e7d550afc6d58a4b04ee9fb3e394a61c5b9",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Python 3.12.10** was the last full _bugfix release_ of Python 3.12 with binary installers"
+                      ],
+                      "hash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 10023,
+              "deliveryHash": "2df37b12d4f9882a052298e594a30f7e2a0d1e1de8c56b2777dcf350859ed95b",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 10040,
+                "mcpBytes": 10023,
+                "nativeBytes": 21364,
+                "directHash": "484596efff250e046b21a04f066750b3293e06450efc83d653e7c0d4889e56b4",
+                "mcpHash": "2df37b12d4f9882a052298e594a30f7e2a0d1e1de8c56b2777dcf350859ed95b",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Oct. 9, 2025",
+                        "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e97ff60fa91a1b40c",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                    },
+                    "mcp": {
+                      "ref": "ee18e7f27228e9f17",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                        "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e2b1621996fefced6",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                    },
+                    "mcp": {
+                      "ref": "ed7edc2cdd00e4f59",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "628ceaf09d3cfeb45ad13c2c0504169317296f94ac4c10e53e22c173b3413b44"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "32e1ae481929ed9a52acf961abc8f8060e420d3cd7c1189390024c136cd05c5b",
+          "usage": {
+            "input": 6325,
+            "output": 34,
+            "cached": 3557,
+            "written": 2765,
+            "reasoning": 0
+          },
+          "ms": 2490,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"ee18e7f27228e9f17\"}}"
+        },
+        {
+          "requestHash": "6d531f30a7cf5a12112a79b3f83510c94b200b4d10f7118d25fdbfd017a9dd93",
+          "usage": {
+            "input": 6472,
+            "output": 57,
+            "cached": 0,
+            "written": 6469,
+            "reasoning": 17
+          },
+          "ms": 2095,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "c83173159b8e356fa1bdfff6a66ae5d5a0795fc12fc203e4b367ac3927cef1ed",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 262,
+                  "restricted": false,
+                  "requestHash": "9581f5cf1a82920d239878abbd1049c718ae66b2fa27f79b6cefda8e80351103",
+                  "responseHash": "2ccd7268d8b6d694b7ff31baf66a67b66010dfe29963b9cc544abe08929affc3",
+                  "responseBytes": 12243
+                }
+              ],
+              "ms": 271,
+              "cited": [
+                {
+                  "ref": "eb14139a866035e18",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-31210/",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** April 8, 2025",
+                  "passageHash": "c66a9e100bd161de133f674960f5591e5ad9d565812353f47247b0c50be3e965",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31210/",
+                      "spans": [
+                        "**Release date:** April 8, 2025"
+                      ],
+                      "hash": "00090a58bf8611a3e82eadc8d704380a57a5cff2fc2e59cc4405f5e171d473b9"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 12437,
+              "deliveryHash": "2c6e03632dfdbcd763bda879d02a5972ca74c7d5f7ea862cb8346b9f299ebb08",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 12454,
+                "mcpBytes": 12437,
+                "nativeBytes": 26281,
+                "directHash": "82d8abd7fddcb524a54e2b472e95a87176c5d48d38a4b7ca7b1c7e15af54e836",
+                "mcpHash": "2c6e03632dfdbcd763bda879d02a5972ca74c7d5f7ea862cb8346b9f299ebb08",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: April 8, 2025",
+                        "sourceHash": "00090a58bf8611a3e82eadc8d704380a57a5cff2fc2e59cc4405f5e171d473b9"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e51dbd4f72408e049",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "00090a58bf8611a3e82eadc8d704380a57a5cff2fc2e59cc4405f5e171d473b9"
+                    },
+                    "mcp": {
+                      "ref": "eb14139a866035e18",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "00090a58bf8611a3e82eadc8d704380a57a5cff2fc2e59cc4405f5e171d473b9"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "bc81e4e2e7338790b983d3f580895896ea1b71d802970fb5967ce771ecadb9b6",
+          "usage": {
+            "input": 10410,
+            "output": 134,
+            "cached": 6469,
+            "written": 3938,
+            "reasoning": 68
+          },
+          "ms": 3413,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"ed7edc2cdd00e4f59\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"eb14139a866035e18\"},\"decision\":\"184\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-exa-python312-mcp",
+        "mode": "live",
+        "provider": "exa",
+        "task": "python312",
+        "channel": "mcp",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 7875,
+        "output": 242,
+        "cached": 3598,
+        "written": 4265,
+        "reasoning": 60,
+        "peakInput": 2345,
+        "ms": 10079,
+        "inferenceNanoUSD": 6733150,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "bd462f3d5206b0e7f26d7f0cc976bdf080100d4c7be82aa1e089aae34444fc7f",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eba50d26fbb39c234",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "dbf81d82dea3a5b743a1d40071596685227a22b4dd8d63d24bcb2cc9114cf283",
+              "passageHash": "51a2e601ed86b05bf9bcee58be43a95fa0732a453513a4bd65ec516e8736c648",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eba50d26fbb39c234",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "dbf81d82dea3a5b743a1d40071596685227a22b4dd8d63d24bcb2cc9114cf283",
+              "passageHash": "51a2e601ed86b05bf9bcee58be43a95fa0732a453513a4bd65ec516e8736c648",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4652f09da2e6faa9",
+              "url": "https://www.python.org/downloads/release/python-31210/",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "1c8458e8988f781c4b19ad2ca79f4c58add5b0051963c0748a4b1c32da399eb7",
+              "passageHash": "3f9e27d5c32572f74b8a4007f20ccc169c53905c1224723e838579ae0af8414e",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "f1abadd122221b57cf29d5299cad05fc2e4dab3dc7d6bd76da49f0c7c1d28b42"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "dec23b270b4ab0e44511291cdb3e330d42de751b640c13962879937679a013a0",
+          "usage": {
+            "input": 1533,
+            "output": 41,
+            "cached": 0,
+            "written": 1530,
+            "reasoning": 0
+          },
+          "ms": 1846,
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "callHash": "2afacdcc7efa7b56e0f7c2f89d66ef7865e36a49bf88d767ec291bfb0b32c3e9",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 682,
+                  "restricted": false,
+                  "requestHash": "5fd5a83ebb2cef9405fa867632c155ea107742c6301a4a27378b634d3ab97103",
+                  "responseHash": "11a0022176c82066783c2a4f3c6382e324ee7737a00df1c1ec877771378deea2",
+                  "responseBytes": 1282
+                }
+              ],
+              "ms": 731,
+              "cited": [
+                {
+                  "ref": "eba50d26fbb39c234",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Oct. 9, 2025",
+                  "passageHash": "51a2e601ed86b05bf9bcee58be43a95fa0732a453513a4bd65ec516e8736c648",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "Release date: Oct. 9, 2025"
+                      ],
+                      "hash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                    }
+                  ]
+                },
+                {
+                  "ref": "eba50d26fbb39c234",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                  "passageHash": "51a2e601ed86b05bf9bcee58be43a95fa0732a453513a4bd65ec516e8736c648",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "3.12.10 was the last full bugfix release of Python 3.12 with binary installers"
+                      ],
+                      "hash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 1204,
+              "deliveryHash": "dbf81d82dea3a5b743a1d40071596685227a22b4dd8d63d24bcb2cc9114cf283",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 1429,
+                "mcpBytes": 1204,
+                "nativeBytes": 1080,
+                "directHash": "0ebc1aefc9f51e2679dcb4706c002bc8621116bac39ab3a375b5b6aa18323225",
+                "mcpHash": "dbf81d82dea3a5b743a1d40071596685227a22b4dd8d63d24bcb2cc9114cf283",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Oct. 9, 2025",
+                        "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e648c43daf3fbd959",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                    },
+                    "mcp": {
+                      "ref": "eba50d26fbb39c234",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                        "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e648c43daf3fbd959",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                    },
+                    "mcp": {
+                      "ref": "eba50d26fbb39c234",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "e568cf1f14000d46ba7ecad063b7d5fed98626f858bce1af26d80f0a1c50f8c3"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "ead45226735624249df3242f6c717c6e4d40c7cd6d6db7814e2ffc863ea1db43",
+          "usage": {
+            "input": 1926,
+            "output": 32,
+            "cached": 1530,
+            "written": 393,
+            "reasoning": 0
+          },
+          "ms": 2026,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"eba50d26fbb39c234\"}}"
+        },
+        {
+          "requestHash": "7ffc417594fb54198697ee263344a602aba6f47e2e26f06c7a716a0fb1f51c69",
+          "usage": {
+            "input": 2071,
+            "output": 55,
+            "cached": 0,
+            "written": 2068,
+            "reasoning": 12
+          },
+          "ms": 1975,
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "callHash": "3bb77008196fddd3d0160404e08bea05fd20f72b73cdcfa0ec6b8d1a93eea7ae",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 681,
+                  "restricted": false,
+                  "requestHash": "8ded455f7b288523e25dceed01a6b8a07ef3801c50d89936cb792e259cbd2695",
+                  "responseHash": "a80cfd995c66e699fc4a7edd33d15b39e7ba65a82a2de17c8755dfd50ed2d8c1",
+                  "responseBytes": 756
+                }
+              ],
+              "ms": 692,
+              "cited": [
+                {
+                  "ref": "e4652f09da2e6faa9",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-31210/",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "Release date: April 8, 2025",
+                  "passageHash": "3f9e27d5c32572f74b8a4007f20ccc169c53905c1224723e838579ae0af8414e",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31210/",
+                      "spans": [
+                        "Release date: April 8, 2025"
+                      ],
+                      "hash": "f1abadd122221b57cf29d5299cad05fc2e4dab3dc7d6bd76da49f0c7c1d28b42"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 678,
+              "deliveryHash": "1c8458e8988f781c4b19ad2ca79f4c58add5b0051963c0748a4b1c32da399eb7",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 903,
+                "mcpBytes": 678,
+                "nativeBytes": 554,
+                "directHash": "6716991628072c0a646a7c8bbd70d356418ee80b2d7f3e0bffb6aa4081f0f194",
+                "mcpHash": "1c8458e8988f781c4b19ad2ca79f4c58add5b0051963c0748a4b1c32da399eb7",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: April 8, 2025",
+                        "sourceHash": "f1abadd122221b57cf29d5299cad05fc2e4dab3dc7d6bd76da49f0c7c1d28b42"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ea0ec063bb36f87fd",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "f1abadd122221b57cf29d5299cad05fc2e4dab3dc7d6bd76da49f0c7c1d28b42"
+                    },
+                    "mcp": {
+                      "ref": "e4652f09da2e6faa9",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "f1abadd122221b57cf29d5299cad05fc2e4dab3dc7d6bd76da49f0c7c1d28b42"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "de9165b5cfa57f72113a0cb98098b1ed1adb41751f79b360fa78bfe4b1316ac3",
+          "usage": {
+            "input": 2345,
+            "output": 114,
+            "cached": 2068,
+            "written": 274,
+            "reasoning": 48
+          },
+          "ms": 2766,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"eba50d26fbb39c234\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"e4652f09da2e6faa9\"},\"decision\":\"184\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-exa-python312-api",
+        "mode": "live",
+        "provider": "exa",
+        "task": "python312",
+        "channel": "api",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 8689,
+        "output": 306,
+        "cached": 2220,
+        "written": 5773,
+        "reasoning": 88,
+        "peakInput": 3704,
+        "ms": 12036,
+        "inferenceNanoUSD": 9553250,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "02ccf8c8549fcfc971ad1301b8957143ed3bd1125949940f91d7b6f198c16958",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2d89244933d8e7c0",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "87ce303d14b6caaa5ec39fe25dcd36921145faa78c9fb737860b15dc3462537d",
+              "passageHash": "c4aae0eb9e0367f1c2402b9763b53604dc6bfc6da9d3f4348b1d2830a3a06416",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "649f639fdf4785a7f2d09459da8455c4bbd808d2b6aa303790390f854ffe78d9"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ea884e4ce06fdf749",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 2957,
+              "deliveryHash": "87ce303d14b6caaa5ec39fe25dcd36921145faa78c9fb737860b15dc3462537d",
+              "passageHash": "19f559ba40d17d00ec92198d7318153e3cac85ca26c02915b43f893d9f9c9167",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "649f639fdf4785a7f2d09459da8455c4bbd808d2b6aa303790390f854ffe78d9"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e16e25c3b75719266",
+              "url": "https://www.python.org/downloads/release/python-31210/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "a6dc102f89d3c8217747622b2a5e8a1634d07e948c47aa62dfa2cbd7deb7db19",
+              "passageHash": "a885e68cd5f1e6442dff930a314ea86b35ee9b6316321b90cba3414f62af64a9",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "720cc1a558344c1f0a7245f938be8bc96b4fc06cd4c41ef6670fb611a40bb73c"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "45ba2b01a5949cf344ac936ccbcc6117b498992430ee880915c53f24a4a02408",
+          "usage": {
+            "input": 687,
+            "output": 58,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2871,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "40852984be73a6bf8a8afa2807dc8beddc85ac1aa6fbdf4957372570c26360dd",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 788,
+                  "restricted": false,
+                  "requestHash": "57744aa80617eb9c455ed105b0fc109a0008a48c14e248260059d700c96cca55",
+                  "responseHash": "b1a474c562548877cb432932524ea1ce468274c1c11bc340157cda076cc7697e",
+                  "responseBytes": 4465
+                }
+              ],
+              "ms": 788,
+              "cited": [
+                {
+                  "ref": "e2d89244933d8e7c0",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Oct. 9, 2025",
+                  "passageHash": "c4aae0eb9e0367f1c2402b9763b53604dc6bfc6da9d3f4348b1d2830a3a06416",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "Release date: Oct. 9, 2025"
+                      ],
+                      "hash": "649f639fdf4785a7f2d09459da8455c4bbd808d2b6aa303790390f854ffe78d9"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ea884e4ce06fdf749",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 2957,
+                  "text": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                  "passageHash": "19f559ba40d17d00ec92198d7318153e3cac85ca26c02915b43f893d9f9c9167",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "3.12.10 was the last full bugfix release of Python 3.12 with binary installers"
+                      ],
+                      "hash": "649f639fdf4785a7f2d09459da8455c4bbd808d2b6aa303790390f854ffe78d9"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 4726,
+              "deliveryHash": "87ce303d14b6caaa5ec39fe25dcd36921145faa78c9fb737860b15dc3462537d"
+            }
+          ]
+        },
+        {
+          "requestHash": "4594b92c3788f920816b19f5a9cc60bd2704106a42f3b3e538501a15491c8cf0",
+          "usage": {
+            "input": 2075,
+            "output": 35,
+            "cached": 0,
+            "written": 2072,
+            "reasoning": 0
+          },
+          "ms": 2471,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"e2d89244933d8e7c0\"}}"
+        },
+        {
+          "requestHash": "e3577d54bc2cb40b0d3902da0b8fe3e185468e5065515688c39d447eef2ced56",
+          "usage": {
+            "input": 2223,
+            "output": 80,
+            "cached": 0,
+            "written": 2220,
+            "reasoning": 20
+          },
+          "ms": 2248,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "38f2842ae1177923ccfd44915ab18370f587a4dfb36279430bb77fafba40a184",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 710,
+                  "restricted": false,
+                  "requestHash": "bb15b40aeed5623a0e7da647ce14c9a30e47370f9facb2ae2a1c335d4d836c27",
+                  "responseHash": "f1a505ce722ffbef3dea099c399bbe8a00b9ceaa77866ede39fa2c917206c85d",
+                  "responseBytes": 4358
+                }
+              ],
+              "ms": 711,
+              "cited": [
+                {
+                  "ref": "e16e25c3b75719266",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-31210/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: April 8, 2025",
+                  "passageHash": "a885e68cd5f1e6442dff930a314ea86b35ee9b6316321b90cba3414f62af64a9",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31210/",
+                      "spans": [
+                        "Release date: April 8, 2025"
+                      ],
+                      "hash": "720cc1a558344c1f0a7245f938be8bc96b4fc06cd4c41ef6670fb611a40bb73c"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 4619,
+              "deliveryHash": "a6dc102f89d3c8217747622b2a5e8a1634d07e948c47aa62dfa2cbd7deb7db19"
+            }
+          ]
+        },
+        {
+          "requestHash": "41450a3ed5917697f4d80bfc304a32325038e7ab432a74d89c119e04d7565392",
+          "usage": {
+            "input": 3704,
+            "output": 133,
+            "cached": 2220,
+            "written": 1481,
+            "reasoning": 68
+          },
+          "ms": 2900,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"ea884e4ce06fdf749\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"e16e25c3b75719266\"},\"decision\":\"184\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-tavily-python312-mcp",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "python312",
+        "channel": "mcp",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 7,
+        "actions": 5,
+        "requests": 4,
+        "searches": 3,
+        "restrictedOpening": 0,
+        "unrestricted": 3,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 4,
+        "input": 17110,
+        "output": 363,
+        "cached": 11823,
+        "written": 5266,
+        "reasoning": 30,
+        "peakInput": 3668,
+        "ms": 12896,
+        "inferenceNanoUSD": 9009650,
+        "serviceNanoUSD": 32000000,
+        "traceHash": "bd25268fcfe845c4d841003f5e27f93fbae67ad42a0580bbc2a56504cb0216d7",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2e6cf7833c310b20",
+              "url": "https://www.python.org/downloads/release/python-31212",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "909d64862ee5a9e0ad7275ba458e46bfe58738cbbfc714559d0f44c7e34ee08a",
+              "passageHash": "a266aef9ff39c2bcc26dbd87a56c80461252dff5ae9add2d5298ad1d37179a19",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "0bddf20c9ec810b266578d45af400968681e07fb09a4ff01897258b15c4155dd"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eb3f653a12940c532",
+              "url": "https://www.python.org/downloads/release/python-31212",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "c2734a14cd80f0eef1ae7d7cf9072bef20526fa7d5db207ac36d6b8b34c2e598",
+              "passageHash": "e3ad0ba7091263bc7cfcb0582e93f6794e89d32811763e7fc3e6f39a6d059f1a",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "7bd93c089b7db1cba677b189edd0de4322131af5bc93ea2a93361dfd00504527"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e99c9ccd3d0f21653",
+              "url": "https://python.org/downloads/release/python-31210",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "95220d7aaa3864859bec32bf4dff2e7f63d81f3f12e97ccf6678bf680e8e699a",
+              "passageHash": "1df80dceeafb9b73107b230d96ccdda7426017d0b537a2185cc9871b42c19780",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "ad24c4f0fa14f0b4d2e4bdf6c589d7d83a4b22abca46f61a5a4b77e3a2348e4d"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "f83f188dd853c9e79cff86a25c296993652f77ad648cd314a0654839741ef896",
+          "usage": {
+            "input": 1106,
+            "output": 50,
+            "cached": 0,
+            "written": 1103,
+            "reasoning": 7
+          },
+          "ms": 2069,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "612dc06d202530739135223ad55ce74d3a11c6479751acc850da7312ea7834f9",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 341,
+                  "restricted": false,
+                  "requestHash": "f0855aaa84b3017deb2cb1c069f50fb43471ebae947d49252906340da109e9e5",
+                  "responseHash": "728cc3368076788cd111c08acd1695b86e96461b4578b78ead35e0b004415cd0",
+                  "responseBytes": 1633
+                }
+              ],
+              "ms": 351,
+              "cited": [
+                {
+                  "ref": "e2e6cf7833c310b20",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Oct. 9, 2025",
+                  "passageHash": "a266aef9ff39c2bcc26dbd87a56c80461252dff5ae9add2d5298ad1d37179a19",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212",
+                      "spans": [
+                        "Release date: Oct. 9, 2025"
+                      ],
+                      "hash": "0bddf20c9ec810b266578d45af400968681e07fb09a4ff01897258b15c4155dd"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 1638,
+              "deliveryHash": "909d64862ee5a9e0ad7275ba458e46bfe58738cbbfc714559d0f44c7e34ee08a",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 1780,
+                "mcpBytes": 1638,
+                "nativeBytes": 1467,
+                "directHash": "ffde863039751fac1a523dcbd793d57c4a7fb15749ef1c048a43f97b2e310904",
+                "mcpHash": "909d64862ee5a9e0ad7275ba458e46bfe58738cbbfc714559d0f44c7e34ee08a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Oct. 9, 2025",
+                        "sourceHash": "0bddf20c9ec810b266578d45af400968681e07fb09a4ff01897258b15c4155dd"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "efce508176ff4c3d7",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "0bddf20c9ec810b266578d45af400968681e07fb09a4ff01897258b15c4155dd"
+                    },
+                    "mcp": {
+                      "ref": "e2e6cf7833c310b20",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "0bddf20c9ec810b266578d45af400968681e07fb09a4ff01897258b15c4155dd"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "694f018ee5ddf675cd0727be2e5f4fde23f210810b090f8c862b0fc8f5d5cbf5",
+          "usage": {
+            "input": 1604,
+            "output": 34,
+            "cached": 1103,
+            "written": 498,
+            "reasoning": 0
+          },
+          "ms": 1567,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"e2e6cf7833c310b20\"}}"
+        },
+        {
+          "requestHash": "5ed618dc5a71896b80b0caed44184d4253c683e2a99ecb9bd5edc808fdc299f6",
+          "usage": {
+            "input": 1751,
+            "output": 54,
+            "cached": 0,
+            "written": 1748,
+            "reasoning": 8
+          },
+          "ms": 1549,
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "callHash": "b1df21f8ba5d6226ab0bb09afdec9d0be0343c66b342e33f60f6be6e3267a89d",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 122,
+                  "restricted": false,
+                  "requestHash": "124155a505c962e0296ee365d0864a1536c0b3e0a2cafb05c0678ab3260c5319",
+                  "responseHash": "b28fd641433c5954fe161c71eb22e9cdef47529b77382b3e06e7a3ed93eaa8b5",
+                  "responseBytes": 2110
+                }
+              ],
+              "ms": 127,
+              "cited": [],
+              "representation": "content",
+              "bytes": 2310,
+              "deliveryHash": "fcdf418a62d0484ce9862fc1adc2ffea4c25cca55613ece4b860e58d4df13f6a",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 2333,
+                "mcpBytes": 2310,
+                "nativeBytes": 2062,
+                "directHash": "d38e1ee050bf39d586bea2e51f6f5a62b08bc8eae10baa774cf0b4448fb0ddbb",
+                "mcpHash": "fcdf418a62d0484ce9862fc1adc2ffea4c25cca55613ece4b860e58d4df13f6a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Oct. 9, 2025",
+                        "sourceHash": "fdc1edadc1723bf4b9a09dc7ec9fbd3c64401c6c48a476712d86f4b58b150980"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e6dbb37db2acc8bd6",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "fdc1edadc1723bf4b9a09dc7ec9fbd3c64401c6c48a476712d86f4b58b150980"
+                    },
+                    "mcp": {
+                      "ref": "e48bee95e6253634b",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "fdc1edadc1723bf4b9a09dc7ec9fbd3c64401c6c48a476712d86f4b58b150980"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "2ac31f982246c32776ff99ba1fe158bc5c9ecb7d306107b47c184c247ee58d75",
+          "usage": {
+            "input": 2429,
+            "output": 48,
+            "cached": 1748,
+            "written": 678,
+            "reasoning": 7
+          },
+          "ms": 1486,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "c309ce66cfbbeb9766f5158ee706e8e337a9dd156bf349ac819a8a851fd927a5",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 250,
+                  "restricted": false,
+                  "requestHash": "864ba6996600a6700bbe650ff32b4fd3aeb6b5129b1bf855a39ca4c72aabd8e3",
+                  "responseHash": "dcf050d58ba8cbcd7e7f10742de9f001afb44f9828de6b0fb944662f6340b4dd",
+                  "responseBytes": 1668
+                }
+              ],
+              "ms": 255,
+              "cited": [
+                {
+                  "ref": "eb3f653a12940c532",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                  "passageHash": "e3ad0ba7091263bc7cfcb0582e93f6794e89d32811763e7fc3e6f39a6d059f1a",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212",
+                      "spans": [
+                        "3.12.10 was the last full bugfix release of Python 3.12 with binary installers"
+                      ],
+                      "hash": "7bd93c089b7db1cba677b189edd0de4322131af5bc93ea2a93361dfd00504527"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 1716,
+              "deliveryHash": "c2734a14cd80f0eef1ae7d7cf9072bef20526fa7d5db207ac36d6b8b34c2e598",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 1853,
+                "mcpBytes": 1716,
+                "nativeBytes": 1507,
+                "directHash": "1dd09a5c7cfa10792f83cc747ebf9ca9c3463c21778b35b8911e391302968e01",
+                "mcpHash": "c2734a14cd80f0eef1ae7d7cf9072bef20526fa7d5db207ac36d6b8b34c2e598",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                        "sourceHash": "7bd93c089b7db1cba677b189edd0de4322131af5bc93ea2a93361dfd00504527"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eddcf94085255fc5f",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "7bd93c089b7db1cba677b189edd0de4322131af5bc93ea2a93361dfd00504527"
+                    },
+                    "mcp": {
+                      "ref": "eb3f653a12940c532",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "7bd93c089b7db1cba677b189edd0de4322131af5bc93ea2a93361dfd00504527"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "24ccbb5b77b0b1f90fe5edc27146346e41786b670ba6253fd0c51633f290e09c",
+          "usage": {
+            "input": 2973,
+            "output": 43,
+            "cached": 2426,
+            "written": 544,
+            "reasoning": 0
+          },
+          "ms": 1503,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "b523f6f51612ee7ea010cd20916b51dd46a1019b5f833fe3e93e3efe2ee69970",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 255,
+                  "restricted": false,
+                  "requestHash": "0721d60193084b14ab9bfaed17404ac410ba6f9b3ce02d47789154311f233879",
+                  "responseHash": "d9337349b62c378beb6d9f915c16576ef455874154ade444c9fb5a5806166804",
+                  "responseBytes": 1833
+                }
+              ],
+              "ms": 260,
+              "cited": [
+                {
+                  "ref": "e99c9ccd3d0f21653",
+                  "key": "last_date",
+                  "url": "https://python.org/downloads/release/python-31210",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "Release date: April 8, 2025",
+                  "passageHash": "1df80dceeafb9b73107b230d96ccdda7426017d0b537a2185cc9871b42c19780",
+                  "sources": [
+                    {
+                      "url": "https://python.org/downloads/release/python-31210",
+                      "spans": [
+                        "Release date: April 8, 2025"
+                      ],
+                      "hash": "ad24c4f0fa14f0b4d2e4bdf6c589d7d83a4b22abca46f61a5a4b77e3a2348e4d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 1834,
+              "deliveryHash": "95220d7aaa3864859bec32bf4dff2e7f63d81f3f12e97ccf6678bf680e8e699a",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 1980,
+                "mcpBytes": 1834,
+                "nativeBytes": 1667,
+                "directHash": "a149fc17ef1fb80be1ffa2ba4257708d3dbbe4c2d16680396bcf6b44ca0486e5",
+                "mcpHash": "95220d7aaa3864859bec32bf4dff2e7f63d81f3f12e97ccf6678bf680e8e699a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: April 8, 2025",
+                        "sourceHash": "ad24c4f0fa14f0b4d2e4bdf6c589d7d83a4b22abca46f61a5a4b77e3a2348e4d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eb92b92bd0cad917e",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "ad24c4f0fa14f0b4d2e4bdf6c589d7d83a4b22abca46f61a5a4b77e3a2348e4d"
+                    },
+                    "mcp": {
+                      "ref": "e99c9ccd3d0f21653",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "ad24c4f0fa14f0b4d2e4bdf6c589d7d83a4b22abca46f61a5a4b77e3a2348e4d"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "dc25b04f53a8e3d633af6c93415d95ab6349b82f7c698f2d068fc8adeb088ae1",
+          "usage": {
+            "input": 3579,
+            "output": 70,
+            "cached": 2970,
+            "written": 606,
+            "reasoning": 8
+          },
+          "ms": 2059,
+          "calls": [
+            {
+              "name": "execute_js",
+              "callHash": "793ee1e294e16f22e595fa0044abd6f98b664837cf4d372674c5d13c68982001",
+              "failed": false,
+              "requests": [],
+              "ms": 0,
+              "cited": [],
+              "representation": "workspace",
+              "bytes": 32,
+              "deliveryHash": "d8d18761f88ca0401e4dd1158df0236327a0d896502c1106537161ec479d0d22"
+            }
+          ]
+        },
+        {
+          "requestHash": "b019e0136c6d374a57dec8518781aec365bb42c56aacfe9dfe1e8f3029972074",
+          "usage": {
+            "input": 3668,
+            "output": 64,
+            "cached": 3576,
+            "written": 89,
+            "reasoning": 0
+          },
+          "ms": 1592,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"eb3f653a12940c532\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"e99c9ccd3d0f21653\"},\"decision\":\"184\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-tavily-python312-api",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "python312",
+        "channel": "api",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 8,
+        "actions": 7,
+        "requests": 6,
+        "searches": 4,
+        "restrictedOpening": 0,
+        "unrestricted": 4,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 6,
+        "input": 47462,
+        "output": 489,
+        "cached": 28637,
+        "written": 18168,
+        "reasoning": 27,
+        "peakInput": 16980,
+        "ms": 22238,
+        "inferenceNanoUSD": 27243850,
+        "serviceNanoUSD": 72000000,
+        "traceHash": "9a03c47a898216ebae8c397263b68156620f4aa9e99351378c45bb5a444c620e",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ec77a87fc993a88b3",
+              "url": "https://www.python.org/downloads/release/python-31212",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "de0c04b9287f0afc2d8c593e748fce520f9e860e5785724c3c71b35e833efa9d",
+              "passageHash": "b0dcd6453b8382634330e0c0176fde11e537eabd2de6cc81116aed19fed4f365",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "3620d49dfd002494bfae9cb70bcea88f20505b0cae6625b6e495d383448d10b9"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eda5d3745c54113e8",
+              "url": "https://www.python.org/downloads/release/python-31212",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "e9adf03051f332b8abe34dc1776d6a2319ffe8b6c06ad37760f030b1ff12886e",
+              "passageHash": "c5d4d913a4f5afb933b9e425670d949fea9c8e570a751186286df3aef5e8c830",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "54295a45403bbceca3052c3ce2a668d3cac4c6b3c14aa9dee39c2e894e13f1fb"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e818a172625074600",
+              "url": "https://www.python.org/downloads/release/python-31210",
+              "path": [
+                "value",
+                "results",
+                1,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "e2e448be9503f3172edd3d35df20571161e3102ec4e8614e83fa600861cb4a20",
+              "passageHash": "61bf268b83dec5fc6682bc6bafb508426361a1f65bbaf7c40f0f03fe8e724e57",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "82084f09add77783cfa9166babdc7dbe0f2b5ed8cda1a6f032f9bb0bedced4c5"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "594cb9cf39c00b2bdb362e84c3d31f23309f638a3149c1f8fd0b3b5752db5c71",
+          "usage": {
+            "input": 636,
+            "output": 51,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1638,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "b1533e090a53eae13737317989121c7ec665e4a52e0dff45f7b06b75c3552e3a",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 277,
+                  "restricted": false,
+                  "requestHash": "ad9f066b3230346ed5140bde0604c4c26693789898ba9f8c00145393f4d1fe3f",
+                  "responseHash": "07d762b5249d5d71c99b4e932388405999e120411e245a82a2e214781b2370fd",
+                  "responseBytes": 1633
+                }
+              ],
+              "ms": 277,
+              "cited": [
+                {
+                  "ref": "ec77a87fc993a88b3",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Oct. 9, 2025",
+                  "passageHash": "b0dcd6453b8382634330e0c0176fde11e537eabd2de6cc81116aed19fed4f365",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212",
+                      "spans": [
+                        "Release date: Oct. 9, 2025"
+                      ],
+                      "hash": "3620d49dfd002494bfae9cb70bcea88f20505b0cae6625b6e495d383448d10b9"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 1780,
+              "deliveryHash": "de0c04b9287f0afc2d8c593e748fce520f9e860e5785724c3c71b35e833efa9d"
+            }
+          ]
+        },
+        {
+          "requestHash": "e2d5676bf11c7ea14c669766882bbffa76888334a808c5ee37de9227b892b735",
+          "usage": {
+            "input": 1194,
+            "output": 33,
+            "cached": 0,
+            "written": 1191,
+            "reasoning": 0
+          },
+          "ms": 1358,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"ec77a87fc993a88b3\"}}"
+        },
+        {
+          "requestHash": "b65ae834016a1c173602bb96a382440fb638825c0f76b22bdecac77f3bab8033",
+          "usage": {
+            "input": 1340,
+            "output": 53,
+            "cached": 0,
+            "written": 1337,
+            "reasoning": 8
+          },
+          "ms": 1617,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "f86d91a61ce2071c9f90ba6412752ff150384a7fe2dc2dcb49cf3299a039ab48",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 86,
+                  "restricted": false,
+                  "requestHash": "41821ac73b1747b90b243c46d8b89555457206b15b2dfb5c43f418b9263e582f",
+                  "responseHash": "92acc3c2c6e8c2a4d9036c94af0bc55d3afc922408d047d2b179e7a124d34bdf",
+                  "responseBytes": 4966
+                }
+              ],
+              "ms": 86,
+              "cited": [],
+              "representation": "api",
+              "bytes": 5189,
+              "deliveryHash": "5c29f38e8976af3f1b6a07eb471a69ccb3b9181e049d6ac0bbfb1b13bfc3f105"
+            }
+          ]
+        },
+        {
+          "requestHash": "488537fcd2aa807e6582b24520bd0432a947b79958d09ec68facbb7106880f8e",
+          "usage": {
+            "input": 2814,
+            "output": 67,
+            "cached": 1337,
+            "written": 1474,
+            "reasoning": 11
+          },
+          "ms": 1993,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "6e196376b3d3455cece4a421205ed887d18bde1f239c27e691fe55fed0a1370e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 16000000,
+                  "basis": "estimate",
+                  "ms": 1609,
+                  "restricted": false,
+                  "requestHash": "d39227deaf41837eafbc54f969e3bb10348a236a91587233c3556e691ad06c22",
+                  "responseHash": "2f1ec3cfaeffbb5d4ee8005872a22fb3175f7f6de359c975df50fd7ff0072f87",
+                  "responseBytes": 1685
+                }
+              ],
+              "ms": 1609,
+              "cited": [],
+              "representation": "api",
+              "bytes": 1870,
+              "deliveryHash": "cc287b959235352e304ed2f278c3b966c0e927ce85080d9c5211c83e057e4f0b"
+            }
+          ]
+        },
+        {
+          "requestHash": "e70396542857428b33bcf11d60aa01ee19fff5e2ed8f680f35132cc12320e7f9",
+          "usage": {
+            "input": 3435,
+            "output": 58,
+            "cached": 2811,
+            "written": 621,
+            "reasoning": 0
+          },
+          "ms": 2021,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "d63ee82951e32a09f74d3e1a3e2692dc6d5be58e027a9cf5f018c75a7d16f062",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 16000000,
+                  "basis": "estimate",
+                  "ms": 131,
+                  "restricted": false,
+                  "requestHash": "2b3fd9a0803af2fe92b59d8f2105735a6feb786bc8e4694e6b91658441d97a4f",
+                  "responseHash": "a61d059c453d9ba7b9d79f60d752706fcd07c74cb844bd2e3fc089c81ed0deb1",
+                  "responseBytes": 2110
+                }
+              ],
+              "ms": 131,
+              "cited": [],
+              "representation": "api",
+              "bytes": 2333,
+              "deliveryHash": "d13609900f395a4ee1fcc088894cef243b8cce4218875566c0e2ea9bfca2a94c"
+            }
+          ]
+        },
+        {
+          "requestHash": "1f923531f4d76243fa3dd6d6cf26deb68a047155f63cce5591e59ca1d45489ad",
+          "usage": {
+            "input": 4147,
+            "output": 121,
+            "cached": 3432,
+            "written": 712,
+            "reasoning": 8
+          },
+          "ms": 2616,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "706f37e0f94d31f2a47108ed2859f2acd98c72d97afb8da8a98efe67cb8d4636",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 814,
+                  "restricted": false,
+                  "requestHash": "6611cfd735e20d38340f10ef3a2eb2402378f1c0eaea882b388a110ca417dbf1",
+                  "responseHash": "884a902cca73c33b267370a4af6bb297fea8f11073bb869c870c167338e56a01",
+                  "responseBytes": 12079
+                }
+              ],
+              "ms": 814,
+              "cited": [
+                {
+                  "ref": "eda5d3745c54113e8",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                  "passageHash": "c5d4d913a4f5afb933b9e425670d949fea9c8e570a751186286df3aef5e8c830",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212",
+                      "spans": [
+                        "3.12.10 was the last full bugfix release of Python 3.12 with binary installers"
+                      ],
+                      "hash": "54295a45403bbceca3052c3ce2a668d3cac4c6b3c14aa9dee39c2e894e13f1fb"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 13278,
+              "deliveryHash": "e9adf03051f332b8abe34dc1776d6a2319ffe8b6c06ad37760f030b1ff12886e"
+            },
+            {
+              "name": "api_post",
+              "callHash": "eecf370a7fc3346038ac2a4c731eca9e9de7b9463c3c93a1ce4fa2817670f6f0",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 16000000,
+                  "basis": "estimate",
+                  "ms": 1749,
+                  "restricted": false,
+                  "requestHash": "f4581a9bf4a138f200bef17b4890424db4aa3ca01c2a635e5dc3fa7d521808a4",
+                  "responseHash": "7080f2193dc799366ea6d11b91dca07d9d42feedb8c0cc743a38a9ee198acc14",
+                  "responseBytes": 18495
+                }
+              ],
+              "ms": 1754,
+              "cited": [
+                {
+                  "ref": "e818a172625074600",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-31210",
+                  "path": [
+                    "value",
+                    "results",
+                    1,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: April 8, 2025",
+                  "passageHash": "61bf268b83dec5fc6682bc6bafb508426361a1f65bbaf7c40f0f03fe8e724e57",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31210",
+                      "spans": [
+                        "Release date: April 8, 2025"
+                      ],
+                      "hash": "82084f09add77783cfa9166babdc7dbe0f2b5ed8cda1a6f032f9bb0bedced4c5"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 19884,
+              "deliveryHash": "e2e448be9503f3172edd3d35df20571161e3102ec4e8614e83fa600861cb4a20"
+            }
+          ]
+        },
+        {
+          "requestHash": "f58ff510af01bf1860103f819f1077f797d58de79ba915339851a10517d2fe85",
+          "usage": {
+            "input": 16916,
+            "output": 45,
+            "cached": 4144,
+            "written": 12769,
+            "reasoning": 0
+          },
+          "ms": 2424,
+          "calls": [
+            {
+              "name": "execute_js",
+              "callHash": "b45928b8fca59d359230cee4d49e77f363f5a84f089817b1824393a34fca5549",
+              "failed": false,
+              "requests": [],
+              "ms": 0,
+              "cited": [],
+              "representation": "workspace",
+              "bytes": 32,
+              "deliveryHash": "d8d18761f88ca0401e4dd1158df0236327a0d896502c1106537161ec479d0d22"
+            }
+          ]
+        },
+        {
+          "requestHash": "de16589e63218b25bd2bd42bef337d187e64929bb563ef6b4d7e4101867f8ee7",
+          "usage": {
+            "input": 16980,
+            "output": 61,
+            "cached": 16913,
+            "written": 64,
+            "reasoning": 0
+          },
+          "ms": 4616,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"eda5d3745c54113e8\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"e818a172625074600\"},\"decision\":\"184\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-perplexity-python312-api",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "python312",
+        "channel": "api",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 3,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 8153,
+        "output": 275,
+        "cached": 2054,
+        "written": 5465,
+        "reasoning": 13,
+        "peakInput": 3562,
+        "ms": 10810,
+        "inferenceNanoUSD": 8942950,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "77fed5a3434cfe053fce855aa8849d944a7cae88f5505224215ee0329edac4c4",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6b92c779c5b4c146",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "a9af6c53783a0efac1fb65b482d8a00f1492894b2726a9ae7ddc72a041a2a07f",
+              "passageHash": "d8882c3d9cedb519eba4359f1d1295c672ea764ef8772fb2b77006121a312629",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "ab737f783919bbf88875d907afedd106c321f02690890c672dce923c97728f8f"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6b92c779c5b4c146",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "a9af6c53783a0efac1fb65b482d8a00f1492894b2726a9ae7ddc72a041a2a07f",
+              "passageHash": "d8882c3d9cedb519eba4359f1d1295c672ea764ef8772fb2b77006121a312629",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "ab737f783919bbf88875d907afedd106c321f02690890c672dce923c97728f8f"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e9b612efe396f19fb",
+              "url": "https://www.python.org/downloads/release/python-31210/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "ef09fa730298dffc87a7585b7d41225fdfbdfea4589be5b707f4e8196e4e92e2",
+              "passageHash": "2606283d4186ce138abd59656e2f83096261c7dc485c3fdac3b9abc7b0771860",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "fa29021416edfe5f380a5b4c7b1eb72bffc1582c38a5190c1e53b08ec3c52d2a"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "838db97b645082df5ac1b9d3ee3150ab69a5b67dec64c5493c2339cca11f21ac",
+          "usage": {
+            "input": 625,
+            "output": 51,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2818,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "74d001fcf11447e1633806f80188034c5bb3dcf59466bbc560e6feb1b5532942",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 580,
+                  "restricted": false,
+                  "requestHash": "ad9f066b3230346ed5140bde0604c4c26693789898ba9f8c00145393f4d1fe3f",
+                  "responseHash": "97c19c22e6e4f7644b9583c10d0f4de4c296d4c50a612c02e1733f7aab003faf",
+                  "responseBytes": 4178
+                }
+              ],
+              "ms": 580,
+              "cited": [
+                {
+                  "ref": "e6b92c779c5b4c146",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Oct. 9, 2025",
+                  "passageHash": "d8882c3d9cedb519eba4359f1d1295c672ea764ef8772fb2b77006121a312629",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Release date:** Oct. 9, 2025"
+                      ],
+                      "hash": "ab737f783919bbf88875d907afedd106c321f02690890c672dce923c97728f8f"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e6b92c779c5b4c146",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "**Python 3.12.10** was the last full *bugfix release* of Python 3.12 with binary installers",
+                  "passageHash": "d8882c3d9cedb519eba4359f1d1295c672ea764ef8772fb2b77006121a312629",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Python 3.12.10** was the last full *bugfix release* of Python 3.12 with binary installers"
+                      ],
+                      "hash": "ab737f783919bbf88875d907afedd106c321f02690890c672dce923c97728f8f"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 4325,
+              "deliveryHash": "a9af6c53783a0efac1fb65b482d8a00f1492894b2726a9ae7ddc72a041a2a07f"
+            }
+          ]
+        },
+        {
+          "requestHash": "18431656d1f919aa5640c0352522743bc766447d7082857979520a29d7a6fd10",
+          "usage": {
+            "input": 1909,
+            "output": 35,
+            "cached": 0,
+            "written": 1906,
+            "reasoning": 0
+          },
+          "ms": 2304,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"e6b92c779c5b4c146\"}}"
+        },
+        {
+          "requestHash": "ca7aeeefdae053bfe61173b9f38004a6912d996b0ec50cf78d863f97918c9d2d",
+          "usage": {
+            "input": 2057,
+            "output": 124,
+            "cached": 0,
+            "written": 2054,
+            "reasoning": 13
+          },
+          "ms": 2493,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "3a797622d7f5d29767c3d30cdd29012a21de7c0ed4b676530794dd811a55b332",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 548,
+                  "restricted": false,
+                  "requestHash": "015b80608c1019e055452e9ba0fa60f9a76ec74d8037777b6aac17bab7e5cc4e",
+                  "responseHash": "c050ad43866f1b212e64a4d4feb0628d9033b1aa481e50841723b4ec309c5d94",
+                  "responseBytes": 4224
+                }
+              ],
+              "ms": 548,
+              "cited": [
+                {
+                  "ref": "e9b612efe396f19fb",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-31210/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** April 8, 2025",
+                  "passageHash": "2606283d4186ce138abd59656e2f83096261c7dc485c3fdac3b9abc7b0771860",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31210/",
+                      "spans": [
+                        "**Release date:** April 8, 2025"
+                      ],
+                      "hash": "fa29021416edfe5f380a5b4c7b1eb72bffc1582c38a5190c1e53b08ec3c52d2a"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 4371,
+              "deliveryHash": "ef09fa730298dffc87a7585b7d41225fdfbdfea4589be5b707f4e8196e4e92e2"
+            },
+            {
+              "name": "execute_js",
+              "callHash": "a1d05056daa545a4cbfdf3e4faba9d79ffd698aea22e31a5015a672042055d60",
+              "failed": false,
+              "requests": [],
+              "ms": 2,
+              "cited": [],
+              "representation": "workspace",
+              "bytes": 32,
+              "deliveryHash": "d8d18761f88ca0401e4dd1158df0236327a0d896502c1106537161ec479d0d22"
+            }
+          ]
+        },
+        {
+          "requestHash": "535a66fbf280c5715f0adf1d5df9079ecff4902e63bf52581c55a3243b95bbe1",
+          "usage": {
+            "input": 3562,
+            "output": 65,
+            "cached": 2054,
+            "written": 1505,
+            "reasoning": 0
+          },
+          "ms": 1919,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"e6b92c779c5b4c146\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"e9b612efe396f19fb\"},\"decision\":\"184\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-python-r1-perplexity-python312-mcp",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "python312",
+        "channel": "mcp",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 12624,
+        "output": 325,
+        "cached": 4713,
+        "written": 7899,
+        "reasoning": 67,
+        "peakInput": 5012,
+        "ms": 12480,
+        "inferenceNanoUSD": 11746400,
+        "serviceNanoUSD": 11000000,
+        "traceHash": "004ec807f7123bd2cd4a24bad7818b150c8f062c531d69c962b39baae59c6a06",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2025-10-09",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e19bb7f8d38b650e1",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "538fb2f27cc4525b5ce33038410c53b04f8e3ca0e52195d2f1f225ba8c2bec9a",
+              "passageHash": "6dc70860f738e97558b2dc314e0b7931e1f3f3032e492bbb6a22d7ea6ef43c1c",
+              "defect": "",
+              "fragment": "Release date: Oct. 9, 2025",
+              "sourceHash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.12.10",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4c901644e68fd90f",
+              "url": "https://www.python.org/downloads/release/python-31212/",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "d980101c28eaa345b8c1303d803850c58ae844a480179dad4a44877e65d05c1b",
+              "passageHash": "5b1873982076681d005d4e598504d04591688e31aceeff72307132e8fe9af297",
+              "defect": "",
+              "fragment": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+              "sourceHash": "da553c8e5147930ef774262c61b1f9a0f717c8854a2e138e2f3eda19a19c5687"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2025-04-08",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e8101eea0e4ab9326",
+              "url": "https://www.python.org/downloads/release/python-31210/",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "c789b74e4295cee6b3b05fad6bdb73dca311e5008faa51ede2fbb8ae322e889a",
+              "passageHash": "85f74278914ebb0b0b0a57076f43f357e0d0e80a4d721ffb62029b63e0f100cc",
+              "defect": "",
+              "fragment": "Release date: April 8, 2025",
+              "sourceHash": "373c5f059af1fa4295e4679729c3c8dc01142ebc10492990bd69541e4c5a0a1f"
+            }
+          ],
+          "submitted": "184",
+          "expected": "184",
+          "derived": "184",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "78e9d87605c0ed8759e28166adfe2a9bc93e5eb052f8de789f7da0c976599324",
+          "usage": {
+            "input": 1678,
+            "output": 41,
+            "cached": 0,
+            "written": 1675,
+            "reasoning": 0
+          },
+          "ms": 1835,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "c5c4d877dcb44e2e8e3fe167066a1fcf1391d5ee1a2e17ba0a27c24940a08217",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 559,
+                  "restricted": false,
+                  "requestHash": "2cd4db6f8e47eb413b0d9244f63f212a306672852800f14e23925f1850bcc422",
+                  "responseHash": "e894ffbe60608feb3f7d102e3c98c6eb1bd5fbb60229f8decafa5dcefb849693",
+                  "responseBytes": 3931
+                }
+              ],
+              "ms": 604,
+              "cited": [
+                {
+                  "ref": "e19bb7f8d38b650e1",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Oct. 9, 2025",
+                  "passageHash": "6dc70860f738e97558b2dc314e0b7931e1f3f3032e492bbb6a22d7ea6ef43c1c",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Release date:** Oct. 9, 2025"
+                      ],
+                      "hash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 4118,
+              "deliveryHash": "538fb2f27cc4525b5ce33038410c53b04f8e3ca0e52195d2f1f225ba8c2bec9a",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 4078,
+                "mcpBytes": 4118,
+                "nativeBytes": 7862,
+                "directHash": "f818561ea3a436f8a12a03e27cede129cb0631b22076a146d52650d36d4864d3",
+                "mcpHash": "538fb2f27cc4525b5ce33038410c53b04f8e3ca0e52195d2f1f225ba8c2bec9a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Oct. 9, 2025",
+                        "sourceHash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ed48ae3125a353f65",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+                    },
+                    "mcp": {
+                      "ref": "e19bb7f8d38b650e1",
+                      "marker": "Release date: Oct. 9, 2025",
+                      "sourceHash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                        "sourceHash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ed48ae3125a353f65",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+                    },
+                    "mcp": {
+                      "ref": "e19bb7f8d38b650e1",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "5fb78bd63d55bd0680f545e053534a8c09a1580f584abd0f57d3bc88c12caa77"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "f9dfa239d4be2afbe9745370f022a4d1e00ab7d8a931a626881efe0c1b6c4a45",
+          "usage": {
+            "input": 2893,
+            "output": 35,
+            "cached": 1675,
+            "written": 1215,
+            "reasoning": 0
+          },
+          "ms": 1829,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2025-10-09\",\"ref\":\"e19bb7f8d38b650e1\"}}"
+        },
+        {
+          "requestHash": "df5fdc0c5e300c0bc62feecf8ef8f76e5d01fc21b4250769e15564213ebb2824",
+          "usage": {
+            "input": 3041,
+            "output": 115,
+            "cached": 0,
+            "written": 3038,
+            "reasoning": 0
+          },
+          "ms": 2674,
+          "calls": [
+            {
+              "name": "perplexity_context",
+              "callHash": "20db918f5417fe8b9770e560779474e32ae92dffccdabe175a9cca7f127bf140",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v1/context",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "reported",
+                  "ms": 421,
+                  "restricted": false,
+                  "requestHash": "015ca0ea2bae25b6967d12fe3c113a11bd5065d9609f0da1e0762a8aa2b0b944",
+                  "responseHash": "c36a6bec82423b7f406760cc2041e9607a4b9e3423e8ac71c5a443e7a68b9309",
+                  "responseBytes": 2029
+                }
+              ],
+              "ms": 432,
+              "cited": [
+                {
+                  "ref": "e4c901644e68fd90f",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-31212/",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "**Python 3.12.10** was the last full *bugfix release* of Python 3.12 with binary installers",
+                  "passageHash": "5b1873982076681d005d4e598504d04591688e31aceeff72307132e8fe9af297",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31212/",
+                      "spans": [
+                        "**Python 3.12.10** was the last full *bugfix release* of Python 3.12 with binary installers"
+                      ],
+                      "hash": "da553c8e5147930ef774262c61b1f9a0f717c8854a2e138e2f3eda19a19c5687"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 2344,
+              "deliveryHash": "d980101c28eaa345b8c1303d803850c58ae844a480179dad4a44877e65d05c1b",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 2126,
+                "mcpBytes": 2344,
+                "nativeBytes": 4238,
+                "directHash": "4be81e0800829767601f6d4a950317a814546f1e3c39bc73f154f3f0d77138a2",
+                "mcpHash": "d980101c28eaa345b8c1303d803850c58ae844a480179dad4a44877e65d05c1b",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                        "sourceHash": "da553c8e5147930ef774262c61b1f9a0f717c8854a2e138e2f3eda19a19c5687"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e10836e15300192d2",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "da553c8e5147930ef774262c61b1f9a0f717c8854a2e138e2f3eda19a19c5687"
+                    },
+                    "mcp": {
+                      "ref": "e4c901644e68fd90f",
+                      "marker": "3.12.10 was the last full bugfix release of Python 3.12 with binary installers",
+                      "sourceHash": "da553c8e5147930ef774262c61b1f9a0f717c8854a2e138e2f3eda19a19c5687"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            },
+            {
+              "name": "perplexity_search",
+              "callHash": "e6c410553b2d896851428a7dc0f4b64b4d8582eb836dfb98a580ede4e86e80b8",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 542,
+                  "restricted": false,
+                  "requestHash": "50a8dd95d05cb49b433ba8fa2b391ae05c28705d25796114382d9d994365aec5",
+                  "responseHash": "7c8231b81a107ea1e98b8bd544cddb8e9876c52c8881cffc9ec20330c7ffe30a",
+                  "responseBytes": 3412
+                }
+              ],
+              "ms": 1819,
+              "cited": [
+                {
+                  "ref": "e8101eea0e4ab9326",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-31210/",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** April 8, 2025",
+                  "passageHash": "85f74278914ebb0b0b0a57076f43f357e0d0e80a4d721ffb62029b63e0f100cc",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-31210/",
+                      "spans": [
+                        "**Release date:** April 8, 2025"
+                      ],
+                      "hash": "373c5f059af1fa4295e4679729c3c8dc01142ebc10492990bd69541e4c5a0a1f"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 3599,
+              "deliveryHash": "c789b74e4295cee6b3b05fad6bdb73dca311e5008faa51ede2fbb8ae322e889a",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 3559,
+                "mcpBytes": 3599,
+                "nativeBytes": 6824,
+                "directHash": "e2e1673a6788875f56a914b1f74c47f040937d136fadef26f8608f3ac666e4fd",
+                "mcpHash": "c789b74e4295cee6b3b05fad6bdb73dca311e5008faa51ede2fbb8ae322e889a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: April 8, 2025",
+                        "sourceHash": "373c5f059af1fa4295e4679729c3c8dc01142ebc10492990bd69541e4c5a0a1f"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e6d759c00bd5ec71a",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "373c5f059af1fa4295e4679729c3c8dc01142ebc10492990bd69541e4c5a0a1f"
+                    },
+                    "mcp": {
+                      "ref": "e8101eea0e4ab9326",
+                      "marker": "Release date: April 8, 2025",
+                      "sourceHash": "373c5f059af1fa4295e4679729c3c8dc01142ebc10492990bd69541e4c5a0a1f"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "f1b8a617af2090837fe1bf0c6ca17fc5c5da52dd1a6b33ca4e380525dcdbbf56",
+          "usage": {
+            "input": 5012,
+            "output": 134,
+            "cached": 3038,
+            "written": 1971,
+            "reasoning": 67
+          },
+          "ms": 3571,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.12.10\",\"ref\":\"e4c901644e68fd90f\"},\"last_date\":{\"value\":\"2025-04-08\",\"ref\":\"e8101eea0e4ab9326\"},\"decision\":\"184\"}"
+        }
+      ]
+    }
+  ]
+}

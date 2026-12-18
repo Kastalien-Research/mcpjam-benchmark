@@ -28,7 +28,13 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src test",
     "check": "npm run typecheck && npm test",
-    "verify": "npm run check && npm run replay && npm run passages:replay && npm run services:replay && npm run services:continue && npm run measured:replay && npm run measured:audit && npm run measured:sensitivity"
+    "verify": "npm run check && npm run terra:replay && npm run replay && npm run passages:replay && npm run services:replay && npm run services:continue && npm run measured:replay && npm run measured:audit && npm run measured:sensitivity",
+    "terra": "node src/terra/cli.ts",
+    "terra:demo": "node src/terra/controls.ts",
+    "terra:saved": "node src/terra/recordings.ts",
+    "terra:replay": "node src/terra/archive.ts && node src/terra/report.ts",
+    "terra:report": "node src/terra/report.ts write",
+    "terra:check": "node --test test/terra.test.ts && npm run terra:replay"
   },
   "dependencies": {
     "@mcpjam/sdk": "12.5.0",
