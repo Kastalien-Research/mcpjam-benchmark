@@ -26,10 +26,10 @@ export const compute = (direct: boolean, guide = false, notes = apiNotes) =>
 
 // Every trial receives a new WebAssembly VM. All supplied JavaScript executes
 // inside QuickJS. The one optional bridge accepts JSON strings only.
-export async function sandbox(post?: Backend) {
+export async function sandbox(post?: Backend, native = false) {
   const vm = await newAsyncContext();
   const runtime = vm.runtime;
-  runtime.setMemoryLimit(32 * 1024 * 1024);
+  runtime.setMemoryLimit((native ? 128 : 32) * 1024 * 1024);
   runtime.setMaxStackSize(512 * 1024);
   let deadline = now() + 1500;
   runtime.setInterruptHandler(() => now() > deadline);
@@ -56,9 +56,9 @@ export async function sandbox(post?: Backend) {
   vm.unwrapResult(init).dispose();
   return {
     close: () => vm.dispose(),
-    remember: (text: string) => {
+    remember: (text: unknown) => {
       deadline = now() + 1000;
-      const result = vm.evalCode(`responses.push(${JSON.stringify(text)})`);
+      const result = vm.evalCode(`responses.push(JSON.parse(${JSON.stringify(JSON.stringify(text))}))`);
       if (result.error) {
         result.error.dispose();
         return false;
@@ -69,7 +69,7 @@ export async function sandbox(post?: Backend) {
     run: async (code: unknown) => {
       if (typeof code !== "string" || bytes(code) > 65536)
         return { error: true, output: "Expected a JavaScript function body" };
-      deadline = now() + 1500;
+      deadline = now() + (native ? 10_000 : 1500);
       const result = await vm.evalCodeAsync(
         `{const value=(function(){"use strict";\n${code}\n})();typeof value==="string"?value:(JSON.stringify(value)??"undefined")}`,
       );

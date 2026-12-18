@@ -10,6 +10,7 @@ export const runnerVersion = "0.1.0";
 export async function connect(
   transport: Transport,
   observe?: (call: Call, result: unknown) => void,
+  native = false,
 ): Promise<Tools> {
   const client = new Client({ name: "mcpjam-benchmark", version: runnerVersion });
   try {
@@ -28,9 +29,14 @@ export async function connect(
       close: () => client.close(),
       invoke: async (call) => {
         const response = await client.callTool({ name: call.name, arguments: call.args }, undefined, {
-          timeout: 45_000,
+          timeout: native ? 150_000 : 45_000,
         });
         observe?.(call, response);
+        if (native) {
+          // The typed response captured by observe is authoritative. The
+          // v1 Tools interface still supplies a string for legacy clients.
+          return { output: JSON.stringify(response), error: Boolean(response.isError) };
+        }
         // The selected host policy is text blocks. Stop on a different content type.
         ensure(
           Array.isArray(response.content) &&

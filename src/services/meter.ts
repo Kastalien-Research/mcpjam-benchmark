@@ -116,10 +116,65 @@ export function authorize(p: Provider, path: string, b: Args): number {
   return (b.urls as string[]).length * 1_000_000;
 }
 
-export function upstream(p: Provider, key: string): Backend {
+// The archived runs retain their exact price limits. The native profile uses
+// service-specific billing units, shared by the MCP and direct transports.
+export function nativePrice(p: Provider, path: string, b: Args): number {
+  if (bytes(JSON.stringify(b)) > 131_072) return 0;
+  const c = config[p];
+  if (path === c.search) {
+    if (p === "exa") {
+      const { numResults = 10, ...rest } = b;
+      if (
+        typeof numResults !== "number" ||
+        !Number.isSafeInteger(numResults) ||
+        numResults < 1 ||
+        numResults > 100
+      )
+        return 0;
+      const base = authorize(p, path, rest);
+      return base && base + Math.max(numResults - 10, 0) * 1_000_000;
+    }
+    if (p === "firecrawl") {
+      const { limit = 10, scrapeOptions, ...rest } = b;
+      if (typeof limit !== "number" || !Number.isSafeInteger(limit) || limit < 1 || limit > 100)
+        return 0;
+      const base = authorize(p, path, rest);
+      if (!base) return 0;
+      if (
+        scrapeOptions !== undefined &&
+        (!record(scrapeOptions) ||
+          !only(scrapeOptions, "formats onlyMainContent maxAge waitFor removeBase64Images") ||
+          !formats(scrapeOptions.formats, ["markdown"]))
+      )
+        return 0;
+      return base * Math.ceil(limit / 10) + (scrapeOptions === undefined ? 0 : limit * credit.firecrawl);
+    }
+    const { max_results = 10, ...rest } = b;
+    if (
+      typeof max_results !== "number" ||
+      !Number.isSafeInteger(max_results) ||
+      max_results < 1 ||
+      max_results > 20
+    )
+      return 0;
+    if (p === "tavily" && (rest.search_depth === "fast" || rest.search_depth === "ultra-fast")) {
+      // Reserve the more expensive tier. Reported usage wins at settlement.
+      return authorize(p, path, { ...rest, search_depth: "advanced" });
+    }
+    return authorize(p, path, rest);
+  }
+  if (path === c.read && p !== "firecrawl") {
+    if (!Array.isArray(b.urls) || !b.urls.length || !b.urls.every(eligible)) return 0;
+    const unit = authorize(p, path, { ...b, urls: b.urls.slice(0, 1) });
+    return unit * (p === "tavily" ? Math.ceil(b.urls.length / 5) : b.urls.length);
+  }
+  return authorize(p, path, b);
+}
+
+export function upstream(p: Provider, key: string, native = false): Backend {
   ensure(!!key, "Missing service credential");
   return async (path, body) => {
-    ensure(authorize(p, path, body) > 0, "Unsupported search request");
+    ensure((native ? nativePrice : authorize)(p, path, body) > 0, "Unsupported search request");
     const auth: Record<string, string> =
       p === "exa" ? { "x-api-key": key } : { Authorization: "Bearer " + key };
     const res = await fetch(config[p].origin + path, {
@@ -127,7 +182,7 @@ export function upstream(p: Provider, key: string): Backend {
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json", ...auth },
       redirect: "error",
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(native ? 120_000 : 25_000),
     });
     const raw = await res.text();
     ensure(!raw.includes(key), "Secret reflected in search response");
@@ -181,7 +236,9 @@ export class SearchMeter {
   provider: Provider;
   backend: Backend;
   budget: Pick<Budget, "reserve">;
-  constructor(p: Provider, backend: Backend, budget: Pick<Budget, "reserve">) {
+  readonly native: boolean;
+  constructor(p: Provider, backend: Backend, budget: Pick<Budget, "reserve">, native = false) {
+    this.native = native;
     this.provider = p;
     this.backend = backend;
     this.budget = budget;
@@ -189,7 +246,7 @@ export class SearchMeter {
   async post(path: string, body: Args) {
     const p = this.provider;
     const start = now();
-    const cap = authorize(p, path, body);
+    const cap = (this.native ? nativePrice : authorize)(p, path, body);
     const e: Exchange = {
       path,
       body,
@@ -200,12 +257,13 @@ export class SearchMeter {
       ms: 0,
     };
     this.exchanges.push(e);
-    if (this.fatal || !cap || this.exchanges.length > requestsPerTrial) {
-      if (this.exchanges.length > requestsPerTrial) e.response = { error: "Request limit reached" };
+    const exceeded = !this.native && this.exchanges.length > requestsPerTrial;
+    if (this.fatal || !cap || exceeded) {
+      if (exceeded) e.response = { error: "Request limit reached" };
       return { status: e.status, response: e.response };
     }
     try {
-      ensure(cap <= maxRequest[p], "Unexpected reservation");
+      ensure(this.native || cap <= maxRequest[p], "Unexpected reservation");
       const settle = this.budget.reserve(p + path, cap);
       e.basis = "reserved";
       e.cost = cap;

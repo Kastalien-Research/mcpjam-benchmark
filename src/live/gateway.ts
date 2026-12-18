@@ -174,7 +174,7 @@ export class Gateway {
   }
 }
 
-export type Meter = Pick<Gateway, "wire" | "post" | "exchanges" | "fatal">;
+export type Meter = Pick<Gateway, "wire" | "post" | "exchanges" | "fatal"> & { native?: boolean };
 export type PackageSpec = {
   entry: string;
   names: string[];
@@ -269,10 +269,14 @@ export async function stdioServer(gateway: Meter, spec: PackageSpec) {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   };
   try {
-    const client = await connect(transport, (call, reply) => {
-      ensure(!JSON.stringify(reply).includes(nonce), "Local authorization reflected");
-      gateway.wire.push({ call, reply });
-    });
+    const client = await connect(
+      transport,
+      (call, reply) => {
+        ensure(!JSON.stringify(reply).includes(nonce), "Local authorization reflected");
+        gateway.wire.push({ call, reply });
+      },
+      gateway.native,
+    );
     const list = client.list.filter((t) => spec.names.includes(t.name));
     if (list.length !== spec.names.length) {
       await client.close();
