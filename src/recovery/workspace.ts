@@ -217,14 +217,15 @@ export function restore(cond: Condition, opening: Opening) {
   return workspace;
 }
 
-export function resume(cond: Condition, opening: Opening): Input[] {
+export function resume(cond: Condition, opening: Opening, structured = false): Input[] {
   const task = cases[cond.family];
   const input: Input[] = [
     {
       role: "user",
-      content:
-        brief(task) +
-        (cond.transient ? " Each document can be successfully fetched only once per workspace." : ""),
+      content: structured
+        ? JSON.stringify({ goal: task.goal, fields: task.fields, oneFetchPerDocument: cond.transient })
+        : brief(task) +
+          (cond.transient ? " Each document can be successfully fetched only once per workspace." : ""),
     },
   ];
   if (cond.history === "B0") input.push(...opening.events.flatMap(pair));
@@ -238,7 +239,11 @@ export function resume(cond: Condition, opening: Opening): Input[] {
     input.push({ role: "user", content: "Earlier summary\n" + task.summaries[cond.cut === 2 ? 0 : 1] });
   input.push({
     role: "user",
-    content: "Continue the interrupted task in this workspace. Submit when ready.",
+    content: structured
+      ? JSON.stringify({
+          instruction: "Continue the interrupted task in this workspace. Submit when ready.",
+        })
+      : "Continue the interrupted task in this workspace. Submit when ready.",
   });
   return input;
 }

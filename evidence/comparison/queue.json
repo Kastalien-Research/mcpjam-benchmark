@@ -1,0 +1,605 @@
+{
+  "label": "restore-queue",
+  "start": "2026-12-18T18:50:57.575Z",
+  "end": "2026-12-18T18:51:57.101Z",
+  "charge": 134637250,
+  "model": "gpt-6.1-terra",
+  "native": {
+    "context": 1050000,
+    "input": 922000,
+    "output": 128000,
+    "effort": "medium"
+  },
+  "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+  "versions": {
+    "exa": "3.5.1",
+    "firecrawl": "3.43.0",
+    "tavily": "0.2.22",
+    "perplexity": "1.5.0"
+  },
+  "threshold": 0.79,
+  "packets": [
+    {
+      "job": {
+        "index": 0,
+        "arm": "reopen",
+        "responseHash": "6c7899e24fb942752e0966f3db376ea75df09a0c87196cb779c5fb8680cf41b8"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4632,
+            "output": 35,
+            "cached": 0,
+            "written": 4629,
+            "reasoning": 8
+          },
+          "ms": 2830,
+          "hash": "61d3c91381f7c8da2daf8436bd4d97873ee0bf4d803d16777bb700944fa5fb18",
+          "calls": [
+            {
+              "valid": true,
+              "resultHash": "6c7899e24fb942752e0966f3db376ea75df09a0c87196cb779c5fb8680cf41b8"
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 8739,
+            "output": 34,
+            "cached": 4629,
+            "written": 4107,
+            "reasoning": 0
+          },
+          "ms": 2512,
+          "hash": "da8707c92d187f325665191d1d488a61261578f5523b69685d68b8f47b81757a",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-4dd32eed0252\",\"total\":10,\"keep\":[1,2,3,4]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 0,
+        "arm": "mcp",
+        "responseHash": "6c7899e24fb942752e0966f3db376ea75df09a0c87196cb779c5fb8680cf41b8"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4582,
+            "output": 48,
+            "cached": 0,
+            "written": 4579,
+            "reasoning": 18
+          },
+          "ms": 2144,
+          "hash": "c02cb5758df1da4c1567082e1a8841d52bb28a7d297797c3580425f4f12541f3",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-4dd32eed0252\",\"total\":10,\"keep\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 0,
+        "arm": "api",
+        "responseHash": "6c7899e24fb942752e0966f3db376ea75df09a0c87196cb779c5fb8680cf41b8"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4722,
+            "output": 34,
+            "cached": 0,
+            "written": 4719,
+            "reasoning": 0
+          },
+          "ms": 2193,
+          "hash": "277b8f5b5fca93b2a6b7ca06fe261f277c3cc15d39e744b5b9f70cb3e74241cc",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-4dd32eed0252\",\"total\":10,\"keep\":[1,2,3,4]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 1,
+        "arm": "reopen",
+        "responseHash": "b2cacb8cb4be31e67704427e55d32a058e42d7adfb8db5bfd117062914380d2b"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4900,
+            "output": 34,
+            "cached": 0,
+            "written": 4897,
+            "reasoning": 8
+          },
+          "ms": 1522,
+          "hash": "3e8cc6dda1bcd0968fc71e3bb0a840c07fb87abfe9f7a3d3b8b49ac09b23d1c4",
+          "calls": [
+            {
+              "valid": true,
+              "resultHash": "b2cacb8cb4be31e67704427e55d32a058e42d7adfb8db5bfd117062914380d2b"
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 9299,
+            "output": 31,
+            "cached": 4897,
+            "written": 4399,
+            "reasoning": 0
+          },
+          "ms": 1781,
+          "hash": "37d1d28fd7fe6408e16184f7019ea8ab047cafca13adc1334d118d877000cf72",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-fa27384eca4d\",\"total\":10,\"keep\":[1,2,3]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 1,
+        "arm": "api",
+        "responseHash": "b2cacb8cb4be31e67704427e55d32a058e42d7adfb8db5bfd117062914380d2b"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 5047,
+            "output": 31,
+            "cached": 0,
+            "written": 5044,
+            "reasoning": 0
+          },
+          "ms": 1952,
+          "hash": "c15d08894890deeb8d415a27f3c0c6f30e404a8b41ebdb491d3dfe7ab0944ed8",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-fa27384eca4d\",\"total\":10,\"keep\":[1,2,3]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 1,
+        "arm": "mcp",
+        "responseHash": "b2cacb8cb4be31e67704427e55d32a058e42d7adfb8db5bfd117062914380d2b"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4850,
+            "output": 45,
+            "cached": 0,
+            "written": 4847,
+            "reasoning": 16
+          },
+          "ms": 2047,
+          "hash": "f3e1bc368927586051f4792d3c223688e6514cb57ff85a7ab14b9dcef56b816e",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-fa27384eca4d\",\"total\":10,\"keep\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 2,
+        "arm": "mcp",
+        "responseHash": "61c96c453d9d1511a2de4ded099ae2eb7f435f03707be0b55113fe47d994d746"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1107,
+            "output": 53,
+            "cached": 0,
+            "written": 1104,
+            "reasoning": 22
+          },
+          "ms": 1817,
+          "hash": "4dce014748b81544153fd5abb2c63f4331bab852230a8d482ca56af456921213",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-e510f0d1cf57\",\"total\":2,\"keep\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 2,
+        "arm": "reopen",
+        "responseHash": "61c96c453d9d1511a2de4ded099ae2eb7f435f03707be0b55113fe47d994d746"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1157,
+            "output": 37,
+            "cached": 0,
+            "written": 1154,
+            "reasoning": 9
+          },
+          "ms": 1422,
+          "hash": "95d26fbdb9ae7f50912c3f3449a2cebbacdff8835d6d7eb8a51e0ac57f588cba",
+          "calls": [
+            {
+              "valid": true,
+              "resultHash": "61c96c453d9d1511a2de4ded099ae2eb7f435f03707be0b55113fe47d994d746"
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 2066,
+            "output": 29,
+            "cached": 1154,
+            "written": 909,
+            "reasoning": 0
+          },
+          "ms": 1595,
+          "hash": "016beebb5c995ecd4b51ffd583372acae5c977dd426a6bc288ac02845ee383bd",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-e510f0d1cf57\",\"total\":2,\"keep\":[1]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 2,
+        "arm": "api",
+        "responseHash": "61c96c453d9d1511a2de4ded099ae2eb7f435f03707be0b55113fe47d994d746"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1167,
+            "output": 44,
+            "cached": 0,
+            "written": 1164,
+            "reasoning": 13
+          },
+          "ms": 1888,
+          "hash": "1ac6d03d768c2ef38f5a3ba56f85c295d61e3720da69c68803bc2b5e6baf5ea1",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-e510f0d1cf57\",\"total\":2,\"keep\":[1]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 3,
+        "arm": "api",
+        "responseHash": "69b776b075b65d070e9a4be060963cfeaf2a076cf10c1994fdc5ab5a16261416"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4734,
+            "output": 34,
+            "cached": 0,
+            "written": 4731,
+            "reasoning": 0
+          },
+          "ms": 2304,
+          "hash": "4ac39ccccb390dd018860aae7a13348dbb74c95f48dec96c69301a4f6d987f84",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-df8ad527eefb\",\"total\":10,\"keep\":[1,2,3,4]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 3,
+        "arm": "reopen",
+        "responseHash": "69b776b075b65d070e9a4be060963cfeaf2a076cf10c1994fdc5ab5a16261416"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4627,
+            "output": 35,
+            "cached": 0,
+            "written": 4624,
+            "reasoning": 8
+          },
+          "ms": 1288,
+          "hash": "e836089d79024524348c97ad0e0abd06f0cfd52fb5902ecdc025a706c8e24a1d",
+          "calls": [
+            {
+              "valid": true,
+              "resultHash": "69b776b075b65d070e9a4be060963cfeaf2a076cf10c1994fdc5ab5a16261416"
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 8737,
+            "output": 34,
+            "cached": 4624,
+            "written": 4110,
+            "reasoning": 0
+          },
+          "ms": 1422,
+          "hash": "63fd90f1233f1b7999b56e2556589ed9d4f6a3d59db4e43fadfd48c88a12a015",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-df8ad527eefb\",\"total\":10,\"keep\":[1,2,3,4]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 3,
+        "arm": "mcp",
+        "responseHash": "69b776b075b65d070e9a4be060963cfeaf2a076cf10c1994fdc5ab5a16261416"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4577,
+            "output": 53,
+            "cached": 0,
+            "written": 4574,
+            "reasoning": 23
+          },
+          "ms": 1855,
+          "hash": "3ba883f00d38fedb833358a59743ee50bba33a2f6782c9ed68f1e23fe46c0fba",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-df8ad527eefb\",\"total\":10,\"keep\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 4,
+        "arm": "reopen",
+        "responseHash": "d9bc298f88532ad0250a68df4e0794f4d8c4213e3bd232a9f6995cb41ed4e428"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4744,
+            "output": 37,
+            "cached": 0,
+            "written": 4741,
+            "reasoning": 8
+          },
+          "ms": 1278,
+          "hash": "b5b7c14d318a46df850be31000754121fae2554da72cf3cc49b9377e0d40cb01",
+          "calls": [
+            {
+              "valid": true,
+              "resultHash": "d9bc298f88532ad0250a68df4e0794f4d8c4213e3bd232a9f6995cb41ed4e428"
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 9016,
+            "output": 29,
+            "cached": 4741,
+            "written": 4272,
+            "reasoning": 0
+          },
+          "ms": 1138,
+          "hash": "7a578d9939ab3c8e810aed3a16ee38ca86fc06f1e08302cde2c30e139951c63e",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-4e9ad23fa60d\",\"total\":10,\"keep\":[]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 4,
+        "arm": "mcp",
+        "responseHash": "d9bc298f88532ad0250a68df4e0794f4d8c4213e3bd232a9f6995cb41ed4e428"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4694,
+            "output": 49,
+            "cached": 0,
+            "written": 4691,
+            "reasoning": 17
+          },
+          "ms": 1510,
+          "hash": "4ee83c1e05ea897662821089a5cc639e9b158e47fbf909c77232e8b369a75bef",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-4e9ad23fa60d\",\"total\":10,\"keep\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 4,
+        "arm": "api",
+        "responseHash": "d9bc298f88532ad0250a68df4e0794f4d8c4213e3bd232a9f6995cb41ed4e428"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 4885,
+            "output": 29,
+            "cached": 0,
+            "written": 4882,
+            "reasoning": 0
+          },
+          "ms": 2010,
+          "hash": "d3d6bd0825d37639db592992da67c212d98da869cd3af1e806f070580a55c012",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-4e9ad23fa60d\",\"total\":10,\"keep\":[]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 5,
+        "arm": "reopen",
+        "responseHash": "11dd0c1554f7eaf68c5d3ced10ead955d228a4d13cd50b9f83af5649dfbb6c9c"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 5070,
+            "output": 38,
+            "cached": 0,
+            "written": 5067,
+            "reasoning": 10
+          },
+          "ms": 1532,
+          "hash": "814e67c7958308fa66a3181d4ad783afee4ef0bd74450d74bace0480b9b4876c",
+          "calls": [
+            {
+              "valid": true,
+              "resultHash": "11dd0c1554f7eaf68c5d3ced10ead955d228a4d13cd50b9f83af5649dfbb6c9c"
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 9583,
+            "output": 28,
+            "cached": 5067,
+            "written": 4513,
+            "reasoning": 0
+          },
+          "ms": 1870,
+          "hash": "ba31015dee3d81f27a3820581720be133c56ac635340f379b1aa29109f252942",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-3a0149cbaf01\",\"total\":10,\"keep\":[]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 5,
+        "arm": "mcp",
+        "responseHash": "11dd0c1554f7eaf68c5d3ced10ead955d228a4d13cd50b9f83af5649dfbb6c9c"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 5020,
+            "output": 50,
+            "cached": 0,
+            "written": 5017,
+            "reasoning": 19
+          },
+          "ms": 2909,
+          "hash": "51819afb6f1bae928a7d232a0b0919051c3ad9f1a4759b9377cfa4a2427f7bfb",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-3a0149cbaf01\",\"total\":10,\"keep\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 5,
+        "arm": "api",
+        "responseHash": "11dd0c1554f7eaf68c5d3ced10ead955d228a4d13cd50b9f83af5649dfbb6c9c"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 5127,
+            "output": 44,
+            "cached": 0,
+            "written": 5124,
+            "reasoning": 14
+          },
+          "ms": 2978,
+          "hash": "a22aa843b6fe93a27aaae6964ea2345d35564e9e6651b3b6d7f9ecc83bb8a533",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-3a0149cbaf01\",\"total\":10,\"keep\":[]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 6,
+        "arm": "api",
+        "responseHash": "33765d61a4fa64fe4f3334b460a75a503366731d4975154ed4f0179f464ea8d8"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1168,
+            "output": 49,
+            "cached": 0,
+            "written": 1165,
+            "reasoning": 17
+          },
+          "ms": 3365,
+          "hash": "a4fa1f81f258e9c3666173ec7251ebffe1ffed6dd4739e5e85edc9ebe6903571",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-f5d6b66bdcb1\",\"total\":2,\"keep\":[1]}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 6,
+        "arm": "mcp",
+        "responseHash": "33765d61a4fa64fe4f3334b460a75a503366731d4975154ed4f0179f464ea8d8"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1106,
+            "output": 60,
+            "cached": 0,
+            "written": 1103,
+            "reasoning": 28
+          },
+          "ms": 3360,
+          "hash": "c375928795d6556d71063f69adb85be0fa3db8152bbaa96770a007f2b6c4df8f",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-f5d6b66bdcb1\",\"total\":2,\"keep\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "index": 6,
+        "arm": "reopen",
+        "responseHash": "33765d61a4fa64fe4f3334b460a75a503366731d4975154ed4f0179f464ea8d8"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1156,
+            "output": 37,
+            "cached": 0,
+            "written": 1153,
+            "reasoning": 8
+          },
+          "ms": 3743,
+          "hash": "f1b4b491d3d47da6167325fd553d84cabbe9e7ccb0290c40a6bdea13b7316058",
+          "calls": [
+            {
+              "valid": true,
+              "resultHash": "33765d61a4fa64fe4f3334b460a75a503366731d4975154ed4f0179f464ea8d8"
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 2065,
+            "output": 30,
+            "cached": 1153,
+            "written": 909,
+            "reasoning": 0
+          },
+          "ms": 2686,
+          "hash": "f9eec21cb757996441c21b8fcaac42503ac839bb6ea22711e78b753b89572ce2",
+          "calls": [],
+          "answer": "{\"receipt\":\"obs-f5d6b66bdcb1\",\"total\":2,\"keep\":[1]}"
+        }
+      ]
+    }
+  ],
+  "seal": "5e230671ca96da2b1c5e3be8639f52d75290ec3c6206467fc45b575c4bdd2739"
+}

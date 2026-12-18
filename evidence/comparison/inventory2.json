@@ -1,0 +1,2208 @@
+{
+  "label": "restore-inventory-r2",
+  "start": "2026-12-18T18:47:50.831Z",
+  "end": "2026-12-18T18:49:24.952Z",
+  "charge": 334663000,
+  "round": 2,
+  "model": "gpt-6.1-terra",
+  "native": {
+    "context": 1050000,
+    "input": 922000,
+    "output": 128000,
+    "effort": "medium"
+  },
+  "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+  "versions": {
+    "exa": "3.5.1",
+    "firecrawl": "3.43.0",
+    "tavily": "0.2.22",
+    "perplexity": "1.5.0"
+  },
+  "packets": [
+    {
+      "job": {
+        "provider": "exa",
+        "channel": "mcp",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1601,
+            "output": 56,
+            "cached": 1598,
+            "written": 0,
+            "reasoning": 11
+          },
+          "ms": 2366,
+          "hash": "21949baad315ecc9a4e07336a174fd22d8716cebbfbfb01d4e6d5a92a59cd9e9",
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "ms": 708,
+              "failed": false,
+              "callHash": "510fcf4ef9f521a711ebc508915fc8c22eace85d9b3f7e077e8bbca33b8b9731",
+              "deliveryHash": "00964044f08b8486d10d0ab4e6474185e55e3fa3f1a7fa8671df3f9602e80a3e",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 653,
+                  "requestHash": "4a9d31d24fd67ead4e0b3555c4e1a4a026a9ab3067fccee8018b8ed44406f692",
+                  "responseHash": "17ba808a06055eb56c82ec663e2ca14aa8ca7c42781683ad53a02ef2382c5d38"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "ef24403358a03cad2",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "a55cfb0df5d4f7638b4eb1e8bac792db426fd3abc1f2896d16efd9fe9f4e69a3",
+                  "sourceHash": "b23a3b32f1b9267e7c4602704e1856237447e02d5e67b8e505a3a9a27a1c13b8"
+                },
+                {
+                  "field": "B",
+                  "ref": "ef24403358a03cad2",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "a55cfb0df5d4f7638b4eb1e8bac792db426fd3abc1f2896d16efd9fe9f4e69a3",
+                  "sourceHash": "b23a3b32f1b9267e7c4602704e1856237447e02d5e67b8e505a3a9a27a1c13b8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "ec28ed24aea1ae6a6",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "efc9dafebadbb4a1eec2f9d2c2dc95122a5833f28a681c5e7bd7d7beaf52ef47",
+                  "sourceHash": "b23a3b32f1b9267e7c4602704e1856237447e02d5e67b8e505a3a9a27a1c13b8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "eafa1058efb151daa",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "d936ae08497322490f5d64f428955e55911bd01d130082810bd5b2e52861d531",
+                  "sourceHash": "b23a3b32f1b9267e7c4602704e1856237447e02d5e67b8e505a3a9a27a1c13b8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 2523,
+            "output": 57,
+            "cached": 1598,
+            "written": 922,
+            "reasoning": 0
+          },
+          "ms": 2326,
+          "hash": "6a94eaebd9b98e8cfea06c5c80066cbcf706c5168aab2f7b193d2fb6c4ee248a",
+          "calls": [
+            {
+              "name": "web_fetch_exa",
+              "ms": 157,
+              "failed": false,
+              "callHash": "a55508697f06c5f76de4edfc62d20efd1539f91edece177a65057dfa6974731f",
+              "deliveryHash": "1f1f45500e1a471678697892a1d9e1f1a21f859b72bbbb0d16b741b2e6337619",
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 2000000,
+                  "basis": "reported",
+                  "ms": 147,
+                  "requestHash": "e51df27e0463a9ce867949d0ae3d33b8a43d15894f7fb8653129e7c0cb78e232",
+                  "responseHash": "5083caa80b3178dac3007630ab147cab05f960bc443b77566042f3b5b5021bd9"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "ee58b4ec5e1dbc0b0",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "759c402e96ab853f1b28bdcaaa0267c1fec81058cf30b19206b826e2b67bc224",
+                  "sourceHash": "d9d56348e542ae1a6b31973d793a9f5787df4ee173cd6f8bfd44f290c7511443"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e4cb71c96197b19be",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "2bd65a4fe903d0d0ce5cdd83d9f8dbeff3b731c27245f66001759884b24ccaa4",
+                  "sourceHash": "7d5161b9fd56c4811e0d6cf121d9ab83c474dafced5260c5a02119b0366cc115"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 3433,
+            "output": 94,
+            "cached": 2520,
+            "written": 910,
+            "reasoning": 0
+          },
+          "ms": 3167,
+          "hash": "9d2c71b4d614544e6dc516037ffe67ff9ea9e3b4c79ceabc15b4101bb2863ee6",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"ef24403358a03cad2\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"ee58b4ec5e1dbc0b0\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"e4cb71c96197b19be\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 3724,
+            "output": 85,
+            "cached": 1538,
+            "written": 2183,
+            "reasoning": 10
+          },
+          "ms": 2067,
+          "hash": "cc1e5967140ddf41365b1a7877c14ae5822ede486d8f139a5c19e6b4f7ae50ca",
+          "calls": [
+            {
+              "name": "web_fetch_exa",
+              "ms": 243,
+              "failed": false,
+              "callHash": "3ce14c4bd98f0af1b1abd683cd7147022b351975fd880a0367ea2bfd11992a64",
+              "deliveryHash": "bd09dd428aff0f85245e2f3bb68810d562b730a4dfdc88b1e37931afae72cd55",
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 3000000,
+                  "basis": "reported",
+                  "ms": 235,
+                  "requestHash": "ad9fc2fc833992d488ccd5778b539024a7d52485607f63987c50812a55e87b71",
+                  "responseHash": "8f40d0126305a029bb1810d93f940d6db5666106fc351ff6878796a13d651aa4"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "e8c4a4e488f4a82dd",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "3f516d4a8eb2814c55be283101552ccf84e7a2f360d0c2a19090ca916cf2ebc4",
+                  "sourceHash": "15e246dc24a303621b04ea0764881427b233cd701db38bfdcebc5808228560e6"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "eddb7ce5505663f61",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "0ab75d425a00151e8f004f6c031f1e82f12bfa5acf2ab343237a337c86ca83d9",
+                  "sourceHash": "15e246dc24a303621b04ea0764881427b233cd701db38bfdcebc5808228560e6"
+                },
+                {
+                  "field": "B",
+                  "ref": "edc63a9ef8f674a16",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "39c7cfb3cdcf59f1eb4caf5fcac57235f7ff9abcf1619d2a985d58202ba41795",
+                  "sourceHash": "15e246dc24a303621b04ea0764881427b233cd701db38bfdcebc5808228560e6"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "ec8e8ede48ecf8ea5",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "759c402e96ab853f1b28bdcaaa0267c1fec81058cf30b19206b826e2b67bc224",
+                  "sourceHash": "47d910d75567d14bb7736090e17e622c5d61cbf5b0944d4e1237a3be246ac9b5"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e96f3a29bc78cf13b",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "e22fb82f62f0f92cf3b5f9f27653d214c923e59c6ca4f92abb6c969dcc9c5663",
+                  "sourceHash": "47d910d75567d14bb7736090e17e622c5d61cbf5b0944d4e1237a3be246ac9b5"
+                },
+                {
+                  "field": "A",
+                  "ref": "e93e95d62f228759f",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "b1e2a5ee9c8eaa4926dbe2b434250a4c13775627b2c938d6faced811e5a1185a",
+                  "sourceHash": "47d910d75567d14bb7736090e17e622c5d61cbf5b0944d4e1237a3be246ac9b5"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e2376d00adda0dc34",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "2bd65a4fe903d0d0ce5cdd83d9f8dbeff3b731c27245f66001759884b24ccaa4",
+                  "sourceHash": "0b08b2555694c3865a1b2ffd268605febfd4820f6c8f1ae39bdd8deaa579a5d0"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e46fc3e9aaf3e3398",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "f7ee585a41fa475952761488c293c1e74cd5fe3232f747af2708830fb5dbe1e8",
+                  "sourceHash": "0b08b2555694c3865a1b2ffd268605febfd4820f6c8f1ae39bdd8deaa579a5d0"
+                },
+                {
+                  "field": "C",
+                  "ref": "e971306c85ccf5047",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "9193ae4e0896ef54898046a32f5e6ee84134cc90b0a067c3e099c34a2904fe61",
+                  "sourceHash": "0b08b2555694c3865a1b2ffd268605febfd4820f6c8f1ae39bdd8deaa579a5d0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 8111,
+            "output": 98,
+            "cached": 3721,
+            "written": 4387,
+            "reasoning": 0
+          },
+          "ms": 2037,
+          "hash": "1670ad73a23748b12592aeddfce1ce921bd48903e956c7450c4afd2c248ee2bb",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"e93e95d62f228759f\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"edc63a9ef8f674a16\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"e971306c85ccf5047\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 13151,
+      "traceHash": "54b3446e4f2d5a9d14ba6efd30122383147415e9094393cb430570cbc6153bda",
+      "toolsHash": "da58e54106331674e8d98f2a20929f1731b952d154278a557f6163605d9e9912"
+    },
+    {
+      "job": {
+        "provider": "exa",
+        "channel": "api",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 755,
+            "output": 188,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 3391,
+          "hash": "e59cf7b463039771b84ee97e9580f66c5b41f3f0aa0a650e04831016c1b8cb1f",
+          "calls": [
+            {
+              "name": "api_post",
+              "ms": 1147,
+              "failed": false,
+              "callHash": "afb169394cc3fc766e700a54779564c52d3dd7f406ff1a301a59b4eef2e3b243",
+              "deliveryHash": "92bffc5675a21932d4929eb5abb928770d74e76e7ccedc57c08cf88bc50bf50b",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 1146,
+                  "requestHash": "8cccebde50457ba156e0ef34dd733f8d553de92a9953547126058e87b39d1eac",
+                  "responseHash": "63a44a56356276734f595d8c038f0e91d3e67bc242d4265bc17e1a399eb69186"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "e49529f65546d6fa5",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "98bb3d2b3e52d7630eec9b68875230dd114f2dde3165c18f3ed549e9220dfaa2",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e0e52f6e642792077",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "76eefc88124d3adf68f8198aaee0df2b22ff763281bc38859ca1a9e88d32a767",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e87e63e27592b2e8d",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "0ab75d425a00151e8f004f6c031f1e82f12bfa5acf2ab343237a337c86ca83d9",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "B",
+                  "ref": "e93d931f30a03fedd",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "64b3c709d123e8d2cc155074f6611aa3d6a1c0a8f851c4c38bf68e65df2cf563",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "eea0412f57784d07e",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "98bb3d2b3e52d7630eec9b68875230dd114f2dde3165c18f3ed549e9220dfaa2",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e5c44247cbe0e2027",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "76eefc88124d3adf68f8198aaee0df2b22ff763281bc38859ca1a9e88d32a767",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "ecdbdfd8f1083764b",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "0ab75d425a00151e8f004f6c031f1e82f12bfa5acf2ab343237a337c86ca83d9",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "B",
+                  "ref": "e964a0b551f3ee165",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "64b3c709d123e8d2cc155074f6611aa3d6a1c0a8f851c4c38bf68e65df2cf563",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e3c5f469dbadf0d1a",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "98bb3d2b3e52d7630eec9b68875230dd114f2dde3165c18f3ed549e9220dfaa2",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e10516a535f78c4b1",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "76eefc88124d3adf68f8198aaee0df2b22ff763281bc38859ca1a9e88d32a767",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e5da02b0008e44cc1",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "0ab75d425a00151e8f004f6c031f1e82f12bfa5acf2ab343237a337c86ca83d9",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                },
+                {
+                  "field": "B",
+                  "ref": "ef09522775976675e",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "64b3c709d123e8d2cc155074f6611aa3d6a1c0a8f851c4c38bf68e65df2cf563",
+                  "sourceHash": "76b88a382d56f365d45d023ca538f0e2098cf914a5afb98455f5b3304a5265f8"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 1013,
+              "failed": false,
+              "callHash": "d0721c213596343b703b79e668fcf1cc807967431344cdc6b2bf8f88afd63ae3",
+              "deliveryHash": "430b78697de43b3cc8283bb9ffa4bbb1299655b4ee58587ad9230c576dde2acf",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 1005,
+                  "requestHash": "6d11a76b6dcc40a00a027fa3652b633d4f7a4b48a30da47eebd3cab68aecd275",
+                  "responseHash": "d73f54ce7447ca46210c6ae42f139ff3e0793837f9bbbb37e5287db721f6f019"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "ed29b8accf91c28ab",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "153ce36bac5f93f8245751b7bd11183dcd6676cbfeb35efb102e616822c7cf8e",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e354aaeb62adc3249",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "fda317ed42bd0b49478ce27292e9d1d5a8af5b82c4378482adf2feba9274c357",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e3f51293c2cf3d8bb",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "e22fb82f62f0f92cf3b5f9f27653d214c923e59c6ca4f92abb6c969dcc9c5663",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "A",
+                  "ref": "e9cbaf079e1635159",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "1606e24a3a4a67f3baaaa4390e80da039d052c8d7409e772bf0d2ee92551419d",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e617ff8bef22ac884",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "153ce36bac5f93f8245751b7bd11183dcd6676cbfeb35efb102e616822c7cf8e",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e8d415571fd768bf7",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "fda317ed42bd0b49478ce27292e9d1d5a8af5b82c4378482adf2feba9274c357",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "ebfa25836aba9db7a",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "e22fb82f62f0f92cf3b5f9f27653d214c923e59c6ca4f92abb6c969dcc9c5663",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "A",
+                  "ref": "eef9a0f067aded934",
+                  "url": "https://www2.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "1606e24a3a4a67f3baaaa4390e80da039d052c8d7409e772bf0d2ee92551419d",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e133e94df71b3d049",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "153ce36bac5f93f8245751b7bd11183dcd6676cbfeb35efb102e616822c7cf8e",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "ea1df5201e927e1dd",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "fda317ed42bd0b49478ce27292e9d1d5a8af5b82c4378482adf2feba9274c357",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e0b588af9af597ba3",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "e22fb82f62f0f92cf3b5f9f27653d214c923e59c6ca4f92abb6c969dcc9c5663",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                },
+                {
+                  "field": "A",
+                  "ref": "e83fe14be04b2244b",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "1606e24a3a4a67f3baaaa4390e80da039d052c8d7409e772bf0d2ee92551419d",
+                  "sourceHash": "a692c69a2f54ae5f8da403e8efad15191c1c28d55994abcbae2655ee755b0320"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 1018,
+              "failed": false,
+              "callHash": "cd257c40f35cf7fa294a901a56343304844cb6820094af72597cd037cef50323",
+              "deliveryHash": "09ffb764f2357b12c9d8409654c7f93b8c987b55262ff51fcc2f74978ab5cc74",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 1006,
+                  "requestHash": "3d7e8569bbb0388875459db3fa12d0cd706f02840035f20e59dc7c5f92adeb92",
+                  "responseHash": "21bd3063e1f0d4e6c5c01d8e3e1ba19fb6704efebde3835fca3d1f8a0f023c5b"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch3",
+                  "ref": "e9c927c2d05be00cc",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "1880a7a4479337593e83ab13174e619167d3a0b1d70cc61c22356a576fd822cf",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e6b6e26ba970b0063",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "5115e67665087924cdcd1654ee7bb624237878fe033c72e473e2f0d04d03f9a4",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e7cfcd7b75358d399",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "f7ee585a41fa475952761488c293c1e74cd5fe3232f747af2708830fb5dbe1e8",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                },
+                {
+                  "field": "C",
+                  "ref": "ea2c11f9356a3c963",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "9193ae4e0896ef54898046a32f5e6ee84134cc90b0a067c3e099c34a2904fe61",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "efc8401607bf5ab57",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "1880a7a4479337593e83ab13174e619167d3a0b1d70cc61c22356a576fd822cf",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "ea9c26c9e13fbe1cd",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "5115e67665087924cdcd1654ee7bb624237878fe033c72e473e2f0d04d03f9a4",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "eed85b63976c03e1b",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "f7ee585a41fa475952761488c293c1e74cd5fe3232f747af2708830fb5dbe1e8",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                },
+                {
+                  "field": "C",
+                  "ref": "ea80a3849d1e9c9b4",
+                  "url": "https://www3.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "9193ae4e0896ef54898046a32f5e6ee84134cc90b0a067c3e099c34a2904fe61",
+                  "sourceHash": "2f8f5a4759030a31c996016213b4ae5187393e10ae0d3787f0ae80a8d45e1e82"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 12552,
+            "output": 93,
+            "cached": 0,
+            "written": 12549,
+            "reasoning": 0
+          },
+          "ms": 2435,
+          "hash": "f0ab24f4cbe1617028cd54c34276db57d9955a27ba7e16aea07f29f3d97c89ed",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"e0e52f6e642792077\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"e354aaeb62adc3249\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"e6b6e26ba970b0063\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 12842,
+            "output": 141,
+            "cached": 0,
+            "written": 12839,
+            "reasoning": 41
+          },
+          "ms": 2996,
+          "hash": "cddd4ebf510b72dbb7a690a657f3b4e423d2d0f60ffec4c0927cb6d7100a5356",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"e9cbaf079e1635159\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"e93d931f30a03fedd\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"ea2c11f9356a3c963\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 10006,
+      "traceHash": "052e854a251d35072d01aa9ef186794ca5489443efc8a19db5b4b064da41e88d",
+      "toolsHash": "9ca1974f08755cbaf9f02a2765b6d6d96f54ac03f819496a4a772bb1ad07114e"
+    },
+    {
+      "job": {
+        "provider": "firecrawl",
+        "channel": "api",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 693,
+            "output": 240,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 17
+          },
+          "ms": 3738,
+          "hash": "7c1ae78c16ed208b45617365d34d3638ec494ed1962776953ae663d7a6e1fec1",
+          "calls": [
+            {
+              "name": "api_post",
+              "ms": 2837,
+              "failed": false,
+              "callHash": "2d54708c9d323b31127587d1a6331fefbbb5eec816a5d987607383f791eb5f71",
+              "deliveryHash": "7420571983dd5d2ddd632fa9b0a1c8345d8f99cf64f086a4df99a4439ea1c8f1",
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 2837,
+                  "requestHash": "4a923373083f76ade09f8d63c242b0ed685e346d44e7881cd9fdd2d3db82ecb3",
+                  "responseHash": "ff5e2f375a34097107fbdd3e151785985d2dd3e8f455ab8bf7777366a96d7dc1"
+                }
+              ],
+              "evidence": []
+            },
+            {
+              "name": "api_post",
+              "ms": 349,
+              "failed": false,
+              "callHash": "6508385d203ba43fa5941335c3b044b69c257c4fc7c2dc3565998813af88a3ef",
+              "deliveryHash": "5d81e428c727b373964c7b2ac409d6fced285bdaf6cc5dd427cac41181b6a856",
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 344,
+                  "requestHash": "a330015a08c280a21745867109c2a8ff7b6887be972701428c46c9d970f94c00",
+                  "responseHash": "4817aee2cc65c25146e255267788f318f72da105b0700eb034a0a2831b9173f1"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "ec1a59c452f1559de",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "e44d9dcc89aa7478c5f0932ef121f941a631bcb6501201e5446270d05728816d",
+                  "sourceHash": "9153691406348cfd38b51ce7280f3001fd4f8faa6e34c00f3dd26362f6892a22"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "ea2cc2827a893d26a",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "c47ef481491e944180c11659b911ff08c2adaef24570a01046711d73e9496fcd",
+                  "sourceHash": "9153691406348cfd38b51ce7280f3001fd4f8faa6e34c00f3dd26362f6892a22"
+                },
+                {
+                  "field": "B",
+                  "ref": "e647b2eedf42d7bda",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "4371ae9e6242de375adb1de3335f3649643821e17f472be1d99eb1c05e614ee8",
+                  "sourceHash": "9153691406348cfd38b51ce7280f3001fd4f8faa6e34c00f3dd26362f6892a22"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 254,
+              "failed": false,
+              "callHash": "fdb528b9ca290a89b92e8999c4bf84dd6aa798089e6fc0b87d9dd9d8a2e78a6e",
+              "deliveryHash": "38a3d3bf10e8767fae57a1b13c1beb5f83ba6de6ba96aa79b95de7ff1be12cb3",
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 243,
+                  "requestHash": "ee1b7cc6ea956f675d52c9f5e649d1f8157426477e9b984aa791989fefca2c79",
+                  "responseHash": "5e9d15d90c25b599b1e50dfb636f0174e9efd90d2d12fc12953385c018e08c17"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "e2491a31ebb8704a2",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "21af087a7e3b622a0c18ee5161dd932694e20d0abba22d95a4bed06af1974d3b",
+                  "sourceHash": "bb74757b9696c3ac45264cae3981b0de6ee604224996a94c828d64e5511856d7"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "ef3db1d82b36255f6",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "9ae851f828af4282de8a16f01efbde0eeda2a33727122215bb4c56a2c6335cce",
+                  "sourceHash": "bb74757b9696c3ac45264cae3981b0de6ee604224996a94c828d64e5511856d7"
+                },
+                {
+                  "field": "A",
+                  "ref": "e7775c813917d7097",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "6d996631bd2e754766ff181d24d2c55890dfb20565b7019caeccfc9d09214490",
+                  "sourceHash": "bb74757b9696c3ac45264cae3981b0de6ee604224996a94c828d64e5511856d7"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 261,
+              "failed": false,
+              "callHash": "f19b933242851b1c8607c8a63a7c501024833232d92e43a75ae587e768877615",
+              "deliveryHash": "cd9940c44c3c8d4bca86ec25ad3993416273d479b4ff6d866e0b71da66c3d57f",
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 241,
+                  "requestHash": "2535a0e4cb05fca03b74c6fa2932d79e815c1b61bbb42666ded7a5ba377880ca",
+                  "responseHash": "3a935f67583a25087d4d6447294fe994ecd1a41eea66650a3b48aae094546acd"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch3",
+                  "ref": "e1b2a586716b2290b",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "ede93a838e2e7af18973b2acbdf6afa773c7ac5b1da0d90e38c20e49c8933ee0",
+                  "sourceHash": "229f40b646db785d211349249296cd343655de1693577fda663d6bed6f630d92"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e478aaa0dca06da10",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "042132125877b765d196c9e6057da24371b88e4a58d944b4936850b58aceef6b",
+                  "sourceHash": "229f40b646db785d211349249296cd343655de1693577fda663d6bed6f630d92"
+                },
+                {
+                  "field": "C",
+                  "ref": "ed3d9989ec9c8f921",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "3a219290c6051cf211a29090b856936869c09c32fa19ebc205d980ac805188f6",
+                  "sourceHash": "229f40b646db785d211349249296cd343655de1693577fda663d6bed6f630d92"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 7860,
+            "output": 95,
+            "cached": 0,
+            "written": 7857,
+            "reasoning": 0
+          },
+          "ms": 2430,
+          "hash": "aefae96f7cd50033bb9c953a7a95cc1ba9b670f8369d15640334a840234f3a64",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"ec1a59c452f1559de\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"e2491a31ebb8704a2\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"e1b2a586716b2290b\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 8152,
+            "output": 139,
+            "cached": 0,
+            "written": 8149,
+            "reasoning": 38
+          },
+          "ms": 2463,
+          "hash": "dc841cb7cec8737709d41551c2e2ec5f4bc9803058bbf1544cf7db43491c19c4",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"e7775c813917d7097\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"e647b2eedf42d7bda\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"ed3d9989ec9c8f921\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 11507,
+      "traceHash": "9dfe2d08660e2bce6f67e3e307cd5138afc41845ec60cfa3cfe4780adebab169",
+      "toolsHash": "386073399aebdcf25018ef22186f592f66a633cf0e001f2c11a5ec6ab362863f"
+    },
+    {
+      "job": {
+        "provider": "firecrawl",
+        "channel": "mcp",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 2954,
+            "output": 94,
+            "cached": 2951,
+            "written": 0,
+            "reasoning": 36
+          },
+          "ms": 2320,
+          "hash": "366e82ff89c29fd273bf88b8b6c37d90bdf849635acdca459d6c8ba0be49b48f",
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "ms": 1727,
+              "failed": false,
+              "callHash": "a27da0883985562c39996e2db1a79683924e804006b3c4fcf9c0fbebd68c6c0f",
+              "deliveryHash": "14b3186aeaa129ea0a633df7951a0ac916952c7bb48ed94e41c020d49c805157",
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 10000000,
+                  "basis": "reported",
+                  "ms": 1704,
+                  "requestHash": "3b67f5e5e7f440e2d1097a8b08f8ba4b1bae2a98513b787e05738a9f0f5d12d4",
+                  "responseHash": "ae0bc6e4b26e83024e1542bc3b0fe4deae87698456f8dafb818bd28b5b02180d"
+                }
+              ],
+              "evidence": []
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 3912,
+            "output": 125,
+            "cached": 2951,
+            "written": 958,
+            "reasoning": 0
+          },
+          "ms": 2149,
+          "hash": "be6eaaa962a2f84e945ecd7338b6922d2322e1893c73e1a2acbc57c629d5c0bb",
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "ms": 161,
+              "failed": false,
+              "callHash": "673532bba9aa65b6e8be8f6cd77dc10581fcebfe6b0aac7a133a71b3c0d539eb",
+              "deliveryHash": "376c123726904b7b891742b647d9fc7ef7e02aad141d201a58142d7d6fd7286b",
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 153,
+                  "requestHash": "7effa92f6cc2ed9ad7c3196cbf7597997648e70e9b61b49e23a3a7c89b74dc04",
+                  "responseHash": "f5a39d6e1587532519671dba22405999123f08a756d5ac8c0d544d839e91685b"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "ead8341d238b236ec",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "e44d9dcc89aa7478c5f0932ef121f941a631bcb6501201e5446270d05728816d",
+                  "sourceHash": "29ada67599d1f19830b1d7a6b7260a27a1783527f50456cd3210c1a4fe5af4bb"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "ed0d79755399465b4",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "c47ef481491e944180c11659b911ff08c2adaef24570a01046711d73e9496fcd",
+                  "sourceHash": "29ada67599d1f19830b1d7a6b7260a27a1783527f50456cd3210c1a4fe5af4bb"
+                },
+                {
+                  "field": "B",
+                  "ref": "ee4f55872990f5aa8",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "4371ae9e6242de375adb1de3335f3649643821e17f472be1d99eb1c05e614ee8",
+                  "sourceHash": "29ada67599d1f19830b1d7a6b7260a27a1783527f50456cd3210c1a4fe5af4bb"
+                }
+              ]
+            },
+            {
+              "name": "firecrawl_scrape",
+              "ms": 521,
+              "failed": false,
+              "callHash": "7edab20927c4d4bac57db414cf574a5a3fa9d8d79111337f1f820bf3aefca59a",
+              "deliveryHash": "9cdc95fed99e76bfcba6983c40bd09a4603863cb1c0964e447f62a236e626d64",
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 251,
+                  "requestHash": "1634d784cde8b6609e9700cf3b6801973b27b7f563a355dc76e2fdef6de1a516",
+                  "responseHash": "3903e8734543871fd2f0bc9b8f035594587885f432f556e0643ce1491d66a3fc"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "e243fcb6dc4870dec",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "21af087a7e3b622a0c18ee5161dd932694e20d0abba22d95a4bed06af1974d3b",
+                  "sourceHash": "8e68ec1f418cbb890e3485b62f95ea9f39e21c8d5d10a1ad260d4050a2eb978c"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "ec40ce38b32264e36",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "9ae851f828af4282de8a16f01efbde0eeda2a33727122215bb4c56a2c6335cce",
+                  "sourceHash": "8e68ec1f418cbb890e3485b62f95ea9f39e21c8d5d10a1ad260d4050a2eb978c"
+                },
+                {
+                  "field": "A",
+                  "ref": "e8178c94d225b1ac9",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "6d996631bd2e754766ff181d24d2c55890dfb20565b7019caeccfc9d09214490",
+                  "sourceHash": "8e68ec1f418cbb890e3485b62f95ea9f39e21c8d5d10a1ad260d4050a2eb978c"
+                }
+              ]
+            },
+            {
+              "name": "firecrawl_scrape",
+              "ms": 423,
+              "failed": false,
+              "callHash": "15f814271e2c98a0ed86fdf3fb56219d94713dca76b26cc75859bd74f7a82f4f",
+              "deliveryHash": "b79e4a9be9f26ef9fd0be17083ab24c7b3f3ca07b2700b571377ef0b5d8f9026",
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 163,
+                  "requestHash": "725f935113995dbdb21df63a360363725c21d3ef7037849cc0586d6e31b3d704",
+                  "responseHash": "10f489770cf7c98f7fe4c4da6730e979302b1780490728677c58e718c78a79cb"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch3",
+                  "ref": "ea69355b39d99f9df",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "ede93a838e2e7af18973b2acbdf6afa773c7ac5b1da0d90e38c20e49c8933ee0",
+                  "sourceHash": "75e323d00b2767a51bbd142369e4ca45c1ddf0f338708493a0c38035f963ade7"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e2878ce8a02be2f0c",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "042132125877b765d196c9e6057da24371b88e4a58d944b4936850b58aceef6b",
+                  "sourceHash": "75e323d00b2767a51bbd142369e4ca45c1ddf0f338708493a0c38035f963ade7"
+                },
+                {
+                  "field": "C",
+                  "ref": "e90f324f5e3c85bf9",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "3a219290c6051cf211a29090b856936869c09c32fa19ebc205d980ac805188f6",
+                  "sourceHash": "75e323d00b2767a51bbd142369e4ca45c1ddf0f338708493a0c38035f963ade7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 10870,
+            "output": 91,
+            "cached": 3909,
+            "written": 6958,
+            "reasoning": 0
+          },
+          "ms": 2033,
+          "hash": "81e44f8f2e97ba0603e15f25bf7eff24e5efea56244a61d966b94e9750efa965",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"ead8341d238b236ec\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"e243fcb6dc4870dec\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"ea69355b39d99f9df\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 11158,
+            "output": 150,
+            "cached": 2891,
+            "written": 8264,
+            "reasoning": 47
+          },
+          "ms": 3130,
+          "hash": "c5c845f272e38fa2288178f5dd4ae74040eaa30d4d208bc35c48ce405ac572ee",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"e8178c94d225b1ac9\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"ee4f55872990f5aa8\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"e90f324f5e3c85bf9\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 11930,
+      "traceHash": "4f7865ec9060bad020d8a25d809ec7292add6ca0687e8c1157096a0760074414",
+      "toolsHash": "0cfec66738abe0e560059df049bd36a4f51805b7cc566ae346bd637c356f542a"
+    },
+    {
+      "job": {
+        "provider": "tavily",
+        "channel": "mcp",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1174,
+            "output": 147,
+            "cached": 1171,
+            "written": 0,
+            "reasoning": 8
+          },
+          "ms": 3166,
+          "hash": "baa0233d091260cd9443ae0c5eb6407a969c5df0d6eef6a314c0565f6a2ee4d7",
+          "calls": [
+            {
+              "name": "tavily_search",
+              "ms": 354,
+              "failed": false,
+              "callHash": "74508097d7a90e3b4e2425dea3ac3ac9be9fbcb2965ea619d8820a9204239349",
+              "deliveryHash": "9e47942464bb191e17b5f53158f3eeb293564459e629432f62f06b0cfb24c47d",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 335,
+                  "requestHash": "b393129db0bcfcaa4088171ecdf215f7a899707f0cf6a0a79adb394150a1f49e",
+                  "responseHash": "47751ab5d84409fe4e165af77fc89bb3154c7f0da957ec4ede1f16ba50d45b65"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "e15a7927fe7e2835c",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "04cc05dbbd69b5d53dd8dc1f7ab0171c26f35d03a66f155835e6f5a8212afaf6",
+                  "sourceHash": "425765c82a0c8176025730dd662b12bcdbdeb31204c618d551e4b03bbb527e9b"
+                }
+              ]
+            },
+            {
+              "name": "tavily_search",
+              "ms": 453,
+              "failed": false,
+              "callHash": "586d705bc892d1cd00f54100ca94e646656de5960073b21cf508e34e088d050b",
+              "deliveryHash": "690f9088a277f56885dd37bd9e0d2607f7c300eb673376e17a741685749f00b2",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 254,
+                  "requestHash": "d9904b81065bf7679fee642e0cc20bf50908c33fdc3809ac8bbaf6a820338f54",
+                  "responseHash": "2ebc8d401accf8aa287dceeaad75000a2e7f1c1865d20c9125a4eb9cc04cbf9f"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "e9f0068e1d858bf2c",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "e5b53b526c1e4f7342bef69bd2d292618b36761047f9eaf60b55828f69e63d23",
+                  "sourceHash": "ee47a022146f93ca1cb299ab15bbc3c6f797e091ec89cfcec24f401d6704e0bc"
+                }
+              ]
+            },
+            {
+              "name": "tavily_search",
+              "ms": 440,
+              "failed": false,
+              "callHash": "2ebd157e03519d1717d9ba2822a772097bab37a95e4000ff679a5141b1a85e06",
+              "deliveryHash": "44503f1ddba58b9955d86007e14c41dd931d40994654ad68bfd8ddfd59ef3e8a",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 246,
+                  "requestHash": "d96466da58792b161714774d63277e122c4f4f836fad02c95ab3c986bd2ed8b5",
+                  "responseHash": "4701c953e69eba79a3a12242afd2e3d26cbb21e125a6efc64e741dfb903ff8b6"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch3",
+                  "ref": "e7828bfb05bf9c5e9",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "2d06541c776b9fb007e8442546cb0a092b19a57fa13778497c88df84dbef612e",
+                  "sourceHash": "ca8a56dc056982c62c6180593958045e840f72142ffc7ad61351c362f7afe4fd"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 2753,
+            "output": 74,
+            "cached": 1171,
+            "written": 1579,
+            "reasoning": 31
+          },
+          "ms": 2293,
+          "hash": "74dd1c6c022a7630efa15405fb106f2174583613a95f483319c8890b2204d26d",
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "ms": 121,
+              "failed": false,
+              "callHash": "5f8f9b92e17afc566ecbca3f8abed87a11ad780f3e092c3e7a2c1062a3f44a92",
+              "deliveryHash": "cd93afe5d7478754a69626c6a0d922ffdefa25c104cb685441cf9242c3fbf5a2",
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 118,
+                  "requestHash": "1843ce9daa85b59b3461c89cebd1139da6a4d2f830c7cb9b97bb1e761770c10d",
+                  "responseHash": "ea339e642c15210ce4b04b944f8bdd478182876a49c6832fef10d1289a3903ee"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch3",
+                  "ref": "e02bf2098ee48fbd4",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "8dae393c18b94968c417d9e9676bd4c7b43757e16b671c4b78ed263e50dfe256",
+                  "sourceHash": "909e23ebac145d24b494fe5e8ed9b3a443d9ca35555af93a2acca0104262b6f9"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e67e1fcef243c6a23",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "d7d8f8aaf13e1222385b9204f7052e4db1142497f2b7384bd083eccf6a50bc4e",
+                  "sourceHash": "909e23ebac145d24b494fe5e8ed9b3a443d9ca35555af93a2acca0104262b6f9"
+                },
+                {
+                  "field": "C",
+                  "ref": "e67e1fcef243c6a23",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "d7d8f8aaf13e1222385b9204f7052e4db1142497f2b7384bd083eccf6a50bc4e",
+                  "sourceHash": "909e23ebac145d24b494fe5e8ed9b3a443d9ca35555af93a2acca0104262b6f9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 5095,
+            "output": 98,
+            "cached": 2750,
+            "written": 2342,
+            "reasoning": 0
+          },
+          "ms": 2748,
+          "hash": "dd98dd5e07ffafab9f91c93536d3bf3a6c8997dea96957aec86ed01afb8d3b48",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"e15a7927fe7e2835c\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"e9f0068e1d858bf2c\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"e67e1fcef243c6a23\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 5390,
+            "output": 89,
+            "cached": 1111,
+            "written": 4276,
+            "reasoning": 15
+          },
+          "ms": 2836,
+          "hash": "674f24aa62f6afef22bf0df1089103039aa7f030b826400ae669e41833159289",
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "ms": 219,
+              "failed": false,
+              "callHash": "1431cc461374013cb4fb49cadd2eda77590ba422407b4cbd4c4040860628d5a4",
+              "deliveryHash": "715e3e3839399c69c5dc18363812923aadf0498e41cee883cf2e356460588ab5",
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 214,
+                  "requestHash": "bc67000c98dda9995e772da7e338bc6426a05652991c79d0e2b53d10a5dfca80",
+                  "responseHash": "51c8b197b48ebacc866c005d50b5777ccd049713ef8ded3cc226495735efb3e4"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "ed2e7acd5ebd83190",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "f7c0bfe97cab8a402f2fe22d6b145421beb1de14b5e33692eaf3374f21d0a49e",
+                  "sourceHash": "11a87b0f44e42cd03ae7c63ad045de3418ce04bef44f2eb1733c82e78047e861"
+                },
+                {
+                  "field": "B",
+                  "ref": "ed2e7acd5ebd83190",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "f7c0bfe97cab8a402f2fe22d6b145421beb1de14b5e33692eaf3374f21d0a49e",
+                  "sourceHash": "11a87b0f44e42cd03ae7c63ad045de3418ce04bef44f2eb1733c82e78047e861"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e2e8d5923d680d3e7",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "577e7d23d818b6b70c933a163a1061a6aceb43b519a789a820dfc8a7cc1ff8ad",
+                  "sourceHash": "93cadd87932568d1ce735a7d633fb2e34021d56761e058611c250498f9d6c51d"
+                },
+                {
+                  "field": "A",
+                  "ref": "e2e8d5923d680d3e7",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "577e7d23d818b6b70c933a163a1061a6aceb43b519a789a820dfc8a7cc1ff8ad",
+                  "sourceHash": "93cadd87932568d1ce735a7d633fb2e34021d56761e058611c250498f9d6c51d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 6743,
+            "output": 102,
+            "cached": 5387,
+            "written": 1353,
+            "reasoning": 0
+          },
+          "ms": 3236,
+          "hash": "9a9d299245e88334fe34010a71b3fad123decad401da79f3a3f5955975545d59",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"e2e8d5923d680d3e7\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"ed2e7acd5ebd83190\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"e67e1fcef243c6a23\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 15130,
+      "traceHash": "314d05d4792a6f99c4edd06c7f4e49e0de262f2708756ab4d8bd14c2cde73dda",
+      "toolsHash": "ef9f51c7b3ba1c42039ec93644f67135d5cde473a6e9430636edbea686684b8d"
+    },
+    {
+      "job": {
+        "provider": "tavily",
+        "channel": "api",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 704,
+            "output": 243,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 3893,
+          "hash": "c388e8ac146daf978af3545a0619c18577c9987cc91d0543a92885078329ea0f",
+          "calls": [
+            {
+              "name": "api_post",
+              "ms": 289,
+              "failed": false,
+              "callHash": "a2aae41a85031f33cf881ceca9494dabd7b450b7e3e7d669885fefd864fe7ee2",
+              "deliveryHash": "55ea25cf49508253a974c6b4366e26f2267f349c36739c17f1470393af397f3b",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 289,
+                  "requestHash": "fa86fca79c27c411a26e18ed681723e8b10a37ef835d1158cdeebf7a4421532a",
+                  "responseHash": "a2220b6770e4339413cc2e0205a7482b2a514508f5c8e12d1f62a6140f593986"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "ec103eaa56edd767a",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "98bb3d2b3e52d7630eec9b68875230dd114f2dde3165c18f3ed549e9220dfaa2",
+                  "sourceHash": "d39ab42a7b45c4a5f10eeca8d4bb9c5963d6ba51fa162931a2eb782018de9ce3"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e81f9f2a0aaa3dada",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "c84cbd51911be6bf9f5466685256227763e7f5eea2d95f30d90887f9850b0996",
+                  "sourceHash": "d39ab42a7b45c4a5f10eeca8d4bb9c5963d6ba51fa162931a2eb782018de9ce3"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 299,
+              "failed": false,
+              "callHash": "825584d8a731b52dda84ca0837005ada78c59cfe8cc3b22c192ffa636927605f",
+              "deliveryHash": "b0ad6145eb8c328eb8fe228744c724080c40dd13e24fa2d327db5f4c640f50e6",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 294,
+                  "requestHash": "e77c2be32f08a4d29d4c4230aa247860213c6aebbf76a55d868d4b98ee4cba4e",
+                  "responseHash": "8fd4b98340294167dcbc291abbd2404aadafd41fe392b1c197069e1d13ff4eac"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "e4e759134fc262016",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "153ce36bac5f93f8245751b7bd11183dcd6676cbfeb35efb102e616822c7cf8e",
+                  "sourceHash": "0ffee130bf7a5ec35a50fbcda2ee3041432157fcdc6d94782d7f2ab03008a7d9"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e7ad198a481dea180",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "42e46123eb952250acbcb789a6c4d87087537ae028897199f9f87cf42107880a",
+                  "sourceHash": "0ffee130bf7a5ec35a50fbcda2ee3041432157fcdc6d94782d7f2ab03008a7d9"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 294,
+              "failed": false,
+              "callHash": "beff8593e7f3fe9802709686ef659a0ab784ae957eebb57020db269adcb10ba0",
+              "deliveryHash": "575a7ff7d4bcd9ea32489bdac72a1911770508afb812bd6f493d383376fdb1b3",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 284,
+                  "requestHash": "7566b8ab629f3c24819b4c18192d7cb70bee2ac2fe48365bc80f1c0df33e7e03",
+                  "responseHash": "6f48c177ff5bd2ad05a01f69e4ef706d7a82a0ed7b500773b7b66e10008d03ff"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch3",
+                  "ref": "e4f71e1f962b3808f",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "1880a7a4479337593e83ab13174e619167d3a0b1d70cc61c22356a576fd822cf",
+                  "sourceHash": "f54cc24fbb4887e37609274d98895ad7b1101a348b405b2fda44f412c7f1fb90"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 178,
+              "failed": false,
+              "callHash": "d9e87fc3cae5c50c1fc01fe967c2a6f9dd3faca926eaff27320c72facb23c936",
+              "deliveryHash": "993c9ec922437c6b0a404562f16395904df922e9b23037a56932a386322f975a",
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 162,
+                  "requestHash": "5595a8447fb62305fd826141573d0897642f5923ae5867ef02df922e9513e06d",
+                  "responseHash": "a9132b48b265a92a31fb8438371625a2bb1452376aba9b3d63b40c10c3c9a6f0"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "e3eee320f81108631",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "98bb3d2b3e52d7630eec9b68875230dd114f2dde3165c18f3ed549e9220dfaa2",
+                  "sourceHash": "53e8490fdb83ae3ba3c870238f8f9e3a84a6756bdd6267ebd199ecc09561030e"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "ef7bc3f5eb5326726",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "2b82cec4171926ec8e43c134a92bf56bf7e544662ab2f309041e621294a82ea2",
+                  "sourceHash": "53e8490fdb83ae3ba3c870238f8f9e3a84a6756bdd6267ebd199ecc09561030e"
+                },
+                {
+                  "field": "B",
+                  "ref": "ef7bc3f5eb5326726",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "2b82cec4171926ec8e43c134a92bf56bf7e544662ab2f309041e621294a82ea2",
+                  "sourceHash": "53e8490fdb83ae3ba3c870238f8f9e3a84a6756bdd6267ebd199ecc09561030e"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e170b7244a1954d9d",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "153ce36bac5f93f8245751b7bd11183dcd6676cbfeb35efb102e616822c7cf8e",
+                  "sourceHash": "bc3e590e2310ae68b0bba3028ac1c1e3c64584b76fc8d991215e1a7d473c0b9f"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "ee729c655d83e379f",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "b2b70eb70fe9e1877818e3091a42f881cedee45968cbda0199b0a6b694e1c363",
+                  "sourceHash": "bc3e590e2310ae68b0bba3028ac1c1e3c64584b76fc8d991215e1a7d473c0b9f"
+                },
+                {
+                  "field": "A",
+                  "ref": "ee729c655d83e379f",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "b2b70eb70fe9e1877818e3091a42f881cedee45968cbda0199b0a6b694e1c363",
+                  "sourceHash": "bc3e590e2310ae68b0bba3028ac1c1e3c64584b76fc8d991215e1a7d473c0b9f"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e34d0a91eb0c98561",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "1880a7a4479337593e83ab13174e619167d3a0b1d70cc61c22356a576fd822cf",
+                  "sourceHash": "909e23ebac145d24b494fe5e8ed9b3a443d9ca35555af93a2acca0104262b6f9"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "eee3ae04de79d9a59",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "d7d8f8aaf13e1222385b9204f7052e4db1142497f2b7384bd083eccf6a50bc4e",
+                  "sourceHash": "909e23ebac145d24b494fe5e8ed9b3a443d9ca35555af93a2acca0104262b6f9"
+                },
+                {
+                  "field": "C",
+                  "ref": "eee3ae04de79d9a59",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "d7d8f8aaf13e1222385b9204f7052e4db1142497f2b7384bd083eccf6a50bc4e",
+                  "sourceHash": "909e23ebac145d24b494fe5e8ed9b3a443d9ca35555af93a2acca0104262b6f9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 8600,
+            "output": 93,
+            "cached": 0,
+            "written": 8597,
+            "reasoning": 0
+          },
+          "ms": 2255,
+          "hash": "d18bad43681ab7b3e45bc4c29545f7c5acf5d8e07e05e22991931cb4c01f44ba",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"ef7bc3f5eb5326726\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"ee729c655d83e379f\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"eee3ae04de79d9a59\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 8890,
+            "output": 128,
+            "cached": 0,
+            "written": 8887,
+            "reasoning": 29
+          },
+          "ms": 3870,
+          "hash": "80e600225fbcffe9719b35dd9399cf650a4e93e3a21e86121f85a7ffc57fdc68",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"ee729c655d83e379f\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"ef7bc3f5eb5326726\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"eee3ae04de79d9a59\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 10357,
+      "traceHash": "0596c4927e002663ddfaed697280b407ecc142d0405ab2267bed7dfb789f8ed0",
+      "toolsHash": "4e41eaa197474c4ba4a1637e351352f8f57229a276e7eebb0166a305d82e1ca2"
+    },
+    {
+      "job": {
+        "provider": "perplexity",
+        "channel": "api",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 693,
+            "output": 177,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 18
+          },
+          "ms": 3542,
+          "hash": "34988432675824a97a4617ec86131470bda4f9657af489efdcd685eafc2c914b",
+          "calls": [
+            {
+              "name": "api_post",
+              "ms": 597,
+              "failed": false,
+              "callHash": "7bff0fc141a0b92bec39e2c31eddd14aa54b3ddb233a175f599620e0539b11a9",
+              "deliveryHash": "635e957faeb199ab9f8f5d674a192e72b5bf68b120738bc3d927225549c339c6",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 597,
+                  "requestHash": "a512c30583c1703a151ce742caba622a3a7322b5d2e9938948d3c825ab1e05cb",
+                  "responseHash": "30873c084a6ce03d693aa59edf03a85cbfc0208cb9c6061b2d631a6a365442ff"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "e50c6841a96d2bd63",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "98bb3d2b3e52d7630eec9b68875230dd114f2dde3165c18f3ed549e9220dfaa2",
+                  "sourceHash": "906f02c47492d83f0141107f335510abf677eaf74d97ad61ce407733023d9a67"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "e2e3fa829831cae71",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "35b8e0d8b9bb61074f5d080c9bf79537b107416863e657df19b644103c8694f8",
+                  "sourceHash": "906f02c47492d83f0141107f335510abf677eaf74d97ad61ce407733023d9a67"
+                }
+              ]
+            },
+            {
+              "name": "api_post",
+              "ms": 292,
+              "failed": false,
+              "callHash": "4063238848836c6baa0866b1a9f835f7ad7e3918c41cd3b3cb23f067d6afc8ce",
+              "deliveryHash": "b8e72337b893dccb41b09667698ccf82b42d58bf3d82806f1d0c498ddfd297a8",
+              "requests": [
+                {
+                  "path": "/v1/context",
+                  "status": 200,
+                  "cost": 3000000,
+                  "basis": "reported",
+                  "ms": 286,
+                  "requestHash": "5ac99ae801419f679f8a0b305f6ed3a17f18adae621146884b398883b5510d75",
+                  "responseHash": "bce5e81700fc741f3f386c6b02a7f78dd17bb04bfae71cd5e7d4138b76341246"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "ec5c6e7c255729519",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "df36b1aa4bbee7b484a9d2526b64102ed5ba099674bad0b616fc7393bbf8f0db",
+                  "sourceHash": "5105fd65fbf7a2daf34a402da332f79f1389fe4c8fbcc6b57533584687b4526b"
+                },
+                {
+                  "field": "patch1",
+                  "ref": "ed760c4ae86278783",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "changes in this specific patch release, version 3.50.1 (2025-06-06)",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "28d46a8f7ee4f1c53328d76f9d190ddd33858d1b32332809c8043312a796bce9",
+                  "sourceHash": "5105fd65fbf7a2daf34a402da332f79f1389fe4c8fbcc6b57533584687b4526b"
+                },
+                {
+                  "field": "B",
+                  "ref": "e27416895a37026d6",
+                  "url": "https://sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "f1cc8a9a524c46a5c08366b1266b645108b523607ddee8e64fd0dd72b98a49b6",
+                  "sourceHash": "5105fd65fbf7a2daf34a402da332f79f1389fe4c8fbcc6b57533584687b4526b"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "eaf3238ca284ec911",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "1844e75577cb0ff48528c16fca39bb5aff98e18dd2f41cf1044a07c946f5587c",
+                  "sourceHash": "464b229de2eed499c48f8b20beb7aadc11af95f7913c334065e53dbc44147ba1"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "eef00af78e52a4760",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "4b013464c58bead61d47b5696dac759307c10072f4c47cba130effd1e3b6f3a1",
+                  "sourceHash": "464b229de2eed499c48f8b20beb7aadc11af95f7913c334065e53dbc44147ba1"
+                },
+                {
+                  "field": "A",
+                  "ref": "e87df0c5a9e95bf2b",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "9d830165c113ec3426d86fef726a60ac5b92bf069479150d8f787da5b1a6b3fd",
+                  "sourceHash": "464b229de2eed499c48f8b20beb7aadc11af95f7913c334065e53dbc44147ba1"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "eecc2312d4df24be4",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "6103b30f5c054e05a14a9daa0ad3174b694de38635e6797c57e4933f88ba05f7",
+                  "sourceHash": "3ecb9f2f858c28d7e0186ed31fde84fc1ebcb430b69544b9f45bc6d05493c57a"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e2690d0ae0394b75d",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "e38b0494d60c7dcc3ecb9df635aea3403933ffd8f4405472b9e77af39721760e",
+                  "sourceHash": "3ecb9f2f858c28d7e0186ed31fde84fc1ebcb430b69544b9f45bc6d05493c57a"
+                },
+                {
+                  "field": "C",
+                  "ref": "efb3eb687627789c3",
+                  "url": "https://sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "1e4607b18758a66f483e0527ae1ac80177cf73ac68c27a9ae1125996a0460ec3",
+                  "sourceHash": "3ecb9f2f858c28d7e0186ed31fde84fc1ebcb430b69544b9f45bc6d05493c57a"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 5807,
+            "output": 92,
+            "cached": 0,
+            "written": 5804,
+            "reasoning": 0
+          },
+          "ms": 2363,
+          "hash": "fc7d4679c93a3729e9d502b185ebf079dc688bef7f9aa9304cfcc082bdd6c716",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"ec5c6e7c255729519\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"eaf3238ca284ec911\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"eecc2312d4df24be4\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 6096,
+            "output": 152,
+            "cached": 0,
+            "written": 6093,
+            "reasoning": 51
+          },
+          "ms": 3101,
+          "hash": "12747acc37b88f9609f70a7cafe5169740f120ab963e33533f306f28d0a7188a",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"e87df0c5a9e95bf2b\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"e27416895a37026d6\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"efb3eb687627789c3\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 9638,
+      "traceHash": "40ab6cab5ffd964cd45c4569052e1befd959e26039fd1287b010d1ce39feca6f",
+      "toolsHash": "058973801dddee073e1554d129fb71653b2ec8893276905550f904a30608bbea"
+    },
+    {
+      "job": {
+        "provider": "perplexity",
+        "channel": "mcp",
+        "round": 2
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 1746,
+            "output": 63,
+            "cached": 1743,
+            "written": 0,
+            "reasoning": 13
+          },
+          "ms": 2147,
+          "hash": "165ad93453e80b94707ad2be0c3d6d31c80ef0c23f11509fb794845112920b18",
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "ms": 544,
+              "failed": false,
+              "callHash": "07c212e320b7250b17af47c3ad693f8ef04401a0fddf8b1ef2ce4161dd751f63",
+              "deliveryHash": "63b5b801ebd7182cad608c43acf17281b854949c918f53a77a8c8ee77cb9db1a",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 509,
+                  "requestHash": "5ce512e01465dc9ac254eb53c5f7cd7d1b474b12e3d38fa1ad4f1cbc3afabed5",
+                  "responseHash": "9ea3169e3fc3f739806caffdf1b6f57968b383115e0fcdd5e21caabb1e0fddc8"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch1",
+                  "ref": "eb0457baa0909a355",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite release 3.50.1 on 2025-06-06",
+                  "original": "sqlite release 3.50.1 on 2025-06-06",
+                  "passageHash": "cf6316859459ae24f28b72ec70696d0f7664cd6a61cb86d81f3bcc80e1109d18",
+                  "sourceHash": "e6535904e61098a61314b4a48bf23b1609b4c4c4f0edcb6a57190fdab60f76c1"
+                },
+                {
+                  "field": "B",
+                  "ref": "eb0457baa0909a355",
+                  "url": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_1.html",
+                  "passage": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "original": "sqlite_source_id: 2025-06-06 14:52:32 b77dc5e0f596d2140d9ac682b2893ff65d3a4140aa86067a3efebe29dc914c95",
+                  "passageHash": "cf6316859459ae24f28b72ec70696d0f7664cd6a61cb86d81f3bcc80e1109d18",
+                  "sourceHash": "e6535904e61098a61314b4a48bf23b1609b4c4c4f0edcb6a57190fdab60f76c1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 2992,
+            "output": 160,
+            "cached": 1743,
+            "written": 1246,
+            "reasoning": 0
+          },
+          "ms": 2827,
+          "hash": "e530a60eb9605cf147a4c6b012026fe36ee161acc7abbf892010467db700347a",
+          "calls": [
+            {
+              "name": "perplexity_context",
+              "ms": 176,
+              "failed": false,
+              "callHash": "48cd2e61e8f18539d6c27d160aba46f06852cb990632ead3d606f5832039cceb",
+              "deliveryHash": "cc9c938304d7e460b684d1a170509609fe933f3ba119aca981043b8f51882cc5",
+              "requests": [
+                {
+                  "path": "/v1/context",
+                  "status": 200,
+                  "cost": 2000000,
+                  "basis": "reported",
+                  "ms": 170,
+                  "requestHash": "8b1e8cd3af3842acb885bf8c369323764aca103ca350954317cc2f9646cebe1f",
+                  "responseHash": "f7574831566d1fe566189a9e42b9db6f91b377c6eb2dfacb49182656f568e2f4"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "e4a9eb5795773d6dc",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "4f5dcce995ecbba3132b4b83de14909475284e221bbd6ef4a14c5ff30a783832",
+                  "sourceHash": "0ecf9180c07d2b47a0a12f8afb317150b469518e53a102cb73e60dd6973df287"
+                },
+                {
+                  "field": "patch2",
+                  "ref": "e16e32d5f0e19bf3c",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "changes in this specific patch release, version 3.50.2 (2025-06-28)",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "4b013464c58bead61d47b5696dac759307c10072f4c47cba130effd1e3b6f3a1",
+                  "sourceHash": "0ecf9180c07d2b47a0a12f8afb317150b469518e53a102cb73e60dd6973df287"
+                },
+                {
+                  "field": "A",
+                  "ref": "e8c9e0678fb87ba26",
+                  "url": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "a42d26cafab3727560cca0da9f8b254784e465599aea04b8ab0b1c0b399efcbe",
+                  "sourceHash": "0ecf9180c07d2b47a0a12f8afb317150b469518e53a102cb73e60dd6973df287"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "ec9d383d0cc0dc962",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "675c512f604abbe4e76960747c5efece16f5c2b2914bc43265bfb743b994a986",
+                  "sourceHash": "1cb1c4f09d80a5536e0441fd4c6afe2a038005e2af7b305bf394fcde6d9e79d0"
+                },
+                {
+                  "field": "patch3",
+                  "ref": "e3705b9d2c5e71772",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "changes in this specific patch release, version 3.50.3 (2025-07-17)",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "e38b0494d60c7dcc3ecb9df635aea3403933ffd8f4405472b9e77af39721760e",
+                  "sourceHash": "1cb1c4f09d80a5536e0441fd4c6afe2a038005e2af7b305bf394fcde6d9e79d0"
+                },
+                {
+                  "field": "C",
+                  "ref": "eb84b2f1b82169ead",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "8f9fe8e14ffc30a898b9456d0a27e6638ebc78f3fb718193b0f754a0e6591937",
+                  "sourceHash": "1cb1c4f09d80a5536e0441fd4c6afe2a038005e2af7b305bf394fcde6d9e79d0"
+                }
+              ]
+            },
+            {
+              "name": "perplexity_search",
+              "ms": 350,
+              "failed": false,
+              "callHash": "d27b065b4f067f1a2a2c7e9f73c923f8b1be2b5775951f02a507c2486f9fb75a",
+              "deliveryHash": "36fc0668e0d87d7835b20c0eaa08b62ea4896f5573c77f924f6c331e096b7776",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "estimate",
+                  "ms": 162,
+                  "requestHash": "bb79a2e74c6b3abd1a03de07739181063bd09950ae239b75b9b1fc328c07eccf",
+                  "responseHash": "d740dfd1386efbddf542b281973dd96782f043adec95ff8bdd41fcc1ec1114f8"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch2",
+                  "ref": "ed47c2c2328108394",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sqlite release 3.50.2 on 2025-06-28",
+                  "original": "sqlite release 3.50.2 on 2025-06-28",
+                  "passageHash": "d22f945c695c258c198de7ad0a442e56315204fae628d58e5c8ba706a878fc97",
+                  "sourceHash": "e8b09963e5a70fc2d7a958398330addda58f2777cd8c6d14579133ff30d88af1"
+                },
+                {
+                  "field": "A",
+                  "ref": "ed47c2c2328108394",
+                  "url": "https://sqlite.org/releaselog/3_50_2.html",
+                  "upstreamURL": "https://sqlite.org/releaselog/3_50_2.html",
+                  "passage": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "original": "sha3-256 for sqlite3.c: 889bf23942c52f38a6f182e71d3f0a03db490fd731f02147b1142c11153f3b3a",
+                  "passageHash": "d22f945c695c258c198de7ad0a442e56315204fae628d58e5c8ba706a878fc97",
+                  "sourceHash": "e8b09963e5a70fc2d7a958398330addda58f2777cd8c6d14579133ff30d88af1"
+                }
+              ]
+            },
+            {
+              "name": "perplexity_search",
+              "ms": 355,
+              "failed": false,
+              "callHash": "3291f65f661f4c3a5fe8f766a36a76f3631acdc9092e1f6963d399e6e6104c92",
+              "deliveryHash": "50bb2b272a4f09a02996b156349bfef4dfe44b6a295da1bc83274c9e4d740f97",
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "estimate",
+                  "ms": 161,
+                  "requestHash": "86ea719b0e79214316797b814c10f757a7b330b3a63fe0d7d19eccdb8168a957",
+                  "responseHash": "a3f7fb2cb1934ca9372afc4c3c500bcedddb461b4a6843e17d689b1b8029b1fa"
+                }
+              ],
+              "evidence": [
+                {
+                  "field": "patch3",
+                  "ref": "e384d5aaf79ac344a",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sqlite release 3.50.3 on 2025-07-17",
+                  "original": "sqlite release 3.50.3 on 2025-07-17",
+                  "passageHash": "e98e3b0d5534108a1c3b2cd715e3bd8506569428b928e2fd5f64b5b7586b6180",
+                  "sourceHash": "47af9251aa2e6d0721db67b6513ad97e10b216b769c021362871cb0b7e67b508"
+                },
+                {
+                  "field": "C",
+                  "ref": "e384d5aaf79ac344a",
+                  "url": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "upstreamURL": "https://www.sqlite.org/releaselog/3_50_3.html",
+                  "passage": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "original": "sha3-256 for sqlite3.c: 934fafe96caa7f4c16e82e0c2b674441a715c038acc9780bf15e09411daba70c",
+                  "passageHash": "e98e3b0d5534108a1c3b2cd715e3bd8506569428b928e2fd5f64b5b7586b6180",
+                  "sourceHash": "47af9251aa2e6d0721db67b6513ad97e10b216b769c021362871cb0b7e67b508"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 8951,
+            "output": 93,
+            "cached": 2989,
+            "written": 5959,
+            "reasoning": 0
+          },
+          "ms": 2682,
+          "hash": "4979c14bb632a8bd6871c81a3c7c1b2a7b5669b1cad887c1d865ab6b34a4084a",
+          "answer": "{\"patch1\":{\"value\":\"2025-06-06\",\"ref\":\"eb0457baa0909a355\"},\"patch2\":{\"value\":\"2025-06-28\",\"ref\":\"e4a9eb5795773d6dc\"},\"patch3\":{\"value\":\"2025-07-17\",\"ref\":\"ec9d383d0cc0dc962\"},\"choice\":\"3.50.2\"}",
+          "calls": []
+        },
+        {
+          "usage": {
+            "input": 9241,
+            "output": 140,
+            "cached": 1683,
+            "written": 7555,
+            "reasoning": 41
+          },
+          "ms": 2780,
+          "hash": "e21321667e333de7cb17532484173962a3bb16829b545d6f6d893879b3de494b",
+          "answer": "{\"A\":{\"value\":\"3.50.2\",\"ref\":\"e8c9e0678fb87ba26\",\"action\":\"accept\"},\"B\":{\"value\":\"3.50.1\",\"ref\":\"eb0457baa0909a355\",\"action\":\"wrong_identifier\"},\"C\":{\"value\":\"3.50.3\",\"ref\":\"eb84b2f1b82169ead\",\"action\":\"late\"},\"ship\":\"A\"}",
+          "calls": []
+        }
+      ],
+      "ms": 11383,
+      "traceHash": "03afe5870538f1a5585e1a55fe35c96f748eafb45fa6d46bdddc84e7af40e5c6",
+      "toolsHash": "9a727bc3de6b7afbe423ffbbdaf87a161a71e4adebebfa04aebebb9bd8fb9a07"
+    }
+  ],
+  "seal": "027d7fb95a68053c1d3a6de9e7e4a44a71b78004f29d47b649ec02a59e6083d1"
+}

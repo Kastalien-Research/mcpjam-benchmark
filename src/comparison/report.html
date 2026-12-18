@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>What survives a search? · MCPJam benchmark</title>
+    <style>
+      :root {
+        --ink: #102f36;
+        --soft: #4c666d;
+        --green: #006956;
+        --mint: #d8eee4;
+        --line: #cedddc;
+        --pale: #f1f6f5;
+        --paper: #fff;
+        --warn: #a03618;
+        --peach: #fce8dc;
+        --gold: #ffcd7c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 72px;
+      }
+      body {
+        margin: 0;
+        background: #e8efed;
+        color: var(--ink);
+        font:
+          16px/1.52 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--ink);
+        color: white;
+      }
+      nav div {
+        max-width: 1060px;
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        margin: auto;
+        padding: 12px 25px;
+        overflow: auto;
+        white-space: nowrap;
+      }
+      nav b {
+        margin-right: auto;
+        font-size: 14px;
+        color: #a6e0ca;
+      }
+      nav a {
+        font-size: 14px;
+        text-decoration: none;
+        color: white;
+        padding: 6px 0;
+      }
+      nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        border: 1px solid #8aa6a8;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: white;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button {
+        background: var(--mint);
+        color: var(--ink);
+        border: none;
+        font-size: 13px;
+      }
+      :focus-visible {
+        outline: 3px solid #d18725;
+        outline-offset: 3px;
+      }
+      main {
+        max-width: 1030px;
+        margin: 30px auto 60px;
+      }
+      section {
+        background: white;
+        border: 1px solid var(--line);
+        margin-bottom: 24px;
+        padding: 42px 56px 30px;
+        border-radius: 9px;
+        box-shadow: 0 4px 14px #16322e07;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      header,
+      footer,
+      .tag,
+      .mini {
+        font-weight: 650;
+        font-size: 12px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+      header {
+        color: var(--green);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 13px;
+      }
+      header span:last-child {
+        color: var(--soft);
+      }
+      footer {
+        margin-top: 30px;
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+        color: var(--soft);
+        font-size: 11px;
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(36px, 4.9vw, 58px)/1.06 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.035em;
+        margin: 25px 0 15px;
+        max-width: 850px;
+      }
+      h2 {
+        font-size: clamp(32px, 4.1vw, 46px);
+      }
+      h3 {
+        margin: 24px 0 9px;
+        font-size: 20px;
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 9px 0;
+      }
+      .lead {
+        font-size: 19px;
+        color: #254850;
+        line-height: 1.45;
+        max-width: 840px;
+      }
+      .small {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      .big {
+        font:
+          normal 34px/1.15 Georgia,
+          serif;
+        letter-spacing: -0.025em;
+        color: var(--green);
+      }
+      .stat {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 22px 0 15px;
+      }
+      .stat > div {
+        border-top: 3px solid var(--green);
+        padding: 16px;
+        background: var(--pale);
+        border-radius: 2px 2px 7px 7px;
+      }
+      .stat .loss {
+        border-color: var(--warn);
+        background: var(--peach);
+      }
+      .loss .big,
+      .miss {
+        color: var(--warn);
+      }
+      .stat strong {
+        font-size: 14px;
+      }
+      .stat .big {
+        display: block;
+        font-size: 45px;
+        margin: 7px 0 4px;
+      }
+      .mini,
+      .tag {
+        color: var(--green);
+      }
+      .tag {
+        font-size: 11px;
+      }
+      .note {
+        background: var(--ink);
+        border-radius: 7px;
+        padding: 16px 20px;
+        color: white;
+        margin: 18px 0;
+      }
+      .note b,
+      .note .mini {
+        color: var(--gold);
+      }
+      .note p {
+        margin: 4px 0;
+      }
+      .accent {
+        background: var(--mint);
+        border-left: 4px solid var(--green);
+        padding: 13px 17px;
+        margin: 17px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 25px;
+        margin: 16px 0;
+      }
+      .grid article {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .grid p {
+        margin: 5px 0;
+      }
+      .grid h3 {
+        margin: 0 0 7px;
+        font-size: 18px;
+      }
+      th,
+      td,
+      .big,
+      output,
+      select {
+        font-variant-numeric: tabular-nums;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        margin: 0;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 9px 8px;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 12px;
+        color: #3e5b62;
+        background: var(--pale);
+        font-weight: 650;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      td.good {
+        color: var(--green);
+      }
+      .scroll {
+        overflow: auto;
+        margin: 14px 0;
+      }
+      .box {
+        background: var(--pale);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 20px 22px;
+        margin: 19px 0;
+      }
+      .box .row {
+        flex-wrap: wrap;
+      }
+      .box h3 {
+        margin: 0;
+      }
+      .box select {
+        font-size: 14px;
+      }
+      .box table {
+        background: white;
+      }
+      .box label {
+        font-size: 14px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .scores {
+        display: grid;
+        gap: 5px;
+        grid-template-columns: repeat(10, 1fr);
+        margin: 16px 0 12px;
+      }
+      .score {
+        padding: 10px 2px;
+        border-radius: 5px;
+        text-align: center;
+        background: white;
+        color: var(--soft);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .score strong {
+        font-size: 11px;
+        display: block;
+      }
+      .score.active {
+        background: var(--green);
+        color: white;
+      }
+      output {
+        font-weight: 660;
+      }
+      .options {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      details {
+        margin: 9px 0 0;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--green);
+        font-weight: 640;
+        font-size: 15px;
+      }
+      code {
+        font:
+          12px/1.5 ui-monospace,
+          Menlo,
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      .proof {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .proof code {
+        display: block;
+        margin-top: 6px;
+      }
+      .proof a {
+        font-weight: 650;
+      }
+      .proof span {
+        float: right;
+      }
+      pre {
+        font:
+          12px/1.55 ui-monospace,
+          Menlo,
+          monospace;
+        background: white;
+        padding: 12px;
+        border-radius: 5px;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      input[type="range"] {
+        accent-color: var(--green);
+        width: 100%;
+        margin: 15px 0;
+      }
+      .print {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        main {
+          margin: 0 auto;
+        }
+        section {
+          border: none;
+          border-radius: 0;
+          margin-bottom: 12px;
+          padding: 25px 23px;
+        }
+        .stat > div {
+          padding: 13px;
+        }
+        .stat .big {
+          font-size: 36px;
+        }
+        .scores {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        nav div {
+          gap: 17px;
+          padding: 10px 20px;
+        }
+        nav b {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        nav #print {
+          display: none;
+        }
+        nav div {
+          justify-content: space-between;
+          gap: 8px;
+          padding: 9px 12px;
+        }
+        nav a {
+          font-size: clamp(11px, 3.5vw, 14px);
+        }
+        header span:last-child {
+          text-align: right;
+        }
+        body {
+          font-size: 15px;
+        }
+        .stat {
+          gap: 6px;
+          margin-top: 17px;
+        }
+        .stat > div {
+          padding: 9px 8px;
+        }
+        .stat .big {
+          font-size: 29px;
+        }
+        .stat strong {
+          font-size: 12px;
+        }
+        .stat .small {
+          font-size: 12px;
+          line-height: 1.35;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        .lead {
+          font-size: 17px;
+        }
+        .box {
+          padding: 16px 12px;
+        }
+        .box label {
+          gap: 6px;
+        }
+        .box select {
+          padding: 7px 9px;
+        }
+        header,
+        footer {
+          font-size: 10px;
+          letter-spacing: 0.6px;
+        }
+        .tag {
+          letter-spacing: 0.4px;
+        }
+        .note {
+          padding: 14px 16px;
+        }
+        th,
+        td {
+          padding: 8px 6px;
+        }
+        .scroll {
+          margin-right: -10px;
+        }
+        .score {
+          font-size: 12px;
+        }
+        .proof span {
+          float: none;
+          display: block;
+        }
+      }
+      @page {
+        size: Letter;
+        margin: 0;
+      }
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        nav,
+        .screen,
+        button {
+          display: none !important;
+        }
+        .print {
+          display: block;
+        }
+        body {
+          background: white;
+          font-size: 10.6pt;
+          line-height: 1.37;
+        }
+        main {
+          margin: 0;
+          width: auto;
+        }
+        section {
+          position: relative;
+          width: 8.5in;
+          height: 11in;
+          padding: 0.46in 0.56in 0.6in;
+          border: none;
+          box-shadow: none;
+          border-radius: 0;
+          margin: 0;
+          break-after: page;
+        }
+        section:last-child {
+          break-after: auto;
+        }
+        header,
+        footer {
+          font-size: 8.2pt;
+        }
+        footer {
+          position: absolute;
+          bottom: 0.37in;
+          left: 0.56in;
+          right: 0.56in;
+          padding-top: 9px;
+          margin: 0;
+        }
+        h1 {
+          font-size: 34pt;
+          margin: 19px 0 12px;
+        }
+        h2 {
+          font-size: 29pt;
+          margin: 19px 0 12px;
+        }
+        h3 {
+          font-size: 13pt;
+          margin: 15px 0 7px;
+        }
+        .small {
+          font-size: 9.5pt;
+          line-height: 1.38;
+        }
+        .lead {
+          font-size: 12.3pt;
+          line-height: 1.4;
+        }
+        .stat {
+          gap: 9px;
+          margin: 17px 0 12px;
+        }
+        .stat > div {
+          padding: 12px;
+        }
+        .stat .big {
+          font-size: 27pt;
+        }
+        .stat strong {
+          font-size: 10.5pt;
+        }
+        table {
+          font-size: 9.4pt;
+        }
+        th,
+        td {
+          padding: 5px 5px;
+        }
+        th {
+          font-size: 8.3pt;
+        }
+        .scroll {
+          overflow: visible;
+          margin: 10px 0;
+        }
+        .note,
+        .accent {
+          padding: 12px 15px;
+          margin: 12px 0;
+        }
+        .grid {
+          gap: 5px 24px;
+          margin: 11px 0;
+        }
+        .grid h3 {
+          font-size: 12pt;
+          margin: 0 0 5px;
+        }
+        .grid article {
+          padding: 7px 0;
+        }
+        .mini,
+        .tag {
+          font-size: 8pt;
+        }
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="Report navigation">
+      <div>
+        <b>MCPJam &nbsp; / &nbsp; Web search</b><a href="#handoff">Handoff</a
+        ><a href="#live">Live costs</a><a href="#tools">Server findings</a><a href="#resume">Recovery</a
+        ><button id="print">Print report</button>
+      </div>
+    </nav>
+    <noscript>Enable JavaScript to explore the local evidence, or use the companion PDF.</noscript>
+    <main>
+      <section id="handoff">
+        <header>
+          <span>MCPJam &nbsp; / &nbsp; Web search benchmark</span><span>18 December 2026</span>
+        </header>
+        <h1>What survives a search?</h1>
+        <p class="lead">
+          We compared four search services through their APIs and MCP servers. All 16 live attempts
+          passed. A separate follow-up exposed the cost of a missing field.
+        </p>
+        <h3>Can a reviewer rebuild the original queue?</h3>
+        <p>
+          We took seven saved Tavily searches with multiple results. For each, GPT-6.1 Terra had to
+          identify every position with a provider score of at least <b>0.79</b>. Each comparison held the
+          underlying results fixed. No new search was allowed.
+        </p>
+        <div id="queue-cards" class="stat"></div>
+        <p>
+          Every view let Terra count the results and identify the right observation. The MCP package
+          retained every URL but omitted every score. Terra correctly declined to guess. With an
+          experimental tool, it reopened the original JSON and completed all seven handoffs.
+        </p>
+        <div class="box screen">
+          <div class="row">
+            <h3>Inspect a saved list</h3>
+            <label
+              >Observation
+              <select id="list"></select
+            ></label>
+          </div>
+          <p class="small">
+            Original scores by position. Dark cells meet the frozen cutoff. The MCP view lacked the
+            numbers shown here.
+          </p>
+          <div id="scores" class="scores"></div>
+          <div id="queue-answer" aria-live="polite"></div>
+        </div>
+        <div class="print">
+          <h3>Seven observations, including two legitimate empty queues</h3>
+          <div class="scroll" id="queue-table"></div>
+        </div>
+        <p>
+          <b>Two different answers, one identical reply.</b> In a separate local test we changed just one
+          score from 0.8010035 to 0.7810035. The correct queue changed from one hit to none. The package
+          returned identical JSON both times.
+        </p>
+        <div class="box screen">
+          <div class="row">
+            <h3>Compare the actual package output</h3>
+            <div class="options">
+              <label
+                >Tool
+                <select id="contrast-tool"></select
+              ></label>
+              <label
+                >Change
+                <select id="contrast-field"></select
+              ></label>
+            </div>
+          </div>
+          <p class="small">
+            Local fixtures. The query and tool arguments stay fixed. Switch to URL for a field every
+            tested package preserved, or use the unchanged repeat as a control.
+          </p>
+          <div id="contrast-answer" aria-live="polite"></div>
+          <details>
+            <summary>Inspect both service responses and native replies</summary>
+            <div class="grid">
+              <div>
+                <b>Service · A</b>
+                <pre id="raw-a"></pre>
+                <b>MCP · A</b>
+                <pre id="native-a"></pre>
+              </div>
+              <div>
+                <b>Service · B</b>
+                <pre id="raw-b"></pre>
+                <b>MCP · B</b>
+                <pre id="native-b"></pre>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="note">
+          <div class="mini">What the recovery cost</div>
+          <p id="queue-cost"></p>
+        </div>
+        <p class="small">
+          We chose this test after observing the missing scores. The rule was fixed before the 21
+          handoffs. Lists can repeat. A score sets a review priority and cannot establish truth.
+        </p>
+        <footer>
+          <span>Fixed results &nbsp; / &nbsp; Tavily handoffs</span><span>01 &nbsp; / &nbsp; 04</span>
+        </footer>
+      </section>
+
+      <section id="live">
+        <header>
+          <span>MCPJam &nbsp; / &nbsp; Live comparison</span><span>4 services · 2 orders</span>
+        </header>
+        <h2>The cost of a verified decision</h2>
+        <p class="lead">
+          Terra screened three SQLite releases by date. After it submitted the shortlist, the job
+          changed. It had to identify three artifacts by partial fingerprints and choose which one to
+          ship.
+        </p>
+        <div class="accent">
+          <b>8 of 8 pairs passed on both paths.</b> All 96 claims were supported. Every agent chose the
+          correct build, distinguished a source ID from a file digest and excluded a late release. No
+          calls failed or were blocked.
+        </div>
+        <h3>Mean cost per completed job</h3>
+        <div class="scroll" id="cost-table"></div>
+        <p class="small">
+          Δ is MCP minus API in USD, including inference and service charges. Round two reversed the
+          order. We estimated fees on 30 of 62 operations. Later calls show API → MCP across both jobs.
+        </p>
+        <div class="box screen">
+          <div class="row">
+            <h3>Trace a pair</h3>
+            <div class="options">
+              <label
+                >Service
+                <select id="provider"></select></label
+              ><label
+                >Round
+                <select id="round">
+                  <option>1</option>
+                  <option>2</option>
+                </select></label
+              >
+            </div>
+          </div>
+          <div id="pair-summary" aria-live="polite"></div>
+          <div id="citations"></div>
+        </div>
+        <div class="print">
+          <h3>How much earlier work was reusable?</h3>
+          <div class="scroll" id="reuse-table"></div>
+          <p class="small">
+            Each cell shows API → MCP across two attempts. Reuse counts inventory facts backed by a
+            passage cited from the first stage. Input sums billed tokens over all turns. Elapsed time
+            excludes server startup.
+          </p>
+        </div>
+        <div class="note">
+          <div class="mini">Why we keep both orders</div>
+          <p id="impact"></p>
+        </div>
+        <h3>What the menu alone added</h3>
+        <p>
+          Before retrieval, only the tool definitions differed. The extra opening tokens shown above
+          repeated exactly in all ten pairs per service, including the pilot. The totals reflect this
+          host’s API guide and sandbox descriptions. Later costs also depend on agent choices and
+          caching.
+        </p>
+        <p class="small">
+          One repeated job hit a ceiling. The separate validation pilot passed 27/32 per path under its
+          original checker and 32/32 per path under an expanded rule.
+        </p>
+        <footer>
+          <span>Live research &nbsp; / &nbsp; SQLite inventory</span><span>02 &nbsp; / &nbsp; 04</span>
+        </footer>
+      </section>
+
+      <section id="tools">
+        <header>
+          <span>MCPJam &nbsp; / &nbsp; Server findings</span><span>5 tools · 4 packages</span>
+        </header>
+        <h2>Where the information went</h2>
+        <p class="lead">
+          Across 60 recorded searches, all 176 result URLs reached the MCP agent. Only 12 service IDs
+          made it through. The direct rendering kept all 60 IDs from the same responses.
+        </p>
+        <h3>Did each tool preserve the controls and results?</h3>
+        <div class="scroll" id="tools-table"></div>
+        <p class="small">
+          The first two columns after the tool show domain and absolute date filters in outgoing requests
+          to a test backend. All direct controls passed. The next two use actual recorded responses. The
+          final columns count supported search ID answers on two synthetic responses per tool.
+        </p>
+        <div class="note">
+          <div class="mini">A separate test of cause and effect</div>
+          <p>
+            We sent the same two-hit responses through each pinned package and asked a surprise support
+            question. All 30 trials passed the URL checks. Terra recovered the search ID in
+            <b>10/10</b> direct trials, <b>4/10</b> native trials and <b>10/10</b> with optional
+            reopening. It abstained on all six missing IDs.
+          </p>
+        </div>
+        <h3>What each maintainer can test next</h3>
+        <div class="grid" id="changes"></div>
+        <p class="small">
+          These tests cover the enabled tools in these versions. The benchmark supplied reopening. How an
+          index applies request filters remains untested.
+        </p>
+        <footer>
+          <span>Tool behavior &nbsp; / &nbsp; Request and response checks</span
+          ><span>03 &nbsp; / &nbsp; 04</span>
+        </footer>
+      </section>
+
+      <section id="resume">
+        <header>
+          <span>MCPJam &nbsp; / &nbsp; Controlled continuation</span><span>4 cases · 32 trials</span>
+        </header>
+        <h2>Can the agent resume its work?</h2>
+        <p class="lead">
+          Four interrupted investigations still needed new evidence. We kept the workspace and objective,
+          then varied the visible history, source lifetime and tools available on return.
+        </p>
+        <h3>Completion after an interruption</h3>
+        <div class="scroll" id="recovery-table"></div>
+        <p class="small">
+          Basic supplies search and fetch. Recovery adds history, overview and exact reopening. Repeats
+          count duplicate fetch attempts including failures. These are two experimental MCP designs. This
+          test gives no individual search provider a recovery grade.
+        </p>
+        <div class="grid">
+          <article>
+            <h3>Repeatable sources</h3>
+            <p>
+              After history was cleared, both designs finished all four jobs. Recovery avoided 15
+              duplicate fetches and 13 searches. It used 16 reopens and an extra $0.001582 in inference.
+            </p>
+          </article>
+          <article>
+            <h3>One-shot sources</h3>
+            <p>
+              Once history was cleared, the basic design lost all four completions. Its 13 repeat fetches
+              failed. The recovery design cited all 13 earlier pieces of evidence and completed every
+              job.
+            </p>
+          </article>
+        </div>
+        <div class="note">
+          <div class="mini">Break-even cost</div>
+          <p id="break-even"></p>
+        </div>
+        <div class="box screen">
+          <h3>Price the avoided work</h3>
+          <p class="small">
+            Use your own marginal costs. Each calculation applies only to its experiment and holds other
+            costs fixed. Defaults are illustrative.
+          </p>
+          <label for="fetch">Cost per duplicate fetch <output id="fetch-price"></output></label>
+          <input type="range" id="fetch" min="0" max="0.01" step="0.00001" value="0.001" />
+          <div id="fetch-benefit" aria-live="polite"></div>
+          <hr style="border: 0; border-top: 1px solid var(--line); margin: 18px 0" />
+          <label for="review">Cost per unresolved queue <output id="review-price"></output></label>
+          <input type="range" id="review" min="0" max="0.1" step="0.0001" value="0.01" />
+          <div id="review-benefit" aria-live="polite"></div>
+        </div>
+        <h3>What a reviewer can reproduce</h3>
+        <p>
+          The 99 new sessions cost <b>$1.0382</b> at reference rates, including $0.7254 for live work. In
+          a separate replay of 200 earlier calls on eight questions, both views preserved all 184 of 192
+          target facts found upstream. The replay measured evidence availability only.
+        </p>
+        <p class="small">
+          After installation, run <code>npm run comparison:check</code> to regrade the bundled evidence
+          without credentials. Original service bodies and full traces stay private.
+        </p>
+        <p class="small">Evidence fingerprint &nbsp; <code id="fingerprint"></code></p>
+        <footer>
+          <span>GPT-6.1 Terra &nbsp; / &nbsp; 18 December 2026</span><span>04 &nbsp; / &nbsp; 04</span>
+        </footer>
+      </section>
+    </main>
+    <script type="application/json" id="evidence">
+      <!--RESULTS-->
+    </script>
+    <script>
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const d = JSON.parse(el("evidence").textContent);
+      const text = (element, value) => (element.textContent = String(value));
+      const add = (parent, name, value, cls) => {
+        const e = document.createElement(name);
+        if (value !== undefined) text(e, value);
+        if (cls) e.className = cls;
+        parent.appendChild(e);
+        return e;
+      };
+      const money = (nano, n = 5) => "$" + (nano / 1e9).toFixed(n);
+      const signed = (n) => (n < 0 ? "−" : "+") + money(Math.abs(n));
+      const num = (n) => n.toLocaleString("en-US");
+      const pair = (a, b) => a + " → " + b;
+      const positions = (x) => (x === null ? "Unknown" : x.length ? x.join(", ") : "None");
+      const ratio = (a, b) => a + "/" + b;
+      const label = { api: "Direct API", mcp: "Native MCP", reopen: "MCP + original" };
+      const costDelta = (p, n) => d.paired.find((x) => x.p === p && x.round === n).delta;
+      const table = (root, headers, rows, caption) => {
+        const t = add(root, "table");
+        t.setAttribute("aria-label", caption);
+        const head = add(add(t, "thead"), "tr");
+        headers.forEach((h) => (add(head, "th", h).scope = "col"));
+        const body = add(t, "tbody");
+        rows.forEach((row) => {
+          const tr = add(body, "tr");
+          row.forEach((v, i) => {
+            const cell = add(tr, "td", v);
+            if (i > 0 && ["Absent", "Unknown", "0/2"].includes(v)) cell.className = "miss";
+          });
+        });
+        return t;
+      };
+      el("print").onclick = () => window.print();
+      for (const a of d.arms) {
+        const card = add(el("queue-cards"), "div", undefined, a.complete < a.lists ? "loss" : "");
+        add(card, "strong", label[a.arm]);
+        add(card, "span", ratio(a.complete, a.lists), "big");
+        add(
+          card,
+          "div",
+          a.abstentions ? a.abstentions + " justified abstentions" : "Supported handoffs",
+          "small",
+        );
+      }
+      const q = (i, a) => d.queue.find((z) => z.index === i && z.arm === a);
+      d.scores.forEach((s, i) =>
+        el("list").add(new Option("List " + (i + 1) + " · " + s.length + " hits", i)),
+      );
+      function inspect() {
+        const i = Number(el("list").value),
+          scores = d.scores[i],
+          parent = el("scores");
+        parent.replaceChildren();
+        scores.forEach((s, j) => {
+          const div = add(parent, "div", undefined, "score" + (s >= d.threshold ? " active" : ""));
+          add(div, "strong", "#" + (j + 1));
+          add(div, "span", s.toFixed(4));
+          div.title = "Score " + s + " · " + (s >= d.threshold ? "Keep" : "Exclude");
+        });
+        const root = el("queue-answer");
+        root.replaceChildren();
+        const summary = add(root, "div", undefined, "scroll");
+        table(
+          summary,
+          ["View", "Hits counted", "Selected positions", "Evidence", "Inference"],
+          d.arms.map((a) => {
+            const x = q(i, a.arm);
+            return [
+              label[a.arm],
+              x.control ? x.total : "Incorrect",
+              positions(x.submitted),
+              x.reopened ? "Reopened" : x.available ? "Available" : "Absent",
+              money(x.inference, 6),
+            ];
+          }),
+          "Queue decisions",
+        );
+        add(
+          root,
+          "p",
+          "Recorded list " +
+            (i + 1) +
+            " · " +
+            q(i, "api").session +
+            " · Response " +
+            q(i, "api").responseHash.slice(0, 14),
+          "small",
+        );
+      }
+      el("list").onchange = inspect;
+      inspect();
+      table(
+        el("queue-table"),
+        ["List", "Hits", "Eligible positions", "Direct API", "Native MCP", "MCP + original"],
+        d.scores.map((scores, i) => [
+          i + 1,
+          scores.length,
+          positions(q(i, "api").expected),
+          ...d.arms.map((a) => positions(q(i, a.arm).submitted)),
+        ]),
+        "Saved queue outcomes",
+      );
+      text(
+        el("queue-cost"),
+        "Reopening added $" +
+          d.queueValue.premium.toFixed(5) +
+          " in model usage across seven handoffs. That is $" +
+          d.queueValue.breakEven.toFixed(6) +
+          " per recovered decision, before storage and access costs.",
+      );
+      const tool = el("contrast-tool"),
+        field = el("contrast-field");
+      d.controls.forEach((t) => tool.add(new Option(d.names[t.mode], t.mode)));
+      tool.value = "tavily";
+      function compare() {
+        const rows = d.fixtures.filter((x) => x.mode === tool.value);
+        const base = rows[0],
+          target = rows.find((x) => x.variant === field.value);
+        const row = d.contrasts.find((x) => x.mode === tool.value && x.variant === field.value);
+        const root = el("contrast-answer");
+        root.replaceChildren();
+        const change = (v) => (v ? "Changed" : "Identical");
+        const div = add(root, "div", undefined, "scroll");
+        table(
+          div,
+          ["Compared with A", "API view", "Package reply", "MCP view"],
+          [["B", change(row.api), change(row.native), change(row.mcp)]],
+          "Results of changing a single field",
+        );
+        add(
+          root,
+          "p",
+          row.variant === "repeat"
+            ? "An exact repeat produced identical views."
+            : row.variant === "score"
+              ? "The correct review queue changed from [1] to []. No client can recover that distinction from this MCP reply alone."
+              : "The required " +
+                (row.variant === "id" ? "service ID" : "first URL") +
+                " changed. " +
+                (row.native
+                  ? "The package exposed the difference."
+                  : "The package produced the same reply."),
+        );
+        for (const [suffix, c] of [
+          ["a", base],
+          ["b", target],
+        ]) {
+          text(el("raw-" + suffix), JSON.stringify(c.raw, null, 2));
+          text(el("native-" + suffix), JSON.stringify(c.reply, null, 2));
+        }
+      }
+      function selectField() {
+        const options = { id: "Search ID", url: "URL", score: "Score", repeat: "Repeat" };
+        const old = field.value;
+        field.replaceChildren();
+        for (const c of d.contrasts.filter((x) => x.mode === tool.value))
+          field.add(new Option(options[c.variant], c.variant));
+        if (!old) field.value = "score";
+        else if (Array.from(field.options).some((x) => x.value === old)) field.value = old;
+        compare();
+      }
+      tool.onchange = selectField;
+      field.onchange = compare;
+      selectField();
+      table(
+        el("cost-table"),
+        [
+          "Service",
+          "API / job",
+          "MCP / job",
+          "Δ first",
+          "Δ reversed",
+          "Later calls",
+          "Opening tokens Δ",
+        ],
+        d.providerRows.map(({ p, api, mcp, overhead }) => [
+          d.services[p],
+          money(api.total / api.n),
+          money(mcp.total / mcp.n),
+          signed(costDelta(p, 1)),
+          signed(costDelta(p, 2)),
+          pair(api.followup, mcp.followup),
+          "+" + num(overhead.min),
+        ]),
+        "Live paired costs",
+      );
+      table(
+        el("reuse-table"),
+        ["Service", "Ready of 6", "Reused of 6", "Calls", "Input tokens", "Seconds"],
+        d.providerRows.map(({ p, api: a, mcp: b }) => [
+          d.services[p],
+          pair(a.ready, b.ready),
+          pair(a.reused, b.reused),
+          pair(a.searches + a.reads, b.searches + b.reads),
+          pair(num(a.input), num(b.input)),
+          pair((a.ms / 1e3).toFixed(1), (b.ms / 1e3).toFixed(1)),
+        ]),
+        "Prior work available and reused",
+      );
+      d.providerRows.forEach(({ p }) => el("provider").add(new Option(d.services[p], p)));
+      el("provider").value = "tavily";
+      function inspectPair() {
+        const p = el("provider").value,
+          n = Number(el("round").value);
+        const runs = d.live.filter((x) => x.provider === p && x.round === n);
+        const root = el("pair-summary"),
+          details = el("citations");
+        root.replaceChildren();
+        details.replaceChildren();
+        const div = add(root, "div", undefined, "scroll");
+        table(
+          div,
+          ["Order", "Searches", "Reads", "Later calls", "Ready", "Reused", "Input", "Seconds", "Total"],
+          runs.map((x, i) => [
+            i + 1 + " · " + x.channel.toUpperCase(),
+            x.searches,
+            x.reads,
+            x.followup,
+            x.fields.filter((f) => f.ready).length + "/3",
+            x.fields.filter((f) => f.reused).length + "/3",
+            num(x.input),
+            (x.ms / 1000).toFixed(1),
+            money(x.total),
+          ]),
+          "Actions per job",
+        );
+        add(root, "p", d.advice[p].cost, "small");
+        const o = d.providerRows.find((x) => x.p === p).overhead;
+        add(
+          root,
+          "p",
+          "Across both rounds we rendered the same " +
+            o.calls +
+            " responses from the MCP sessions through both paths. Direct rendering used " +
+            num(o.direct) +
+            " bytes and MCP used " +
+            num(o.mcp) +
+            " bytes with references. These are UTF-8 lengths, separate from billed tokens.",
+          "small",
+        );
+        for (const run of runs) {
+          const part = add(details, "details");
+          add(
+            part,
+            "summary",
+            run.channel.toUpperCase() +
+              " · " +
+              run.choice +
+              " · Ship " +
+              run.shipLabel +
+              " · Inspect six citations",
+          );
+          add(
+            part,
+            "p",
+            "Inference " +
+              money(run.inference) +
+              " + service " +
+              money(run.service) +
+              " · " +
+              run.estimated +
+              " estimated operations · Trace " +
+              run.trace.slice(0, 16),
+            "small",
+          );
+          run.claims.forEach((c, i) => {
+            const row = add(part, "div", undefined, "proof");
+            add(row, "span", c.ref, "small");
+            add(row, "b", (i < 3 ? "Release 3.50." + (i + 1) : "Artifact " + c.name) + " · " + c.value);
+            if (c.action)
+              add(
+                row,
+                "div",
+                c.action.replaceAll("_", " ") + " · " + (c.reused ? "Earlier citation" : "New citation"),
+              );
+            add(row, "code", c.proof);
+            const link = add(row, "a", "SQLite source ↗");
+            if (/^https:\/\/(?:www\.)?sqlite\.org\/releaselog\/3_50_[123]\.html$/.test(c.source)) {
+              link.href = c.source;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
+          });
+        }
+      }
+      el("round").onchange = inspectPair;
+      el("provider").onchange = inspectPair;
+      inspectPair();
+      const net = d.paired.reduce((s, x) => s + x.delta, 0);
+      text(
+        el("impact"),
+        "Across eight pairs, MCP cost " +
+          money(Math.abs(net)) +
+          (net >= 0 ? " more" : " less") +
+          ". Without the first Tavily pair, MCP would cost " +
+          money(Math.abs(net - costDelta("tavily", 1))) +
+          (net - costDelta("tavily", 1) >= 0 ? " more" : " less") +
+          ". We kept that pair. A pooled winner would depend on one attempt.",
+      );
+      table(
+        el("tools-table"),
+        ["Tool", "Domain", "Dates", "IDs", "URLs", "Direct ID", "MCP ID", "+ Original"],
+        d.controls.map((t) => {
+          const x = d.observed.find(
+            (s) =>
+              s.p === t.p && (t.p !== "exa" || s.tool.includes("advanced") === (t.mode === "advanced")),
+          );
+          return [
+            d.names[t.mode],
+            t.domain ? "Sent" : "Absent",
+            t.dates ? "Sent" : "Absent",
+            ratio(x.ids[3], x.calls),
+            ratio(x.urls[3], x.hits),
+            ...d.arms.map((a) => {
+              const rows = d.audits.filter((x) => x.mode === t.mode && x.arm === a.arm);
+              return ratio(rows.filter((x) => x.searchID.pass).length, rows.length);
+            }),
+          ];
+        }),
+        "Preserved controls, IDs and URLs",
+      );
+      for (const { p } of d.providerRows) {
+        const a = add(el("changes"), "article");
+        add(a, "div", d.services[p] + " · " + d.versions[p], "tag");
+        add(a, "h3", d.advice[p].headline);
+        add(a, "p", d.advice[p].change);
+        const details = add(a, "details", undefined, "screen");
+        add(details, "summary", "Evidence and retest");
+        add(details, "p", d.advice[p].finding, "small");
+        add(details, "p", d.advice[p].test, "small");
+      }
+      table(
+        el("recovery-table"),
+        ["Sources", "History", "Tools", "Pass", "Searches", "Repeats", "Reopens", "Inference"],
+        d.interruption.map((x) => [
+          x.transient ? "One-shot" : "Repeatable",
+          x.history === "B0" ? "Full" : "Cleared",
+          x.variant === "A0" ? "Basic" : "Recovery",
+          ratio(x.pass, x.n),
+          x.searches,
+          x.repeated,
+          x.reopens,
+          money(x.inference, 6),
+        ]),
+        "Controlled recovery conditions",
+      );
+      text(
+        el("break-even"),
+        "The repeatable case breaks even at $" +
+          d.recoveryValue.breakEven.toFixed(8) +
+          " per avoided duplicate fetch. This prices the extra inference and assigns zero cost to storage, reopening and avoided searches. The one-shot case changed which outcomes were attainable.",
+      );
+      function estimate(id, n, premium, unit, description) {
+        const field = el(id);
+        const show = () => {
+          const value = Number(field.value),
+            gain = n * value - premium;
+          text(el(id + "-price"), "$" + value.toFixed(5));
+          text(
+            el(id + "-benefit"),
+            n +
+              " " +
+              unit +
+              " × $" +
+              value.toFixed(5) +
+              " less $" +
+              premium.toFixed(6) +
+              " extra inference gives $" +
+              Math.abs(gain).toFixed(6) +
+              (gain >= 0 ? " savings" : " extra cost") +
+              " " +
+              description +
+              ".",
+          );
+        };
+        field.oninput = show;
+        show();
+      }
+      estimate(
+        "fetch",
+        d.recoveryValue.avoided,
+        d.recoveryValue.premium,
+        "avoided fetches",
+        "across four repeatable jobs",
+      );
+      estimate(
+        "review",
+        d.queueValue.restored,
+        d.queueValue.premium,
+        "resolved handoffs",
+        "across seven saved queues",
+      );
+      text(el("fingerprint"), d.stamp.slice(0, 24));
+    </script>
+  </body>
+</html>

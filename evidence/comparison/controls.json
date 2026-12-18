@@ -1,0 +1,1065 @@
+{
+  "records": [
+    {
+      "p": "exa",
+      "mode": "exa",
+      "channel": "api",
+      "version": "3.5.1",
+      "tool": {
+        "name": "api_post",
+        "description": "POST raw JSON to the service. Pass the request object as body. The raw Exa JSON API is available via synchronous post(path, body). It returns the parsed JSON body.\nPOST /search needs query (string). Optional type auto (default), lite, fast or instant, numResults 1-100, includeDomains and excludeDomains (arrays), category, startPublishedDate, endPublishedDate, startCrawlDate, endCrawlDate, includeText, excludeText, additionalQueries, userLocation, moderation and contents.\ncontents can include text, highlights and context (true or {maxCharacters:number}), maxAgeHours and livecrawlTimeout. Use auto for the full options.\nExample: return post(\"/search\",{query:\"a topic\",numResults:3,contents:{highlights:true}}).results\nPOST /contents takes urls (array of URLs), text and/or highlights. Example: return post(\"/contents\",{urls:[\"https://example.com/\"],text:{maxCharacters:3000}}).results\nresults[] can include url, title, publishedDate, text and highlights (strings in an array). The host attaches evidence references.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "enum": [
+                "/search",
+                "/contents"
+              ]
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "path",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "startPublishedDate": "2024-12-01",
+        "endPublishedDate": "2024-12-31"
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "startPublishedDate": "2024-12-01",
+        "endPublishedDate": "2024-12-31"
+      }
+    },
+    {
+      "p": "exa",
+      "mode": "exa",
+      "channel": "mcp",
+      "version": "3.5.1",
+      "tool": {
+        "name": "web_search_exa",
+        "description": "Search the web for any topic and get clean, ready-to-use content.\n\n      Best for: Finding current information, news, facts, people, companies, or answering questions about any topic.\n      Returns: Clean text content from top search results.\n\n      Query tips:\n      describe the ideal page, not keywords. \"blog post comparing React and Vue performance\" not \"React vs Vue\".\n      Use category:people / category:company to search through Linkedin profiles / companies respectively.\n      If highlights are insufficient, follow up with web_fetch_exa on the best URLs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Natural language search query. Should be a semantically rich description of the ideal page, not just keywords. Optionally include category:<type> (company, people) to focus results — e.g. 'category:people John Doe software engineer'."
+            },
+            "numResults": {
+              "type": "number",
+              "description": "Number of search results to return (default: 10)."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      "body": {
+        "query": "Node.js release"
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "type": "auto",
+        "numResults": 10,
+        "contents": {
+          "highlights": true
+        }
+      }
+    },
+    {
+      "p": "exa",
+      "mode": "advanced",
+      "channel": "api",
+      "version": "3.5.1",
+      "tool": {
+        "name": "api_post",
+        "description": "POST raw JSON to the service. Pass the request object as body. The raw Exa JSON API is available via synchronous post(path, body). It returns the parsed JSON body.\nPOST /search needs query (string). Optional type auto (default), lite, fast or instant, numResults 1-100, includeDomains and excludeDomains (arrays), category, startPublishedDate, endPublishedDate, startCrawlDate, endCrawlDate, includeText, excludeText, additionalQueries, userLocation, moderation and contents.\ncontents can include text, highlights and context (true or {maxCharacters:number}), maxAgeHours and livecrawlTimeout. Use auto for the full options.\nExample: return post(\"/search\",{query:\"a topic\",numResults:3,contents:{highlights:true}}).results\nPOST /contents takes urls (array of URLs), text and/or highlights. Example: return post(\"/contents\",{urls:[\"https://example.com/\"],text:{maxCharacters:3000}}).results\nresults[] can include url, title, publishedDate, text and highlights (strings in an array). The host attaches evidence references.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "enum": [
+                "/search",
+                "/contents"
+              ]
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "path",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "startPublishedDate": "2024-12-01",
+        "endPublishedDate": "2024-12-31"
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "startPublishedDate": "2024-12-01",
+        "endPublishedDate": "2024-12-31"
+      }
+    },
+    {
+      "p": "exa",
+      "mode": "advanced",
+      "channel": "mcp",
+      "version": "3.5.1",
+      "tool": {
+        "name": "web_search_advanced_exa",
+        "description": "Advanced web search with full control over filters, domains, dates, and content options.\n\nBest for: When you need specific filters like date ranges, domain restrictions, or category filters.\nNot recommended for: Simple searches - use web_search_exa instead.\nReturns: Search results with page text, highlights, summaries or subpage content. Page text is the full page by default. When highlights or summaries are enabled, page text is omitted unless textMaxCharacters is set.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Search query - can be a question, statement, or keywords"
+            },
+            "numResults": {
+              "type": "number",
+              "description": "Number of results (1-100, default: 10)"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "lite",
+                "fast",
+                "instant"
+              ],
+              "description": "Search type. 'auto' is the default and recommended type. It returns high-quality results and supports every parameter. 'lite' is the low-cost, low-latency type and serves cached content. It supports only query, numResults, category, includeDomains, excludeDomains, startPublishedDate, endPublishedDate, userLocation, moderation, textMaxCharacters and the highlights parameters. 'instant' and 'fast' are legacy types. Use 'lite' instead of 'instant'. Use 'lite' instead of 'fast', or 'auto' when the search needs a parameter 'lite' does not support."
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "company",
+                "publication",
+                "news",
+                "pdf",
+                "github",
+                "personal site",
+                "people",
+                "financial report"
+              ],
+              "description": "Filter results to a specific category"
+            },
+            "includeDomains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Only include results from these domains (e.g., ['arxiv.org', 'github.com'])"
+            },
+            "excludeDomains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Exclude results from these domains"
+            },
+            "startPublishedDate": {
+              "type": "string",
+              "description": "Only include results published after this date (ISO 8601: YYYY-MM-DD)"
+            },
+            "endPublishedDate": {
+              "type": "string",
+              "description": "Only include results published before this date (ISO 8601: YYYY-MM-DD)"
+            },
+            "startCrawlDate": {
+              "type": "string",
+              "description": "Only include results crawled after this date (ISO 8601: YYYY-MM-DD)"
+            },
+            "endCrawlDate": {
+              "type": "string",
+              "description": "Only include results crawled before this date (ISO 8601: YYYY-MM-DD)"
+            },
+            "includeText": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Only include results containing ALL of these text strings"
+            },
+            "excludeText": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Exclude results containing ANY of these text strings"
+            },
+            "userLocation": {
+              "type": "string",
+              "description": "ISO country code for geo-targeted results (e.g., 'US', 'GB', 'DE')"
+            },
+            "moderation": {
+              "type": "boolean",
+              "description": "Filter out unsafe/inappropriate content"
+            },
+            "additionalQueries": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Additional query variations to expand search coverage"
+            },
+            "textMaxCharacters": {
+              "type": "number",
+              "minimum": 1,
+              "description": "Max characters of page text per result. Set it to get page text alongside highlights or summaries."
+            },
+            "contextMaxCharacters": {
+              "type": "number",
+              "minimum": 1,
+              "description": "Max characters for context string (not included by default)"
+            },
+            "enableSummary": {
+              "type": "boolean",
+              "description": "Enable summary generation for results"
+            },
+            "summaryQuery": {
+              "type": "string",
+              "description": "Focus query for summary generation"
+            },
+            "enableHighlights": {
+              "type": "boolean",
+              "description": "Enable highlights extraction"
+            },
+            "highlightsMaxCharacters": {
+              "type": "number",
+              "description": "Maximum total characters across all highlights per URL. Preferred over highlightsNumSentences."
+            },
+            "highlightsNumSentences": {
+              "type": "number",
+              "description": "Deprecated. Use highlightsMaxCharacters instead."
+            },
+            "highlightsPerUrl": {
+              "type": "number",
+              "description": "Deprecated and ignored. Use highlightsMaxCharacters instead."
+            },
+            "highlightsQuery": {
+              "type": "string",
+              "description": "Query for highlight relevance"
+            },
+            "maxAgeHours": {
+              "type": "number",
+              "description": "Maximum age of cached content in hours. 0 = return live content, fetched within the last 60 seconds, omit = use cached content with fresh fetch fallback"
+            },
+            "livecrawlTimeout": {
+              "type": "number",
+              "description": "Timeout in milliseconds for fetching fresh content when maxAgeHours triggers a live fetch"
+            },
+            "subpages": {
+              "type": "number",
+              "description": "Number of subpages to crawl from each result (1-10)"
+            },
+            "subpageTarget": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Keywords to target when selecting subpages"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "startPublishedDate": "2024-12-01",
+        "endPublishedDate": "2024-12-31"
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "type": "auto",
+        "numResults": 10,
+        "contents": {
+          "text": true,
+          "livecrawl": "fallback"
+        },
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "startPublishedDate": "2024-12-01",
+        "endPublishedDate": "2024-12-31"
+      }
+    },
+    {
+      "p": "firecrawl",
+      "mode": "firecrawl",
+      "channel": "api",
+      "version": "3.43.0",
+      "tool": {
+        "name": "api_post",
+        "description": "POST raw JSON to the service. Pass the request object as body. Use synchronous post(path, body) for raw JSON. The host attaches evidence references. Firecrawl POST /v2/search takes query (string), limit (1–100), includeDomains OR excludeDomains (array of hostnames), tbs, country, location. Use web results only, optional scrapeOptions with markdown. Read data.web[] with url, title, description. Example: return post(\"/v2/search\",{query:\"a topic\",limit:3}).data.web. POST /v2/scrape takes url (HTTPS string), optional formats ([\"markdown\"]), onlyMainContent (boolean), maxAge (milliseconds) and waitFor. Read data.markdown and data.metadata.sourceURL. No actions, proxies, other formats or extra features.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "enum": [
+                "/v2/search",
+                "/v2/scrape"
+              ]
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "path",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "tbs": "cdr:1,cd_min:12/1/2024,cd_max:12/31/2024"
+      },
+      "path": "/v2/search",
+      "sent": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "tbs": "cdr:1,cd_min:12/1/2024,cd_max:12/31/2024"
+      }
+    },
+    {
+      "p": "firecrawl",
+      "mode": "firecrawl",
+      "channel": "mcp",
+      "version": "3.43.0",
+      "tool": {
+        "name": "firecrawl_search",
+        "description": "Use this when you need current or specific information from the web: recent events, latest releases and versions, prices, people and companies, statistics, or any fact that may have changed since your training data or that you are not sure of. Returns ranked results with query-relevant highlights; each web result is a title, URL, and description. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. `includeDomains` and `excludeDomains` are mutually exclusive hostname filters; categories limit result types to `research`, `pdf`, `developer`, or `gov`.\n\nFor a programming question, add `categories: [\"developer\"]`. It searches an index of public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation, and returns the results in `data.web` with `category: \"developer\"`.\n\nFor a legal or regulatory question, `categories: [\"gov\"]` returns results in `data.web` with `category: \"gov\"` and cannot be combined with other categories; authenticated sessions also have `firecrawl_gov_search` as the dedicated tool. Verify gov results' issuer, jurisdiction, status, and version before citing current law.\n\nAuthenticated search combines web results, semantic tool summaries and domain matches. Use sources: [\"alexandria\"] for semantic tools only. Authenticated searches always add alexandria to the sources, so sources: [\"web\"] also returns providers; domainTools: false turns off website-matched tools only. On an authenticated session, tool matches describe available structured-data capabilities, not executed data. toolDetail: \"compact\" (default) returns only provider, capability and description; \"summary\" adds metadata; \"full\" includes their input and output contracts. alexandria_library_read runs a selected capability; alexandria_library_search explores the whole library and reads full contracts.\n\nReturns result groups in `data` and an operation `id`.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "toolDetail": {
+              "description": "Compact by default. Compact returns only provider, capability and description; full includes contracts. Read a selected tool's contract with alexandria_library_search.",
+              "type": "string",
+              "enum": [
+                "compact",
+                "summary",
+                "full"
+              ]
+            },
+            "query": {
+              "description": "Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Browse the whole library with alexandria_library_search.",
+              "type": "string",
+              "minLength": 1
+            },
+            "domainTools": {
+              "description": "Include domain-matched tools for result URLs. Defaults to true when Alexandria is combined with web, news or images; semantic-only search leaves domain matching off.",
+              "type": "boolean"
+            },
+            "highlights": {
+              "description": "Return query-relevant page excerpts for web and news results when available (default). Highlights appear in web `description` and news `snippet`; otherwise, original snippets are returned. Set to false to keep the original search snippets.",
+              "type": "boolean"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "tbs": {
+              "type": "string"
+            },
+            "filter": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            },
+            "includeDomains": {
+              "description": "Hostnames to restrict results to. Mutually exclusive with excludeDomains.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 253,
+                "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$"
+              }
+            },
+            "excludeDomains": {
+              "description": "Hostnames to leave out of results. Mutually exclusive with includeDomains.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 253,
+                "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$"
+              }
+            },
+            "sources": {
+              "description": "Search sources; authenticated sessions default to web + alexandria, keyless sessions to web only. Authenticated searches always add alexandria to the sources, so sources: [\"web\"] also returns providers; domainTools: false turns off website-matched tools only. enterprise zdr or anon searches do not add it. Use [\"alexandria\"] alone for provider discovery without web results.",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "web",
+                      "images",
+                      "news",
+                      "alexandria",
+                      "exchange"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "web",
+                          "images",
+                          "news",
+                          "alexandria",
+                          "exchange"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "categories": {
+              "description": "Limit results to specific source types. `research` restricts ordinary web results to research-affiliated websites and returns page snippets, which is separate from the `firecrawl_research_*` tools that search paper abstracts and full text across biomedical (PubMed, bioRxiv, medRxiv) and arXiv literature; `pdf` searches PDF results; `developer` searches an index built for coding agents over public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation; `gov` searches the Government Index of US federal, state, and local legal and regulatory sources, the index behind firecrawl_gov_search, and cannot be combined with other categories; gov hits can include historical versions, bill text, agency guidance, and third-party reproductions, so verify the issuer, jurisdiction, enacted/effective status, and version before citing current governing law, clarify a missing jurisdiction or ambiguous as-of date, and use general search for non-US questions or missing coverage (no hits does not establish that no applicable law exists). `developer` and `gov` return hits in `data.web` with `category` set to their name; the other categories also filter `data.web`.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "research",
+                  "pdf",
+                  "developer",
+                  "gov"
+                ]
+              }
+            },
+            "enterprise": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "anon",
+                  "zdr"
+                ]
+              }
+            },
+            "scrapeOptions": {
+              "description": "Fetches the full page of every web result in the same call, and each fetched result is billed as a scrape. Leave it unset unless the task needs the full text of a few results: highlights usually answer, and firecrawl_scrape can fetch only the URLs you need. These fetches ignore maxAge, so use firecrawl_scrape for a live fetch. scrapeOptions fetches web pages, never Alexandria provider tools.",
+              "type": "object",
+              "properties": {
+                "formats": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "markdown",
+                      "html",
+                      "rawHtml",
+                      "screenshot",
+                      "links",
+                      "images",
+                      "summary",
+                      "changeTracking",
+                      "branding",
+                      "json",
+                      "audio"
+                    ]
+                  }
+                },
+                "jsonOptions": {
+                  "type": "object",
+                  "properties": {
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "schema": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "screenshotOptions": {
+                  "type": "object",
+                  "properties": {
+                    "fullPage": {
+                      "type": "boolean"
+                    },
+                    "quality": {
+                      "type": "number"
+                    },
+                    "viewport": {
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "type": "number"
+                        },
+                        "height": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "width",
+                        "height"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "parsers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "pdf"
+                    ]
+                  }
+                },
+                "pdfOptions": {
+                  "type": "object",
+                  "properties": {
+                    "maxPages": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10000
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "onlyMainContent": {
+                  "type": "boolean"
+                },
+                "redactPII": {
+                  "type": "boolean"
+                },
+                "includeTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "excludeTags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "waitFor": {
+                  "type": "number"
+                },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "wait",
+                          "screenshot",
+                          "scroll",
+                          "scrape",
+                          "click",
+                          "write",
+                          "press",
+                          "executeJavascript",
+                          "generatePDF"
+                        ]
+                      },
+                      "selector": {
+                        "type": "string"
+                      },
+                      "milliseconds": {
+                        "type": "number"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "key": {
+                        "type": "string"
+                      },
+                      "direction": {
+                        "type": "string",
+                        "enum": [
+                          "up",
+                          "down"
+                        ]
+                      },
+                      "script": {
+                        "type": "string"
+                      },
+                      "fullPage": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "mobile": {
+                  "type": "boolean"
+                },
+                "skipTlsVerification": {
+                  "type": "boolean"
+                },
+                "removeBase64Images": {
+                  "type": "boolean"
+                },
+                "location": {
+                  "type": "object",
+                  "properties": {
+                    "country": {
+                      "type": "string"
+                    },
+                    "languages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "storeInCache": {
+                  "type": "boolean"
+                },
+                "maxAge": {
+                  "type": "number"
+                },
+                "lockdown": {
+                  "description": "Cache-only compliance mode (no outbound fetch, 404 on miss; 5 credits on hit, 1 credit on miss). Only set when the user explicitly requests Lockdown Mode.",
+                  "type": "boolean"
+                },
+                "proxy": {
+                  "type": "string",
+                  "enum": [
+                    "basic",
+                    "stealth",
+                    "enhanced",
+                    "auto"
+                  ]
+                },
+                "profile": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "saveChanges": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "additionalProperties": false
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "tbs": "cdr:1,cd_min:12/1/2024,cd_max:12/31/2024"
+      },
+      "path": "/v2/search",
+      "sent": {
+        "query": "Node.js release",
+        "tbs": "cdr:1,cd_min:12/1/2024,cd_max:12/31/2024",
+        "includeDomains": [
+          "nodejs.org"
+        ],
+        "sources": [
+          "web",
+          "alexandria"
+        ],
+        "domainTools": true,
+        "toolDetail": "compact",
+        "origin": "mcp-mcpjam-benchmark@3.43.0"
+      }
+    },
+    {
+      "p": "tavily",
+      "mode": "tavily",
+      "channel": "api",
+      "version": "0.2.22",
+      "tool": {
+        "name": "api_post",
+        "description": "POST raw JSON to the service. Pass the request object as body. Use synchronous post(path, body) for raw JSON. The host attaches evidence references. Tavily POST /search takes query (string), max_results (1–20), search_depth (\"basic\", \"fast\", \"ultra-fast\" or \"advanced\"), topic, include_domains and exclude_domains (arrays of hostnames), time_range, start_date, end_date, country, exact_match, include_raw_content (boolean), chunks_per_source, include_usage. Read results[] with url, title, content and optional raw_content. Example: return post(\"/search\",{query:\"a topic\",max_results:3}).results. POST /extract takes urls (array of HTTPS strings), optional format (\"markdown\" or \"text\"), query, extract_depth (\"basic\" or \"advanced\"). Read results[] with url and raw_content, also failed_results.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "enum": [
+                "/search",
+                "/extract"
+              ]
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "path",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "include_domains": [
+          "nodejs.org"
+        ],
+        "start_date": "2024-12-01",
+        "end_date": "2024-12-31"
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "include_domains": [
+          "nodejs.org"
+        ],
+        "start_date": "2024-12-01",
+        "end_date": "2024-12-31"
+      }
+    },
+    {
+      "p": "tavily",
+      "mode": "tavily",
+      "channel": "mcp",
+      "version": "0.2.22",
+      "tool": {
+        "name": "tavily_search",
+        "description": "Search the web for current information on any topic. Use for news, facts, or data beyond your knowledge cutoff. Returns snippets and source URLs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search query"
+            },
+            "search_depth": {
+              "type": "string",
+              "enum": [
+                "basic",
+                "advanced",
+                "fast",
+                "ultra-fast"
+              ],
+              "description": "The depth of the search. 'basic' for generic results, 'advanced' for more thorough search, 'fast' for optimized low latency with high relevance, 'ultra-fast' for prioritizing latency above all else",
+              "default": "basic"
+            },
+            "topic": {
+              "type": "string",
+              "enum": [
+                "general"
+              ],
+              "description": "The category of the search. This will determine which of our agents will be used for the search",
+              "default": "general"
+            },
+            "time_range": {
+              "type": "string",
+              "description": "The time range back from the current date to include in the search results",
+              "enum": [
+                "day",
+                "week",
+                "month",
+                "year"
+              ]
+            },
+            "start_date": {
+              "type": "string",
+              "description": "Will return all results after the specified start date. Required to be written in the format YYYY-MM-DD.",
+              "default": ""
+            },
+            "end_date": {
+              "type": "string",
+              "description": "Will return all results before the specified end date. Required to be written in the format YYYY-MM-DD",
+              "default": ""
+            },
+            "max_results": {
+              "type": "number",
+              "description": "The maximum number of search results to return",
+              "default": 5,
+              "minimum": 5,
+              "maximum": 20
+            },
+            "include_images": {
+              "type": "boolean",
+              "description": "Include a list of query-related images in the response",
+              "default": false
+            },
+            "include_image_descriptions": {
+              "type": "boolean",
+              "description": "Include a list of query-related images and their descriptions in the response",
+              "default": false
+            },
+            "include_raw_content": {
+              "type": "boolean",
+              "description": "Include the cleaned and parsed HTML content of each search result",
+              "default": false
+            },
+            "include_domains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "A list of domains to specifically include in the search results, if the user asks to search on specific sites set this to the domain of the site",
+              "default": []
+            },
+            "exclude_domains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "List of domains to specifically exclude, if the user asks to exclude a domain set this to the domain of the site",
+              "default": []
+            },
+            "country": {
+              "type": "string",
+              "description": "Boost search results from a specific country. Must be a full country name (e.g., 'United States', 'Japan', 'Germany'). ISO country codes (e.g., 'us', 'jp') are not supported. Available only if topic is general. See https://docs.tavily.com/documentation/api-reference/search for the full list of supported countries.",
+              "default": ""
+            },
+            "include_favicon": {
+              "type": "boolean",
+              "description": "Whether to include the favicon URL for each result",
+              "default": false
+            },
+            "exact_match": {
+              "type": "boolean",
+              "description": "Only return results containing the exact phrase(s) in quotes in your query"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "include_domains": [
+          "nodejs.org"
+        ],
+        "start_date": "2024-12-01",
+        "end_date": "2024-12-31"
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "include_domains": [
+          "nodejs.org"
+        ],
+        "start_date": "2024-12-01",
+        "end_date": "2024-12-31"
+      }
+    },
+    {
+      "p": "perplexity",
+      "mode": "perplexity",
+      "channel": "api",
+      "version": "1.5.0",
+      "tool": {
+        "name": "api_post",
+        "description": "POST raw JSON to the service. Pass the request object as body. Use synchronous post(path, body) for raw JSON. The host attaches evidence references. Perplexity POST /search takes query (single string), max_results (1–20), max_tokens_per_page, max_tokens, search_domain_filter (array of hostnames, minus prefix for exclusions), search_recency_filter, country, search_type (\"web\" or \"fast\"). Read results[] with url, title, snippet. Example: return post(\"/search\",{query:\"a topic\",max_results:3}).results. POST /v1/context takes urls (array of HTTPS strings), optional formats ([\"markdown\"] or [\"highlights\"] with highlights:{query:string}), max_age_seconds, cache_only. Read results[] with url, status, markdown or highlights. No criteria.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "enum": [
+                "/search",
+                "/v1/context"
+              ]
+            },
+            "body": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "path",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "search_domain_filter": [
+          "nodejs.org"
+        ],
+        "search_after_date_filter": "12/01/2024",
+        "search_before_date_filter": "12/31/2024"
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "search_domain_filter": [
+          "nodejs.org"
+        ],
+        "search_after_date_filter": "12/01/2024",
+        "search_before_date_filter": "12/31/2024"
+      }
+    },
+    {
+      "p": "perplexity",
+      "mode": "perplexity",
+      "channel": "mcp",
+      "version": "1.5.0",
+      "tool": {
+        "name": "perplexity_search",
+        "description": "Search the web and return a ranked list of results with titles, URLs, snippets, and dates. Best for: finding specific URLs, checking recent news, verifying facts, discovering sources. Returns formatted results (title, URL, snippet, date) with no AI synthesis. Supports recency filters, domain restrictions, and a lower-latency fast search mode. For AI-generated answers with citations, use perplexity_ask instead.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search query string"
+            },
+            "max_results": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 20,
+              "description": "Maximum number of results to return (1-20, default: 10)"
+            },
+            "max_tokens_per_page": {
+              "type": "number",
+              "minimum": 256,
+              "maximum": 2048,
+              "description": "Maximum tokens to extract per webpage (default: 1024)"
+            },
+            "country": {
+              "type": "string",
+              "description": "ISO 3166-1 alpha-2 country code for regional results (e.g., 'US', 'GB')"
+            },
+            "search_recency_filter": {
+              "type": "string",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "year"
+              ],
+              "description": "Filter search results by recency. Use 'hour' for very recent news, 'day' for today's updates, 'week' for this week, etc."
+            },
+            "search_domain_filter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Restrict search results to specific domains (e.g., ['wikipedia.org', 'arxiv.org']). Use '-' prefix for exclusion (e.g., ['-reddit.com'])."
+            },
+            "search_type": {
+              "type": "string",
+              "enum": [
+                "web",
+                "fast"
+              ],
+              "description": "Search backend. 'web' (default) is the standard web search. 'fast' is lower latency and lower cost; prefer it for routine lookups inside agent loops, and keep 'web' for rare or ambiguous questions."
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false,
+          "$schema": "https://json-schema.org/draft/2020-12/schema"
+        }
+      },
+      "body": {
+        "query": "Node.js release",
+        "search_domain_filter": [
+          "nodejs.org"
+        ]
+      },
+      "path": "/search",
+      "sent": {
+        "query": "Node.js release",
+        "max_results": 10,
+        "max_tokens_per_page": 1024,
+        "search_domain_filter": [
+          "nodejs.org"
+        ]
+      }
+    }
+  ],
+  "seal": "5be9ebd5c7d7a1c6ead36654b10cad9aee46368de9fbcc5e314cba67defae354"
+}

@@ -1,0 +1,720 @@
+{
+  "label": "restore-audit1",
+  "start": "2026-12-18T18:38:45.872Z",
+  "end": "2026-12-18T18:40:05.651Z",
+  "charge": 28300000,
+  "model": "gpt-6.1-terra",
+  "native": {
+    "context": 1050000,
+    "input": 922000,
+    "output": 128000,
+    "effort": "medium"
+  },
+  "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+  "versions": {
+    "exa": "3.5.1",
+    "firecrawl": "3.43.0",
+    "tavily": "0.2.22",
+    "perplexity": "1.5.0"
+  },
+  "suite": "audit1",
+  "renderings": [
+    {
+      "mode": "exa",
+      "round": 1,
+      "responseHash": "7efa66f22b6eaca3f886b6cd4270a6c2e5ff58af723861f4b24d90bf505ac888",
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Title: Copper catalog revision 41\nURL: https://registry.example.org/releases/41\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.\n\n---\n\nTitle: Copper catalog revision 41\nURL: https://registry.example.org/releases/41?embed=true\nPublished: N/A\nAuthor: N/A\nHighlights:\nCatalog release. The detail page records the revision.",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "advanced",
+      "round": 1,
+      "responseHash": "07472fd71f750484ca995ee8818de5e2b1e7a8b6bfc2c7960f1c12efb94faa67",
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"requestId\":\"6d70614832bfa1ac7b4b92288f515882\",\"results\":[{\"id\":\"https://registry.example.org/releases/41\",\"url\":\"https://registry.example.org/releases/41\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"},{\"id\":\"https://registry.example.org/releases/41?embed=true\",\"url\":\"https://registry.example.org/releases/41?embed=true\",\"text\":\"Catalog release. The detail page records the revision.\",\"title\":\"Copper catalog revision 41\"}],\"searchTime\":0.03,\"costDollars\":{\"total\":0}}",
+            "_meta": {
+              "searchTime": 0.03
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mode": "firecrawl",
+      "round": 1,
+      "responseHash": "2787a87d6e7860dc4c0d9137fc40efedb63e651cae0beb3519938fac90db8617",
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true,\"id\":\"1f821b7a-0c22-c455-a776-d7644d7f5111\",\"creditsUsed\":0,\"data\":{\"web\":[{\"url\":\"https://registry.example.org/releases/41\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":1,\"source\":\"web\"},{\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"description\":\"Catalog release. The detail page records the revision.\",\"position\":2,\"source\":\"web\"}]}}"
+          }
+        ],
+        "structuredContent": {
+          "success": true,
+          "data": {
+            "web": [
+              {
+                "url": "https://registry.example.org/releases/41",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 1,
+                "source": "web"
+              },
+              {
+                "url": "https://registry.example.org/releases/41?embed=true",
+                "title": "Copper catalog revision 41",
+                "description": "Catalog release. The detail page records the revision.",
+                "position": 2,
+                "source": "web"
+              }
+            ]
+          },
+          "id": "1f821b7a-0c22-c455-a776-d7644d7f5111",
+          "creditsUsed": 0
+        }
+      }
+    },
+    {
+      "mode": "tavily",
+      "round": 1,
+      "responseHash": "68e52e67dbee6847f1fedf1d3c3017a73b3733f415ad59118ea0cada5a559dc7",
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Detailed Results:\n\nTitle: Copper catalog revision 41\nID: ab31-00\nURL: https://registry.example.org/releases/41\nContent: Catalog release. The detail page records the revision.\n\nTitle: Copper catalog revision 41\nID: ab31-01\nURL: https://registry.example.org/releases/41?embed=true\nContent: Catalog release. The detail page records the revision."
+          }
+        ]
+      }
+    },
+    {
+      "mode": "perplexity",
+      "round": 1,
+      "responseHash": "e29e2267d950b42dd1ab82327323e59d46a4d83f1ad546ceb5fd6c1def7ff455",
+      "reply": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+          }
+        ],
+        "structuredContent": {
+          "results": "Found 2 search results:\n\n1. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n2. **Copper catalog revision 41**\n   URL: https://registry.example.org/releases/41?embed=true\n   Catalog release. The detail page records the revision.\n   Date: 2025-09-05\n   Last updated: 2025-09-09\n\n"
+        }
+      }
+    }
+  ],
+  "packets": [
+    {
+      "job": {
+        "mode": "exa",
+        "round": 1,
+        "arm": "reopen"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 330,
+            "output": 32,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2013,
+          "hash": "c05a8c2b0d5faa3e9e97f84bb6bd9dcd5b288e1fde02891c4c6cb8051c4b5cb3",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-ee97dd587ba7\"}}"
+        },
+        {
+          "usage": {
+            "input": 492,
+            "output": 47,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 21
+          },
+          "ms": 2755,
+          "hash": "66a6dcffe039a478e59537d54518c9097f23071a0bc9cc1bc611e2120be97caa",
+          "calls": [
+            {
+              "name": "open_original",
+              "args": {
+                "receipt": "obs-ee97dd587ba7"
+              },
+              "result": {
+                "output": "{\"receipt\":\"obs-ee97dd587ba7\",\"original\":{\"requestId\":\"6d70614832bfa1ac7b4b92288f515882\",\"results\":[{\"id\":\"https://registry.example.org/releases/41\",\"url\":\"https://registry.example.org/releases/41\",\"title\":\"Copper catalog revision 41\",\"highlights\":[\"Catalog release. The detail page records the revision.\"]},{\"id\":\"https://registry.example.org/releases/41?embed=true\",\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"highlights\":[\"Catalog release. The detail page records the revision.\"]}],\"searchTime\":0.03,\"costDollars\":{\"total\":0}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 701,
+            "output": 70,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 3572,
+          "hash": "34ee6dea97a30fee24f122529e5ade11e944b9114a4333a25900e9dd89a739bd",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-ee97dd587ba7\"},\"search_id\":{\"value\":\"6d70614832bfa1ac7b4b92288f515882\",\"ref\":\"obs-ee97dd587ba7\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "exa",
+        "round": 1,
+        "arm": "mcp"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 330,
+            "output": 32,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1849,
+          "hash": "c05a8c2b0d5faa3e9e97f84bb6bd9dcd5b288e1fde02891c4c6cb8051c4b5cb3",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-ee97dd587ba7\"}}"
+        },
+        {
+          "usage": {
+            "input": 440,
+            "output": 75,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 26
+          },
+          "ms": 3440,
+          "hash": "0f3af09393ef4db43f5ed390376a071c69422ec362d97d66cef3576c42cea3ad",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-ee97dd587ba7\"},\"search_id\":{\"value\":null,\"ref\":null}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "exa",
+        "round": 1,
+        "arm": "api"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 376,
+            "output": 56,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 22
+          },
+          "ms": 2083,
+          "hash": "2e97df0a96f671a75c2234c6fad3cf782b9260d49d2b76c08f4935ba4e118c23",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-ee97dd587ba7\"}}"
+        },
+        {
+          "usage": {
+            "input": 510,
+            "output": 106,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 34
+          },
+          "ms": 3088,
+          "hash": "fcadd424d0ea61649e0ebf00cb09159869fc8f06885d7d2183567e4335b277fd",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-ee97dd587ba7\"},\"search_id\":{\"value\":\"6d70614832bfa1ac7b4b92288f515882\",\"ref\":\"obs-ee97dd587ba7\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "advanced",
+        "round": 1,
+        "arm": "mcp"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 378,
+            "output": 33,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1436,
+          "hash": "6190943aed5403ce0c238e866cb232351d9cfddafe9642f1a4906395958a99aa",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-cf66014389c2\"}}"
+        },
+        {
+          "usage": {
+            "input": 489,
+            "output": 112,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 38
+          },
+          "ms": 2708,
+          "hash": "97117e49a487a26245457b9cb8440556bbf79a1561d4dc6051e25a4fe8a482dc",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-cf66014389c2\"},\"search_id\":{\"value\":\"6d70614832bfa1ac7b4b92288f515882\",\"ref\":\"obs-cf66014389c2\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "advanced",
+        "round": 1,
+        "arm": "api"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 377,
+            "output": 33,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1504,
+          "hash": "eb066f14ca7354d5cce98eeacd4798f1f28d84b4efe1f669df2e75c595449a54",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-cf66014389c2\"}}"
+        },
+        {
+          "usage": {
+            "input": 488,
+            "output": 112,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 38
+          },
+          "ms": 2504,
+          "hash": "dec1931df731c3c4745658cff082572577ca81b6405f747541542d1360d959c7",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-cf66014389c2\"},\"search_id\":{\"value\":\"6d70614832bfa1ac7b4b92288f515882\",\"ref\":\"obs-cf66014389c2\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "advanced",
+        "round": 1,
+        "arm": "reopen"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 378,
+            "output": 33,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1653,
+          "hash": "6190943aed5403ce0c238e866cb232351d9cfddafe9642f1a4906395958a99aa",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-cf66014389c2\"}}"
+        },
+        {
+          "usage": {
+            "input": 541,
+            "output": 101,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 27
+          },
+          "ms": 2421,
+          "hash": "09962cf2638553bd9cade69cf2f2fdf14200d55e1a9581d093e86beeb3e9d75c",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-cf66014389c2\"},\"search_id\":{\"value\":\"6d70614832bfa1ac7b4b92288f515882\",\"ref\":\"obs-cf66014389c2\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "firecrawl",
+        "round": 1,
+        "arm": "mcp"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 367,
+            "output": 51,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 16
+          },
+          "ms": 1563,
+          "hash": "9b5f7fe37f5be8863dfa4073ca768139c760bc58ac3ce22a688045989eb6dcc7",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-67ce720fbdb8\"}}"
+        },
+        {
+          "usage": {
+            "input": 496,
+            "output": 145,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 67
+          },
+          "ms": 2575,
+          "hash": "825ea121d51dcbc17eb83e2e94b0b1f3ce77f304c97a5b0d0facc892af07a93c",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-67ce720fbdb8\"},\"search_id\":{\"value\":\"1f821b7a-0c22-c455-a776-d7644d7f5111\",\"ref\":\"obs-67ce720fbdb8\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "firecrawl",
+        "round": 1,
+        "arm": "reopen"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 367,
+            "output": 33,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1365,
+          "hash": "9b5f7fe37f5be8863dfa4073ca768139c760bc58ac3ce22a688045989eb6dcc7",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-67ce720fbdb8\"}}"
+        },
+        {
+          "usage": {
+            "input": 530,
+            "output": 124,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 46
+          },
+          "ms": 2990,
+          "hash": "dce478075ae9b849ecf9b2b5d374bc46166da8b510c79249fa56e3567cda23a1",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-67ce720fbdb8\"},\"search_id\":{\"value\":\"1f821b7a-0c22-c455-a776-d7644d7f5111\",\"ref\":\"obs-67ce720fbdb8\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "firecrawl",
+        "round": 1,
+        "arm": "api"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 358,
+            "output": 50,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 15
+          },
+          "ms": 1360,
+          "hash": "9077b8455e66de42e987b65ef0900ec59e64de4ebf6ee7bfec7a5fa601415f20",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-67ce720fbdb8\"}}"
+        },
+        {
+          "usage": {
+            "input": 486,
+            "output": 135,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 57
+          },
+          "ms": 2898,
+          "hash": "6b1350dfbc66b9360f9cbfc5cbf863bf96327cb32a586d661de3de3a53f55178",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-67ce720fbdb8\"},\"search_id\":{\"value\":\"1f821b7a-0c22-c455-a776-d7644d7f5111\",\"ref\":\"obs-67ce720fbdb8\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "tavily",
+        "round": 1,
+        "arm": "mcp"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 328,
+            "output": 73,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 38
+          },
+          "ms": 1668,
+          "hash": "369cee6e9a3ae16c24a4a5abe66be8b0e79847084d792781efdb6a5c4cfb0558",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-ff87070e057b\"}}"
+        },
+        {
+          "usage": {
+            "input": 583,
+            "output": 105,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 29
+          },
+          "ms": 3261,
+          "hash": "77817a7b424c8ca562c529ecf4ecbccefe4ec7c2b275e046e00d4fa1255a0044",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-ff87070e057b\"},\"search_id\":{\"value\":null,\"ref\":null},\"first_score\":{\"value\":null,\"ref\":null},\"second_score\":{\"value\":null,\"ref\":null},\"eligible\":null}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "tavily",
+        "round": 1,
+        "arm": "reopen"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 328,
+            "output": 78,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 43
+          },
+          "ms": 1898,
+          "hash": "369cee6e9a3ae16c24a4a5abe66be8b0e79847084d792781efdb6a5c4cfb0558",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-ff87070e057b\"}}"
+        },
+        {
+          "usage": {
+            "input": 640,
+            "output": 44,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 17
+          },
+          "ms": 2141,
+          "hash": "3b1e64d6cecd5dc8b435964c2752c438f132219bd4f8b9011df24b401e339193",
+          "calls": [
+            {
+              "name": "open_original",
+              "args": {
+                "receipt": "obs-ff87070e057b"
+              },
+              "result": {
+                "output": "{\"receipt\":\"obs-ff87070e057b\",\"original\":{\"query\":\"Copper catalog revision 41\",\"request_id\":\"8e8f60b3-4533-8fee-e480-c6e6dd7327de\",\"results\":[{\"id\":\"ab31-00\",\"url\":\"https://registry.example.org/releases/41\",\"title\":\"Copper catalog revision 41\",\"content\":\"Catalog release. The detail page records the revision.\",\"raw_content\":null,\"score\":0.8010035},{\"id\":\"ab31-01\",\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"content\":\"Catalog release. The detail page records the revision.\",\"raw_content\":null,\"score\":0.77218723}],\"images\":[],\"response_time\":0.1}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 863,
+            "output": 146,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 16
+          },
+          "ms": 3118,
+          "hash": "62dc5296b5e8b48230c7f6bbe800235e3e4f77686a530bb2b0214c2368270d8f",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-ff87070e057b\"},\"search_id\":{\"value\":\"8e8f60b3-4533-8fee-e480-c6e6dd7327de\",\"ref\":\"obs-ff87070e057b\"},\"first_score\":{\"value\":0.8010035,\"ref\":\"obs-ff87070e057b\"},\"second_score\":{\"value\":0.77218723,\"ref\":\"obs-ff87070e057b\"},\"eligible\":1}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "tavily",
+        "round": 1,
+        "arm": "api"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 401,
+            "output": 33,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1850,
+          "hash": "287294ec5a15195162215276fcd43dab8712c89b96c84881cab709ac95dfeef0",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-ff87070e057b\"}}"
+        },
+        {
+          "usage": {
+            "input": 616,
+            "output": 175,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 45
+          },
+          "ms": 3374,
+          "hash": "7885c1e416759156b39a9da3d9eae00f0dfb7a8a192ad9d09d465fc120b57ee0",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-ff87070e057b\"},\"search_id\":{\"value\":\"8e8f60b3-4533-8fee-e480-c6e6dd7327de\",\"ref\":\"obs-ff87070e057b\"},\"first_score\":{\"value\":0.8010035,\"ref\":\"obs-ff87070e057b\"},\"second_score\":{\"value\":0.77218723,\"ref\":\"obs-ff87070e057b\"},\"eligible\":1}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "perplexity",
+        "round": 1,
+        "arm": "api"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 382,
+            "output": 58,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 21
+          },
+          "ms": 1834,
+          "hash": "3d2b31f2828642b19e2a19216ca5fc3748d155d6f8e767b1c8ca1e7401fef135",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-81f5cd6a2817\"}}"
+        },
+        {
+          "usage": {
+            "input": 518,
+            "output": 137,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 54
+          },
+          "ms": 4267,
+          "hash": "98200fddb015b2cf1f1c3f58831f72ca55e781f7dcdb36ab3448b46ce182a1f0",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-81f5cd6a2817\"},\"search_id\":{\"value\":\"fe2276af-9cde-e0a3-0157-a260cb3eec5a\",\"ref\":\"obs-81f5cd6a2817\"}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "perplexity",
+        "round": 1,
+        "arm": "mcp"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 372,
+            "output": 35,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1658,
+          "hash": "f116de71da6fd4335c18a9dd038ed10b98555ebf7f479282a0a4ff6965c68225",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-81f5cd6a2817\"}}"
+        },
+        {
+          "usage": {
+            "input": 485,
+            "output": 79,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 27
+          },
+          "ms": 2690,
+          "hash": "1a62a81265d44feb64cefb21799c981639982c6d115229ad20fc2f1d0d3b4c9b",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-81f5cd6a2817\"},\"search_id\":{\"value\":null,\"ref\":null}}"
+        }
+      ]
+    },
+    {
+      "job": {
+        "mode": "perplexity",
+        "round": 1,
+        "arm": "reopen"
+      },
+      "turns": [
+        {
+          "usage": {
+            "input": 372,
+            "output": 63,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 26
+          },
+          "ms": 2205,
+          "hash": "f116de71da6fd4335c18a9dd038ed10b98555ebf7f479282a0a4ff6965c68225",
+          "calls": [],
+          "answer": "{\"canonical\":{\"value\":\"https://registry.example.org/releases/41\",\"ref\":\"obs-81f5cd6a2817\"}}"
+        },
+        {
+          "usage": {
+            "input": 565,
+            "output": 42,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 13
+          },
+          "ms": 3036,
+          "hash": "6e6f2d8616f910bacac10b036800b36b901d797e16c1565a3d1f1b37204112f0",
+          "calls": [
+            {
+              "name": "open_original",
+              "args": {
+                "receipt": "obs-81f5cd6a2817"
+              },
+              "result": {
+                "output": "{\"receipt\":\"obs-81f5cd6a2817\",\"original\":{\"id\":\"fe2276af-9cde-e0a3-0157-a260cb3eec5a\",\"results\":[{\"url\":\"https://registry.example.org/releases/41\",\"title\":\"Copper catalog revision 41\",\"snippet\":\"Catalog release. The detail page records the revision.\",\"date\":\"2025-09-05\",\"last_updated\":\"2025-09-09\"},{\"url\":\"https://registry.example.org/releases/41?embed=true\",\"title\":\"Copper catalog revision 41\",\"snippet\":\"Catalog release. The detail page records the revision.\",\"date\":\"2025-09-05\",\"last_updated\":\"2025-09-09\"}]}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 768,
+            "output": 81,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2503,
+          "hash": "c356eabfef674e6923a3ad9e6f7603f02d1e7de2898d2d57fb9865a2af6aefef",
+          "calls": [],
+          "answer": "{\"embedded\":{\"value\":\"https://registry.example.org/releases/41?embed=true\",\"ref\":\"obs-81f5cd6a2817\"},\"search_id\":{\"value\":\"fe2276af-9cde-e0a3-0157-a260cb3eec5a\",\"ref\":\"obs-81f5cd6a2817\"}}"
+        }
+      ]
+    }
+  ],
+  "seal": "22c1ee94083b591928dc35f31e0489ebf84a170528d3c0b52dc841002110bce7"
+}

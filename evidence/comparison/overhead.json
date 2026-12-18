@@ -1,0 +1,1911 @@
+{
+  "menus": [
+    {
+      "p": "exa",
+      "channel": "api",
+      "tools": [
+        {
+          "name": "api_post",
+          "description": "POST raw JSON to the service. Pass the request object as body. The raw Exa JSON API is available via synchronous post(path, body). It returns the parsed JSON body.\nPOST /search needs query (string). Optional type auto (default), lite, fast or instant, numResults 1-100, includeDomains and excludeDomains (arrays), category, startPublishedDate, endPublishedDate, startCrawlDate, endCrawlDate, includeText, excludeText, additionalQueries, userLocation, moderation and contents.\ncontents can include text, highlights and context (true or {maxCharacters:number}), maxAgeHours and livecrawlTimeout. Use auto for the full options.\nExample: return post(\"/search\",{query:\"a topic\",numResults:3,contents:{highlights:true}}).results\nPOST /contents takes urls (array of URLs), text and/or highlights. Example: return post(\"/contents\",{urls:[\"https://example.com/\"],text:{maxCharacters:3000}}).results\nresults[] can include url, title, publishedDate, text and highlights (strings in an array). The host attaches evidence references.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "enum": [
+                  "/search",
+                  "/contents"
+                ]
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "path",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds raw service objects. post(path,body) also calls the API and returns the raw JSON. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "p": "exa",
+      "channel": "mcp",
+      "tools": [
+        {
+          "name": "web_search_exa",
+          "description": "Search the web for any topic and get clean, ready-to-use content.\n\n      Best for: Finding current information, news, facts, people, companies, or answering questions about any topic.\n      Returns: Clean text content from top search results.\n\n      Query tips:\n      describe the ideal page, not keywords. \"blog post comparing React and Vue performance\" not \"React vs Vue\".\n      Use category:people / category:company to search through Linkedin profiles / companies respectively.\n      If highlights are insufficient, follow up with web_fetch_exa on the best URLs.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Natural language search query. Should be a semantically rich description of the ideal page, not just keywords. Optionally include category:<type> (company, people) to focus results — e.g. 'category:people John Doe software engineer'."
+              },
+              "numResults": {
+                "type": "number",
+                "description": "Number of search results to return (default: 10)."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "web_search_advanced_exa",
+          "description": "Advanced web search with full control over filters, domains, dates, and content options.\n\nBest for: When you need specific filters like date ranges, domain restrictions, or category filters.\nNot recommended for: Simple searches - use web_search_exa instead.\nReturns: Search results with page text, highlights, summaries or subpage content. Page text is the full page by default. When highlights or summaries are enabled, page text is omitted unless textMaxCharacters is set.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Search query - can be a question, statement, or keywords"
+              },
+              "numResults": {
+                "type": "number",
+                "description": "Number of results (1-100, default: 10)"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "lite",
+                  "fast",
+                  "instant"
+                ],
+                "description": "Search type. 'auto' is the default and recommended type. It returns high-quality results and supports every parameter. 'lite' is the low-cost, low-latency type and serves cached content. It supports only query, numResults, category, includeDomains, excludeDomains, startPublishedDate, endPublishedDate, userLocation, moderation, textMaxCharacters and the highlights parameters. 'instant' and 'fast' are legacy types. Use 'lite' instead of 'instant'. Use 'lite' instead of 'fast', or 'auto' when the search needs a parameter 'lite' does not support."
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "company",
+                  "publication",
+                  "news",
+                  "pdf",
+                  "github",
+                  "personal site",
+                  "people",
+                  "financial report"
+                ],
+                "description": "Filter results to a specific category"
+              },
+              "includeDomains": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Only include results from these domains (e.g., ['arxiv.org', 'github.com'])"
+              },
+              "excludeDomains": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Exclude results from these domains"
+              },
+              "startPublishedDate": {
+                "type": "string",
+                "description": "Only include results published after this date (ISO 8601: YYYY-MM-DD)"
+              },
+              "endPublishedDate": {
+                "type": "string",
+                "description": "Only include results published before this date (ISO 8601: YYYY-MM-DD)"
+              },
+              "startCrawlDate": {
+                "type": "string",
+                "description": "Only include results crawled after this date (ISO 8601: YYYY-MM-DD)"
+              },
+              "endCrawlDate": {
+                "type": "string",
+                "description": "Only include results crawled before this date (ISO 8601: YYYY-MM-DD)"
+              },
+              "includeText": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Only include results containing ALL of these text strings"
+              },
+              "excludeText": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Exclude results containing ANY of these text strings"
+              },
+              "userLocation": {
+                "type": "string",
+                "description": "ISO country code for geo-targeted results (e.g., 'US', 'GB', 'DE')"
+              },
+              "moderation": {
+                "type": "boolean",
+                "description": "Filter out unsafe/inappropriate content"
+              },
+              "additionalQueries": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Additional query variations to expand search coverage"
+              },
+              "textMaxCharacters": {
+                "type": "number",
+                "minimum": 1,
+                "description": "Max characters of page text per result. Set it to get page text alongside highlights or summaries."
+              },
+              "contextMaxCharacters": {
+                "type": "number",
+                "minimum": 1,
+                "description": "Max characters for context string (not included by default)"
+              },
+              "enableSummary": {
+                "type": "boolean",
+                "description": "Enable summary generation for results"
+              },
+              "summaryQuery": {
+                "type": "string",
+                "description": "Focus query for summary generation"
+              },
+              "enableHighlights": {
+                "type": "boolean",
+                "description": "Enable highlights extraction"
+              },
+              "highlightsMaxCharacters": {
+                "type": "number",
+                "description": "Maximum total characters across all highlights per URL. Preferred over highlightsNumSentences."
+              },
+              "highlightsNumSentences": {
+                "type": "number",
+                "description": "Deprecated. Use highlightsMaxCharacters instead."
+              },
+              "highlightsPerUrl": {
+                "type": "number",
+                "description": "Deprecated and ignored. Use highlightsMaxCharacters instead."
+              },
+              "highlightsQuery": {
+                "type": "string",
+                "description": "Query for highlight relevance"
+              },
+              "maxAgeHours": {
+                "type": "number",
+                "description": "Maximum age of cached content in hours. 0 = return live content, fetched within the last 60 seconds, omit = use cached content with fresh fetch fallback"
+              },
+              "livecrawlTimeout": {
+                "type": "number",
+                "description": "Timeout in milliseconds for fetching fresh content when maxAgeHours triggers a live fetch"
+              },
+              "subpages": {
+                "type": "number",
+                "description": "Number of subpages to crawl from each result (1-10)"
+              },
+              "subpageTarget": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Keywords to target when selecting subpages"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "web_fetch_exa",
+          "description": "Read a webpage's full content as clean markdown. Use after web_search_exa when highlights are insufficient or to read any URL.\n\nBest for: Extracting full content from known URLs. Batch multiple URLs in one call.\nReturns: Clean text content and metadata from the page(s).",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "URLs to read. Batch multiple URLs in one call."
+              },
+              "maxCharacters": {
+                "type": "number",
+                "minimum": 1,
+                "description": "Maximum characters to extract per page (default: 3000)"
+              }
+            },
+            "required": [
+              "urls"
+            ],
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds complete native MCP replies as objects including content and structuredContent when supplied. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "p": "firecrawl",
+      "channel": "mcp",
+      "tools": [
+        {
+          "name": "firecrawl_scrape",
+          "description": "Scrape one URL and return its content: markdown by default, or HTML, links, screenshots or branding data. Use it when the request identifies a page and needs its content or defined fields: the user gives a URL or names a page or PDF and wants it read or summarized, or wants prices, specs, contact details or a table from it. When the user needs a PDF or Office document itself, to save, attach or edit it, `formats: [\"file\"]` returns the original file; to read a document or answer questions about it, use the default markdown. Use `firecrawl_search` when additional web sources are needed; on an authenticated session, `firecrawl_map` lists a site's URLs and `firecrawl_crawl` collects a set of pages. `url` may omit the scheme (`example.com/page`); it is read as https.\n\nFirecrawl may serve recently indexed content; set `maxAge: 0` for a live fetch or a smaller `maxAge` to bound staleness. A successful response does not by itself confirm the page is still current. Browser actions can change the live page when interactive actions are enabled. Authenticated responses can include a `metadata.scrapeId` for optional scrape feedback.\n\nOn an authenticated session, `firecrawl_search` and `alexandria_library_search` can discover Alexandria providers for the same fields across several pages; a matching provider returns typed records in one `alexandria_library_read` call.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "formats": {
+                "description": "\"file\", used alone, returns the original file (PDF, Word, Excel, PowerPoint or another document) as an embedded resource, for when the user needs the file itself. To read a document or answer questions about it, use the default markdown.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "markdown",
+                    "html",
+                    "rawHtml",
+                    "screenshot",
+                    "links",
+                    "images",
+                    "summary",
+                    "changeTracking",
+                    "branding",
+                    "audio",
+                    "file"
+                  ]
+                }
+              },
+              "screenshotOptions": {
+                "type": "object",
+                "properties": {
+                  "fullPage": {
+                    "type": "boolean"
+                  },
+                  "quality": {
+                    "type": "number"
+                  },
+                  "viewport": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              },
+              "parsers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "pdf"
+                  ]
+                }
+              },
+              "pdfOptions": {
+                "type": "object",
+                "properties": {
+                  "maxPages": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                },
+                "additionalProperties": false
+              },
+              "onlyMainContent": {
+                "type": "boolean"
+              },
+              "redactPII": {
+                "type": "boolean"
+              },
+              "includeTags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "excludeTags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "waitFor": {
+                "type": "number"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "wait",
+                        "screenshot",
+                        "scroll",
+                        "scrape",
+                        "click",
+                        "write",
+                        "press",
+                        "executeJavascript",
+                        "generatePDF"
+                      ]
+                    },
+                    "selector": {
+                      "type": "string"
+                    },
+                    "milliseconds": {
+                      "type": "number"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "up",
+                        "down"
+                      ]
+                    },
+                    "script": {
+                      "type": "string"
+                    },
+                    "fullPage": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "mobile": {
+                "type": "boolean"
+              },
+              "skipTlsVerification": {
+                "type": "boolean"
+              },
+              "removeBase64Images": {
+                "type": "boolean"
+              },
+              "location": {
+                "type": "object",
+                "properties": {
+                  "country": {
+                    "type": "string"
+                  },
+                  "languages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "storeInCache": {
+                "type": "boolean"
+              },
+              "zeroDataRetention": {
+                "type": "boolean"
+              },
+              "maxAge": {
+                "type": "number"
+              },
+              "lockdown": {
+                "description": "Cache-only compliance mode (no outbound fetch, 404 on miss; 5 credits on hit, 1 credit on miss). Only set when the user explicitly requests Lockdown Mode.",
+                "type": "boolean"
+              },
+              "proxy": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "stealth",
+                  "enhanced",
+                  "auto"
+                ]
+              },
+              "profile": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "saveChanges": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "toolDetail": {
+                "description": "Domain discovery detail, summary by default; compact returns provider/capability/description, full includes contracts.",
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "summary",
+                  "full"
+                ]
+              },
+              "domainTools": {
+                "description": "Include domain-matched Alexandria tools for the page in tools on the returned document.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "url"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "firecrawl_search",
+          "description": "Use this when you need current or specific information from the web: recent events, latest releases and versions, prices, people and companies, statistics, or any fact that may have changed since your training data or that you are not sure of. Returns ranked results with query-relevant highlights; each web result is a title, URL, and description. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. `includeDomains` and `excludeDomains` are mutually exclusive hostname filters; categories limit result types to `research`, `pdf`, `developer`, or `gov`.\n\nFor a programming question, add `categories: [\"developer\"]`. It searches an index of public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation, and returns the results in `data.web` with `category: \"developer\"`.\n\nFor a legal or regulatory question, `categories: [\"gov\"]` returns results in `data.web` with `category: \"gov\"` and cannot be combined with other categories; authenticated sessions also have `firecrawl_gov_search` as the dedicated tool. Verify gov results' issuer, jurisdiction, status, and version before citing current law.\n\nAuthenticated search combines web results, semantic tool summaries and domain matches. Use sources: [\"alexandria\"] for semantic tools only. Authenticated searches always add alexandria to the sources, so sources: [\"web\"] also returns providers; domainTools: false turns off website-matched tools only. On an authenticated session, tool matches describe available structured-data capabilities, not executed data. toolDetail: \"compact\" (default) returns only provider, capability and description; \"summary\" adds metadata; \"full\" includes their input and output contracts. alexandria_library_read runs a selected capability; alexandria_library_search explores the whole library and reads full contracts.\n\nReturns result groups in `data` and an operation `id`.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "toolDetail": {
+                "description": "Compact by default. Compact returns only provider, capability and description; full includes contracts. Read a selected tool's contract with alexandria_library_search.",
+                "type": "string",
+                "enum": [
+                  "compact",
+                  "summary",
+                  "full"
+                ]
+              },
+              "query": {
+                "description": "Query for web and semantic tool discovery. Operators include quoted phrases, `-term`, `site:host`, `inurl:term`, `intitle:term`, and `related:host`; the set is non-exhaustive. Browse the whole library with alexandria_library_search.",
+                "type": "string",
+                "minLength": 1
+              },
+              "domainTools": {
+                "description": "Include domain-matched tools for result URLs. Defaults to true when Alexandria is combined with web, news or images; semantic-only search leaves domain matching off.",
+                "type": "boolean"
+              },
+              "highlights": {
+                "description": "Return query-relevant page excerpts for web and news results when available (default). Highlights appear in web `description` and news `snippet`; otherwise, original snippets are returned. Set to false to keep the original search snippets.",
+                "type": "boolean"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "tbs": {
+                "type": "string"
+              },
+              "filter": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "includeDomains": {
+                "description": "Hostnames to restrict results to. Mutually exclusive with excludeDomains.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 253,
+                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$"
+                }
+              },
+              "excludeDomains": {
+                "description": "Hostnames to leave out of results. Mutually exclusive with includeDomains.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 253,
+                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$"
+                }
+              },
+              "sources": {
+                "description": "Search sources; authenticated sessions default to web + alexandria, keyless sessions to web only. Authenticated searches always add alexandria to the sources, so sources: [\"web\"] also returns providers; domainTools: false turns off website-matched tools only. enterprise zdr or anon searches do not add it. Use [\"alexandria\"] alone for provider discovery without web results.",
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "web",
+                        "images",
+                        "news",
+                        "alexandria",
+                        "exchange"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "web",
+                            "images",
+                            "news",
+                            "alexandria",
+                            "exchange"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "categories": {
+                "description": "Limit results to specific source types. `research` restricts ordinary web results to research-affiliated websites and returns page snippets, which is separate from the `firecrawl_research_*` tools that search paper abstracts and full text across biomedical (PubMed, bioRxiv, medRxiv) and arXiv literature; `pdf` searches PDF results; `developer` searches an index built for coding agents over public repositories, GitHub issues, merged pull requests, repository READMEs, and code documentation; `gov` searches the Government Index of US federal, state, and local legal and regulatory sources, the index behind firecrawl_gov_search, and cannot be combined with other categories; gov hits can include historical versions, bill text, agency guidance, and third-party reproductions, so verify the issuer, jurisdiction, enacted/effective status, and version before citing current governing law, clarify a missing jurisdiction or ambiguous as-of date, and use general search for non-US questions or missing coverage (no hits does not establish that no applicable law exists). `developer` and `gov` return hits in `data.web` with `category` set to their name; the other categories also filter `data.web`.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "research",
+                    "pdf",
+                    "developer",
+                    "gov"
+                  ]
+                }
+              },
+              "enterprise": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "default",
+                    "anon",
+                    "zdr"
+                  ]
+                }
+              },
+              "scrapeOptions": {
+                "description": "Fetches the full page of every web result in the same call, and each fetched result is billed as a scrape. Leave it unset unless the task needs the full text of a few results: highlights usually answer, and firecrawl_scrape can fetch only the URLs you need. These fetches ignore maxAge, so use firecrawl_scrape for a live fetch. scrapeOptions fetches web pages, never Alexandria provider tools.",
+                "type": "object",
+                "properties": {
+                  "formats": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "markdown",
+                        "html",
+                        "rawHtml",
+                        "screenshot",
+                        "links",
+                        "images",
+                        "summary",
+                        "changeTracking",
+                        "branding",
+                        "json",
+                        "audio"
+                      ]
+                    }
+                  },
+                  "jsonOptions": {
+                    "type": "object",
+                    "properties": {
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "schema": {
+                        "type": "object",
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "screenshotOptions": {
+                    "type": "object",
+                    "properties": {
+                      "fullPage": {
+                        "type": "boolean"
+                      },
+                      "quality": {
+                        "type": "number"
+                      },
+                      "viewport": {
+                        "type": "object",
+                        "properties": {
+                          "width": {
+                            "type": "number"
+                          },
+                          "height": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "width",
+                          "height"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "parsers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "pdf"
+                      ]
+                    }
+                  },
+                  "pdfOptions": {
+                    "type": "object",
+                    "properties": {
+                      "maxPages": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10000
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "onlyMainContent": {
+                    "type": "boolean"
+                  },
+                  "redactPII": {
+                    "type": "boolean"
+                  },
+                  "includeTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "excludeTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "waitFor": {
+                    "type": "number"
+                  },
+                  "actions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "wait",
+                            "screenshot",
+                            "scroll",
+                            "scrape",
+                            "click",
+                            "write",
+                            "press",
+                            "executeJavascript",
+                            "generatePDF"
+                          ]
+                        },
+                        "selector": {
+                          "type": "string"
+                        },
+                        "milliseconds": {
+                          "type": "number"
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "key": {
+                          "type": "string"
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "up",
+                            "down"
+                          ]
+                        },
+                        "script": {
+                          "type": "string"
+                        },
+                        "fullPage": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ]
+                    }
+                  },
+                  "mobile": {
+                    "type": "boolean"
+                  },
+                  "skipTlsVerification": {
+                    "type": "boolean"
+                  },
+                  "removeBase64Images": {
+                    "type": "boolean"
+                  },
+                  "location": {
+                    "type": "object",
+                    "properties": {
+                      "country": {
+                        "type": "string"
+                      },
+                      "languages": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "storeInCache": {
+                    "type": "boolean"
+                  },
+                  "maxAge": {
+                    "type": "number"
+                  },
+                  "lockdown": {
+                    "description": "Cache-only compliance mode (no outbound fetch, 404 on miss; 5 credits on hit, 1 credit on miss). Only set when the user explicitly requests Lockdown Mode.",
+                    "type": "boolean"
+                  },
+                  "proxy": {
+                    "type": "string",
+                    "enum": [
+                      "basic",
+                      "stealth",
+                      "enhanced",
+                      "auto"
+                    ]
+                  },
+                  "profile": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "saveChanges": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds complete native MCP replies as objects including content and structuredContent when supplied. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "p": "firecrawl",
+      "channel": "api",
+      "tools": [
+        {
+          "name": "api_post",
+          "description": "POST raw JSON to the service. Pass the request object as body. Use synchronous post(path, body) for raw JSON. The host attaches evidence references. Firecrawl POST /v2/search takes query (string), limit (1–100), includeDomains OR excludeDomains (array of hostnames), tbs, country, location. Use web results only, optional scrapeOptions with markdown. Read data.web[] with url, title, description. Example: return post(\"/v2/search\",{query:\"a topic\",limit:3}).data.web. POST /v2/scrape takes url (HTTPS string), optional formats ([\"markdown\"]), onlyMainContent (boolean), maxAge (milliseconds) and waitFor. Read data.markdown and data.metadata.sourceURL. No actions, proxies, other formats or extra features.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "enum": [
+                  "/v2/search",
+                  "/v2/scrape"
+                ]
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "path",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds raw service objects. post(path,body) also calls the API and returns the raw JSON. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "p": "tavily",
+      "channel": "api",
+      "tools": [
+        {
+          "name": "api_post",
+          "description": "POST raw JSON to the service. Pass the request object as body. Use synchronous post(path, body) for raw JSON. The host attaches evidence references. Tavily POST /search takes query (string), max_results (1–20), search_depth (\"basic\", \"fast\", \"ultra-fast\" or \"advanced\"), topic, include_domains and exclude_domains (arrays of hostnames), time_range, start_date, end_date, country, exact_match, include_raw_content (boolean), chunks_per_source, include_usage. Read results[] with url, title, content and optional raw_content. Example: return post(\"/search\",{query:\"a topic\",max_results:3}).results. POST /extract takes urls (array of HTTPS strings), optional format (\"markdown\" or \"text\"), query, extract_depth (\"basic\" or \"advanced\"). Read results[] with url and raw_content, also failed_results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "enum": [
+                  "/search",
+                  "/extract"
+                ]
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "path",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds raw service objects. post(path,body) also calls the API and returns the raw JSON. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "p": "tavily",
+      "channel": "mcp",
+      "tools": [
+        {
+          "name": "tavily_search",
+          "description": "Search the web for current information on any topic. Use for news, facts, or data beyond your knowledge cutoff. Returns snippets and source URLs.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query"
+              },
+              "search_depth": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "advanced",
+                  "fast",
+                  "ultra-fast"
+                ],
+                "description": "The depth of the search. 'basic' for generic results, 'advanced' for more thorough search, 'fast' for optimized low latency with high relevance, 'ultra-fast' for prioritizing latency above all else",
+                "default": "basic"
+              },
+              "topic": {
+                "type": "string",
+                "enum": [
+                  "general"
+                ],
+                "description": "The category of the search. This will determine which of our agents will be used for the search",
+                "default": "general"
+              },
+              "time_range": {
+                "type": "string",
+                "description": "The time range back from the current date to include in the search results",
+                "enum": [
+                  "day",
+                  "week",
+                  "month",
+                  "year"
+                ]
+              },
+              "start_date": {
+                "type": "string",
+                "description": "Will return all results after the specified start date. Required to be written in the format YYYY-MM-DD.",
+                "default": ""
+              },
+              "end_date": {
+                "type": "string",
+                "description": "Will return all results before the specified end date. Required to be written in the format YYYY-MM-DD",
+                "default": ""
+              },
+              "max_results": {
+                "type": "number",
+                "description": "The maximum number of search results to return",
+                "default": 5,
+                "minimum": 5,
+                "maximum": 20
+              },
+              "include_images": {
+                "type": "boolean",
+                "description": "Include a list of query-related images in the response",
+                "default": false
+              },
+              "include_image_descriptions": {
+                "type": "boolean",
+                "description": "Include a list of query-related images and their descriptions in the response",
+                "default": false
+              },
+              "include_raw_content": {
+                "type": "boolean",
+                "description": "Include the cleaned and parsed HTML content of each search result",
+                "default": false
+              },
+              "include_domains": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A list of domains to specifically include in the search results, if the user asks to search on specific sites set this to the domain of the site",
+                "default": []
+              },
+              "exclude_domains": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of domains to specifically exclude, if the user asks to exclude a domain set this to the domain of the site",
+                "default": []
+              },
+              "country": {
+                "type": "string",
+                "description": "Boost search results from a specific country. Must be a full country name (e.g., 'United States', 'Japan', 'Germany'). ISO country codes (e.g., 'us', 'jp') are not supported. Available only if topic is general. See https://docs.tavily.com/documentation/api-reference/search for the full list of supported countries.",
+                "default": ""
+              },
+              "include_favicon": {
+                "type": "boolean",
+                "description": "Whether to include the favicon URL for each result",
+                "default": false
+              },
+              "exact_match": {
+                "type": "boolean",
+                "description": "Only return results containing the exact phrase(s) in quotes in your query"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        },
+        {
+          "name": "tavily_extract",
+          "description": "Extract content from URLs. Returns raw page content in markdown or text format.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of URLs to extract content from"
+              },
+              "extract_depth": {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "advanced"
+                ],
+                "description": "Use 'advanced' for LinkedIn, protected sites, or tables/embedded content",
+                "default": "basic"
+              },
+              "include_images": {
+                "type": "boolean",
+                "description": "Include images from pages",
+                "default": false
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "markdown",
+                  "text"
+                ],
+                "description": "Output format",
+                "default": "markdown"
+              },
+              "include_favicon": {
+                "type": "boolean",
+                "description": "Include favicon URLs",
+                "default": false
+              },
+              "query": {
+                "type": "string",
+                "description": "Query to rerank content chunks by relevance"
+              }
+            },
+            "required": [
+              "urls"
+            ]
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds complete native MCP replies as objects including content and structuredContent when supplied. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "p": "perplexity",
+      "channel": "mcp",
+      "tools": [
+        {
+          "name": "perplexity_search",
+          "description": "Search the web and return a ranked list of results with titles, URLs, snippets, and dates. Best for: finding specific URLs, checking recent news, verifying facts, discovering sources. Returns formatted results (title, URL, snippet, date) with no AI synthesis. Supports recency filters, domain restrictions, and a lower-latency fast search mode. For AI-generated answers with citations, use perplexity_ask instead.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Search query string"
+              },
+              "max_results": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "Maximum number of results to return (1-20, default: 10)"
+              },
+              "max_tokens_per_page": {
+                "type": "number",
+                "minimum": 256,
+                "maximum": 2048,
+                "description": "Maximum tokens to extract per webpage (default: 1024)"
+              },
+              "country": {
+                "type": "string",
+                "description": "ISO 3166-1 alpha-2 country code for regional results (e.g., 'US', 'GB')"
+              },
+              "search_recency_filter": {
+                "type": "string",
+                "enum": [
+                  "hour",
+                  "day",
+                  "week",
+                  "month",
+                  "year"
+                ],
+                "description": "Filter search results by recency. Use 'hour' for very recent news, 'day' for today's updates, 'week' for this week, etc."
+              },
+              "search_domain_filter": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Restrict search results to specific domains (e.g., ['wikipedia.org', 'arxiv.org']). Use '-' prefix for exclusion (e.g., ['-reddit.com'])."
+              },
+              "search_type": {
+                "type": "string",
+                "enum": [
+                  "web",
+                  "fast"
+                ],
+                "description": "Search backend. 'web' (default) is the standard web search. 'fast' is lower latency and lower cost; prefer it for routine lookups inside agent loops, and keep 'web' for rare or ambiguous questions."
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "additionalProperties": false,
+            "$schema": "https://json-schema.org/draft/2020-12/schema"
+          }
+        },
+        {
+          "name": "perplexity_context",
+          "description": "Fetch web pages by URL through the Perplexity Context API. Best for: reading pages when you already have the URLs. Returns Markdown by default. Can also return HTML, links, the passages most relevant to a query (highlights), and yes or no scores for your questions (criteria). Every result with status ok or not_modified includes page metadata. Full pages can be long; to get specific facts, set formats to ['highlights'] and set highlights.query. To find URLs, use perplexity_search instead.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "urls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "description": "http or https URLs to fetch (1-50). Each URL gets its own result and status."
+              },
+              "formats": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "markdown",
+                    "html",
+                    "links",
+                    "highlights"
+                  ]
+                },
+                "description": "What to return for each page (default: ['markdown']). Every result with status ok or not_modified includes metadata, so do not list it; pass [] for metadata only. 'highlights' also requires the highlights object."
+              },
+              "highlights": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "What to look for in each page (1-1024 characters)"
+                  },
+                  "max_tokens_per_url": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4096,
+                    "description": "Maximum length of each page's highlights in tokens (1-4096, default: 1024)"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false,
+                "description": "Settings for the 'highlights' format. Whenever you set this, also set formats to include 'highlights' (e.g., formats: ['highlights']). A request that sets highlights fails if formats is omitted or does not include 'highlights'."
+              },
+              "if_modified_since": {
+                "type": "string",
+                "description": "A metadata last_modified value from an earlier result, in IMF-fixdate form (e.g., 'Thu, 03 Dec 1992 08:37:20 GMT'). Requires exactly one URL and max_age_seconds 0. A page that has not changed returns status not_modified and no content."
+              },
+              "max_age_seconds": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 63072000,
+                "description": "Maximum age in seconds of a stored copy to accept (0-63072000, default: 172800). 0 always fetches the page live. Cannot be combined with snapshot_as_of."
+              },
+              "cache_only": {
+                "type": "boolean",
+                "description": "When true, read only stored copies and never fetch live (default: false). A URL with no stored copy returns status no_content. Requires max_age_seconds above 0. Cannot be combined with snapshot_as_of."
+              },
+              "snapshot_as_of": {
+                "type": "string",
+                "description": "Return each page as stored at or before this RFC 3339 time with a time zone (e.g., '2026-11-01T00:00:00Z'). Must not be in the future or more than 365 days ago. Never fetches live. Cannot be combined with max_age_seconds, cache_only, or if_modified_since."
+              },
+              "timeout_ms": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 110000,
+                "description": "Time budget in milliseconds for fetching the pages (1000-110000). A URL that does not finish in time returns status crawl_timeout."
+              },
+              "criteria": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "noul"
+                      ],
+                      "description": "Question type. Always 'noul'."
+                    },
+                    "instructions": {
+                      "type": "string",
+                      "description": "The yes or no question to answer, or the statement to check (1-1000 characters)"
+                    },
+                    "criteria": {
+                      "type": "object",
+                      "properties": {
+                        "true": {
+                          "type": "string",
+                          "description": "What makes the answer true (1-500 characters)"
+                        },
+                        "false": {
+                          "type": "string",
+                          "description": "What makes the answer false (1-500 characters)"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Optional descriptions of what makes the answer true and what makes it false"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "instructions"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Yes or no questions to score each page with (1-5 questions). An object keyed by question ID. Each value is an object with type 'noul', the question in instructions, and optionally a nested criteria object that says what makes the answer true or false (e.g., {\"is_changelog\": {\"type\": \"noul\", \"instructions\": \"Is this page a product changelog?\", \"criteria\": {\"true\": \"The page lists dated releases.\", \"false\": \"The page is not a list of releases.\"}}}). IDs must match [A-Za-z0-9_-]{1,64}. 'query' is reserved, and this tool does not accept '__proto__'. Each answer is a probability of yes from 0 to 1. Scoring does not filter or reorder results."
+              }
+            },
+            "required": [
+              "urls"
+            ],
+            "additionalProperties": false,
+            "$schema": "https://json-schema.org/draft/2020-12/schema"
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds complete native MCP replies as objects including content and structuredContent when supplied. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "p": "perplexity",
+      "channel": "api",
+      "tools": [
+        {
+          "name": "api_post",
+          "description": "POST raw JSON to the service. Pass the request object as body. Use synchronous post(path, body) for raw JSON. The host attaches evidence references. Perplexity POST /search takes query (single string), max_results (1–20), max_tokens_per_page, max_tokens, search_domain_filter (array of hostnames, minus prefix for exclusions), search_recency_filter, country, search_type (\"web\" or \"fast\"). Read results[] with url, title, snippet. Example: return post(\"/search\",{query:\"a topic\",max_results:3}).results. POST /v1/context takes urls (array of HTTPS strings), optional formats ([\"markdown\"] or [\"highlights\"] with highlights:{query:string}), max_age_seconds, cache_only. Read results[] with url, status, markdown or highlights. No criteria.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "enum": [
+                  "/search",
+                  "/v1/context"
+                ]
+              },
+              "body": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "path",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "execute_js",
+          "description": "Run synchronous JS in a persistent isolated workspace. Return a string or object. state and responses persist. No arbitrary network or filesystem. responses holds raw service objects. post(path,body) also calls the API and returns the raw JSON. The host cites only service results, never program output. Use previous actions' results.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "JavaScript function body"
+              }
+            },
+            "required": [
+              "code"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "p": "exa",
+      "tool": "web_search_exa",
+      "trace": "c0cbf7902a0abdff0b9b89a1d437373b873f418fd736463736721a597a156efb",
+      "call": "b756ccfaac3e0ffe7a9a70eb178ef0a6256ef8703549c671ac9eadde283691f4",
+      "rawHash": "00f2483f8cf532f6edef3e0e68ba406be6a799b8761ad5fea7bc4ae828dc9447",
+      "resultHash": "22ccc14d1833d5c5a816e705ee12e533985108f1897209b47f1db20f11393761",
+      "deliveryHash": "55c007e9a40a95b41c3b3468aaa907e63534fddaef3c811afa9ffbe0872ad9a9",
+      "directHash": "0d002dc1fb05565b73a19e00be7036dfc279443a0def5b4306b8fb769d025e69",
+      "upstream": 1920,
+      "native": 1725,
+      "direct": 2367,
+      "mcp": 2183
+    },
+    {
+      "p": "exa",
+      "tool": "web_fetch_exa",
+      "trace": "c0cbf7902a0abdff0b9b89a1d437373b873f418fd736463736721a597a156efb",
+      "call": "8b51ced2bc42fe1bf9be48ea8c291885df7f80a741928c0ac35a95555dc49f47",
+      "rawHash": "f8266f6179971c55c746cfbba4abb2f29b44723c73e5207f490e0324cfde0751",
+      "resultHash": "dc61b74bef0d89818e6dbd80cd73bd46fc3822ffaca811c942a90f5afc6e8e75",
+      "deliveryHash": "5a7e5e405c8fb5971fc02b497c829d935b520628a87bf067408257aa7e53c98a",
+      "directHash": "3003c30bcbfb246c5917d6c3ae68a1435fe12dcb32919768243f9213f53d1ab6",
+      "upstream": 6760,
+      "native": 6344,
+      "direct": 7235,
+      "mcp": 6789
+    },
+    {
+      "p": "exa",
+      "tool": "web_fetch_exa",
+      "trace": "c0cbf7902a0abdff0b9b89a1d437373b873f418fd736463736721a597a156efb",
+      "call": "96c8ee51fb54dac5cd4d62f1ec265b72ca38359a238ffe1f593d5c7d6ef2bb58",
+      "rawHash": "166b029b7725d9070eb5c9e9206654069dafb11ebcc5f00c81042e22e71616e0",
+      "resultHash": "93b1d1258b849da9fae8a0ee466333ad381c48fe9248aa0a8b6a908a2d691997",
+      "deliveryHash": "849fd90514835549897f620d5c0edd3fa0ce3f5474cdf208f527b0c131182627",
+      "directHash": "a3125ffa15df9e0113e77b6fd0b5109492278a5f171d071e3f6958c65e652e5a",
+      "upstream": 15486,
+      "native": 14904,
+      "direct": 16403,
+      "mcp": 15795
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_search",
+      "trace": "3b0367955aa72c3c71d82f72ad2c17b2123d68fc4f986abe678a62319e9cf284",
+      "call": "6961c522c171dc22dbf7d39de0c2bde34d01d03c9d75bbb059ed373c7e7f59db",
+      "rawHash": "6413db16b719c72a5b42de790a09e8e8bb31ea708efb23e3ff8bb60a649f77d6",
+      "resultHash": "997a99b05914473a5bf6221814231446a1653d145afbbefeb3a88b08672c9f02",
+      "deliveryHash": "04dc6532661b4eaa6ba743807e88ba2b912e946a0e06de6389815738c29c3a4d",
+      "directHash": "845497605d14a35950c2a21a0a4520f5cfc18acc340ca958f3910f09c76ccba6",
+      "upstream": 1292,
+      "native": 2677,
+      "direct": 1339,
+      "mcp": 1363
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_scrape",
+      "trace": "3b0367955aa72c3c71d82f72ad2c17b2123d68fc4f986abe678a62319e9cf284",
+      "call": "59aa84d7791c0f56d007616585c133bcf5baa5cb0695f38f5cf03114857f08cc",
+      "rawHash": "2a0c68237f5691062acaee2c7a1cb90bc077ca1971099347c14f024ac9387f58",
+      "resultHash": "cff31198c99084071a7d09c9f24b9ebd4188b05da2991379af113b08ae6471c2",
+      "deliveryHash": "ab5b3d727361e91af3016e1a90460bb0fd6f4a79d0c5cf84c2da56844ecbae12",
+      "directHash": "65c3411514f5f2c8a80e26943ddee1ae0e660b5f4435076263db900089e16539",
+      "upstream": 6488,
+      "native": 13404,
+      "direct": 6851,
+      "mcp": 6834
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_scrape",
+      "trace": "3b0367955aa72c3c71d82f72ad2c17b2123d68fc4f986abe678a62319e9cf284",
+      "call": "b03597bcb70cab0dfac93b9aaabae2014ebb800573dc4b1626ca7dda1050c6c2",
+      "rawHash": "10f9f0eb391ef947ddaed87cfb7109b33b9a775f61ea2ba8beeb85353bd3c05f",
+      "resultHash": "2139f54bb82368f79e47cae86b8eea05cda4fb39386a098d9153aa54e67abc3e",
+      "deliveryHash": "1fd2b7219d055dc56fd93915e532e5a09c3b3f2f60157ccc67f4b913da60b004",
+      "directHash": "67dde837b6775deeeee8519c919590f85342ff7ca9b2a98deb6c5071e052ca4f",
+      "upstream": 7674,
+      "native": 15812,
+      "direct": 8113,
+      "mcp": 8096
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_scrape",
+      "trace": "3b0367955aa72c3c71d82f72ad2c17b2123d68fc4f986abe678a62319e9cf284",
+      "call": "359f16aeb6a5c36b3e3306b65d9e7bfb03e26264517d87c6c7af6862ea7d55a8",
+      "rawHash": "1776d0d994de261b2baba3fed569afa17255eab2d79b4c56dbd53aab7516acaa",
+      "resultHash": "5daf4cb0d71050bce0056acb56d757dd7ab2c029d2e7b2a7e202f098514cd902",
+      "deliveryHash": "22b2a86d056be1a6244c3a2e171ec0a166d3b80355d1468656dfc3e02d228b54",
+      "directHash": "45efdd5f4f1fb28a74c65b45d68ccff0bab24d09712c32da42011e2fdca02fde",
+      "upstream": 8339,
+      "native": 17165,
+      "direct": 8816,
+      "mcp": 8799
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "39498738e658ed215a5fe5a80231417b9f90e3916739044988a5e7ca7401b5c4",
+      "rawHash": "e4386bb67f818355056bd61977c31d318c80ca3565e27c772a2d14c075fbf2a0",
+      "resultHash": "f0074b74658e3aa359245205b5fc347cdd97b5efba0cc1d2e8f60aa9be8b047b",
+      "deliveryHash": "b9dcf091015147dfa68f959d05aaca745b2cff121d1fd403389b9cbdcd57c8ea",
+      "directHash": "da673de4d9d2c5487eb8fcfe36fb939976a22f09b542e2c20fe9a163ca9da05a",
+      "upstream": 1636,
+      "native": 1472,
+      "direct": 1783,
+      "mcp": 1635
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "82e3dbc0bd11e33ee696d28037002f9c0a07de55231b8ae1522740f347b51e0f",
+      "rawHash": "c2010786472c0c5650ff6888df282070fed7d9c7e7b7350f7b52c1f90e3360d2",
+      "resultHash": "0d3fa92aef1d01809b11e4cfe9d7f36798aa62d3b7a3f037c70f453ada23ec93",
+      "deliveryHash": "2e25c6d022d2d7fb1b1d956fb23b4d2ec0e22c9ee38a77aafd14234c68853a27",
+      "directHash": "3e887566ecc51ae0867d28ea23da30626ddd1f11d3de0c7480f8530d2c9a263d",
+      "upstream": 1715,
+      "native": 1549,
+      "direct": 1862,
+      "mcp": 1708
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "343b6b116f5e19a40d058de0bd73c3a20fdd27d7d1734452c0ce8e934b011c5f",
+      "rawHash": "037a4945660fca7afdf7a16c87750c3d94b752d259ee2e1e01e3583e72903c27",
+      "resultHash": "32d806067a92e19e332e026553cbca23142f11c3e74882742c945e97fce5f4a6",
+      "deliveryHash": "0f768eaee7afe50c26f81ffa38503a54e97f3bbe429be577c50fa12fc3e8a8eb",
+      "directHash": "435d601354ff6321413727b7cb4e3965749c564de19cc4a33824b6fe2543c813",
+      "upstream": 1640,
+      "native": 1474,
+      "direct": 1787,
+      "mcp": 1637
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_extract",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "de7ddb1335f102d31d964cf9bc6c571d3afa4e2e1317a8b932d4758cd37a54ac",
+      "rawHash": "b9878b563793eec4a56c4522d310ef7695c8d58820e2631aaf246447af65e2ba",
+      "resultHash": "9f938162cd94005716b22fca7390366cbb4c2453c3f19108afbbdf04e7bae5fc",
+      "deliveryHash": "7a9232bb414d6328535742fc2be2f5453df9fbc0e73989a9eb4a6169a519fcff",
+      "directHash": "b882eef6f8d8b8173f9db8fff604e5d784cfbe823f4f255bbd63910ba85798b9",
+      "upstream": 2453,
+      "native": 2405,
+      "direct": 2676,
+      "mcp": 2644
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "7796d89a058ba556efebe4e0a24ac2b4d1da0ba253e5155f921a9b3707ebfafa",
+      "rawHash": "f820865b85f79db476be416f91f68d0b62bbe1438e9bf91b59ba32ae2b6631dd",
+      "resultHash": "390faa5aef8b6dbe0a926e5bc153f3d31a78fb46ca321b842754198d158d2ead",
+      "deliveryHash": "0dd39a50428195897df3ccf0b68b6c64c3cb0c6cb3e477221690085d4f8b588d",
+      "directHash": "93d177839bfd7fc454c927da772db0c8648abc5bc9a8e588843e549631d8d988",
+      "upstream": 1685,
+      "native": 1496,
+      "direct": 1832,
+      "mcp": 1564
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "14e2083c0a790185cb87ad9aa817bc624a49216e57263fe659076cee60ecc4cf",
+      "rawHash": "7ac66d617b82920af53565b2c0bee3ea804681875a2958abafca078d69b31bcf",
+      "resultHash": "fec73c29130d0ed383b768677acd170cc01e46db7f9d4aa77e3df91a1a8014c0",
+      "deliveryHash": "a9750cd6e91b2b2c7556fcc3a12d26872d5b1a17883e5b183bf3774b66275089",
+      "directHash": "cb8acd92319e7329982ed8455837f8b267ac7acf140c68e806200c355ca2c290",
+      "upstream": 14736,
+      "native": 14158,
+      "direct": 15859,
+      "mcp": 15523
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "e76c817fefb804afba84501b493a0a1b5512fca18b0273eb86ae51b40aba2756",
+      "rawHash": "3b6f9b6c34d184f850774c35b366f2e37e30435d719e7bfafa5d5584cb725862",
+      "resultHash": "ef89368a9ea213146d366795f6220cc4cb3a39af2f2fa61caf30fd0395c4a946",
+      "deliveryHash": "5609ad456b8e79950d12813a5925a5a672db7bdae953c022b1b45eae44fa6012",
+      "directHash": "ae54798e1f3cae4038f6f3c78aa5959540496bc0aa40418abdb5674268f1df40",
+      "upstream": 13726,
+      "native": 13148,
+      "direct": 15001,
+      "mcp": 14683
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "a0aa7dc6a56b6ccf6b2cc69cbfb3dc5eb05e8d934457314c8ebe00b246ca1378",
+      "rawHash": "41ce66686c37da51eead2b16ccb28c92e1891f2834fc7ef78e2f904b3118d707",
+      "resultHash": "465a5298026264b7655c8f61a37fdf49b785289482e19574f311b2c32f531638",
+      "deliveryHash": "f992b71a4796fef168c8c9a43f3e7feb9af7adb7bbc050f14fba9b63bdec8267",
+      "directHash": "344b400abc6d4cf49a3ae788073efc6105a62b7001c7a8925147b9f3021e9c3f",
+      "upstream": 15179,
+      "native": 14600,
+      "direct": 16378,
+      "mcp": 16017
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_extract",
+      "trace": "feb7f208b9a4e6984623c4473dcaf3617f54b453cbec83ae5f23a9899fa6714a",
+      "call": "ad2716933dc72537be1f1025d619bc61dbc1739e8e871b052ae48741683ed06f",
+      "rawHash": "43b445e2d2adf08d7dd0171dcd75b5b7f6186a9165fcfcfa5a887b94f1f5a17a",
+      "resultHash": "72ebbf7c214ba58b8debb1bdc229aec95b19a4d03f2ae92e227db71a7b0fe1ed",
+      "deliveryHash": "36dcc1c54399c02827e4987bde863c1bc190cc202c8a3666115d7de51462cec3",
+      "directHash": "a111064af5b14a60d32050ff720fc7fb15fe28a9bdea43def3e2f6c40696b47f",
+      "upstream": 6494,
+      "native": 6450,
+      "direct": 6955,
+      "mcp": 6959
+    },
+    {
+      "p": "perplexity",
+      "tool": "perplexity_search",
+      "trace": "e493bd694bcfbdff70edd3f391066b00de56c804f33890552c00afac08d3bb87",
+      "call": "d772139c715b3621a4d08bda4d4187580df8f9269ab7c4064807b6d3693aeea0",
+      "rawHash": "45f64315cb37e54932bfc9947321b5188bef9eeddde025f9c1069d71eea4e810",
+      "resultHash": "28a56ce77380b19e5c65084d604b51fdb3d2739684837de7eb631ef18fff14ee",
+      "deliveryHash": "5f66ca2ed0297c01e49abc1dd154b4cbf1fd27975aa9b8a1254d4627a2165331",
+      "directHash": "be4085711514c221745303a3318cf6a09c9939387f9a56735ac73f6988d95f5c",
+      "upstream": 4139,
+      "native": 8278,
+      "direct": 4286,
+      "mcp": 4317
+    },
+    {
+      "p": "perplexity",
+      "tool": "perplexity_search",
+      "trace": "e493bd694bcfbdff70edd3f391066b00de56c804f33890552c00afac08d3bb87",
+      "call": "37399ccc5f1ad4bf011b1aef6c553cc8a54cf0f67dfeb2cffb35f20102bbd965",
+      "rawHash": "cdb8ee8204fbea7acc59256180215269599fb0605493ab9a5370c1c78557aec8",
+      "resultHash": "319b2a61c1cf0756298a454b6688291013d2da791d80a16f57bd297913137d84",
+      "deliveryHash": "c7c9dde08cbe68b87c7c87af109dc014c1885d63b3192b7432a1ecd90ac5f90d",
+      "directHash": "68bc511607c5134aa571d26b9887d5d6008929068cbf22d5b3d07e00d6b12ac4",
+      "upstream": 3997,
+      "native": 7994,
+      "direct": 4144,
+      "mcp": 4171
+    },
+    {
+      "p": "perplexity",
+      "tool": "perplexity_search",
+      "trace": "e493bd694bcfbdff70edd3f391066b00de56c804f33890552c00afac08d3bb87",
+      "call": "4a9a94d179bc9a5bb5fc016aaa5b5e87bb69ae34de31112a40dbc8cfba45c94b",
+      "rawHash": "234690825bfaf81ea18789479f40ea4972ca45b01606cc79c2f93d8410a39628",
+      "resultHash": "518f4fc78393a3beb4ea56cfed00c16dccdcf1a01681716d9b1599d367b83994",
+      "deliveryHash": "3e9beec94abf016cba10e816401e88218a07715d77b61ecfb361b048447ae84c",
+      "directHash": "24d28ff95010bf5509a9fe2ce3cfcfe499c5b0e80d40e3d20e9cc3f5d6881f32",
+      "upstream": 3994,
+      "native": 7988,
+      "direct": 4141,
+      "mcp": 4172
+    },
+    {
+      "p": "exa",
+      "tool": "web_search_exa",
+      "trace": "54b3446e4f2d5a9d14ba6efd30122383147415e9094393cb430570cbc6153bda",
+      "call": "510fcf4ef9f521a711ebc508915fc8c22eace85d9b3f7e077e8bbca33b8b9731",
+      "rawHash": "17ba808a06055eb56c82ec663e2ca14aa8ca7c42781683ad53a02ef2382c5d38",
+      "resultHash": "44f4950f535503343f17201f7a77f515ad0f524ed6eee91638161e2209fe252a",
+      "deliveryHash": "00964044f08b8486d10d0ab4e6474185e55e3fa3f1a7fa8671df3f9602e80a3e",
+      "directHash": "e6fef90df194e25e7c2c01f310ddad51e8d43460b92167363751d30cc4b78115",
+      "upstream": 1920,
+      "native": 1725,
+      "direct": 2367,
+      "mcp": 2183
+    },
+    {
+      "p": "exa",
+      "tool": "web_fetch_exa",
+      "trace": "54b3446e4f2d5a9d14ba6efd30122383147415e9094393cb430570cbc6153bda",
+      "call": "a55508697f06c5f76de4edfc62d20efd1539f91edece177a65057dfa6974731f",
+      "rawHash": "5083caa80b3178dac3007630ab147cab05f960bc443b77566042f3b5b5021bd9",
+      "resultHash": "baf948457a5356d91c6f3bdf0efaede3a48fd1aecf1701aad03f3ba691612bbc",
+      "deliveryHash": "1f1f45500e1a471678697892a1d9e1f1a21f859b72bbbb0d16b741b2e6337619",
+      "directHash": "e46364c25887c311858454d749f6853c25011ce8319f9d914e34f2d6a067a59c",
+      "upstream": 3113,
+      "native": 2697,
+      "direct": 3436,
+      "mcp": 2991
+    },
+    {
+      "p": "exa",
+      "tool": "web_fetch_exa",
+      "trace": "54b3446e4f2d5a9d14ba6efd30122383147415e9094393cb430570cbc6153bda",
+      "call": "3ce14c4bd98f0af1b1abd683cd7147022b351975fd880a0367ea2bfd11992a64",
+      "rawHash": "8f40d0126305a029bb1810d93f940d6db5666106fc351ff6878796a13d651aa4",
+      "resultHash": "8cddd1f9140bb2d6f3f6d830310d68d1e49bcf7a4e83095d7d8fc209b94e989d",
+      "deliveryHash": "bd09dd428aff0f85245e2f3bb68810d562b730a4dfdc88b1e37931afae72cd55",
+      "directHash": "f920cd914b3c36e4ebbf28d81392866df03956b03a635b29a521789a63c5cea8",
+      "upstream": 15477,
+      "native": 14895,
+      "direct": 16394,
+      "mcp": 15795
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_search",
+      "trace": "4f7865ec9060bad020d8a25d809ec7292add6ca0687e8c1157096a0760074414",
+      "call": "a27da0883985562c39996e2db1a79683924e804006b3c4fcf9c0fbebd68c6c0f",
+      "rawHash": "ae0bc6e4b26e83024e1542bc3b0fe4deae87698456f8dafb818bd28b5b02180d",
+      "resultHash": "fb556a845f14da109cf5a8d457a2273ac92df2ffa92b2dc6ef5941b0361a4066",
+      "deliveryHash": "14b3186aeaa129ea0a633df7951a0ac916952c7bb48ed94e41c020d49c805157",
+      "directHash": "53fe47e6e3b7c345a87224d939e85859c71f4d0ef0869c13f1e62c78a805e624",
+      "upstream": 2564,
+      "native": 5449,
+      "direct": 3111,
+      "mcp": 3210
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_scrape",
+      "trace": "4f7865ec9060bad020d8a25d809ec7292add6ca0687e8c1157096a0760074414",
+      "call": "673532bba9aa65b6e8be8f6cd77dc10581fcebfe6b0aac7a133a71b3c0d539eb",
+      "rawHash": "f5a39d6e1587532519671dba22405999123f08a756d5ac8c0d544d839e91685b",
+      "resultHash": "12a25846182652bd92f91404c4a4e342172c6135e0af0002ff92dadad682a3f6",
+      "deliveryHash": "376c123726904b7b891742b647d9fc7ef7e02aad141d201a58142d7d6fd7286b",
+      "directHash": "e55abf3e10c12b2fd79a286ef43dea310d7b23cf7068c3a5638f66cf68791312",
+      "upstream": 6418,
+      "native": 13238,
+      "direct": 6781,
+      "mcp": 6764
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_scrape",
+      "trace": "4f7865ec9060bad020d8a25d809ec7292add6ca0687e8c1157096a0760074414",
+      "call": "7edab20927c4d4bac57db414cf574a5a3fa9d8d79111337f1f820bf3aefca59a",
+      "rawHash": "3903e8734543871fd2f0bc9b8f035594587885f432f556e0643ce1491d66a3fc",
+      "resultHash": "8dd123e1b7c7813bed4c189acd7325f57035ab38760648c580a46d0469e709ac",
+      "deliveryHash": "9cdc95fed99e76bfcba6983c40bd09a4603863cb1c0964e447f62a236e626d64",
+      "directHash": "fdb46c4211d019de2dee4617ef66970cdd86c9e9d3016818fb4b2721de00575a",
+      "upstream": 7604,
+      "native": 15646,
+      "direct": 8043,
+      "mcp": 8026
+    },
+    {
+      "p": "firecrawl",
+      "tool": "firecrawl_scrape",
+      "trace": "4f7865ec9060bad020d8a25d809ec7292add6ca0687e8c1157096a0760074414",
+      "call": "15f814271e2c98a0ed86fdf3fb56219d94713dca76b26cc75859bd74f7a82f4f",
+      "rawHash": "10f489770cf7c98f7fe4c4da6730e979302b1780490728677c58e718c78a79cb",
+      "resultHash": "2c0222bd01ca6f10472f3c397a673d4ba079a65cc0e780cdb3670f04f9e6ff36",
+      "deliveryHash": "b79e4a9be9f26ef9fd0be17083ab24c7b3f3ca07b2700b571377ef0b5d8f9026",
+      "directHash": "df5d99546b33d81ddcaaea1e3f3d3d157d644e47ad27f0acb19d9bfbf880ebb0",
+      "upstream": 8269,
+      "native": 16999,
+      "direct": 8746,
+      "mcp": 8729
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "314d05d4792a6f99c4edd06c7f4e49e0de262f2708756ab4d8bd14c2cde73dda",
+      "call": "74508097d7a90e3b4e2425dea3ac3ac9be9fbcb2965ea619d8820a9204239349",
+      "rawHash": "47751ab5d84409fe4e165af77fc89bb3154c7f0da957ec4ede1f16ba50d45b65",
+      "resultHash": "74e558a572e554470584aba269faeaa97f601922b4e7d52dceab1da5c445fcc7",
+      "deliveryHash": "9e47942464bb191e17b5f53158f3eeb293564459e629432f62f06b0cfb24c47d",
+      "directHash": "8ef2bf6ad23c70c27301570ca31e1d9732be0b7e9f954faf38a732238f376770",
+      "upstream": 1636,
+      "native": 1472,
+      "direct": 1783,
+      "mcp": 1635
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "314d05d4792a6f99c4edd06c7f4e49e0de262f2708756ab4d8bd14c2cde73dda",
+      "call": "586d705bc892d1cd00f54100ca94e646656de5960073b21cf508e34e088d050b",
+      "rawHash": "2ebc8d401accf8aa287dceeaad75000a2e7f1c1865d20c9125a4eb9cc04cbf9f",
+      "resultHash": "2ab61adfffa8ac860948b8354cdbb9c026f78bfb297bd2583583c1d07b2bda59",
+      "deliveryHash": "690f9088a277f56885dd37bd9e0d2607f7c300eb673376e17a741685749f00b2",
+      "directHash": "2e57982bfbf3215d4edd462c7eed87454841d8eae075bcc24b6ed291834bc120",
+      "upstream": 1715,
+      "native": 1549,
+      "direct": 1862,
+      "mcp": 1708
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_search",
+      "trace": "314d05d4792a6f99c4edd06c7f4e49e0de262f2708756ab4d8bd14c2cde73dda",
+      "call": "2ebd157e03519d1717d9ba2822a772097bab37a95e4000ff679a5141b1a85e06",
+      "rawHash": "4701c953e69eba79a3a12242afd2e3d26cbb21e125a6efc64e741dfb903ff8b6",
+      "resultHash": "8b5f7028568dfff57749fc3b98501e5aa1205a05672e0a045fc7288316fe58ee",
+      "deliveryHash": "44503f1ddba58b9955d86007e14c41dd931d40994654ad68bfd8ddfd59ef3e8a",
+      "directHash": "c136b3c0a6aa1c336ea7dfdc32a0d27d572371fc413b9b4b4d5792d14d4b9431",
+      "upstream": 1640,
+      "native": 1474,
+      "direct": 1787,
+      "mcp": 1637
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_extract",
+      "trace": "314d05d4792a6f99c4edd06c7f4e49e0de262f2708756ab4d8bd14c2cde73dda",
+      "call": "5f8f9b92e17afc566ecbca3f8abed87a11ad780f3e092c3e7a2c1062a3f44a92",
+      "rawHash": "ea339e642c15210ce4b04b944f8bdd478182876a49c6832fef10d1289a3903ee",
+      "resultHash": "a4f5c09c62b64b18cf5f3f75f1b02df6433e6fd5f53bb64e18bc216706c7308e",
+      "deliveryHash": "cd93afe5d7478754a69626c6a0d922ffdefa25c104cb685441cf9242c3fbf5a2",
+      "directHash": "a487419c3ef8eb0e334595659b87f2bf3b49590ee32cc5dca3e5aaee324abad3",
+      "upstream": 7758,
+      "native": 7710,
+      "direct": 8057,
+      "mcp": 8025
+    },
+    {
+      "p": "tavily",
+      "tool": "tavily_extract",
+      "trace": "314d05d4792a6f99c4edd06c7f4e49e0de262f2708756ab4d8bd14c2cde73dda",
+      "call": "1431cc461374013cb4fb49cadd2eda77590ba422407b4cbd4c4040860628d5a4",
+      "rawHash": "51c8b197b48ebacc866c005d50b5777ccd049713ef8ded3cc226495735efb3e4",
+      "resultHash": "f793f4ffbc25925ecb3be3e16ec44158389648413a30f713abd8d18ba3679ed7",
+      "deliveryHash": "715e3e3839399c69c5dc18363812923aadf0498e41cee883cf2e356460588ab5",
+      "directHash": "c38bb06996ccb726c1b6f6880985769b31a638cb57d1913d33898f1ff5b59063",
+      "upstream": 3993,
+      "native": 3947,
+      "direct": 4278,
+      "mcp": 4264
+    },
+    {
+      "p": "perplexity",
+      "tool": "perplexity_search",
+      "trace": "03afe5870538f1a5585e1a55fe35c96f748eafb45fa6d46bdddc84e7af40e5c6",
+      "call": "07c212e320b7250b17af47c3ad693f8ef04401a0fddf8b1ef2ce4161dd751f63",
+      "rawHash": "9ea3169e3fc3f739806caffdf1b6f57968b383115e0fcdd5e21caabb1e0fddc8",
+      "resultHash": "35c8b3cf0ef0205c515b6452adfd2dda8b6710025a53263892f2cca78feb014d",
+      "deliveryHash": "63b5b801ebd7182cad608c43acf17281b854949c918f53a77a8c8ee77cb9db1a",
+      "directHash": "261f04910721bc038ec923577ce26b05690ac562c8a7efc6de920ce6c31e73e9",
+      "upstream": 4121,
+      "native": 8242,
+      "direct": 4268,
+      "mcp": 4299
+    },
+    {
+      "p": "perplexity",
+      "tool": "perplexity_context",
+      "trace": "03afe5870538f1a5585e1a55fe35c96f748eafb45fa6d46bdddc84e7af40e5c6",
+      "call": "48cd2e61e8f18539d6c27d160aba46f06852cb990632ead3d606f5832039cceb",
+      "rawHash": "f7574831566d1fe566189a9e42b9db6f91b377c6eb2dfacb49182656f568e2f4",
+      "resultHash": "0cc90c87eb360e2b1ea24d2e9c6c8e05cac123f820aae4fa845c2e7622af6317",
+      "deliveryHash": "cc9c938304d7e460b684d1a170509609fe933f3ba119aca981043b8f51882cc5",
+      "directHash": "7072ed93631d1983335c27789852f7a3822e05140c65b44bfab43fea07f33c04",
+      "upstream": 11652,
+      "native": 23412,
+      "direct": 12065,
+      "mcp": 12266
+    },
+    {
+      "p": "perplexity",
+      "tool": "perplexity_search",
+      "trace": "03afe5870538f1a5585e1a55fe35c96f748eafb45fa6d46bdddc84e7af40e5c6",
+      "call": "d27b065b4f067f1a2a2c7e9f73c923f8b1be2b5775951f02a507c2486f9fb75a",
+      "rawHash": "d740dfd1386efbddf542b281973dd96782f043adec95ff8bdd41fcc1ec1114f8",
+      "resultHash": "c7d08fe5bcd86809c41272d03246dd31c1e74ca4a74760b977d0b3841589d922",
+      "deliveryHash": "36fc0668e0d87d7835b20c0eaa08b62ea4896f5573c77f924f6c331e096b7776",
+      "directHash": "6043344fdaa27c8c81d4c15e1a786714056bf7ae9f99cf1743164d0026645be9",
+      "upstream": 4065,
+      "native": 8130,
+      "direct": 4212,
+      "mcp": 4239
+    },
+    {
+      "p": "perplexity",
+      "tool": "perplexity_search",
+      "trace": "03afe5870538f1a5585e1a55fe35c96f748eafb45fa6d46bdddc84e7af40e5c6",
+      "call": "3291f65f661f4c3a5fe8f766a36a76f3631acdc9092e1f6963d399e6e6104c92",
+      "rawHash": "a3f7fb2cb1934ca9372afc4c3c500bcedddb461b4a6843e17d689b1b8029b1fa",
+      "resultHash": "c1797271e4ca7b91067a9979abdd65a80776f150163b588b79a2980af36e7bfc",
+      "deliveryHash": "50bb2b272a4f09a02996b156349bfef4dfe44b6a295da1bc83274c9e4d740f97",
+      "directHash": "9b4214f960b662ffdae41ab5e247c5a04de164f0eb8d8b582ea5cf023fb95c53",
+      "upstream": 4057,
+      "native": 8114,
+      "direct": 4204,
+      "mcp": 4235
+    }
+  ],
+  "seal": "5671d112a328d91576a69ad6d8fdfee95fdecb0deaeb5dd18c0886e334be8247"
+}

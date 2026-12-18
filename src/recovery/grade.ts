@@ -33,9 +33,10 @@ export function gradeRecovery(
   actions: Action[],
   answer: string,
   edition: 1 | 2 = 2,
+  structured = false,
 ): RecoveryVerdict {
   const workspace = restore(cond, opening);
-  ensure(digest(input) === digest(resume(cond, opening)), "Incorrect history delivered");
+  ensure(digest(input) === digest(resume(cond, opening, structured)), "Incorrect history delivered");
   const { key } = workspace.task;
   const visible = new Map<string, Reference>();
   const before = new Map<string, string>();
@@ -84,7 +85,9 @@ export function gradeRecovery(
     const { name, args } = a;
     const result = workspace.run({ name, args });
     ensure(
-      bytes(result.output) <= 4096 && result.output === a.output && result.error === a.error,
+      (structured || bytes(result.output) <= 4096) &&
+        result.output === a.output &&
+        result.error === a.error,
       "Unverifiable acquisition at call " + (i + 1),
     );
     if (a.error) recovery.failedCalls++;

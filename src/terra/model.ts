@@ -6,6 +6,15 @@ import { native, format, instructions, model, type Stage } from "./protocol.ts";
 import { runtimePolicy, type Invocation } from "./workspace.ts";
 
 export function request(p: Provider, task: FreshTask, stage: Stage, tools: Tool[], history: Args[]) {
+  return structuredRequest(instructions + "\n" + runtimePolicy(p), format(task, stage), tools, history);
+}
+
+export function structuredRequest(
+  instructions: string,
+  format: { type: "json_schema"; name: string; strict: true; schema: Args },
+  tools: Tool[],
+  history: Args[],
+) {
   return {
     model,
     store: false,
@@ -13,7 +22,7 @@ export function request(p: Provider, task: FreshTask, stage: Stage, tools: Tool[
     truncation: "disabled",
     reasoning: { effort: native.effort },
     include: ["reasoning.encrypted_content"],
-    instructions: instructions + "\n" + runtimePolicy(p),
+    instructions,
     max_output_tokens: native.output,
     parallel_tool_calls: true,
     tools: tools.map((t) => ({
@@ -24,7 +33,7 @@ export function request(p: Provider, task: FreshTask, stage: Stage, tools: Tool[
       strict: false,
     })),
     input: [...history],
-    text: { format: format(task, stage) },
+    text: { format },
   };
 }
 export type Request = ReturnType<typeof request>;
