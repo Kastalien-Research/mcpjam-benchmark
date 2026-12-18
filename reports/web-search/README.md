@@ -2,6 +2,8 @@
 
 [PDF brief](brief.pdf) · [Interactive evidence](index.html) · [Adjust task weights](services-mix.html) · [All attempts](runs.csv) · [Batches](batches.csv) · [Reproduction](../../docs/terra-full.md)
 
+**[Full report with all four servers](full-report.pdf)** · [Exa](exa.pdf) · [Firecrawl](firecrawl.pdf) · [Tavily](tavily.pdf) · [Perplexity](perplexity.pdf) · [What remains](#what-remains)
+
 How often can the same agent make a correct, verifiable decision using a service’s MCP server compared with the service’s direct API?
 
 GPT-6.1 Terra completed 128 live attempts in 64 pairs. Each of eight tasks ran on all four services twice. Both paths started fresh each time. The second round reversed their order.
@@ -97,3 +99,34 @@ Each row drops one family and retains both rounds on the other three. Difference
 The [first four tasks](../../evidence/terra/index.json) cost $3.0917 across both rounds. The [other four](../../evidence/terra-full/index.json) cost $3.5159. Total live cost was **$6.6076**. The frozen transport check, other diagnostics and prior model runs are excluded. The [schedule](../../docs/terra-full-plan.md) describes the collection order.
 
 The [expanded evidence rule](../../docs/terra-review.md) was calibrated on the first 16 pairs and frozen before the first four tasks were repeated. It was already fixed for all 32 pairs on the remaining four tasks. The original rule remains primary. Neither score estimates a general provider ranking.
+
+## What remains
+
+The eight-task comparison is complete. Its results apply to this host, model and workload. The following work would support broader claims about search MCP servers.
+
+### Validate the citation rules
+
+All 128 answers contained the correct values and decision. The three misses under the expanded rule came from Tavily API source addresses. Review the HTTP, language-path and query-string variants against the authoritative pages. Test any revised rule on unseen valid and misleading citations. Keep the original grades available.
+
+### Test harder research decisions
+
+Both renderings preserved all 192 required facts in the same-response check. Add independent tasks with conflicting sources, revisions, missing evidence and follow-ups that require interpretation. Include cases where the correct action is to withhold a conclusion.
+
+### Separate interface effects from retrieval choices
+
+Repeat the comparison with another model snapshot and fixed service replies. Check whether the same omitted field changes the decision. Test recovery after interruption on deployed servers before generalizing from the controlled recovery study.
+
+### Calibrate the value of a result
+
+Use blinded pairwise choices to estimate the relative costs of unsupported claims, false inclusions, missed results and human rechecking. Validate the weights on held-out cases before publishing a composite score.
+
+### Verify independent reproduction
+
+Have a maintainer replay the evidence and repeat a small live sample with independent credentials. Compare the charges with the reference estimates and check that the report identifies a change the maintainer could test.
+
+### Server reports and next checks
+
+- [Exa](exa.pdf) · Check whether long tables retain the association between rows and column headers.
+- [Firecrawl](firecrawl.pdf) · Compare full-page and section reads for the same evidence and input cost.
+- [Tavily](tavily.pdf) · Test adjacent release headings and source URL variants against misleading matches.
+- [Perplexity](perplexity.pdf) · Check that embedded and canonical archives preserve the correct reporting month.

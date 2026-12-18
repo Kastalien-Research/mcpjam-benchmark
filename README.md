@@ -2,7 +2,9 @@
 
 **How often can the same agent deliver a correct, verifiable research decision through a search server compared with its direct API?** GPT-6.1 Terra ran eight two-stage research tasks on Exa, Firecrawl, Tavily and Perplexity. Each task ran twice per service, with the API and MCP taking turns going first. All 128 live attempts are included.
 
-[Three-page brief](reports/web-search/brief.pdf) · [Interactive report](reports/web-search/index.html) · [Adjust task weights](reports/web-search/services-mix.html) · [Results and evidence](reports/web-search/README.md) · [Reproduction](docs/terra-full.md)
+[Four-page brief](reports/web-search/brief.pdf) · [Interactive report](reports/web-search/index.html) · [What remains](reports/web-search/README.md#what-remains) · [Adjust task weights](reports/web-search/services-mix.html) · [Results and evidence](reports/web-search/README.md) · [Reproduction](docs/terra-full.md)
+
+**[Full report with all four servers](reports/web-search/full-report.pdf)** · [Exa](reports/web-search/exa.pdf) · [Firecrawl](reports/web-search/firecrawl.pdf) · [Tavily](reports/web-search/tavily.pdf) · [Perplexity](reports/web-search/perplexity.pdf)
 
 ## What changed?
 
