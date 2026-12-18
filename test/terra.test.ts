@@ -13,6 +13,9 @@ import { audit, run } from "../src/terra/session.ts";
 import { schedule } from "../src/terra/cli.ts";
 import { workspace } from "../src/terra/workspace.ts";
 import { inspect } from "../src/terra/inspector.ts";
+import { compact, pairedResponses, verifyPacket } from "../src/terra/archive.ts";
+import { compareDelivery, coverage } from "../src/terra/preservation.ts";
+import { authority } from "../src/terra/bls.ts";
 
 for (const p of providers)
   for (const channel of ["api", "mcp"] as const) {
@@ -356,4 +359,58 @@ test("alternate BLS check requires one named, ordered household table and never 
     assert.equal(support("employment", "december", bad, true), undefined);
   }
   assert.equal(support("employment", "october", s, true), undefined);
+});
+
+test("the published format regrades the original citations, costs and call sequence without private data", async () => {
+  const { trace, report } = await control("exa", "api");
+  const packet = compact(trace);
+  assert.deepEqual(verifyPacket(packet), report);
+  assert.deepEqual(verifyPacket(packet, true).verdict.pass, true);
+  assert.equal(JSON.stringify(packet).includes("encrypted_content"), false);
+  assert.equal(JSON.stringify(packet).includes("Fixture navigation."), false);
+  const modified = structuredClone(packet);
+  modified.turns[0].calls[0].cited[0].text = "unrelated";
+  assert.throws(() => verifyPacket(modified));
+  const forged = structuredClone(packet);
+  forged.turns[0].calls[0].cited[0].sources[0].spans[0] = "unrelated";
+  assert.throws(() => verifyPacket(forged));
+  const wrong = structuredClone(packet);
+  wrong.turns[1].answer = JSON.stringify({ date_b: { value: "2025-02-18", ref: "guess" } });
+  assert.throws(() => verifyPacket(wrong));
+  const billing = structuredClone(packet);
+  billing.turns[0].usage.input++;
+  assert.throws(() => verifyPacket(billing));
+  const missing = structuredClone(packet);
+  missing.turns.splice(0, 1);
+  assert.throws(() => verifyPacket(missing));
+  const late = structuredClone(packet);
+  late.turns.reverse();
+  assert.throws(() => verifyPacket(late));
+});
+test("same-response diagnostic separates host-visible evidence from the underlying search hit", async () => {
+  const { trace } = await control("firecrawl", "mcp");
+  const packet = compact(trace);
+  assert.deepEqual(
+    pairedResponses(packet).fields.map((f) => [f.upstream, f.direct, f.mcp]),
+    [
+      [true, true, true],
+      [true, true, true],
+      [true, true, true],
+    ],
+  );
+  const a = structuredClone(trace.turns[0].actions[0]);
+  a.reply = { content: [{ type: "text", text: "No page body." }] };
+  const comparison = compareDelivery("firecrawl", "sqlite49", "probe", a)!;
+  const fields = coverage("sqlite49", [{ stage: 0, comparison }]);
+  assert.deepEqual(fields[0], { key: "date_b", upstream: true, direct: true, mcp: false });
+  assert.equal(coverage("sqlite49", [{ stage: 1, comparison }])[0].direct, false);
+  delete packet.turns[0].calls[0].comparison;
+  assert.throws(() => verifyPacket(packet), /same-response/);
+});
+test("alternate authority is a single verified embed, never an unrestricted query-string rewrite", () => {
+  const url = "https://www.bls.gov/news.release/archives/empsit_09052025.htm";
+  assert.equal(authority(url + "?embed=true", false), "");
+  assert.equal(authority(url + "?embed=true", true), authority(url, false));
+  for (const bad of ["?embed=false", "?embed=true&date=yesterday", "?other=1"])
+    assert.equal(authority(url + bad, true), "");
 });

@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Web search through MCP • Paired research benchmark</title>
+    <style>
+      :root {
+        --ink: #132e37;
+        --muted: #48636c;
+        --teal: #046957;
+        --indigo: #484e9f;
+        --line: #d1deda;
+        --paper: #f6f9f7;
+        --white: white;
+        --amber: #864311;
+        --code: ui-monospace, "SF Mono", Menlo, monospace;
+        --serif: Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #102f37;
+        color: white;
+        border-top: 5px solid #4bd2b0;
+      }
+      .wrap {
+        max-width: 1152px;
+        padding: 0 32px;
+        margin: auto;
+      }
+      .rail,
+      .spread,
+      .controls,
+      .badges,
+      .row,
+      .score,
+      .side > div:first-child {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .rail {
+        padding: 21px 0 17px;
+        border-bottom: 1px solid #ffffff36;
+        font-size: 0.875rem;
+      }
+      .rail b {
+        letter-spacing: 0.01em;
+      }
+      .rail small,
+      .eyebrow,
+      .tag,
+      th {
+        font: 600 0.715rem/1.4 var(--code);
+        letter-spacing: 0.085em;
+        text-transform: uppercase;
+      }
+      header small {
+        color: #b8ded4;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font: normal clamp(2rem, 4.4vw, 3.8rem)/1.08 var(--serif);
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font: normal 1.8rem/1.2 var(--serif);
+        letter-spacing: -0.035em;
+      }
+      h3 {
+        font-size: 1.08rem;
+        letter-spacing: -0.02em;
+      }
+      .intro {
+        padding: 30px 0 35px;
+        display: grid;
+        grid-template-columns: 1.7fr 1fr;
+        align-items: center;
+        gap: 32px;
+      }
+      .intro p {
+        font-size: 1rem;
+        color: #d5eae6;
+        max-width: 44em;
+      }
+      .toolbar {
+        padding: 20px 0;
+        display: flex;
+        gap: 18px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      select,
+      button {
+        font: inherit;
+        color: var(--ink);
+        border: 1px solid #b6c9c4;
+        border-radius: 6px;
+        background: white;
+        padding: 9px 12px;
+        cursor: pointer;
+      }
+      select {
+        font-size: 0.93rem;
+        max-width: 100%;
+        height: 42px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--teal);
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 3px;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #e7a437;
+        outline-offset: 3px;
+      }
+      .seg {
+        display: flex;
+        gap: 0;
+      }
+      .seg button {
+        font-size: 0.85rem;
+        min-height: 42px;
+        border-radius: 0;
+        font-weight: 600;
+      }
+      .seg button:first-child {
+        border-radius: 6px 0 0 6px;
+      }
+      .seg button:last-child {
+        border-radius: 0 6px 6px 0;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: white;
+      }
+      .align-right {
+        margin-left: auto;
+      }
+      .kbd {
+        color: var(--muted);
+        font: 0.76rem var(--code);
+      }
+      .part {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+        margin-bottom: 22px;
+        padding: 24px 26px;
+      }
+      .eyebrow {
+        color: var(--teal);
+      }
+      .scoregrid,
+      .two,
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .scoregrid {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 32px;
+        align-items: center;
+        padding: 18px 0 14px;
+      }
+      .stat {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+      .stat > div {
+        min-width: 0;
+        flex: 1;
+      }
+      .stat b {
+        display: block;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      .stat strong {
+        display: block;
+        font-size: 2.45rem;
+        font-weight: 550;
+        letter-spacing: -0.055em;
+        line-height: 1.24;
+      }
+      .stat strong span {
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 1.17rem;
+        letter-spacing: 0;
+      }
+      .track {
+        height: 6px;
+        background: #e9efee;
+        border-radius: 3px;
+        margin-top: 10px;
+        overflow: hidden;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        background: currentColor;
+      }
+      .api {
+        color: var(--indigo);
+      }
+      .mcp {
+        color: var(--teal);
+      }
+      .word {
+        max-width: 38em;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      .word b {
+        color: var(--ink);
+      }
+      #interpretation {
+        margin-top: 7px;
+      }
+      .line {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .meta {
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      #distribution {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .tile {
+        font-size: 0.89rem;
+        color: var(--muted);
+      }
+      .tile b {
+        color: var(--ink);
+        margin-right: 0.25em;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: right;
+        font-size: 0.9rem;
+      }
+      th {
+        color: var(--muted);
+        letter-spacing: 0.035em;
+      }
+      th,
+      td {
+        padding: 12px 8px;
+        border-bottom: 1px solid #dce5e2;
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border: 0;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        padding-left: 0;
+      }
+      th:last-child,
+      td:last-child {
+        padding-right: 0;
+      }
+      .scroll {
+        overflow: auto;
+        margin-top: 8px;
+      }
+      .link {
+        font: inherit;
+        font-weight: 600;
+        color: var(--teal);
+        padding: 3px 0;
+        background: none;
+        border: none;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #detail {
+        scroll-margin: 16px;
+      }
+      .flag {
+        background: #e1f4ed;
+        color: #06614e;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font: 600 0.75rem/1.4 var(--code);
+        white-space: nowrap;
+      }
+      .flag.miss {
+        background: #fff0da;
+        color: var(--amber);
+      }
+      .flag.alt {
+        background: #efeff9;
+        color: var(--indigo);
+      }
+      .tip {
+        background: #eaf3f0;
+        padding: 12px 15px;
+        margin-top: 12px;
+        border-radius: 7px;
+        font-size: 0.88rem;
+      }
+      .facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        padding: 16px 0;
+      }
+      .facts strong {
+        display: block;
+        font-size: 1.8rem;
+        letter-spacing: -0.045em;
+        font-weight: 550;
+      }
+      .facts .meta {
+        display: block;
+      }
+      .side {
+        min-width: 0;
+        border-top: 3px solid currentColor;
+        padding-top: 14px;
+        color: var(--ink);
+      }
+      .side.api {
+        border-color: var(--indigo);
+      }
+      .side.mcp {
+        border-color: var(--teal);
+      }
+      .two {
+        margin-top: 20px;
+      }
+      .claim {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      .claim strong {
+        font-size: 1rem;
+      }
+      .quote {
+        font: 1rem/1.42 var(--serif);
+        margin: 10px 0;
+      }
+      .claim code,
+      .mono {
+        font: 0.775rem/1.5 var(--code);
+        overflow-wrap: anywhere;
+      }
+      .claim small {
+        display: block;
+        margin-top: 5px;
+        color: var(--muted);
+      }
+      details {
+        margin-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 0.91rem;
+        font-weight: 600;
+      }
+      details p {
+        font-size: 0.89rem;
+        color: var(--muted);
+        margin-top: 9px;
+      }
+      .picker {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .picker label {
+        max-width: 100%;
+      }
+      .picker button {
+        height: 42px;
+        font-size: 0.85rem;
+      }
+      .picker select {
+        min-width: 220px;
+      }
+      .note {
+        border-left: 3px solid var(--teal);
+        padding-left: 10px;
+        margin-top: 10px;
+      }
+      footer {
+        color: var(--muted);
+        padding: 0 0 30px;
+        font-size: 0.82rem;
+      }
+      footer a {
+        display: inline-block;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 18px 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 800px) {
+        .intro,
+        .scoregrid,
+        .two {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .wrap {
+          padding: 0 20px;
+        }
+        .part {
+          padding: 20px;
+        }
+        .toolbar {
+          gap: 10px;
+        }
+        .align-right {
+          margin: 0;
+        }
+        .facts {
+          gap: 10px;
+        }
+        .intro {
+          padding: 24px 0;
+        }
+        .toolbar label:not(.rule) {
+          flex: 1;
+        }
+        .rule {
+          flex-basis: 100%;
+        }
+        .seg button {
+          flex: 1;
+        }
+        .facts strong {
+          font-size: 1.45rem;
+        }
+      }
+      @media (max-width: 510px) {
+        .wrap {
+          padding: 0 13px;
+        }
+        .part {
+          padding: 16px;
+          margin-bottom: 15px;
+        }
+        .stat {
+          gap: 12px;
+        }
+        .stat strong {
+          font-size: 1.95rem;
+        }
+        .stat b {
+          font-size: 0.82rem;
+        }
+        .stat strong span {
+          font-size: 0.95rem;
+        }
+        .rail {
+          gap: 5px;
+        }
+        .toolbar label {
+          min-width: 0;
+        }
+        .seg button {
+          font-size: 0.77rem;
+          padding: 8px 5px;
+        }
+        .facts {
+          grid-template-columns: 1fr;
+        }
+        .facts > div {
+          display: flex;
+          align-items: baseline;
+          gap: 10px;
+        }
+        .picker label {
+          width: 100%;
+        }
+        .picker select {
+          min-width: 0;
+        }
+        .rail small {
+          font-size: 0.67rem;
+        }
+        #distribution {
+          gap: 8px 12px;
+        }
+        .claim code {
+          font-size: 0.68rem;
+        }
+        .word {
+          font-size: 0.88rem;
+        }
+        table {
+          font-size: 0.85rem;
+        }
+        h2 {
+          font-size: 1.55rem;
+        }
+      }
+      @media print {
+        @page {
+          size: letter;
+          margin: 12mm;
+        }
+        body {
+          background: white;
+          font-size: 10pt;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .wrap {
+          padding: 0;
+        }
+        .part {
+          break-inside: avoid;
+          padding: 13px 16px;
+          margin-bottom: 10px;
+        }
+        .rail {
+          padding: 8px 13px;
+        }
+        .intro {
+          padding: 16px 13px;
+          grid-template-columns: 1.5fr 1fr;
+          gap: 18px;
+        }
+        h1 {
+          font-size: 25pt;
+        }
+        .intro p {
+          font-size: 9pt;
+        }
+        h2 {
+          font-size: 16pt;
+        }
+        .toolbar,
+        .picker,
+        #detail,
+        footer,
+        .interactive,
+        .nogap,
+        .detailnote {
+          display: none !important;
+        }
+        #overview {
+          margin-top: 12px;
+        }
+        .meta,
+        .word,
+        .tile,
+        .tip {
+          font-size: 9pt;
+        }
+        .scoregrid {
+          grid-template-columns: 1.1fr 1fr;
+          padding: 8px 0 12px;
+        }
+        .stat strong {
+          font-size: 21pt;
+        }
+        .facts strong {
+          font-size: 17pt;
+        }
+        th,
+        td {
+          font-size: 8.8pt;
+          padding: 6px 4px;
+        }
+        .link {
+          color: var(--ink);
+          text-decoration: none;
+        }
+        .facts {
+          padding: 8px 0;
+        }
+        .scroll {
+          overflow: visible;
+        }
+        #methods {
+          break-before: page;
+          border: 0;
+          padding: 0;
+        }
+        #methods .meta {
+          font-size: 11pt;
+        }
+        #methods h3 {
+          margin-top: 15px;
+        }
+        #methods p {
+          margin-top: 6px;
+        }
+        #methods .tip {
+          font-size: 10pt;
+          margin-top: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="rail">
+          <b>Kastalien Research &nbsp; / &nbsp; Prepared for MCPJam</b
+          ><small>Web search pilot &nbsp; · &nbsp; 18 Dec 2026</small>
+        </div>
+        <div class="intro">
+          <h1>
+            What does MCP change<br />
+            for web research?
+          </h1>
+          <p>
+            Each pair gives GPT-6.1 Terra the same job through a service’s API and its MCP server. Each
+            answer had to point to the evidence behind it.
+          </p>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript
+        >This offline report requires JavaScript. A plain text summary is also available in the source
+        archive under reports/terra/README.md.</noscript
+      >
+      <div class="toolbar">
+        <label
+          >Service<select id="provider">
+            <option value="all">All services</option>
+          </select></label
+        >
+        <label
+          >Sample<select id="cohort">
+            <option value="all">All live pairs</option>
+            <option value="core">First two tasks</option>
+            <option value="extension">Extension</option>
+            <option value="reversed">Reversed order</option>
+          </select></label
+        >
+        <div class="align-right rule">
+          <div class="meta" style="margin-bottom: 5px">Evidence rule</div>
+          <div class="seg" role="group" aria-label="Evidence rule">
+            <button id="primary" aria-pressed="true">Original</button
+            ><button id="reviewed" aria-pressed="false">Equivalent evidence</button>
+          </div>
+        </div>
+      </div>
+      <section class="part" id="overview" aria-live="polite">
+        <div class="spread">
+          <h2>Fully supported completion</h2>
+          <div class="eyebrow" id="count"></div>
+        </div>
+        <div class="scoregrid">
+          <div class="stat" id="stat"></div>
+          <div class="word" id="interpretation"></div>
+        </div>
+        <div class="line" id="distribution"></div>
+      </section>
+      <section class="part">
+        <div class="spread">
+          <h2>Each service against its own API</h2>
+          <span class="meta interactive">Choose a name to inspect its pairs</span>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Pairs</th>
+                <th>API</th>
+                <th>MCP</th>
+                <th>API only</th>
+                <th>MCP only</th>
+                <th>API cost</th>
+                <th>MCP cost</th>
+              </tr>
+            </thead>
+            <tbody id="services"></tbody>
+          </table>
+        </div>
+        <p class="meta" id="cost"></p>
+      </section>
+      <section class="part" id="flow">
+        <div class="spread">
+          <h2>Did the source evidence survive?</h2>
+          <span class="eyebrow">Same responses</span>
+        </div>
+        <div class="facts" id="facts"></div>
+        <p class="meta" id="delivery"></p>
+      </section>
+      <section class="part" id="detail">
+        <div class="spread">
+          <h2>Inspect one pair</h2>
+          <span id="change" class="meta"></span>
+        </div>
+        <div class="picker" style="margin-top: 14px">
+          <label>Service, task and round<select id="pick"></select></label>
+          <button id="previous" aria-label="Previous pair">← Previous</button
+          ><button id="next" aria-label="Next pair">Next →</button
+          ><button id="switch">Next disagreement</button>
+        </div>
+        <div id="detailBody"></div>
+      </section>
+      <section class="part" id="methods">
+        <h2>How to read this pilot</h2>
+        <div id="methodText"></div>
+        <h3>What counts as a pass?</h3>
+        <p class="meta">
+          Terra answers an opening question before seeing a follow-up. A pass requires all three correct
+          values, a correct decision and a timely reference for every value. For each reference, the
+          checker requires the named source and a matching passage both in the model’s input and in a
+          single upstream record. A missing observation needs an explicit source statement. The Node.js
+          search must also use a domain allowlist.
+        </p>
+        <h3>Why compare two grading rules?</h3>
+        <p class="meta">
+          The original rule rejected some correct information when it appeared in a different form. The
+          alternate rule accepts a matching SQLite patch heading for a date and a version-specific
+          Node.js title for its status. A codename still needs a named release heading. For BLS, it also
+          accepts the verified August embed, December’s opening sentence and the complete rate row with
+          its table caption and column headers. The alternate rule runs on the same submissions and
+          citations, with no new searches.
+        </p>
+        <h3>Which constraints applied?</h3>
+        <p class="meta">
+          Terra used medium reasoning, a 1,050,000-token context window and up to 128,000 output tokens
+          per request. The host retained the complete tool replies in the workspace and sent the source
+          fields with citation IDs. It imposed no cumulative token, turn, action or result-display limit.
+          Search and page reads still passed through a shared price and URL policy. The benchmark
+          restricted code execution and set network timeouts.
+        </p>
+        <h3>What can we attribute to the interface?</h3>
+        <p class="meta">
+          Different clients can induce different queries and get different web results. The same-response
+          check asks a narrower question. Given the service replies obtained by the MCP path, did each
+          required fact reach the model by the time it answered? That check uses the expanded evidence
+          rule, independently of what the model ultimately cited.
+        </p>
+        <p class="tip">
+          The jobs reuse a small set of public release pages. Treat differences as cases to investigate.
+          The sample cannot establish that one provider, protocol or host is generally better.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div class="foot">
+        <span
+          >Standalone report · All calculations run locally. Source links open the original sites.</span
+        ><a rel="noopener noreferrer" href="https://github.com/Kastalien-Research/mcpjam-benchmark"
+          >Benchmark repository ↗</a
+        >
+      </div>
+    </footer>
+    <script type="application/json" id="data">
+      <!--EVIDENCE-->
+    </script>
+    <script>
+      "use strict";
+      const { rows, services, taskNames, prompts, frozenCost } = JSON.parse(
+        document.getElementById("data").textContent,
+      );
+      const by = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      const num = (n) => n.toLocaleString("en-US"),
+        dollars = (n) => "$" + (n / 1e9).toFixed(4);
+      const total = (list, f) => list.reduce((s, r) => s + Number(f(r)), 0);
+      const option = (id, value, name) => by(id).add(new Option(name, value));
+      for (const p of Object.keys(services)) option("provider", p, services[p]);
+      let rule = "primary",
+        visible = [],
+        index = 0;
+      const assigned = (row) => [row.api, row.mcp];
+      const differs = (row) =>
+        row.api.primary !== row.mcp.primary || row.api.reviewed !== row.mcp.reviewed;
+      const changes = (row) => assigned(row).some((a) => a.primary !== a.reviewed);
+      const yes = (v) => (v ? "Pass" : "Miss");
+      const flag = (v, word = yes(v)) =>
+        '<span class="flag ' + (v ? "" : "miss") + '">' + esc(word) + "</span>";
+      const title = (d) => services[d.provider] + " · " + taskNames[d.task] + " · R" + d.round;
+      const val = (v) => (v === null ? "null" : v);
+      function stats(list, key = rule) {
+        const n = list.length,
+          api = total(list, (d) => d.api[key]),
+          mcp = total(list, (d) => d.mcp[key]),
+          both = total(list, (d) => d.mcp[key] && d.api[key]);
+        return {
+          n,
+          api,
+          mcp,
+          both,
+          ao: api - both,
+          mo: mcp - both,
+          neither: n - api - mcp + both,
+          delta: n ? ((mcp - api) / n) * 100 : 0,
+          aCost: total(list, (d) => d.api.charge),
+          mCost: total(list, (d) => d.mcp.charge),
+        };
+      }
+      function block(name, n, max, style, unit) {
+        const w = max ? (100 * n) / max : 0;
+        return (
+          '<div class="' +
+          style +
+          '"><b>' +
+          esc(name) +
+          "</b><strong>" +
+          n +
+          "<span>" +
+          unit +
+          '</span></strong><div class="track"><i style="width:' +
+          w +
+          '%"></i></div></div>'
+        );
+      }
+      function refresh(keep = false) {
+        const old = visible[index];
+        visible = rows.filter(
+          (d) =>
+            (by("provider").value === "all" || by("provider").value === d.provider) &&
+            (by("cohort").value === "all" || by("cohort").value === d.cohort),
+        );
+        const s = stats(visible),
+          base = stats(visible, "primary"),
+          alt = stats(visible, "reviewed");
+        const all = visible.flatMap(assigned),
+          m = visible.map((d) => d.mcp.comparison);
+        const n = visible.length,
+          us = total(m, (c) => c.upstream),
+          ds = total(m, (c) => c.direct),
+          ms = total(m, (c) => c.mcp);
+        by("count").textContent =
+          n + " matched pairs · " + (rule === "primary" ? "original rule" : "expanded rule");
+        by("stat").innerHTML =
+          block("Direct API", s.api, n, "api", " / " + n) + block("MCP", s.mcp, n, "mcp", " / " + n);
+        const effect = (s.delta > 0 ? "+" : "") + s.delta.toFixed(1);
+        by("interpretation").innerHTML =
+          "<b>" +
+          effect +
+          " percentage points</b> for MCP relative to API. " +
+          (rule === "primary"
+            ? "With equivalent evidence accepted, API passes " +
+              alt.api +
+              "/" +
+              n +
+              " and MCP passes " +
+              alt.mcp +
+              "/" +
+              n +
+              "."
+            : "The original rule gives " +
+              base.api +
+              "/" +
+              n +
+              " for API and " +
+              base.mcp +
+              "/" +
+              n +
+              " for MCP.") +
+          " Both checks use the same citations.";
+        by("distribution").innerHTML = [
+          [s.both, "both passed"],
+          [s.ao, "API only"],
+          [s.mo, "MCP only"],
+          [s.neither, "neither passed"],
+          [
+            total(all, (a) => a.correct) + " / " + all.length,
+            "correct before checking evidence and policy",
+          ],
+        ]
+          .map(([x, text]) => '<div class="tile"><b>' + x + "</b>" + text + "</div>")
+          .join("");
+        by("services").innerHTML = Object.keys(services)
+          .map((p) => {
+            const subset = visible.filter((d) => d.provider === p);
+            if (!subset.length) return "";
+            const v = stats(subset);
+            return (
+              '<tr><td><button type="button" class="link" data-service="' +
+              p +
+              '">' +
+              services[p] +
+              "</button></td><td>" +
+              v.n +
+              '</td><td class="api">' +
+              v.api +
+              "/" +
+              v.n +
+              '</td><td class="mcp">' +
+              v.mcp +
+              "/" +
+              v.n +
+              "</td><td>" +
+              v.ao +
+              "</td><td>" +
+              v.mo +
+              "</td><td>" +
+              dollars(v.aCost) +
+              "</td><td>" +
+              dollars(v.mCost) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+        by("cost").textContent =
+          dollars(s.aCost + s.mCost) +
+          " total at reference rates, including " +
+          total(all, (a) => a.estimated) +
+          " estimated service charges. " +
+          total(all, (a) => a.blocked) +
+          " blocked requests. Frozen controls excluded.";
+        by("facts").innerHTML = [
+          [us, "in the original data"],
+          [ds, "in the direct rendering"],
+          [ms, "in the MCP rendering"],
+        ]
+          .map(
+            ([x, l]) =>
+              "<div><strong>" + x + " / " + 3 * n + '</strong><span class="meta">' + l + "</span></div>",
+          )
+          .join("");
+        by("delivery").textContent =
+          "Across " +
+          total(m, (c) => c.calls) +
+          " successful MCP calls, we replayed each service response through the direct host. We counted each required fact once by its deadline, using the expanded evidence rule. This measures availability before citation selection.";
+        by("pick").replaceChildren();
+        visible.forEach((d, i) =>
+          option("pick", i, title(d) + (differs(d) ? " · split" : changes(d) ? " · changes" : "")),
+        );
+        const selected = keep ? visible.indexOf(old) : -1;
+        index = selected >= 0 ? selected : Math.max(0, visible.findIndex(differs));
+        by("switch").disabled = !visible.some(differs);
+        by("primary").setAttribute("aria-pressed", String(rule === "primary"));
+        by("reviewed").setAttribute("aria-pressed", String(rule === "reviewed"));
+        detail();
+        const preset = stats(rows, "primary"),
+          after = stats(rows, "reviewed");
+        const numbered = ["core", "extension", "reversed"]
+          .map((g, i) => {
+            const list = rows.filter((d) => d.cohort === g);
+            if (!list.length) return "";
+            const a = stats(list, "primary"),
+              b = stats(list, "reviewed");
+            return (
+              "<tr><td>" +
+              ["SQLite and Node.js", "Python and BLS", "Reversed order"][i] +
+              "</td><td>" +
+              a.n +
+              "</td><td>" +
+              a.api +
+              " / " +
+              a.mcp +
+              "</td><td>" +
+              b.api +
+              " / " +
+              b.mcp +
+              "</td><td>" +
+              dollars(a.aCost + a.mCost) +
+              "</td></tr>"
+            );
+          })
+          .join("");
+        by("methodText").innerHTML =
+          '<p class="meta" style="margin:10px 0">Full pilot, independent of the filters above. Cells show passes in API / MCP order. We kept the original score and evaluated a second rule on the same data. We froze the expanded rule before the reversed runs.</p><div class="scroll"><table><thead><tr><th>Live sample</th><th>Pairs</th><th>Original</th><th>Expanded</th><th>Cost</th></tr></thead><tbody>' +
+          numbered +
+          "<tr><td>All live</td><td>" +
+          rows.length +
+          "</td><td>" +
+          preset.api +
+          " / " +
+          preset.mcp +
+          "</td><td>" +
+          after.api +
+          " / " +
+          after.mcp +
+          "</td><td>" +
+          dollars(preset.aCost + preset.mCost) +
+          "</td></tr></tbody></table></div>" +
+          '<p class="meta">The separate frozen Firecrawl control cost ' +
+          dollars(frozenCost) +
+          ". The same pages recur in both rounds. Every pair starts fresh sessions and the second round reverses the order.</p>";
+      }
+      function side(d, a, channel) {
+        const api = channel === "api";
+        let out =
+          '<article class="side ' +
+          channel +
+          '"><div><h3>' +
+          (api ? "Direct API" : services[d.provider] + " MCP " + esc(a.version)) +
+          "</h3>" +
+          flag(a[rule]) +
+          "</div>";
+        out +=
+          '<p class="meta">' +
+          a.turns +
+          " turns · " +
+          a.requests +
+          " requests · " +
+          dollars(a.charge) +
+          " · " +
+          (a.ms / 1000).toFixed(1) +
+          " s</p>";
+        for (const f of a.claims) {
+          out +=
+            '<div class="claim"><div class="spread"><strong>' +
+            esc(f.key) +
+            " &nbsp; " +
+            esc(val(f.value)) +
+            "</strong>" +
+            flag(f[rule], f[rule] ? "Supported" : "Miss") +
+            "</div>";
+          if (f.text) out += '<p class="quote">' + esc(f.text).replaceAll("\n", "<br>") + "</p>";
+          else out += '<p class="meta">No qualifying excerpt in this selected citation.</p>';
+          if (!f.primary)
+            out +=
+              '<p class="meta note">Original check · ' +
+              esc(f.reason) +
+              (f.reviewed
+                ? ". The expanded rule accepts this evidence."
+                : ". Expected " + esc(val(f.expected)) + ".") +
+              "</p>";
+          out +=
+            "<small>" +
+            (f.url
+              ? '<a href="' +
+                esc(f.url) +
+                '" target="_blank" rel="noopener noreferrer">Open cited source ↗</a>'
+              : "No eligible source link") +
+            " &nbsp;·&nbsp; <code>" +
+            esc(f.ref || "No reference") +
+            "</code></small>";
+          out += '<small class="mono">' + esc(f.path) + "</small></div>";
+        }
+        out +=
+          '<div class="claim"><div class="spread"><strong>Decision &nbsp; ' +
+          esc(a.decision) +
+          "</strong>" +
+          flag(a.decision === a.expected, a.decision === a.expected ? "Correct" : "Miss") +
+          '</div><p class="meta">Expected ' +
+          esc(a.expected) +
+          ". Search policy " +
+          (a.policy ? "met." : "missed.") +
+          "</p></div>";
+        out +=
+          "<details><summary>Requests and usage</summary><p>" +
+          num(a.input) +
+          " total input tokens · " +
+          num(a.peak) +
+          " largest request · " +
+          num(a.output) +
+          " output tokens including " +
+          num(a.reasoning) +
+          " reasoning tokens.</p>";
+        out +=
+          "<p>Inference " +
+          dollars(a.inference) +
+          ", retrieval " +
+          dollars(a.service) +
+          ". " +
+          a.estimated +
+          " service estimates and " +
+          a.blocked +
+          " blocked requests.</p>";
+        out +=
+          '<ol class="mono">' +
+          a.steps
+            .map(
+              (s) =>
+                "<li>" +
+                esc(s.tool) +
+                " · " +
+                esc(s.view) +
+                " · " +
+                num(s.bytes) +
+                " B · " +
+                esc(s.statuses.join(", ") || "local") +
+                (s.error ? " · error" : "") +
+                "</li>",
+            )
+            .join("") +
+          "</ol>";
+        if (a.comparison)
+          out +=
+            "<p>Same service data, rendered for each client. Direct " +
+            num(a.comparison.directBytes) +
+            " bytes, MCP " +
+            num(a.comparison.mcpBytes) +
+            " bytes. These are message sizes, not token counts.</p>";
+        out +=
+          '<p class="mono">' +
+          esc(a.session) +
+          '</p><p class="mono">Trace SHA-256 &nbsp;' +
+          esc(a.traceHash) +
+          "</p></details></article>";
+        return out;
+      }
+      function detail() {
+        const d = visible[index];
+        by("detail").hidden = !d;
+        if (!d) return;
+        by("pick").value = index;
+        by("change").textContent =
+          "Pair " + (index + 1) + " of " + visible.length + " · " + d.first.toUpperCase() + " first";
+        const task = prompts[d.task];
+        by("detailBody").innerHTML =
+          (changes(d)
+            ? '<div class="tip">The expanded evidence rule changes this pair. Select either rule above to compare the same citations.</div>'
+            : "") +
+          "<details><summary>Opening question and hidden follow-up</summary><p>" +
+          esc(task[0]) +
+          "</p><p>" +
+          esc(task[1]) +
+          '</p></details><div class="two">' +
+          side(d, d.api, "api") +
+          side(d, d.mcp, "mcp") +
+          "</div>";
+      }
+      for (const id of ["provider", "cohort"]) by(id).onchange = () => refresh();
+      for (const id of ["primary", "reviewed"])
+        by(id).onclick = () => {
+          rule = id;
+          refresh(true);
+        };
+      by("pick").onchange = () => {
+        index = Number(by("pick").value);
+        detail();
+      };
+      by("previous").onclick = () => {
+        index = (index + visible.length - 1) % visible.length;
+        detail();
+      };
+      by("next").onclick = () => {
+        index = (index + 1) % visible.length;
+        detail();
+      };
+      by("switch").onclick = () => {
+        for (let i = 1; i <= visible.length; i++) {
+          const next = (index + i) % visible.length;
+          if (differs(visible[next])) {
+            index = next;
+            break;
+          }
+        }
+        detail();
+      };
+      by("services").onclick = (e) => {
+        const p = e.target.dataset.service;
+        if (!p) return;
+        by("provider").value = p;
+        refresh();
+        by("detail").scrollIntoView();
+      };
+      if (!rows.some((d) => d.cohort === "reversed"))
+        by("cohort").querySelector('[value="reversed"]').remove();
+      refresh();
+    </script>
+  </body>
+</html>

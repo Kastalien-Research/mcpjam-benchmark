@@ -1,4 +1,5 @@
 import { digest, ensure, now, elapsed, type Args, type Tool } from "../core.ts";
+import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv";
 import { type FreshTask } from "../passages/fresh.ts";
 import type { Provider } from "../services/providers.ts";
 import { config } from "../services/providers.ts";
@@ -63,6 +64,10 @@ export function audit(trace: Trace) {
     "Wrong tool menu",
   );
   const history: Args[] = [{ role: "user", content: question(task, 0) }];
+  // Leave optional server arguments optional at generation time. As an
+  // independent audit, check accepted calls against the advertised schema.
+  const validator = new AjvJsonSchemaValidator();
+  const schemas = new Map(tools.map((t) => [t.name, validator.getValidator(t.parameters)]));
   const deliveries: Receipt[][] = [],
     submissions: Submission[] = [];
   const ids = new Set<string>();
@@ -104,6 +109,8 @@ export function audit(trace: Trace) {
       ids.add(c.call_id);
       const a = turn.actions[i];
       ensure(a.callId === c.call_id && a.name === c.name, "Changed call");
+      if (!a.error)
+        ensure(schemas.get(c.name)?.(a.args).valid, "Accepted arguments outside the advertised schema");
       if (!a.error || a.exchanges.length || a.reply !== undefined)
         ensure(
           allowed.includes(a.name) && digest(a.args) === digest(decode(c.arguments)),

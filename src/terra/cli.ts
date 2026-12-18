@@ -216,6 +216,15 @@ async function main() {
   );
   if (op === "plan") {
     console.log("Preview only. Run with run --live to incur charges.");
+    const exposure = spend(v.root).total;
+    const room = Math.max(0, Math.min(firstCap, cumulativeCap - exposure));
+    console.log("Ledger exposure", money(exposure), "available for this batch", money(room));
+    console.log(
+      "Required headroom before each model request",
+      money(reservation),
+      "settled to actual token usage.",
+    );
+    if (room < reservation) console.log("Insufficient headroom. No live execution available.");
     console.log(JSON.stringify(d, null, 2));
     return;
   }
