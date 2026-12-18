@@ -17,6 +17,7 @@
     "passages:review": "node src/passages/review.ts",
     "services": "node src/services/run.ts",
     "services:probe": "node src/services/probe.ts",
+    "services:replay": "node src/services/replay.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src test",

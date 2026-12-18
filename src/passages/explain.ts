@@ -1,3 +1,4 @@
+import { delivered } from "./delivery.ts";
 import { money } from "../budget.ts";
 import { record } from "../core.ts";
 import { pending } from "./batch.ts";
@@ -72,7 +73,9 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
               ? "absent from returned pages"
               : !field.visible
                 ? "absent from display"
-                : "visible in display " + (proof.required.display! + 1)) +
+                : proof.required.display! >= delivered(e).end
+                  ? "prepared but no later model call"
+                  : "visible in display " + (proof.required.display! + 1)) +
             (proof.offered ? " · available under " + proof.offered.id : ""),
         );
     }

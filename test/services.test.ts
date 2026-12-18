@@ -227,6 +227,12 @@ test("Firecrawl default highlights and the corrected pair remain inside the fixe
   };
   assert.equal(authorize("firecrawl", "/v2/search", args), 10_000_000);
   assert.equal(authorize("firecrawl", "/v2/search", { ...args, highlights: false }), 10_000_000);
+  for (const category of ["developer", "gov", "research", "pdf"]) {
+    assert.equal(authorize("firecrawl", "/v2/search", { ...args, categories: [category] }), 10_000_000);
+  }
+  for (const added of [{ lane: "ultra" }, { categories: ["unknown"] }, { enterprise: ["zdr"] }]) {
+    assert.equal(authorize("firecrawl", "/v2/search", { ...args, ...added }), 0);
+  }
   assert.equal(authorize("firecrawl", "/v2/search", { ...args, scrapeOptions: {} }), 0);
   const repeat = design("again", "filter", 1, "seed");
   assert.deepEqual(
@@ -235,4 +241,18 @@ test("Firecrawl default highlights and the corrected pair remain inside the fixe
       (j) => j.provider === "firecrawl" && j.task === "runtime",
     ),
   );
+});
+
+test("a tool output at admission stop was prepared, not delivered", async () => {
+  const { replayArchive } = await import("../src/passages/archive.ts");
+  const { deliverySummary } = await import("../src/passages/delivery.ts");
+  const all = replayArchive("evidence/passages");
+  const main = new Set(
+    all.batches
+      .filter((b) => ["first", "second"].includes(b.manifest.design.suite))
+      .map((b) => b.manifest.design.label),
+  );
+  const r = deliverySummary(all.rows.filter((x) => main.has(x.label)));
+  assert.deepEqual([r.attempts, r.allPrepared, r.allReceived, r.passes], [144, 142, 132, 71]);
+  assert.deepEqual([r.fields, r.prepared, r.received], [432, 429, 413]);
 });

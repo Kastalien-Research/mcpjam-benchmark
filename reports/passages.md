@@ -43,9 +43,15 @@ The feature lives in the benchmark host. It labels only passages the agent can a
 
 An attempt passes only with both submissions in budget, the requested structure, all correct values, admissible evidence already visible when cited, and a correct final decision. Even a true claim with the wrong source fails. The [24 field checks](../src/passages/tasks.ts) span six source families. They are diagnostics within an attempt. Repeating eight deliberately difficult prompts gives eight task clusters, with two pairs sharing source families. The mix has no established population weights.
 
+### Delivery correction from the four-service pilot
+
+The original display counters included tool results ready when the runner declined to make the next model request. Replaying the boundaries with `npm run passages:replay -- --delivery` separates preparation from receipt. Of 432 primary field instances, the host prepared 429 and a model request carried 413. Every required passage was prepared for 142 of 144 jobs. The agent received all of them in 132 jobs, including 61 of the 73 strict failures. The ten differences occurred at input admission. None of those jobs received a grade based on an unseen citation. All 71 passes and every paired outcome stand.
+
+The original CSV and tables keep their frozen host-display counters. For the corrected model counts use the delivery replay. The [four-service tables](services-tables.md) separate both columns.
+
 ## What the reference guaranteed
 
-The point condition showed the required evidence on time for all 144 fields. For 140 fields it offered a usable ID. **Every one of the 127 IDs submitted under a requested field resolved. Only 112 of those fields passed.** Four ordinary copies also passed. Thirteen fields had neither a usable copy nor a submitted ID under the requested key. For comparison, six of 137 ordinary copies could not be matched to a delivered URL and passage together. Missing fields are counted separately.
+The host prepared the required evidence for all 144 fields in the point condition and assigned a usable ID to 140. The model received 140 of those fields and 136 of the offered IDs. **Every one of the 127 IDs submitted under a requested field resolved. Only 112 of those fields passed.** Four ordinary copies also passed. Thirteen fields had neither a usable copy nor a submitted ID under the requested key. For comparison, six of 137 ordinary copies could not be matched to a delivered URL and passage together. Missing fields are counted separately.
 
 | Why a resolved ID failed the field check | Fields |
 |---|---:|
@@ -138,7 +144,7 @@ This is an exploratory estimate for a workflow author who already knows the rule
 
 ## Earlier model check
 
-The [separate GPT-4.1 mini block](passages-tables.md#earlier-snapshot) ran one round of the same eight tasks. It passed 9/48 jobs. On the API, plain, marked and point passed 1, 1 and 2 of 8. On MCP they passed 2, 3 and 0. The target excerpts were visible for every field in 29 jobs. Thirty-five jobs had at least one stage with unexpected or absent keys, including jobs stopped by the budget. Twelve jobs ended without two submissions. The single-opening repair recovered one complete job. The block tests adherence to this particular contract as well as research quality.
+The [separate GPT-4.1 mini block](passages-tables.md#earlier-snapshot) ran one round of the same eight tasks. It passed 9/48 jobs. On the API, plain, marked and point passed 1, 1 and 2 of 8. On MCP they passed 2, 3 and 0. The host prepared every target excerpt in 29 jobs. A model request included every excerpt in 25. Thirty-five jobs had at least one stage with unexpected or absent keys, including jobs stopped by the budget. Twelve jobs ended without two submissions. The single-opening repair recovered one complete job. The block tests adherence to this particular contract as well as research quality.
 
 One especially useful failure occurred in `flow-old-b/revision-api-point`. **The model used the example ID from the prompt without having received a single passage ID.** Its second ID was also unissued. These were the only two unresolved IDs among the 29 submitted in this block. The host rejected both. Use an obviously non-resolvable placeholder in future examples and validate references against the session before delivery. A plausible ID in a transcript is weak evidence of retrieval.
 

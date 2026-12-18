@@ -2,6 +2,10 @@
 
 [Findings](../reports/passages.md) · [Plan and changes](passages-plan.md) · [Tables](../reports/passages-tables.md) · [Assignment data](../reports/passages.csv)
 
+## Did the agent receive a prepared display?
+
+Run `npm run passages:replay -- --delivery` to count evidence available in an actual model request, by cohort and path. The original CSV and tables use `visible` for evidence in a formatted display. A budget stop after a tool action can prevent the last display from entering any model request. The delivery audit excludes every action from the final turn, including parallel tool calls. Earlier turns are preserved in full on the next request. See the [corrected counts](../reports/passages.md#delivery-correction-from-the-four-service-pilot).
+
 ## Inspect the recorded work for free
 
 Use Git, npm and Node.js 24.12 or newer. From the repository root, install the pinned dependencies. The replay uses files only. The test suite also starts the pinned Exa package with a loopback fixture. No cloud credentials are needed for either step.

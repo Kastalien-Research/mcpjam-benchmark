@@ -1,3 +1,4 @@
+import { deliverySummary } from "./delivery.ts";
 import { parseArgs } from "node:util";
 import { ensure } from "../core.ts";
 import { money } from "../budget.ts";
@@ -17,6 +18,7 @@ const { positionals, values: v } = parseArgs({
     probe: { type: "string" },
     csv: { type: "boolean" },
     tables: { type: "boolean" },
+    delivery: { type: "boolean" },
     explain: { type: "string" },
     example: { type: "string" },
   },
@@ -24,7 +26,7 @@ const { positionals, values: v } = parseArgs({
 function main() {
   ensure(!(v.archive && v.local) && (!v.probe || v.archive), "A probe belongs to a new archive");
   ensure(
-    [v.csv, v.tables, v.example, v.explain].filter(Boolean).length <= 1,
+    [v.csv, v.tables, v.example, v.explain, v.delivery].filter(Boolean).length <= 1,
     "Choose one output format",
   );
   const load = () => {
@@ -49,6 +51,32 @@ function main() {
     ensure(selected, "Use batch/trial");
     console.log(v.explain ? explain(selected) : JSON.stringify(selected, null, 2));
     return;
+  }
+  if (v.delivery) {
+    const cohorts = new Map(batches.map((b) => [b.manifest.design.label, b.manifest.design.suite]));
+    const cohort = (suite: string) =>
+      ["first", "second"].includes(suite) ? "primary" : suite.startsWith("earlier") ? "earlier" : suite;
+    const by = Map.groupBy(rows, (r) => cohort(cohorts.get(r.label)!));
+    return console.log(
+      JSON.stringify(
+        Object.fromEntries(
+          [...by].map(([k, v]) => [
+            k,
+            {
+              total: deliverySummary(v),
+              byPath: Object.fromEntries(
+                [...Map.groupBy(v, (r) => r.job.channel + "/" + r.job.mode)].map(([key, rs]) => [
+                  key,
+                  deliverySummary(rs),
+                ]),
+              ),
+            },
+          ]),
+        ),
+        null,
+        2,
+      ),
+    );
   }
   const rs = data(rows, batches);
   if (v.csv) return process.stdout.write(sheet(rs));

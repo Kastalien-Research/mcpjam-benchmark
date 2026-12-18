@@ -41,7 +41,7 @@ export function authorize(p: Provider, path: string, b: Args): number {
         if (
           !only(
             b,
-            "query highlights limit sources tbs filter location country includeDomains excludeDomains domainTools toolDetail origin",
+            "query highlights limit sources categories tbs filter location country includeDomains excludeDomains domainTools toolDetail origin",
           ) ||
           (b.highlights !== undefined &&
             typeof b.highlights !== "boolean" &&
@@ -50,6 +50,7 @@ export function authorize(p: Provider, path: string, b: Args): number {
               only(b.highlights, "maxCharacters") &&
               Number.isSafeInteger(b.highlights.maxCharacters)
             )) ||
+          !formats(b.categories, ["developer", "gov", "research", "pdf"]) ||
           !formats(b.sources, ["web", "alexandria"])
         )
           return 0;
@@ -81,7 +82,7 @@ export function authorize(p: Provider, path: string, b: Args): number {
       !eligible(b.url) ||
       !only(
         b,
-        "url formats onlyMainContent origin maxAge waitFor domainTools toolDetail mobile storeInCache includeTags excludeTags removeBase64Images proxy timeout",
+        "url formats onlyMainContent origin maxAge waitFor domainTools toolDetail mobile storeInCache includeTags excludeTags removeBase64Images proxy timeout location",
       ) ||
       !formats(b.formats, ["markdown"]) ||
       ![undefined, "auto", "basic"].includes(b.proxy as string)

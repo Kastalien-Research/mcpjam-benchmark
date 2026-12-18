@@ -2,7 +2,15 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { digest, ensure, read, save } from "../core.ts";
 import { isLabel } from "../local.ts";
-import { local, pending, verify, type Batch } from "./batch.ts";
+import {
+  local,
+  localBatch,
+  pending,
+  verify,
+  verifyBatch,
+  type Batch,
+  type Experiment,
+} from "./batch.ts";
 import { page, urls } from "./sources.ts";
 import { normalize } from "../live/grade.ts";
 import { jobCase, names } from "./tasks.ts";
@@ -77,7 +85,7 @@ export function accounting(batches: Batch[], probe = 0) {
     total: settled + uncertain,
   };
 }
-export function buildArchive(path: string, labels: string[], probe?: string) {
+export function buildArchive(path: string, labels: string[], probe?: string, experiment?: Experiment) {
   ensure(
     !existsSync(path) &&
       labels.length > 0 &&
@@ -96,7 +104,7 @@ export function buildArchive(path: string, labels: string[], probe?: string) {
     index.probe = p;
     index.charge += p.charge;
   }
-  const batches = labels.map(local);
+  const batches = labels.map((label) => (experiment ? localBatch(label, experiment) : local(label)));
   mkdirSync(path, { recursive: true });
   for (const batch of batches) {
     const { manifest, entries, charge, finish } = batch;
@@ -117,9 +125,9 @@ export function buildArchive(path: string, labels: string[], probe?: string) {
     writeFileSync(join(path, label + ".json"), body, { flag: "wx" });
   }
   save(join(path, "index.json"), index);
-  return replayArchive(path);
+  return replayArchive(path, experiment);
 }
-export function replayArchive(path: string) {
+export function replayArchive(path: string, experiment?: Experiment) {
   const index = read<Index>(join(path, "index.json"));
   ensure(index.format === 1 && index.batches.length > 0, "Empty archive");
   if (index.probe) checkProbe(index.probe);
@@ -139,7 +147,7 @@ export function replayArchive(path: string) {
       digest(batch) === hash && batch.manifest.design.label === label,
       "Archive checksum changed for " + label,
     );
-    for (const row of verify(batch)) {
+    for (const row of experiment ? verifyBatch(batch, experiment) : verify(batch)) {
       ensure(!recordings.has(row.entry.rawHash), "Duplicate workflow trace");
       recordings.add(row.entry.rawHash);
       rows.push(row);
