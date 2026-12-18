@@ -52,6 +52,7 @@ export function results(batches: Batch[]) {
     ensure(rawCost <= job.cap && checkMs <= e.ms + measurements.length, "Metering discrepancy");
     return {
       ...m,
+      invalidParameters: e.parameterErrors?.length ?? 0,
       formatOnly: +(!m.strict && verdict.issues.every((issue) => issue.endsWith("wrong keys"))),
       recomputed,
       derivationGain: +(!m.strict && recomputed),

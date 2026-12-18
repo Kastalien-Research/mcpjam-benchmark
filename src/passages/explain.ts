@@ -24,6 +24,12 @@ export function explain({ entry: e, job: j, label, verdict: g }: Result) {
       " output tokens",
   ];
   if (g.issues.length) rows.push(g.issues.join(" · "));
+  for (const i of e.parameterErrors ?? [])
+    rows.push(
+      "  MCP call " +
+        (i + 1) +
+        " · rejected parameters (-32602) before any upstream request. Error returned to agent.",
+    );
   for (const m of e.admissions ?? [])
     rows.push(
       "  Before turn " +

@@ -21,3 +21,7 @@ For the remainder, preserve the SDK's invalid-parameters message as a failed too
 For this interrupted job, restore the original generation and its charge exactly once. Its receipt shows 2,890 input, 1,664 cached and 47 output tokens, costing $0.0012558. Include the original 839 ms in agent time, excluding investigation downtime. Verify the same first request, repeat only the local validation with upstream access disabled and require the error to reproduce before another model turn. The saved invalid session has SHA-256 digest `bbcf8eef59165883e93a989999f5442bd2b7ef0ea4be82c6d26808954ff0b015` under the project's JSON digest convention. This recovery passed a dry run with the saved call and simulated subsequent answers. Report controls both with and without the two interrupted pairs.
 
 The old-gate and old-citation replay estimates only those two interventions on the recorded histories. It keeps the handling of tool errors fixed.
+
+## Second control, after resuming
+
+At `b562f97` the local rejection reproduced. With the original error text in view the agent retried with just `developer`, then read all three SQLite logs. Its final request needed 10,250 input tokens with 39,278 still available. Both paths passed. The restored generation appears once in the six model calls. Both interrupted pairs in the first two controls ended with two passes. The ledger matched all eight jobs and showed no extra charge for restoring the original opening.

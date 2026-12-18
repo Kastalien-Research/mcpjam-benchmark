@@ -109,6 +109,7 @@ export function verifyBatch(b: Batch, experiment: Experiment) {
           action.error &&
           !action.skip &&
           action.tool === saved.tool &&
+          e.parameterErrors?.[0] === 0 &&
           e.spans[0].wire[1] === 1 &&
           e.spans[0].exchanges[1] === 0 &&
           first.ms <= saved.elapsedMs &&

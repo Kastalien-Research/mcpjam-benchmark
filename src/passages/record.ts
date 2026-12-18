@@ -120,6 +120,9 @@ export function summarizeRaw(raw: Raw, label: string, study?: Study) {
           forecast(request(trace, audit(trace), limits.output - u.output)).input) -
         limits.input
       : 0;
+  const parameterErrors = t.wire.flatMap(({ reply }, i) =>
+    record(reply) && reply.protocolError === -32602 ? [i] : [],
+  );
   const entry = {
     id: job.id,
     started: raw.started,
@@ -150,6 +153,7 @@ export function summarizeRaw(raw: Raw, label: string, study?: Study) {
     pages,
     spans: t.spans,
     replies: t.wire.map((w) => digest(w.reply)),
+    ...(parameterErrors.length ? { parameterErrors } : {}),
     truncations: actions(trace).filter((a) => a.output.endsWith("[output truncated by host]")).length,
   };
   verifyEntry(entry, job, label, study);
@@ -312,6 +316,21 @@ export function verifyEntry(e: Entry, job: Job, label: string, study?: Study): S
       ensure(!view.ids.length && !view.lost, "Unexpected annotation");
   }
   ensure(w === e.replies.length && retrievalAt.length === pages.length, "Unmatched requests");
+  if (e.parameterErrors) {
+    let previous = -1;
+    for (const index of e.parameterErrors) {
+      const i = spans.findIndex((s) => s.wire[0] === index && s.wire[1] === index + 1);
+      ensure(
+        natural(index) &&
+          index > previous &&
+          i >= 0 &&
+          actions[i].error &&
+          spans[i].exchanges[0] === spans[i].exchanges[1],
+        "Invalid parameter rejection",
+      );
+      previous = index;
+    }
+  }
   for (const [i, stage] of packet.stages.entries()) {
     ensure(
       stage.end === (bounds[i] ?? end) && (bounds[i] !== undefined || !stage.answer),
