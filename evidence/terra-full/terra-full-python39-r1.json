@@ -1,0 +1,3008 @@
+{
+  "manifest": {
+    "design": {
+      "label": "terra-full-python39-r1",
+      "protocol": "terra-1",
+      "model": "gpt-6.1-terra",
+      "native": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "effort": "medium"
+      },
+      "mode": "live",
+      "ps": [
+        "exa",
+        "firecrawl",
+        "tavily",
+        "perplexity"
+      ],
+      "tasks": [
+        "python39"
+      ],
+      "round": 1,
+      "jobs": [
+        {
+          "session": "terra-full-python39-r1-exa-python39-api",
+          "mode": "live",
+          "provider": "exa",
+          "task": "python39",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-python39-r1-exa-python39-mcp",
+          "mode": "live",
+          "provider": "exa",
+          "task": "python39",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-python39-r1-firecrawl-python39-mcp",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "python39",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-python39-r1-firecrawl-python39-api",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "python39",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-python39-r1-tavily-python39-api",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "python39",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-python39-r1-tavily-python39-mcp",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "python39",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-python39-r1-perplexity-python39-mcp",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "python39",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-python39-r1-perplexity-python39-api",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "python39",
+          "channel": "api"
+        }
+      ]
+    },
+    "start": "2026-12-18T19:46:18.967Z",
+    "node": "v26.5.1",
+    "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+    "ceiling": 5000000000
+  },
+  "complete": {
+    "end": "2026-12-18T19:47:37.817Z",
+    "hash": "20be0280f1278ea177e980adf3f2d2e8756fd78c5c39fee22c105f135f4f582f",
+    "charge": 190873900
+  },
+  "packets": [
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-exa-python39-api",
+        "mode": "live",
+        "provider": "exa",
+        "task": "python39",
+        "channel": "api",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 7676,
+        "output": 256,
+        "cached": 1752,
+        "written": 5228,
+        "reasoning": 40,
+        "peakInput": 3626,
+        "ms": 12268,
+        "inferenceNanoUSD": 8598600,
+        "serviceNanoUSD": 14000000,
+        "traceHash": "0b12c5637ed0bab582a444827483c7d9a936c58ac9d9722ca030d802d9f7f433",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e168e10f899fe1e9a",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "81402d60a267958a91dd03d3ecd96797814452561ce9d16f8b2ddfd89068d1a6",
+              "passageHash": "46bc83f46f6998f173285cd02ba9d29f4082baa818f002efdb2f4b17a93c4269",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "71218c60bace33d0a8ad7926cc7b6f9d75435dc79b55261c3040fbbd3945bf95"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "edef534cd8311e6b5",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 1256,
+              "deliveryHash": "81402d60a267958a91dd03d3ecd96797814452561ce9d16f8b2ddfd89068d1a6",
+              "passageHash": "7b1390f6e62eca2892f864ccd0879609074b2cabf08100da0a75291654984091",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "71218c60bace33d0a8ad7926cc7b6f9d75435dc79b55261c3040fbbd3945bf95"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed43ae9e22b498822",
+              "url": "https://www.python.org/downloads/release/python-3913/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "ed07481c9d384ed3d066d8968a8480dc597faee9b8a67da93cd423748ce6d2a0",
+              "passageHash": "e083a8eab8e219d73a6d411332710241040038c3faff6490e12e5071d6c6d1a3",
+              "defect": "",
+              "fragment": "Release date: May 17, 2022",
+              "sourceHash": "3ac78ba535f7ae4d3e675d4c8bb8e2a91aebd9efec513bb378828298069b1a3d"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "952f18749a30d6be6a7860aa2348bde2f7d09c1c1cabe766bae223dd486b156a",
+          "usage": {
+            "input": 687,
+            "output": 58,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1719,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "013e27f7dd7185939ac4b69baef328813989d348dd6bf1ccefa7ed704989bef2",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 712,
+                  "restricted": false,
+                  "requestHash": "d204f8d41cfffb242c11a8c56f91f90190b0729b587303557b3403daaf49bdab",
+                  "responseHash": "0c45c2797331eea1a550438e2a63b74744c34cefcdd80ca399245cd55c0d4101",
+                  "responseBytes": 2672
+                }
+              ],
+              "ms": 713,
+              "cited": [
+                {
+                  "ref": "e168e10f899fe1e9a",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Sept. 6, 2022",
+                  "passageHash": "46bc83f46f6998f173285cd02ba9d29f4082baa818f002efdb2f4b17a93c4269",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "Release date: Sept. 6, 2022"
+                      ],
+                      "hash": "71218c60bace33d0a8ad7926cc7b6f9d75435dc79b55261c3040fbbd3945bf95"
+                    }
+                  ]
+                },
+                {
+                  "ref": "edef534cd8311e6b5",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 1256,
+                  "text": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                  "passageHash": "7b1390f6e62eca2892f864ccd0879609074b2cabf08100da0a75291654984091",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "3.9.13 was the last full bugfix release of Python 3.9 with binary installers"
+                      ],
+                      "hash": "71218c60bace33d0a8ad7926cc7b6f9d75435dc79b55261c3040fbbd3945bf95"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 2933,
+              "deliveryHash": "81402d60a267958a91dd03d3ecd96797814452561ce9d16f8b2ddfd89068d1a6"
+            }
+          ]
+        },
+        {
+          "requestHash": "e77b3edbc53d1579d6c7223dda9f2bbaf5733a23232d085eb4f29fd1a848e958",
+          "usage": {
+            "input": 1608,
+            "output": 34,
+            "cached": 0,
+            "written": 1605,
+            "reasoning": 0
+          },
+          "ms": 1361,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"e168e10f899fe1e9a\"}}"
+        },
+        {
+          "requestHash": "ff4482ed284f0157ad52b5f1df59e40a3df72095cf777f946b3a5f6b614885d4",
+          "usage": {
+            "input": 1755,
+            "output": 77,
+            "cached": 0,
+            "written": 1752,
+            "reasoning": 17
+          },
+          "ms": 1593,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "888a800e2917b7e78039f1f6bf8d5692365fe7bc8cbc66aeb6ebe0542a7de9b8",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 677,
+                  "restricted": false,
+                  "requestHash": "b453c31be5dda81c106d612849b9cd060d30bab3f3be15c5909956dbc8179a00",
+                  "responseHash": "c442cfccdbb34d778923ac72a5e724e7320997ae4c1ec09d63a5d557ff8aedd8",
+                  "responseBytes": 5567
+                }
+              ],
+              "ms": 677,
+              "cited": [
+                {
+                  "ref": "ed43ae9e22b498822",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-3913/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: May 17, 2022",
+                  "passageHash": "e083a8eab8e219d73a6d411332710241040038c3faff6490e12e5071d6c6d1a3",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3913/",
+                      "spans": [
+                        "Release date: May 17, 2022"
+                      ],
+                      "hash": "3ac78ba535f7ae4d3e675d4c8bb8e2a91aebd9efec513bb378828298069b1a3d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 5904,
+              "deliveryHash": "ed07481c9d384ed3d066d8968a8480dc597faee9b8a67da93cd423748ce6d2a0"
+            }
+          ]
+        },
+        {
+          "requestHash": "1c1de29deac8a564fe25f1e5c19be98ad7cc5073f539a30f55b102f178b666c8",
+          "usage": {
+            "input": 3626,
+            "output": 87,
+            "cached": 1752,
+            "written": 1871,
+            "reasoning": 23
+          },
+          "ms": 6154,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"edef534cd8311e6b5\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"ed43ae9e22b498822\"},\"decision\":\"112\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-exa-python39-mcp",
+        "mode": "live",
+        "provider": "exa",
+        "task": "python39",
+        "channel": "mcp",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 12683,
+        "output": 279,
+        "cached": 6316,
+        "written": 6352,
+        "reasoning": 52,
+        "peakInput": 4530,
+        "ms": 9329,
+        "inferenceNanoUSD": 9665800,
+        "serviceNanoUSD": 9000000,
+        "traceHash": "b460d16cf1cff0a89c93a7f9331237f1cad2d84f0cc7eb42b9e452ddfd741bc0",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eceb44aa2ffcb7b6c",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "a571f1054f69b8ac1e68e258ed70f5b15e0465583928465685f0257608e2ff7a",
+              "passageHash": "94f80899c15db662b21df0840da8bb31fe30ebfc36df24271263f97f8037c407",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "2465d96b56adaf4031f06a89dad0f445ee4881a5833ead630561415ccefb84d9"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e11f1f8ce6f46f62f",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 1360,
+              "deliveryHash": "43b3da895410473a34e60eacc2654af2d50b789e8504fa7c28097636e7c83a3e",
+              "passageHash": "7b1390f6e62eca2892f864ccd0879609074b2cabf08100da0a75291654984091",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e58c83d19b6acb122",
+              "url": "https://www.python.org/downloads/release/python-3913/",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "9f74f9b1f85b521f27990b761c84b30d364b9578fe6d3ef9b9c69b25c663d756",
+              "passageHash": "62aed1e9eed680c36d243f0895f2341deb0589a17ec827a9cfce8a9596b3ceaf",
+              "defect": "",
+              "fragment": "Release date: May 17, 2022",
+              "sourceHash": "e40c06dfc24daaa1c7fa68dc8d6dcb1467be0b4bc1a06e18dccce117687234ab"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "78d59a6bb5ec4b39cab732c9b2124c9338d8db93807bd6596dd8a5a083cc62b7",
+          "usage": {
+            "input": 1533,
+            "output": 41,
+            "cached": 0,
+            "written": 1530,
+            "reasoning": 0
+          },
+          "ms": 1301,
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "callHash": "d205631a0e3bc516520ec9c179149f4854fb12be467d5c5661a2138a65483579",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 784,
+                  "restricted": false,
+                  "requestHash": "fc4402c2f7fc3d9dd93c1ea10e523769a901e4263b6688869c5379e3c90cbee4",
+                  "responseHash": "3aa3d82fea0a9707b51b3be2eea215c3d55d9ce0eb8fcadd642c63226fc82653",
+                  "responseBytes": 868
+                }
+              ],
+              "ms": 827,
+              "cited": [
+                {
+                  "ref": "eceb44aa2ffcb7b6c",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Sept. 6, 2022",
+                  "passageHash": "94f80899c15db662b21df0840da8bb31fe30ebfc36df24271263f97f8037c407",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "Release date: Sept. 6, 2022"
+                      ],
+                      "hash": "2465d96b56adaf4031f06a89dad0f445ee4881a5833ead630561415ccefb84d9"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 788,
+              "deliveryHash": "a571f1054f69b8ac1e68e258ed70f5b15e0465583928465685f0257608e2ff7a",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 1015,
+                "mcpBytes": 788,
+                "nativeBytes": 667,
+                "directHash": "1da4fea9ab00bbe1bee9b3e2f3956a8901c430063cd32075727bd360431fdb07",
+                "mcpHash": "a571f1054f69b8ac1e68e258ed70f5b15e0465583928465685f0257608e2ff7a",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Sept. 6, 2022",
+                        "sourceHash": "2465d96b56adaf4031f06a89dad0f445ee4881a5833ead630561415ccefb84d9"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ebafc63fa7ab8389a",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "2465d96b56adaf4031f06a89dad0f445ee4881a5833ead630561415ccefb84d9"
+                    },
+                    "mcp": {
+                      "ref": "eceb44aa2ffcb7b6c",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "2465d96b56adaf4031f06a89dad0f445ee4881a5833ead630561415ccefb84d9"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "2c40527cf7a2dcc476a62211eef4c36246bf643c88b4cfe66a0433f254eed7a5",
+          "usage": {
+            "input": 1828,
+            "output": 34,
+            "cached": 1530,
+            "written": 295,
+            "reasoning": 0
+          },
+          "ms": 1331,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"eceb44aa2ffcb7b6c\"}}"
+        },
+        {
+          "requestHash": "935391bc40fe024763816216fb22866ed5d687d046257831039c560c3a7fbfeb",
+          "usage": {
+            "input": 1975,
+            "output": 56,
+            "cached": 0,
+            "written": 1972,
+            "reasoning": 14
+          },
+          "ms": 1851,
+          "calls": [
+            {
+              "name": "web_fetch_exa",
+              "callHash": "a7a98b7289c86af7c7e7f24eaf74531093048ab5052383bae99f454649c0db66",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "reported",
+                  "ms": 143,
+                  "restricted": false,
+                  "requestHash": "4559f75e9ff3d8f0fe188da3e2977ec590d9e2b7f7aa8163f88b9b842735863e",
+                  "responseHash": "9cc6ef37c8ec55623913680885de5e07a942c7288985a1d8475527e12031fcf2",
+                  "responseBytes": 2788
+                }
+              ],
+              "ms": 148,
+              "cited": [
+                {
+                  "ref": "e11f1f8ce6f46f62f",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 1360,
+                  "text": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                  "passageHash": "7b1390f6e62eca2892f864ccd0879609074b2cabf08100da0a75291654984091",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "3.9.13 was the last full bugfix release of Python 3.9 with binary installers"
+                      ],
+                      "hash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 2669,
+              "deliveryHash": "43b3da895410473a34e60eacc2654af2d50b789e8504fa7c28097636e7c83a3e",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 3049,
+                "mcpBytes": 2669,
+                "nativeBytes": 2447,
+                "directHash": "18444678c51db563ff963bc3d28521a9b4fbe6f3e1f0058406209d176d932d65",
+                "mcpHash": "43b3da895410473a34e60eacc2654af2d50b789e8504fa7c28097636e7c83a3e",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Sept. 6, 2022",
+                        "sourceHash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e6ddee87002804c23",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+                    },
+                    "mcp": {
+                      "ref": "e2e7a2d42655ef11c",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                        "sourceHash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e31a70c4494674002",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+                    },
+                    "mcp": {
+                      "ref": "e11f1f8ce6f46f62f",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "09213d3cb0ff5bd6ffbbdb5c34715d90a0cb2fcdc06a051274545a928534a9ec"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "0d38b9b716f6837d59b55d30ad32c8e858045e2b0f70e988a60457a1ce415a14",
+          "usage": {
+            "input": 2817,
+            "output": 40,
+            "cached": 1972,
+            "written": 842,
+            "reasoning": 0
+          },
+          "ms": 1593,
+          "calls": [
+            {
+              "name": "web_fetch_exa",
+              "callHash": "30d7b0090cd5b164f2ba2368540d962d2fb7c8be25ccfebb169f63e047488cb4",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "reported",
+                  "ms": 119,
+                  "restricted": false,
+                  "requestHash": "9f2e4b37e179d635430f02ca78ac23faa2d8f463a558b4393342c3c843b3e106",
+                  "responseHash": "a35a71e74ac29f545770c8837a077d63d7c7329c6631d68100d43e4b6ead7ac9",
+                  "responseBytes": 5594
+                }
+              ],
+              "ms": 126,
+              "cited": [
+                {
+                  "ref": "e58c83d19b6acb122",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-3913/",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "Release date: May 17, 2022",
+                  "passageHash": "62aed1e9eed680c36d243f0895f2341deb0589a17ec827a9cfce8a9596b3ceaf",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3913/",
+                      "spans": [
+                        "Release date: May 17, 2022"
+                      ],
+                      "hash": "e40c06dfc24daaa1c7fa68dc8d6dcb1467be0b4bc1a06e18dccce117687234ab"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 5523,
+              "deliveryHash": "9f74f9b1f85b521f27990b761c84b30d364b9578fe6d3ef9b9c69b25c663d756",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 5893,
+                "mcpBytes": 5523,
+                "nativeBytes": 5253,
+                "directHash": "e121157ddb2e342b1b8edd0d4f6de95150cf6ad563c04eff395ce5ba60e4fa20",
+                "mcpHash": "9f74f9b1f85b521f27990b761c84b30d364b9578fe6d3ef9b9c69b25c663d756",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: May 17, 2022",
+                        "sourceHash": "e40c06dfc24daaa1c7fa68dc8d6dcb1467be0b4bc1a06e18dccce117687234ab"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "edf4a69e7ecee99ec",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "e40c06dfc24daaa1c7fa68dc8d6dcb1467be0b4bc1a06e18dccce117687234ab"
+                    },
+                    "mcp": {
+                      "ref": "e58c83d19b6acb122",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "e40c06dfc24daaa1c7fa68dc8d6dcb1467be0b4bc1a06e18dccce117687234ab"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "319d211bdd6e6ad3c48dda912cb345e79b94e6776a5cd1c34fc8083adc8e207e",
+          "usage": {
+            "input": 4530,
+            "output": 108,
+            "cached": 2814,
+            "written": 1713,
+            "reasoning": 38
+          },
+          "ms": 2096,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"e11f1f8ce6f46f62f\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"e58c83d19b6acb122\"},\"decision\":\"112\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-firecrawl-python39-mcp",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "python39",
+        "channel": "mcp",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 0,
+        "restrictedOpening": 0,
+        "unrestricted": 0,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 21161,
+        "output": 224,
+        "cached": 7794,
+        "written": 13355,
+        "reasoning": 45,
+        "peakInput": 8593,
+        "ms": 7904,
+        "inferenceNanoUSD": 18215450,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "d663afab6b881002b4188f24e493ad8fb8a267037a97e2a4ca95b8853cb2ac92",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0bebaa855aff2e4a",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "ae163ea718f526159bfd73f4bf5aa3303235498a0fcdbddc9836e0c76c3f422d",
+              "passageHash": "fc2076e096ed6fae018b40b2fb153d0652dd40a41a77756d558d49a8c8b4a43f",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef861af21cd3620d2",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 1362,
+              "deliveryHash": "ae163ea718f526159bfd73f4bf5aa3303235498a0fcdbddc9836e0c76c3f422d",
+              "passageHash": "82f27b0ba6acff3143b44749ac5ac9afc9a8096770626d8fde7665fb8d700e40",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e7f7ed12a1182abc3",
+              "url": "https://www.python.org/downloads/release/python-3913/",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "e5562b3526bf0425a6ed05abae8010be55c293336fca8e25aa990268d52c0fd2",
+              "passageHash": "61516f6a290156994b8118e70da298e4a8866dc337a5b0fe7d1c7f9e558f3ab8",
+              "defect": "",
+              "fragment": "Release date: May 17, 2022",
+              "sourceHash": "7165c780ddbd1964f421d6bf009164f523e45868fca51f14057c273541448887"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "07f4904d6e39cb4e81b1759f7738397bb21d9ab53e6a175115d63144ea9d64f3",
+          "usage": {
+            "input": 2886,
+            "output": 50,
+            "cached": 0,
+            "written": 2883,
+            "reasoning": 10
+          },
+          "ms": 1821,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "d611164b714ea0ba63ca395bfe5f755f898d36bb795922866dc629a29a91ba4f",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 282,
+                  "restricted": false,
+                  "requestHash": "a99909e2aafc4565f37d60c59721125027a8f21abaee99544a46380cc80dbd10",
+                  "responseHash": "0eeac1894a67849e5a782fc0b0d2460d2fa4a930e54981f31c1006f24d2f40e1",
+                  "responseBytes": 6341
+                }
+              ],
+              "ms": 309,
+              "cited": [
+                {
+                  "ref": "e0bebaa855aff2e4a",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Sept. 6, 2022",
+                  "passageHash": "fc2076e096ed6fae018b40b2fb153d0652dd40a41a77756d558d49a8c8b4a43f",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Release date:** Sept. 6, 2022"
+                      ],
+                      "hash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ef861af21cd3620d2",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 1362,
+                  "text": "**Python 3.9.13** was the last full _bugfix release_ of Python 3.9 with binary installers",
+                  "passageHash": "82f27b0ba6acff3143b44749ac5ac9afc9a8096770626d8fde7665fb8d700e40",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Python 3.9.13** was the last full _bugfix release_ of Python 3.9 with binary installers"
+                      ],
+                      "hash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 6535,
+              "deliveryHash": "ae163ea718f526159bfd73f4bf5aa3303235498a0fcdbddc9836e0c76c3f422d",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 6552,
+                "mcpBytes": 6535,
+                "nativeBytes": 14228,
+                "directHash": "b39ca1b2f944ee62c802f572df7b3817857266233f56f2c69ae2bdf4297bc62e",
+                "mcpHash": "ae163ea718f526159bfd73f4bf5aa3303235498a0fcdbddc9836e0c76c3f422d",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Sept. 6, 2022",
+                        "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eefde66b89c77d97e",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                    },
+                    "mcp": {
+                      "ref": "e0bebaa855aff2e4a",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                        "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eb49e7574cbd82f1a",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                    },
+                    "mcp": {
+                      "ref": "ef861af21cd3620d2",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "f149919db328db55d85a8df7b37f6cbeca88fad6d348f1a98296b713eef8b763"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "679a5c929ea02c678041321e93a136d453909f29fe787509013b423a4a0c3ed5",
+          "usage": {
+            "input": 4768,
+            "output": 33,
+            "cached": 2883,
+            "written": 1882,
+            "reasoning": 0
+          },
+          "ms": 1811,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"e0bebaa855aff2e4a\"}}"
+        },
+        {
+          "requestHash": "cae616d56a3ac79bf62543ce0f31c2b8fdd2ca3229c2eb93246276ac404745fd",
+          "usage": {
+            "input": 4914,
+            "output": 48,
+            "cached": 0,
+            "written": 4911,
+            "reasoning": 8
+          },
+          "ms": 1605,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "38e9dd775b0af74ec8f93ca8e1d45793e0411b7729cda58916240be116c28d1f",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 247,
+                  "restricted": false,
+                  "requestHash": "64264d16b4e4564a8357831def544a65fa0b7d02060637ca95f50a44f3abe68d",
+                  "responseHash": "cd80e2cff1b3fea896e53705cca8824329a40e317933b5a2c0b93899ac3f4130",
+                  "responseBytes": 11588
+                }
+              ],
+              "ms": 257,
+              "cited": [
+                {
+                  "ref": "e7f7ed12a1182abc3",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-3913/",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** May 17, 2022",
+                  "passageHash": "61516f6a290156994b8118e70da298e4a8866dc337a5b0fe7d1c7f9e558f3ab8",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3913/",
+                      "spans": [
+                        "**Release date:** May 17, 2022"
+                      ],
+                      "hash": "7165c780ddbd1964f421d6bf009164f523e45868fca51f14057c273541448887"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 11858,
+              "deliveryHash": "e5562b3526bf0425a6ed05abae8010be55c293336fca8e25aa990268d52c0fd2",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 11875,
+                "mcpBytes": 11858,
+                "nativeBytes": 24935,
+                "directHash": "2ae35b3cdbab39678fdb570daa28996bd61c150f928be53054f2d20d16938eb5",
+                "mcpHash": "e5562b3526bf0425a6ed05abae8010be55c293336fca8e25aa990268d52c0fd2",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: May 17, 2022",
+                        "sourceHash": "7165c780ddbd1964f421d6bf009164f523e45868fca51f14057c273541448887"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e2fc6f0e846434bc0",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "7165c780ddbd1964f421d6bf009164f523e45868fca51f14057c273541448887"
+                    },
+                    "mcp": {
+                      "ref": "e7f7ed12a1182abc3",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "7165c780ddbd1964f421d6bf009164f523e45868fca51f14057c273541448887"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "54b3af15e88e8aa61984d23cca2f5b2f1aee2d015be39d180a8db56b3e5303f0",
+          "usage": {
+            "input": 8593,
+            "output": 93,
+            "cached": 4911,
+            "written": 3679,
+            "reasoning": 27
+          },
+          "ms": 2049,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"ef861af21cd3620d2\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"e7f7ed12a1182abc3\"},\"decision\":\"112\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-firecrawl-python39-api",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "python39",
+        "channel": "api",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 13330,
+        "output": 308,
+        "cached": 2794,
+        "written": 9146,
+        "reasoning": 48,
+        "peakInput": 6501,
+        "ms": 10924,
+        "inferenceNanoUSD": 14502200,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "f5e16c531e51f3dcbd1a062489c6223075e8d070f0fdb5322aa147c5fb5e511c",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ea8f68192f97027b1",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "cbb95a94b9d0f3d30afd6e4d47ef0b86002ac9832cbb56371222df1ba1ab7572",
+              "passageHash": "fc2076e096ed6fae018b40b2fb153d0652dd40a41a77756d558d49a8c8b4a43f",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "ecb26e31efe07f6b332d375697ab5a591ad1067d9d5ffb634a9307e8dfcf11df"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ed2cc7bcc44b70c67",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 1362,
+              "deliveryHash": "cbb95a94b9d0f3d30afd6e4d47ef0b86002ac9832cbb56371222df1ba1ab7572",
+              "passageHash": "82f27b0ba6acff3143b44749ac5ac9afc9a8096770626d8fde7665fb8d700e40",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "ecb26e31efe07f6b332d375697ab5a591ad1067d9d5ffb634a9307e8dfcf11df"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e5ac945d8ab0ff00f",
+              "url": "https://www.python.org/downloads/release/python-3913/",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "2a86a4ae72cfd4aa1508d585bfcb4c8b61abe6b6a3bf35227a0c2e552a71e2d1",
+              "passageHash": "61516f6a290156994b8118e70da298e4a8866dc337a5b0fe7d1c7f9e558f3ab8",
+              "defect": "",
+              "fragment": "Release date: May 17, 2022",
+              "sourceHash": "701f4c9267f0a5dd6e4dd50e1df6b4b33f582bccb3d990c24e99c5800228019e"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "54d7a8a4c7e1f9ac4ee2dda438608e67a8fd2fa06b0ede14dc3bdc84c3187c6a",
+          "usage": {
+            "input": 625,
+            "output": 52,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2043,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "594450ff88a0021477372b81e3f22d8f2734ced3f4b16f0c5fb8cc096361a165",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 1952,
+                  "restricted": false,
+                  "requestHash": "693cb2b9c51b408db5d23e4f6f79e5caba612337f1f0202e33e16b5fc5dfa7d1",
+                  "responseHash": "1d23cac42c741e5e751dba540103dd77737ec112e5927f4682c0a5fccc137e65",
+                  "responseBytes": 155
+                }
+              ],
+              "ms": 1952,
+              "cited": [],
+              "representation": "api",
+              "bytes": 202,
+              "deliveryHash": "829dc8ce1b9c202909ae803780f1113f922384aba1e796c41bb3b9c198584036"
+            }
+          ]
+        },
+        {
+          "requestHash": "038e4f4aa5283689c02835ca577dca96c6da19a71f225e53be674cfeef624469",
+          "usage": {
+            "input": 756,
+            "output": 53,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1350,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "4bb60c6a935a64d411e881712407eb5516fd4f2250cb24cee2f38fd9a7c958eb",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 226,
+                  "restricted": false,
+                  "requestHash": "18099fefefb6c5e70ab85c8be7a995019bfce568b2eebe63d81be09668f40d5b",
+                  "responseHash": "33c2ee5d59ca1514daff7094b8ab8b193e01be1417c8661f1e0f2b72dda00d41",
+                  "responseBytes": 6341
+                }
+              ],
+              "ms": 226,
+              "cited": [
+                {
+                  "ref": "ea8f68192f97027b1",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Sept. 6, 2022",
+                  "passageHash": "fc2076e096ed6fae018b40b2fb153d0652dd40a41a77756d558d49a8c8b4a43f",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Release date:** Sept. 6, 2022"
+                      ],
+                      "hash": "ecb26e31efe07f6b332d375697ab5a591ad1067d9d5ffb634a9307e8dfcf11df"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ed2cc7bcc44b70c67",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 1362,
+                  "text": "**Python 3.9.13** was the last full _bugfix release_ of Python 3.9 with binary installers",
+                  "passageHash": "82f27b0ba6acff3143b44749ac5ac9afc9a8096770626d8fde7665fb8d700e40",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Python 3.9.13** was the last full _bugfix release_ of Python 3.9 with binary installers"
+                      ],
+                      "hash": "ecb26e31efe07f6b332d375697ab5a591ad1067d9d5ffb634a9307e8dfcf11df"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 6552,
+              "deliveryHash": "cbb95a94b9d0f3d30afd6e4d47ef0b86002ac9832cbb56371222df1ba1ab7572"
+            }
+          ]
+        },
+        {
+          "requestHash": "ee88a7b9cb1c2688fb1ecd01d29918bede68ffa17e68964128aa4ba03f5e8e84",
+          "usage": {
+            "input": 2651,
+            "output": 33,
+            "cached": 0,
+            "written": 2648,
+            "reasoning": 0
+          },
+          "ms": 1135,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"ea8f68192f97027b1\"}}"
+        },
+        {
+          "requestHash": "bb5db87168f7e0a6ec00cebdf6c27528028e1197723d30a0613c6110b1092123",
+          "usage": {
+            "input": 2797,
+            "output": 65,
+            "cached": 0,
+            "written": 2794,
+            "reasoning": 10
+          },
+          "ms": 1491,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "d95ffcc1bde9d026618e56622a090e244388dcad4665392c52fe10259842ae8a",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 236,
+                  "restricted": false,
+                  "requestHash": "3b9a9e821b1a86d349be6f95ec0c03f9c5eb4b023aa52455c263afcce1423926",
+                  "responseHash": "a5114ef83469b6733ee030a88334e8bbcd457118ed0fe87f7b78a7c242a82ed2",
+                  "responseBytes": 11588
+                }
+              ],
+              "ms": 236,
+              "cited": [
+                {
+                  "ref": "e5ac945d8ab0ff00f",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-3913/",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** May 17, 2022",
+                  "passageHash": "61516f6a290156994b8118e70da298e4a8866dc337a5b0fe7d1c7f9e558f3ab8",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3913/",
+                      "spans": [
+                        "**Release date:** May 17, 2022"
+                      ],
+                      "hash": "701f4c9267f0a5dd6e4dd50e1df6b4b33f582bccb3d990c24e99c5800228019e"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 11875,
+              "deliveryHash": "2a86a4ae72cfd4aa1508d585bfcb4c8b61abe6b6a3bf35227a0c2e552a71e2d1"
+            }
+          ]
+        },
+        {
+          "requestHash": "db24c76a09a06afc7f9412bddf74901a15ea9a81663df7e813907cf6bd285f99",
+          "usage": {
+            "input": 6501,
+            "output": 105,
+            "cached": 2794,
+            "written": 3704,
+            "reasoning": 38
+          },
+          "ms": 2438,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"ed2cc7bcc44b70c67\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"e5ac945d8ab0ff00f\"},\"decision\":\"112\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-tavily-python39-api",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "python39",
+        "channel": "api",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 5,
+        "actions": 3,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 7149,
+        "output": 277,
+        "cached": 3292,
+        "written": 3209,
+        "reasoning": 28,
+        "peakInput": 2029,
+        "ms": 9530,
+        "inferenceNanoUSD": 6208850,
+        "serviceNanoUSD": 16000000,
+        "traceHash": "9f5b16d187826cf13efa4e3031271a23cf1ac2b2bb38b73718f98d30bb49ffd1",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6a3854a7bde704ee",
+              "url": "https://www.python.org/downloads/release/python-3914",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "22e117caeb6813392b69bfe22eeab32db8ed72395cabd8fc60b4babcfb0b2826",
+              "passageHash": "30e94e592b785927a9144193ce252a1104a4cd06a0e22b0638e62d8f3ad78d2e",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "6331fee2910fdfdbff5098cad86afb51cebdfe469fd05f76f1c6e1a9b3a0d8a4"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6a3854a7bde704ee",
+              "url": "https://www.python.org/downloads/release/python-3914",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "22e117caeb6813392b69bfe22eeab32db8ed72395cabd8fc60b4babcfb0b2826",
+              "passageHash": "30e94e592b785927a9144193ce252a1104a4cd06a0e22b0638e62d8f3ad78d2e",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "6331fee2910fdfdbff5098cad86afb51cebdfe469fd05f76f1c6e1a9b3a0d8a4"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": false,
+              "reason": "wrong source",
+              "ref": "ee9fd6beacba1ed77",
+              "url": "http://www.python.org/downloads/release/python-3913",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "04abf63ad61500e76da8526aa39326f112fa4f17b0d9ad238b1463a24da01579",
+              "passageHash": "dbeb41bb7de07b4e302e10040d5dba2401a240411bdd6cd29814bab2bed8fe4b",
+              "defect": "wrong source"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "2bd0d31e0e647a549a77275e8fcf6674413eb70124bae96eeccc1e9b4f05b582",
+          "usage": {
+            "input": 636,
+            "output": 51,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1487,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "7e8d9455705d339d8c0d32cc2d95dce084b357ce98a2944f3ccdcea94d6f7154",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 587,
+                  "restricted": false,
+                  "requestHash": "0b0b9ac3053c456d060d3228d1028e9102aac305be8a254715461d46317329ee",
+                  "responseHash": "f4ad85846a87a413269fad4dfb699259dd4b1ac60b070a097934d47d58130458",
+                  "responseBytes": 1534
+                }
+              ],
+              "ms": 588,
+              "cited": [
+                {
+                  "ref": "e6a3854a7bde704ee",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Sept. 6, 2022",
+                  "passageHash": "30e94e592b785927a9144193ce252a1104a4cd06a0e22b0638e62d8f3ad78d2e",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914",
+                      "spans": [
+                        "Release date: Sept. 6, 2022"
+                      ],
+                      "hash": "6331fee2910fdfdbff5098cad86afb51cebdfe469fd05f76f1c6e1a9b3a0d8a4"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e6a3854a7bde704ee",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                  "passageHash": "30e94e592b785927a9144193ce252a1104a4cd06a0e22b0638e62d8f3ad78d2e",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914",
+                      "spans": [
+                        "3.9.13 was the last full bugfix release of Python 3.9 with binary installers"
+                      ],
+                      "hash": "6331fee2910fdfdbff5098cad86afb51cebdfe469fd05f76f1c6e1a9b3a0d8a4"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 1681,
+              "deliveryHash": "22e117caeb6813392b69bfe22eeab32db8ed72395cabd8fc60b4babcfb0b2826"
+            }
+          ]
+        },
+        {
+          "requestHash": "449c3337af6cd8daa7caa45339e4680f8a80b22e13f0b44a93eb0e6a19809a31",
+          "usage": {
+            "input": 1186,
+            "output": 34,
+            "cached": 0,
+            "written": 1183,
+            "reasoning": 0
+          },
+          "ms": 1229,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"e6a3854a7bde704ee\"}}"
+        },
+        {
+          "requestHash": "b9e11933cece0960bbf65b5701834b7e97f7b789713806acc445cb5955706e2d",
+          "usage": {
+            "input": 1333,
+            "output": 82,
+            "cached": 0,
+            "written": 1330,
+            "reasoning": 28
+          },
+          "ms": 1916,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "e4b03cc242cbf2157e2a9cb16908bf6522230e71cbb9b7b2d3f8bafc85ec32c2",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 524,
+                  "restricted": false,
+                  "requestHash": "742dd5834cdc685185bdbe7bf23f350dae815c0a50331a2f2364a76c20f42766",
+                  "responseHash": "b880a580caaa5184630016e3f48f6e8abda8b91a3c77386fe8db34389ed894c2",
+                  "responseBytes": 1592
+                }
+              ],
+              "ms": 524,
+              "cited": [
+                {
+                  "ref": "ee9fd6beacba1ed77",
+                  "key": "last_date",
+                  "url": "http://www.python.org/downloads/release/python-3913",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "Release date: May 17, 2022",
+                  "passageHash": "dbeb41bb7de07b4e302e10040d5dba2401a240411bdd6cd29814bab2bed8fe4b",
+                  "sources": [
+                    {
+                      "url": "http://www.python.org/downloads/release/python-3913",
+                      "spans": [
+                        "Release date: May 17, 2022"
+                      ],
+                      "hash": "f3c3f03ea488e93862c7034a7f00fd81bd6e9cb62613b84ff5624fb28b0cc204"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 1739,
+              "deliveryHash": "04abf63ad61500e76da8526aa39326f112fa4f17b0d9ad238b1463a24da01579"
+            }
+          ]
+        },
+        {
+          "requestHash": "a85e592dc75d043fd5e1c5a73c4d1b87d50afc53345b4acecd9d4a916144c3cb",
+          "usage": {
+            "input": 1965,
+            "output": 45,
+            "cached": 1330,
+            "written": 632,
+            "reasoning": 0
+          },
+          "ms": 1759,
+          "calls": [
+            {
+              "name": "execute_js",
+              "callHash": "7a11c224e66f212e8ea57992452eb1e20db234214c33c9fc93a4dc6a1486876b",
+              "failed": false,
+              "requests": [],
+              "ms": 3,
+              "cited": [],
+              "representation": "workspace",
+              "bytes": 32,
+              "deliveryHash": "25ae63744feaa557e26a9eae32e92d4554ef28057588f6461aa0949373ddc890"
+            }
+          ]
+        },
+        {
+          "requestHash": "ffd89795ed6994e84d67038a1981d8c27a6b6d94f5227da2c773b0fd638a5b15",
+          "usage": {
+            "input": 2029,
+            "output": 65,
+            "cached": 1962,
+            "written": 64,
+            "reasoning": 0
+          },
+          "ms": 1968,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"e6a3854a7bde704ee\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"ee9fd6beacba1ed77\"},\"decision\":\"112\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-tavily-python39-mcp",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "python39",
+        "channel": "mcp",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 6,
+        "actions": 4,
+        "requests": 4,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 4,
+        "input": 17483,
+        "output": 319,
+        "cached": 9324,
+        "written": 8141,
+        "reasoning": 58,
+        "peakInput": 6625,
+        "ms": 11567,
+        "inferenceNanoUSD": 12255450,
+        "serviceNanoUSD": 32000000,
+        "traceHash": "d3de9f32b68ba9759e4788c2fdf14d87b610211cbcd674a1400ac7269d74b3d4",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e314a1aec9a57da57",
+              "url": "https://www.python.org/downloads/release/python-3914",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "77d4336a4ea1d48ce3f8fae63a9423205459606fe9e94a6109131b9e8b2aa345",
+              "passageHash": "8b0503b6a2546b9c23816fea43b89c28f0777313dc5b80adcd5b46cad0da9a11",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "17499b2b9313579cf6eb332dea7e080e1a6767d6ecfd60a97edb6e30b3cd2098"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eeebd4d53d11860ac",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 2106,
+              "deliveryHash": "0339854dd9b97a33925187847d1c843b17fe7f4241746643237985e8a047d12b",
+              "passageHash": "12f561cb630104172b4a6500e2b0c08f8beafed723cd4e720a058a52785aa5c3",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eb695ed5869599fa0",
+              "url": "https://www.python.org/downloads/release/python-3913/",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 812,
+              "deliveryHash": "7fd4e5e42a99d67ec39b58b53ab5d41b3ce56144cfc51bd197794731f660a694",
+              "passageHash": "0f85c6e8cc4eb7fe153a1999da27563987b727b8374725a5462aceb4544d096d",
+              "defect": "",
+              "fragment": "Release date: May 17, 2022",
+              "sourceHash": "826155ccfc13902f2bc6154b70de09883bb2b2a4ca5b82b8231ebc2b7f009490"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "1408f5b29d9c200e900d40d266736548d97bd32dd05ffa80b6c01b036461a3eb",
+          "usage": {
+            "input": 1106,
+            "output": 41,
+            "cached": 0,
+            "written": 1103,
+            "reasoning": 0
+          },
+          "ms": 1415,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "bb035d853ffe06c12cfe402beaa723df3cc66befebb638cb308d1ccaa2ce0155",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 454,
+                  "restricted": false,
+                  "requestHash": "81bdfda3ea7d3a1998aa0f0d9f9bc5e4aa7bb2c324f8465efc9a886605c08fc2",
+                  "responseHash": "27715472650d60d587c0e4cc3bceb004bf84f4a9b894ca92985181b2af617276",
+                  "responseBytes": 1328
+                }
+              ],
+              "ms": 476,
+              "cited": [
+                {
+                  "ref": "e314a1aec9a57da57",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "Release date: Sept. 6, 2022",
+                  "passageHash": "8b0503b6a2546b9c23816fea43b89c28f0777313dc5b80adcd5b46cad0da9a11",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914",
+                      "spans": [
+                        "Release date: Sept. 6, 2022"
+                      ],
+                      "hash": "17499b2b9313579cf6eb332dea7e080e1a6767d6ecfd60a97edb6e30b3cd2098"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 1333,
+              "deliveryHash": "77d4336a4ea1d48ce3f8fae63a9423205459606fe9e94a6109131b9e8b2aa345",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 1475,
+                "mcpBytes": 1333,
+                "nativeBytes": 1163,
+                "directHash": "fb216ae8c7e87528a6c2bd8aa2aa7b2e2f330f1397fb59f1a2804427d86adda6",
+                "mcpHash": "77d4336a4ea1d48ce3f8fae63a9423205459606fe9e94a6109131b9e8b2aa345",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Sept. 6, 2022",
+                        "sourceHash": "17499b2b9313579cf6eb332dea7e080e1a6767d6ecfd60a97edb6e30b3cd2098"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e72398347f17ec2ee",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "17499b2b9313579cf6eb332dea7e080e1a6767d6ecfd60a97edb6e30b3cd2098"
+                    },
+                    "mcp": {
+                      "ref": "e314a1aec9a57da57",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "17499b2b9313579cf6eb332dea7e080e1a6767d6ecfd60a97edb6e30b3cd2098"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "54144ae21064d1eec24c0f415104cfc9b4bd9711b097a8308f21552656835307",
+          "usage": {
+            "input": 1522,
+            "output": 33,
+            "cached": 1103,
+            "written": 416,
+            "reasoning": 0
+          },
+          "ms": 1511,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"e314a1aec9a57da57\"}}"
+        },
+        {
+          "requestHash": "5253d33dbcebae464cc0d3c1b7cb8c3d9910182b9ca38077753561683415a56c",
+          "usage": {
+            "input": 1668,
+            "output": 51,
+            "cached": 0,
+            "written": 1665,
+            "reasoning": 11
+          },
+          "ms": 1753,
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "callHash": "e8df8bd542955ea7cf9b4892276a831d6ee41730739228a167fea09d0bad53db",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 128,
+                  "restricted": false,
+                  "requestHash": "a3cfa2ade96d536a72bf4d8ef1a18d83a55d817b6904b6673bd374b903ac62d4",
+                  "responseHash": "f6d084e8b75b49cbf2e63271b5a9f06241fedb488e9bf8e48dc4e1ea443a2737",
+                  "responseBytes": 3871
+                }
+              ],
+              "ms": 133,
+              "cited": [
+                {
+                  "ref": "eeebd4d53d11860ac",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 2106,
+                  "text": "**Python 3.9.13** was the last full *bugfix release* of Python 3.9 with binary installers",
+                  "passageHash": "12f561cb630104172b4a6500e2b0c08f8beafed723cd4e720a058a52785aa5c3",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Python 3.9.13** was the last full *bugfix release* of Python 3.9 with binary installers"
+                      ],
+                      "hash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 4184,
+              "deliveryHash": "0339854dd9b97a33925187847d1c843b17fe7f4241746643237985e8a047d12b",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 4208,
+                "mcpBytes": 4184,
+                "nativeBytes": 3823,
+                "directHash": "6d4011f274e6ad9b2400eb0d069e07134d4c72a4fa292525ac23ed37d6cd324d",
+                "mcpHash": "0339854dd9b97a33925187847d1c843b17fe7f4241746643237985e8a047d12b",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Sept. 6, 2022",
+                        "sourceHash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e0a8a36569c5dc941",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+                    },
+                    "mcp": {
+                      "ref": "ebc8690822e2b1ab9",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                        "sourceHash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e05f40d9ec0eb6fc2",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+                    },
+                    "mcp": {
+                      "ref": "eeebd4d53d11860ac",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "b33774324176832c98e3b73bc6f3336d83334c9a961a35347055c2af9290be06"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "0e92bb4415c093615e417a2438a02ace0d8974b1199da4f764803f3aad5ac25e",
+          "usage": {
+            "input": 3024,
+            "output": 43,
+            "cached": 1665,
+            "written": 1356,
+            "reasoning": 0
+          },
+          "ms": 1827,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "2c9a6f33bd0900073178b09f2cfcd49624e433f56b523352cbce38bfb2592356",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 405,
+                  "restricted": false,
+                  "requestHash": "076b37782402da1519668efecf3dda863512f5036ff37be30b6d2e790b187e32",
+                  "responseHash": "70976b0ec74bb52532fd28210dee55a8f4dcdc9803382c5c61f466755678cd1f",
+                  "responseBytes": 1675
+                }
+              ],
+              "ms": 409,
+              "cited": [],
+              "representation": "content",
+              "bytes": 1578,
+              "deliveryHash": "fdfa4db53635f63d06cd04c14244475d5a663a941f9fd832f0d8bf40cc5dd81d",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 1822,
+                "mcpBytes": 1578,
+                "nativeBytes": 1510,
+                "directHash": "817fa13aae9217a7755b60ea980b121eda3eeb864861f896fff6971c86470f5b",
+                "mcpHash": "fdfa4db53635f63d06cd04c14244475d5a663a941f9fd832f0d8bf40cc5dd81d",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "f06615dcab1478dbacf334b468854e625b88834ce6542084d1479e0c39b07a53",
+          "usage": {
+            "input": 3538,
+            "output": 54,
+            "cached": 3021,
+            "written": 514,
+            "reasoning": 14
+          },
+          "ms": 1815,
+          "calls": [
+            {
+              "name": "tavily_extract",
+              "callHash": "3b4daf7135378d19b9a81b82e130926f73aa05001f1a544ca0d54d6c4519d28a",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 126,
+                  "restricted": false,
+                  "requestHash": "13e0b92f36902c29fe4c1079926724004d43472f518908ea76754992507cfcf4",
+                  "responseHash": "b0a08bee150673e335615d0dac761da51be41731310d246437ed21fdc06e4c07",
+                  "responseBytes": 8892
+                }
+              ],
+              "ms": 130,
+              "cited": [
+                {
+                  "ref": "eb695ed5869599fa0",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-3913/",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 812,
+                  "text": "**Release date:** May 17, 2022",
+                  "passageHash": "0f85c6e8cc4eb7fe153a1999da27563987b727b8374725a5462aceb4544d096d",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3913/",
+                      "spans": [
+                        "**Release date:** May 17, 2022"
+                      ],
+                      "hash": "826155ccfc13902f2bc6154b70de09883bb2b2a4ca5b82b8231ebc2b7f009490"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 9243,
+              "deliveryHash": "7fd4e5e42a99d67ec39b58b53ab5d41b3ce56144cfc51bd197794731f660a694",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 9267,
+                "mcpBytes": 9243,
+                "nativeBytes": 8844,
+                "directHash": "8c4036f22eab3118c196a5ccfd2073b60146d5093d6f30dfa9744f42c180eebb",
+                "mcpHash": "7fd4e5e42a99d67ec39b58b53ab5d41b3ce56144cfc51bd197794731f660a694",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: May 17, 2022",
+                        "sourceHash": "826155ccfc13902f2bc6154b70de09883bb2b2a4ca5b82b8231ebc2b7f009490"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e47bab1a0d070f6eb",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "826155ccfc13902f2bc6154b70de09883bb2b2a4ca5b82b8231ebc2b7f009490"
+                    },
+                    "mcp": {
+                      "ref": "eb695ed5869599fa0",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "826155ccfc13902f2bc6154b70de09883bb2b2a4ca5b82b8231ebc2b7f009490"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "8f7c65510334e648ebb69c3b505d3f0661739d215fb38e9fd7b14cf90d844f9d",
+          "usage": {
+            "input": 6625,
+            "output": 97,
+            "cached": 3535,
+            "written": 3087,
+            "reasoning": 33
+          },
+          "ms": 2031,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"eeebd4d53d11860ac\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"eb695ed5869599fa0\"},\"decision\":\"112\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-perplexity-python39-mcp",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "python39",
+        "channel": "mcp",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 14657,
+        "output": 261,
+        "cached": 8185,
+        "written": 6457,
+        "reasoning": 27,
+        "peakInput": 3968,
+        "ms": 7605,
+        "inferenceNanoUSD": 9800500,
+        "serviceNanoUSD": 2000000,
+        "traceHash": "65491c2a709ef5d005634dc803d6854d02ca3664dd588b4b6518812717ce34ec",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6efca90d52e13090",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "45127180847a9ab4ff491caafbf43359e88f4fa7356b94acf20737aa7b4d5965",
+              "passageHash": "74207e2d7e5333fbcefbfcbab5fc1f9562bd2c93f3951142eddce82cebd8276f",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6efca90d52e13090",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "45127180847a9ab4ff491caafbf43359e88f4fa7356b94acf20737aa7b4d5965",
+              "passageHash": "74207e2d7e5333fbcefbfcbab5fc1f9562bd2c93f3951142eddce82cebd8276f",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "efc24189aeaf86279",
+              "url": "https://www.python.org/downloads/release/python-3913/",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "284e599a22b8d205d0627cdbb17e9141569ad51981f1d1702077794e4b364e0b",
+              "passageHash": "af762f7c5b761d79ac22d4f4c1e75eb7b38ab386c9b6c045b6c41528bf56f524",
+              "defect": "",
+              "fragment": "Release date: May 17, 2022",
+              "sourceHash": "2733bc4fd0842cb9f3ff6f5d419cf1dbb323deb4701b980fa4f9959e9ddb011d"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "93539b8ce74476b4755061c5bdd53e69a9520209d18b8b3e27e05c7b0a27589e",
+          "usage": {
+            "input": 1678,
+            "output": 46,
+            "cached": 0,
+            "written": 1675,
+            "reasoning": 0
+          },
+          "ms": 1326,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "96ea0628ac8d25c628eef61c45082947334521c47826ff1b83bfd2ed6afcc479",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "estimate",
+                  "ms": 155,
+                  "restricted": false,
+                  "requestHash": "4644ae339888faeeb0e2f6314117f552a3f2d08c765870ea5ea6ba74d908495c",
+                  "responseHash": "ea261d3dc6c77f6d03822bd23ef0bd505d7cf2606eaff8c460dcda906f87d9eb",
+                  "responseBytes": 2392
+                }
+              ],
+              "ms": 177,
+              "cited": [
+                {
+                  "ref": "e6efca90d52e13090",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Sept. 6, 2022",
+                  "passageHash": "74207e2d7e5333fbcefbfcbab5fc1f9562bd2c93f3951142eddce82cebd8276f",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Release date:** Sept. 6, 2022"
+                      ],
+                      "hash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e6efca90d52e13090",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "**Python 3.9.13** was the last full *bugfix release* of Python 3.9 with binary installers",
+                  "passageHash": "74207e2d7e5333fbcefbfcbab5fc1f9562bd2c93f3951142eddce82cebd8276f",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Python 3.9.13** was the last full *bugfix release* of Python 3.9 with binary installers"
+                      ],
+                      "hash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 2578,
+              "deliveryHash": "45127180847a9ab4ff491caafbf43359e88f4fa7356b94acf20737aa7b4d5965",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 2539,
+                "mcpBytes": 2578,
+                "nativeBytes": 4784,
+                "directHash": "9a69301f327a7108b1769c4ae0502f7ea9b1e54aecd764c4e68b5d118e0970ea",
+                "mcpHash": "45127180847a9ab4ff491caafbf43359e88f4fa7356b94acf20737aa7b4d5965",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": [
+                      {
+                        "marker": "Release date: Sept. 6, 2022",
+                        "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ea7896fd062be8067",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    },
+                    "mcp": {
+                      "ref": "e6efca90d52e13090",
+                      "marker": "Release date: Sept. 6, 2022",
+                      "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": [
+                      {
+                        "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                        "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "ea7896fd062be8067",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    },
+                    "mcp": {
+                      "ref": "e6efca90d52e13090",
+                      "marker": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+                      "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "840c74ca184febebf5a3bb0564c758aad0900ca70d09ce6f8b5349d546caa061",
+          "usage": {
+            "input": 2495,
+            "output": 33,
+            "cached": 1675,
+            "written": 817,
+            "reasoning": 0
+          },
+          "ms": 1088,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"e6efca90d52e13090\"}}"
+        },
+        {
+          "requestHash": "6e3c2a90aabfb16e60c290157e2db505a572adb496459ca7b37e07fb1f7ccfce",
+          "usage": {
+            "input": 2641,
+            "output": 46,
+            "cached": 0,
+            "written": 2638,
+            "reasoning": 0
+          },
+          "ms": 1390,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "c6262ce330298437a1ec4d1af187b7c36978395fcb9a33ee0155be1ac72250af",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "estimate",
+                  "ms": 125,
+                  "restricted": false,
+                  "requestHash": "fe05375161bfead75be8039c6aa65371c40a95c8660dcb539442954464dd6d66",
+                  "responseHash": "dcbd61d276138c496c1a319d437fcef43b08e4a40f656a8fa38f1a19eb13497a",
+                  "responseBytes": 3465
+                }
+              ],
+              "ms": 135,
+              "cited": [
+                {
+                  "ref": "efc24189aeaf86279",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-3913/",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** May 17, 2022",
+                  "passageHash": "af762f7c5b761d79ac22d4f4c1e75eb7b38ab386c9b6c045b6c41528bf56f524",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3913/",
+                      "spans": [
+                        "**Release date:** May 17, 2022"
+                      ],
+                      "hash": "2733bc4fd0842cb9f3ff6f5d419cf1dbb323deb4701b980fa4f9959e9ddb011d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 3651,
+              "deliveryHash": "284e599a22b8d205d0627cdbb17e9141569ad51981f1d1702077794e4b364e0b",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 3612,
+                "mcpBytes": 3651,
+                "nativeBytes": 6930,
+                "directHash": "e9e696ec85b22172177196b2035127e73956a3ac42abf1155b8b1c3907c87926",
+                "mcpHash": "284e599a22b8d205d0627cdbb17e9141569ad51981f1d1702077794e4b364e0b",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "shipped",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_version",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "last_date",
+                    "originals": [
+                      {
+                        "marker": "Release date: May 17, 2022",
+                        "sourceHash": "2733bc4fd0842cb9f3ff6f5d419cf1dbb323deb4701b980fa4f9959e9ddb011d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e2b3a44f6f5b95c2f",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "2733bc4fd0842cb9f3ff6f5d419cf1dbb323deb4701b980fa4f9959e9ddb011d"
+                    },
+                    "mcp": {
+                      "ref": "efc24189aeaf86279",
+                      "marker": "Release date: May 17, 2022",
+                      "sourceHash": "2733bc4fd0842cb9f3ff6f5d419cf1dbb323deb4701b980fa4f9959e9ddb011d"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "c494952f1b60ad7c0503ca9960f191bd6a79922db65a2cf5a7d42b9cd6e5a32c",
+          "usage": {
+            "input": 3875,
+            "output": 74,
+            "cached": 2638,
+            "written": 1234,
+            "reasoning": 27
+          },
+          "ms": 1771,
+          "calls": [
+            {
+              "name": "execute_js",
+              "callHash": "4e312b8b93e64fe4a3766086a1a391f285aaf25e00c1721c1236e19674d4c945",
+              "failed": false,
+              "requests": [],
+              "ms": 1,
+              "cited": [],
+              "representation": "workspace",
+              "bytes": 32,
+              "deliveryHash": "25ae63744feaa557e26a9eae32e92d4554ef28057588f6461aa0949373ddc890"
+            }
+          ]
+        },
+        {
+          "requestHash": "0442c1869a32b72ef36befe711ebfef93019dfd2e8e78503d3d17ddf308ea90b",
+          "usage": {
+            "input": 3968,
+            "output": 62,
+            "cached": 3872,
+            "written": 93,
+            "reasoning": 0
+          },
+          "ms": 1663,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"e6efca90d52e13090\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"efc24189aeaf86279\"},\"decision\":\"112\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-python39-r1-perplexity-python39-api",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "python39",
+        "channel": "api",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 10514,
+        "output": 317,
+        "cached": 4951,
+        "written": 4926,
+        "reasoning": 72,
+        "peakInput": 3487,
+        "ms": 8667,
+        "inferenceNanoUSD": 8627050,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "bec35c34f4b908e725c1aecdf5bfa10e16a1e18da2a1800ab77e479bd8ac0caf",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "shipped",
+              "value": "2022-09-06",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e9b064faa25360916",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "37e7a3b5106832584e40f4a308da68a2e0a2998c7d6e843c831f2a3b57bcaee6",
+              "passageHash": "850be96378e29c9610b6be55ddad6933669797754bcaf1c534247c601e2f43a9",
+              "defect": "",
+              "fragment": "Release date: Sept. 6, 2022",
+              "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+            },
+            {
+              "stage": 1,
+              "key": "last_version",
+              "value": "3.9.13",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e9b064faa25360916",
+              "url": "https://www.python.org/downloads/release/python-3914/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "37e7a3b5106832584e40f4a308da68a2e0a2998c7d6e843c831f2a3b57bcaee6",
+              "passageHash": "850be96378e29c9610b6be55ddad6933669797754bcaf1c534247c601e2f43a9",
+              "defect": "",
+              "fragment": "3.9.13 was the last full bugfix release of Python 3.9 with binary installers",
+              "sourceHash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+            },
+            {
+              "stage": 1,
+              "key": "last_date",
+              "value": "2022-05-17",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ee1125d47cfc7bdde",
+              "url": "https://www.python.org/downloads/release/python-3913/",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "626cdcc4dfef5e939611815f548b93089b22fb3676369052856c85682b29fd90",
+              "passageHash": "2c31d07744d5891ebc6c2acf6c6ca7586114233789edbb1ba983ef15907dcbff",
+              "defect": "",
+              "fragment": "Release date: May 17, 2022",
+              "sourceHash": "b62f40c9503b79c86437a96c7e3240d685e568498c0b727acd3b1ea70cacc8e8"
+            }
+          ],
+          "submitted": "112",
+          "expected": "112",
+          "derived": "112",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "5791fe8948e57af68e284782f8dc61120d85fc634fa45c61dffb899c577fcd29",
+          "usage": {
+            "input": 625,
+            "output": 51,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1390,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "d193d05adbd98b54d776c3db7d32e1a498fd8fd51906c0014639e50d017a2a28",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 533,
+                  "restricted": false,
+                  "requestHash": "0b0b9ac3053c456d060d3228d1028e9102aac305be8a254715461d46317329ee",
+                  "responseHash": "8a6c6cc0699f5add10190b059c43ebf02a0d0e54eeb27dac87a27dc9bc136085",
+                  "responseBytes": 2392
+                }
+              ],
+              "ms": 533,
+              "cited": [
+                {
+                  "ref": "e9b064faa25360916",
+                  "key": "shipped",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** Sept. 6, 2022",
+                  "passageHash": "850be96378e29c9610b6be55ddad6933669797754bcaf1c534247c601e2f43a9",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Release date:** Sept. 6, 2022"
+                      ],
+                      "hash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e9b064faa25360916",
+                  "key": "last_version",
+                  "url": "https://www.python.org/downloads/release/python-3914/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "**Python 3.9.13** was the last full *bugfix release* of Python 3.9 with binary installers",
+                  "passageHash": "850be96378e29c9610b6be55ddad6933669797754bcaf1c534247c601e2f43a9",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3914/",
+                      "spans": [
+                        "**Python 3.9.13** was the last full *bugfix release* of Python 3.9 with binary installers"
+                      ],
+                      "hash": "10895e95b686e258adc5064212010d54085e22cc0740520471fde3f977c80e7d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 2539,
+              "deliveryHash": "37e7a3b5106832584e40f4a308da68a2e0a2998c7d6e843c831f2a3b57bcaee6"
+            }
+          ]
+        },
+        {
+          "requestHash": "4d69200138fd8c03a44b5f90b95e5e1277764dce2dc2f75d00ad7320a1442f93",
+          "usage": {
+            "input": 1445,
+            "output": 31,
+            "cached": 0,
+            "written": 1442,
+            "reasoning": 0
+          },
+          "ms": 1267,
+          "calls": [],
+          "answer": "{\"shipped\":{\"value\":\"2022-09-06\",\"ref\":\"e9b064faa25360916\"}}"
+        },
+        {
+          "requestHash": "0f1d692f739a1763be648d32a2e9fa6dc753897eaff60fa9f410ee62870edb75",
+          "usage": {
+            "input": 1589,
+            "output": 73,
+            "cached": 0,
+            "written": 1586,
+            "reasoning": 18
+          },
+          "ms": 1611,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "48724bff2464f56eb4cee72046a1d810c49d9dad038b5f173dd9f2a87cb4b43e",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 493,
+                  "restricted": false,
+                  "requestHash": "9aa2c3f858cd0da2159e2633bba719058763de953a23877d999dd65689b1d665",
+                  "responseHash": "10bca2fe1edbb7e0687057ca9aa391df43f4151f207136994026df234b4f1490",
+                  "responseBytes": 5359
+                }
+              ],
+              "ms": 493,
+              "cited": [
+                {
+                  "ref": "ee1125d47cfc7bdde",
+                  "key": "last_date",
+                  "url": "https://www.python.org/downloads/release/python-3913/",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "**Release date:** May 17, 2022",
+                  "passageHash": "2c31d07744d5891ebc6c2acf6c6ca7586114233789edbb1ba983ef15907dcbff",
+                  "sources": [
+                    {
+                      "url": "https://www.python.org/downloads/release/python-3913/",
+                      "spans": [
+                        "**Release date:** May 17, 2022"
+                      ],
+                      "hash": "b62f40c9503b79c86437a96c7e3240d685e568498c0b727acd3b1ea70cacc8e8"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 5506,
+              "deliveryHash": "626cdcc4dfef5e939611815f548b93089b22fb3676369052856c85682b29fd90"
+            }
+          ]
+        },
+        {
+          "requestHash": "91d83122883479fea7912f06147435451ebdcc66d89eb7f493c7f0ebabfed0aa",
+          "usage": {
+            "input": 3368,
+            "output": 100,
+            "cached": 1586,
+            "written": 1779,
+            "reasoning": 54
+          },
+          "ms": 1986,
+          "calls": [
+            {
+              "name": "execute_js",
+              "callHash": "b4805153c81bb11eecfc886d6fd04c73ba425bac8ac638e49ee073cf854b15f7",
+              "failed": false,
+              "requests": [],
+              "ms": 1,
+              "cited": [],
+              "representation": "workspace",
+              "bytes": 32,
+              "deliveryHash": "25ae63744feaa557e26a9eae32e92d4554ef28057588f6461aa0949373ddc890"
+            }
+          ]
+        },
+        {
+          "requestHash": "19f0672f64c1bdca0c005e41a0e758e0d3617847afc298a51ed70cdc1d05f5ba",
+          "usage": {
+            "input": 3487,
+            "output": 62,
+            "cached": 3365,
+            "written": 119,
+            "reasoning": 0
+          },
+          "ms": 1334,
+          "calls": [],
+          "answer": "{\"last_version\":{\"value\":\"3.9.13\",\"ref\":\"e9b064faa25360916\"},\"last_date\":{\"value\":\"2022-05-17\",\"ref\":\"ee1125d47cfc7bdde\"},\"decision\":\"112\"}"
+        }
+      ]
+    }
+  ]
+}

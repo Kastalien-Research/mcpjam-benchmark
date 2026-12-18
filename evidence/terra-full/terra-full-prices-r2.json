@@ -1,0 +1,2828 @@
+{
+  "manifest": {
+    "design": {
+      "label": "terra-full-prices-r2",
+      "protocol": "terra-1",
+      "model": "gpt-6.1-terra",
+      "native": {
+        "context": 1050000,
+        "input": 922000,
+        "output": 128000,
+        "effort": "medium"
+      },
+      "mode": "live",
+      "ps": [
+        "exa",
+        "firecrawl",
+        "tavily",
+        "perplexity"
+      ],
+      "tasks": [
+        "prices"
+      ],
+      "round": 2,
+      "jobs": [
+        {
+          "session": "terra-full-prices-r2-exa-prices-api",
+          "mode": "live",
+          "provider": "exa",
+          "task": "prices",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-prices-r2-exa-prices-mcp",
+          "mode": "live",
+          "provider": "exa",
+          "task": "prices",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-prices-r2-firecrawl-prices-mcp",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "prices",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-prices-r2-firecrawl-prices-api",
+          "mode": "live",
+          "provider": "firecrawl",
+          "task": "prices",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-prices-r2-tavily-prices-api",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "prices",
+          "channel": "api"
+        },
+        {
+          "session": "terra-full-prices-r2-tavily-prices-mcp",
+          "mode": "live",
+          "provider": "tavily",
+          "task": "prices",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-prices-r2-perplexity-prices-mcp",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "prices",
+          "channel": "mcp"
+        },
+        {
+          "session": "terra-full-prices-r2-perplexity-prices-api",
+          "mode": "live",
+          "provider": "perplexity",
+          "task": "prices",
+          "channel": "api"
+        }
+      ]
+    },
+    "start": "2026-12-18T19:52:58.629Z",
+    "node": "v26.5.1",
+    "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+    "ceiling": 5000000000
+  },
+  "complete": {
+    "end": "2026-12-18T19:54:25.802Z",
+    "hash": "2d13164421687bba40356ed1bc1dfb9076113acf44553caff191ac53c3eb391e",
+    "charge": 1086404150
+  },
+  "packets": [
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-exa-prices-api",
+        "mode": "live",
+        "provider": "exa",
+        "task": "prices",
+        "channel": "api",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 14978,
+        "output": 206,
+        "cached": 3065,
+        "written": 11190,
+        "reasoning": 0,
+        "peakInput": 8272,
+        "ms": 12943,
+        "inferenceNanoUSD": 15893750,
+        "serviceNanoUSD": 8000000,
+        "traceHash": "a2fd5da4eb5d8f010db216b2079d390b02f3d61b7e38d37942e149f57f820553",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e06657ff2b3597a41",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "008daa2e18ca9658549ad06112f5fa6e9243db7f4abf0461f6736644ea5cbd5e",
+              "passageHash": "6773eda6dbc4414eb2cd249c638f0b30e36a1f6e17d9b9bee9e48e3f27fdcb53",
+              "defect": "",
+              "fragment": "all items index increased 3.0 percent before seasonal adjustment",
+              "sourceHash": "69ae56d6caa1370d98bf34697ef6bc90e8b1c288f19dd540c6195fc6386f0066"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2038f380a5fd3737",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "8c3f8c1eb2a39568377b19b92b6906915d3d90c3f0c4cea8d9b040b7b79f8ddd",
+              "passageHash": "43d130a5a0bf939f7136ad9c024071b295e8b8926eb885417684f4a1079cff61",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "2d9dc3f0f965d157d7077ca316c2bdf9cf9f4d38298de86470288ad5ad067113"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2038f380a5fd3737",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "text"
+              ],
+              "offset": 0,
+              "deliveryHash": "8c3f8c1eb2a39568377b19b92b6906915d3d90c3f0c4cea8d9b040b7b79f8ddd",
+              "passageHash": "43d130a5a0bf939f7136ad9c024071b295e8b8926eb885417684f4a1079cff61",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "2d9dc3f0f965d157d7077ca316c2bdf9cf9f4d38298de86470288ad5ad067113"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "11e78428fe37e0ab7f4fffc8d2bbe39c215e322d903aba9fa758c7763f2f4b93",
+          "usage": {
+            "input": 714,
+            "output": 65,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1735,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "67c276db86820b1162338418860594d9f4b25d44769cdd295aa980a1e8ad7d96",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 468,
+                  "restricted": false,
+                  "requestHash": "e1b41ead90c9c90e84ec8de8f4e29f03058dd9725d81c1701eb9703954d0b1ff",
+                  "responseHash": "d080d7ed9481d0215f0a4a9c75687ada28d9cbe490e7f34443446646727177dd",
+                  "responseBytes": 5510
+                }
+              ],
+              "ms": 468,
+              "cited": [
+                {
+                  "ref": "e06657ff2b3597a41",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "6773eda6dbc4414eb2cd249c638f0b30e36a1f6e17d9b9bee9e48e3f27fdcb53",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "69ae56d6caa1370d98bf34697ef6bc90e8b1c288f19dd540c6195fc6386f0066"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 5809,
+              "deliveryHash": "008daa2e18ca9658549ad06112f5fa6e9243db7f4abf0461f6736644ea5cbd5e"
+            }
+          ]
+        },
+        {
+          "requestHash": "10824264852243e4c855080d0cb0f7078bf4dda4a9813601f784f967cdf9adee",
+          "usage": {
+            "input": 2924,
+            "output": 30,
+            "cached": 0,
+            "written": 2921,
+            "reasoning": 0
+          },
+          "ms": 7223,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"e06657ff2b3597a41\"}}"
+        },
+        {
+          "requestHash": "f8b8da3c64de681900eb61edffc6e7eaf4eb5cb26a8bf4f0e371fdf502614c35",
+          "usage": {
+            "input": 3068,
+            "output": 51,
+            "cached": 0,
+            "written": 3065,
+            "reasoning": 0
+          },
+          "ms": 1634,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "bcd04c4e236c8ee6b6ccb13bb62094723e5864649ab4652686577b521a5fb153",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "reported",
+                  "ms": 148,
+                  "restricted": false,
+                  "requestHash": "7d8544927fdab3f704e40b99ae9bc544855b0133ca595f8cc310d069fabe13e4",
+                  "responseHash": "217cbbfc75dff13d5d1571e3ce5b0a4a716a9d42e772e0bae4fdb0fc2816af39",
+                  "responseBytes": 18857
+                }
+              ],
+              "ms": 148,
+              "cited": [
+                {
+                  "ref": "e2038f380a5fd3737",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "BLS did not collect survey data for\nOctober 2025",
+                  "passageHash": "43d130a5a0bf939f7136ad9c024071b295e8b8926eb885417684f4a1079cff61",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "BLS did not collect survey data for\nOctober 2025"
+                      ],
+                      "hash": "2d9dc3f0f965d157d7077ca316c2bdf9cf9f4d38298de86470288ad5ad067113"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e2038f380a5fd3737",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "text"
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "43d130a5a0bf939f7136ad9c024071b295e8b8926eb885417684f4a1079cff61",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "2d9dc3f0f965d157d7077ca316c2bdf9cf9f4d38298de86470288ad5ad067113"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 19650,
+              "deliveryHash": "8c3f8c1eb2a39568377b19b92b6906915d3d90c3f0c4cea8d9b040b7b79f8ddd"
+            }
+          ]
+        },
+        {
+          "requestHash": "3b92b262809769f08454193040873a46ca7b930c2f9bd06a062a3786608699f5",
+          "usage": {
+            "input": 8272,
+            "output": 60,
+            "cached": 3065,
+            "written": 5204,
+            "reasoning": 0
+          },
+          "ms": 1679,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e2038f380a5fd3737\"},\"november\":{\"value\":\"2.7\",\"ref\":\"e2038f380a5fd3737\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-exa-prices-mcp",
+        "mode": "live",
+        "provider": "exa",
+        "task": "prices",
+        "channel": "mcp",
+        "package": "exa-mcp-server",
+        "version": "3.5.1",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 14218,
+        "output": 194,
+        "cached": 7376,
+        "written": 6830,
+        "reasoning": 8,
+        "peakInput": 7326,
+        "ms": 6824,
+        "inferenceNanoUSD": 9888300,
+        "serviceNanoUSD": 8000000,
+        "traceHash": "5134a92a9ccb928928eb33481240d9b38afa0b2d7d7fb4e8b61883fc1ca862ff",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2fa7af4032004d48",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "1507b87ab6819cc9d0c05ff2d28b17a848fd87af6b07caa115b435a7dedcb5b3",
+              "passageHash": "f4276b59f4041d1f5f66e95de735183ee27353016f218183dc4d21edfe602d59",
+              "defect": "",
+              "fragment": "all items index increased 3.0 percent before seasonal adjustment",
+              "sourceHash": "f93329de6e04bd1e3010fc7eeb68d703445a1d7a3cdb5b3807b33a2c95edf3fe"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0dbcb7a47e58b1c2",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "ae606e6e4952e78b569a0f79893c42b35d3ce58e06f517770c9fb335eb91becd",
+              "passageHash": "1ff105d36ed98e31dcd7ea741779fdcd069c82a499b60c26662901c630f0d50c",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0dbcb7a47e58b1c2",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                0,
+                0
+              ],
+              "offset": 0,
+              "deliveryHash": "ae606e6e4952e78b569a0f79893c42b35d3ce58e06f517770c9fb335eb91becd",
+              "passageHash": "1ff105d36ed98e31dcd7ea741779fdcd069c82a499b60c26662901c630f0d50c",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "43f6a28edc4ae99981438d5fa339565d55bcf72ee988b602e8bc07742969ee03",
+          "usage": {
+            "input": 1560,
+            "output": 45,
+            "cached": 1557,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1298,
+          "calls": [
+            {
+              "name": "web_search_exa",
+              "callHash": "4a9183a5d945aa6d267466dbf473d932c5c3a93a0342218312707338bdff36ff",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 7000000,
+                  "basis": "reported",
+                  "ms": 641,
+                  "restricted": false,
+                  "requestHash": "c6e69f98eaff034854e30e20813a816afea40173859df2a0726a0495f598e8a6",
+                  "responseHash": "f6af407946523fa4b36c871370c6fb7d23b7681b02881d8ad29f0dfda2531d3a",
+                  "responseBytes": 2986
+                }
+              ],
+              "ms": 676,
+              "cited": [
+                {
+                  "ref": "e2fa7af4032004d48",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "f4276b59f4041d1f5f66e95de735183ee27353016f218183dc4d21edfe602d59",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "f93329de6e04bd1e3010fc7eeb68d703445a1d7a3cdb5b3807b33a2c95edf3fe"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 3030,
+              "deliveryHash": "1507b87ab6819cc9d0c05ff2d28b17a848fd87af6b07caa115b435a7dedcb5b3",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 3209,
+                "mcpBytes": 3030,
+                "nativeBytes": 2790,
+                "directHash": "3536fb4ecc431957cda863dee06b9b25fc7003d6b396e90429af85998b78d077",
+                "mcpHash": "1507b87ab6819cc9d0c05ff2d28b17a848fd87af6b07caa115b435a7dedcb5b3",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                        "sourceHash": "f93329de6e04bd1e3010fc7eeb68d703445a1d7a3cdb5b3807b33a2c95edf3fe"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e75a9398caa78a629",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "f93329de6e04bd1e3010fc7eeb68d703445a1d7a3cdb5b3807b33a2c95edf3fe"
+                    },
+                    "mcp": {
+                      "ref": "e2fa7af4032004d48",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "f93329de6e04bd1e3010fc7eeb68d703445a1d7a3cdb5b3807b33a2c95edf3fe"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "c7f6d03b0b23165ce889644dca68a8089281a75267c89389530def520a02626e",
+          "usage": {
+            "input": 2594,
+            "output": 30,
+            "cached": 1557,
+            "written": 1034,
+            "reasoning": 0
+          },
+          "ms": 1272,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"e2fa7af4032004d48\"}}"
+        },
+        {
+          "requestHash": "9ac0d7087df97ac1127c1c8f81abc48051ea05ca1906bc398d94eb8d5f17897f",
+          "usage": {
+            "input": 2738,
+            "output": 53,
+            "cached": 1527,
+            "written": 1208,
+            "reasoning": 8
+          },
+          "ms": 1633,
+          "calls": [
+            {
+              "name": "web_fetch_exa",
+              "callHash": "f50cdbd14714b87bba8f6c326a6e01d5e9f92a8c1c0eb073c9ced0ce6380eecc",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/contents",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "reported",
+                  "ms": 122,
+                  "restricted": false,
+                  "requestHash": "aaf925824795bbb99c2400d5a06bafeb50cf82c20d4a47457ed097737006a991",
+                  "responseHash": "17f0635871ae9074a46ec54accb9d2cd08032e61345def330e64e4b895fe603a",
+                  "responseBytes": 16824
+                }
+              ],
+              "ms": 129,
+              "cited": [
+                {
+                  "ref": "e0dbcb7a47e58b1c2",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "BLS did not collect survey data for\nOctober 2025",
+                  "passageHash": "1ff105d36ed98e31dcd7ea741779fdcd069c82a499b60c26662901c630f0d50c",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "BLS did not collect survey data for\nOctober 2025"
+                      ],
+                      "hash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e0dbcb7a47e58b1c2",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    0,
+                    0
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "1ff105d36ed98e31dcd7ea741779fdcd069c82a499b60c26662901c630f0d50c",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 17118,
+              "deliveryHash": "ae606e6e4952e78b569a0f79893c42b35d3ce58e06f517770c9fb335eb91becd",
+              "comparison": {
+                "package": "3.5.1",
+                "rawBytes": 17503,
+                "mcpBytes": 17118,
+                "nativeBytes": 16463,
+                "directHash": "f7c8e0f0a463581f0f05236278bb3d92e33e27d439b088bd3276681478b23a6b",
+                "mcpHash": "ae606e6e4952e78b569a0f79893c42b35d3ce58e06f517770c9fb335eb91becd",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "BLS did not collect survey data for October 2025",
+                        "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e31da1adace0909e7",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                    },
+                    "mcp": {
+                      "ref": "e0dbcb7a47e58b1c2",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                        "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e31da1adace0909e7",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                    },
+                    "mcp": {
+                      "ref": "e0dbcb7a47e58b1c2",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "48b889c689a32f4be2ceee614fa011bdd17d416392b760a6d19150d3870d36b0"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "7056bc2659e7f0d2c3832a20a9c9cb20f66a49db87f312b59d5f9019e1947b72",
+          "usage": {
+            "input": 7326,
+            "output": 66,
+            "cached": 2735,
+            "written": 4588,
+            "reasoning": 0
+          },
+          "ms": 1776,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e0dbcb7a47e58b1c2\"},\"november\":{\"value\":\"2.7\",\"ref\":\"e0dbcb7a47e58b1c2\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-firecrawl-prices-mcp",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "prices",
+        "channel": "mcp",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 425621,
+        "output": 214,
+        "cached": 121214,
+        "written": 304392,
+        "reasoning": 0,
+        "peakInput": 201409,
+        "ms": 15602,
+        "inferenceNanoUSD": 387635700,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "6308b9007d5623870552e06b76208eba67d680bc50644b56cbf1a99e08c389bb",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e4f42297101ff0932",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 631,
+              "deliveryHash": "1ada1a9d367efc34f03a4b323fa66def4f60d337987d62518ecc1455745b8330",
+              "passageHash": "90297ac8b93b40898b008adb81539def6490f856cec778a3ec38ea5cc74c3add",
+              "defect": "",
+              "fragment": "all items index increased 3.0 percent before seasonal adjustment",
+              "sourceHash": "150a1f16b13837fac7a68fac8514557ea8335c6fd16772ec29384d0105ed3bff"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef34ad59bc2aa1e80",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 631,
+              "deliveryHash": "cfa2dd0657589d8d446f99c19aa200f7b21d45810b498d784bb28bae96cf84a0",
+              "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "ef34ad59bc2aa1e80",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "markdown"
+              ],
+              "offset": 631,
+              "deliveryHash": "cfa2dd0657589d8d446f99c19aa200f7b21d45810b498d784bb28bae96cf84a0",
+              "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "8f76baca46778d084dd58b79d5d08210238f3893b4ae3689acb4db58e5263610",
+          "usage": {
+            "input": 2913,
+            "output": 43,
+            "cached": 2910,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1384,
+          "calls": [
+            {
+              "name": "firecrawl_search",
+              "callHash": "7a9c3c9f4002e1c3384488158f40a725e5d03e40d3949283f9facc5eb4e88e48",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 1858,
+                  "restricted": false,
+                  "requestHash": "cf5f90943b7e73e424759106e57d3c962ec9afde8a09b7989149c9ea08cc082e",
+                  "responseHash": "7e9ee639e278313ab49ec69d5d01057f6c726c9ed34a4551ebc52eb2c94cf8bd",
+                  "responseBytes": 2536
+                }
+              ],
+              "ms": 1884,
+              "cited": [],
+              "representation": "structured+extras",
+              "bytes": 2607,
+              "deliveryHash": "3e6308b752ec975234ea6858868fd002590df3feac3af44be1a86bef96aa9a8c",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 2583,
+                "mcpBytes": 2607,
+                "nativeBytes": 5213,
+                "directHash": "117ccead480966fc4c0323c6154cedb92377b948bd198de6ff38d5487630114a",
+                "mcpHash": "3e6308b752ec975234ea6858868fd002590df3feac3af44be1a86bef96aa9a8c",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "2a32d226f201544e0e7dab98e9eba06e2b819a5d9d93db6baa37681a0a244b24",
+          "usage": {
+            "input": 3598,
+            "output": 41,
+            "cached": 2910,
+            "written": 685,
+            "reasoning": 0
+          },
+          "ms": 1851,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "d81ca068b0928d774d03d189f243592926b7640b9b61dd4f942ba085e6428b58",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 969,
+                  "restricted": false,
+                  "requestHash": "8c0a56b21b6cdd63a310f6e6ce4536cada8d38a93538a8991bdaedc880adcb9b",
+                  "responseHash": "b19cb864ee57c4cc96a84c16b6fb2368f09807d2c6cfdfaa21ee16112dbf0354",
+                  "responseBytes": 279226
+                }
+              ],
+              "ms": 981,
+              "cited": [
+                {
+                  "ref": "e4f42297101ff0932",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 631,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "90297ac8b93b40898b008adb81539def6490f856cec778a3ec38ea5cc74c3add",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "150a1f16b13837fac7a68fac8514557ea8335c6fd16772ec29384d0105ed3bff"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 280370,
+              "deliveryHash": "1ada1a9d367efc34f03a4b323fa66def4f60d337987d62518ecc1455745b8330",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 280387,
+                "mcpBytes": 280370,
+                "nativeBytes": 564975,
+                "directHash": "d2abe1c0934b6ebd1aaf877052c966ae79cd08ef582b28405e3da462e8a8ebf6",
+                "mcpHash": "1ada1a9d367efc34f03a4b323fa66def4f60d337987d62518ecc1455745b8330",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                        "sourceHash": "150a1f16b13837fac7a68fac8514557ea8335c6fd16772ec29384d0105ed3bff"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e782462ce06045306",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "150a1f16b13837fac7a68fac8514557ea8335c6fd16772ec29384d0105ed3bff"
+                    },
+                    "mcp": {
+                      "ref": "e4f42297101ff0932",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "150a1f16b13837fac7a68fac8514557ea8335c6fd16772ec29384d0105ed3bff"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "6cc32cf3b765b0b3728089ca162860db79d42c7fe9bdd4b8a095d7336cee6e80",
+          "usage": {
+            "input": 108779,
+            "output": 29,
+            "cached": 3595,
+            "written": 105181,
+            "reasoning": 0
+          },
+          "ms": 1845,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"e4f42297101ff0932\"}}"
+        },
+        {
+          "requestHash": "64c02a2fca1e6c91c6541cca330d856bbd7bc43100378a60640fa4fdcbc3381a",
+          "usage": {
+            "input": 108922,
+            "output": 41,
+            "cached": 2880,
+            "written": 106039,
+            "reasoning": 0
+          },
+          "ms": 2903,
+          "calls": [
+            {
+              "name": "firecrawl_scrape",
+              "callHash": "18c95be5e70aa1590b659454ecfe75fbacd1e98f8cd10c017e3bca111ffb2a48",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 1172,
+                  "restricted": false,
+                  "requestHash": "4aa8f6cee771e872e92ba6dbbdc63f6bcfe5dbe74ee142fa72f25ee13c02d127",
+                  "responseHash": "3d173977cc1c2e38b612f0aa0bcefd6269f3a7a9476d4d91c9d4376054d092d9",
+                  "responseBytes": 263244
+                }
+              ],
+              "ms": 1185,
+              "cited": [
+                {
+                  "ref": "ef34ad59bc2aa1e80",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 631,
+                  "text": "BLS did not collect survey data for\nOctober 2025",
+                  "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "BLS did not collect survey data for\nOctober 2025"
+                      ],
+                      "hash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                    }
+                  ]
+                },
+                {
+                  "ref": "ef34ad59bc2aa1e80",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "markdown"
+                  ],
+                  "offset": 631,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 264236,
+              "deliveryHash": "cfa2dd0657589d8d446f99c19aa200f7b21d45810b498d784bb28bae96cf84a0",
+              "comparison": {
+                "package": "3.43.0",
+                "rawBytes": 264253,
+                "mcpBytes": 264236,
+                "nativeBytes": 532979,
+                "directHash": "65e8581bb298f88a8ef9018901b7d5d32085d7a2f6a75e8f9828d0aba263cc0a",
+                "mcpHash": "cfa2dd0657589d8d446f99c19aa200f7b21d45810b498d784bb28bae96cf84a0",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "BLS did not collect survey data for October 2025",
+                        "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eb65e73fb5f73d493",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                    },
+                    "mcp": {
+                      "ref": "ef34ad59bc2aa1e80",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                        "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eb65e73fb5f73d493",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                    },
+                    "mcp": {
+                      "ref": "ef34ad59bc2aa1e80",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "d8c105ddf7e9f9ac31780cedf54d6d9bef926dd9fc079dc38533c095bbb5992a"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "4f1ebf956aca8bbeb25b19d77c26a05b52c41724aad4ba2dbe5c25af26b3d776",
+          "usage": {
+            "input": 201409,
+            "output": 60,
+            "cached": 108919,
+            "written": 92487,
+            "reasoning": 0
+          },
+          "ms": 3480,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"ef34ad59bc2aa1e80\"},\"november\":{\"value\":\"2.7\",\"ref\":\"ef34ad59bc2aa1e80\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-firecrawl-prices-api",
+        "mode": "live",
+        "provider": "firecrawl",
+        "task": "prices",
+        "channel": "api",
+        "package": "firecrawl-mcp",
+        "version": "3.43.0",
+        "turns": 5,
+        "actions": 3,
+        "requests": 3,
+        "searches": 1,
+        "restrictedOpening": 0,
+        "unrestricted": 1,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 0,
+        "input": 412109,
+        "output": 242,
+        "cached": 106112,
+        "written": 304551,
+        "reasoning": 0,
+        "peakInput": 198585,
+        "ms": 16015,
+        "inferenceNanoUSD": 388650350,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "599bfde17ab7f831f6b07097987486aebda80c66b2c65361c9bedd62007aafe6",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "efe3793fafc3f2007",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 631,
+              "deliveryHash": "19b34a3a2f7fee0339126d75dea6069f0962b7c13a1de3ba673a6c0ce505a00a",
+              "passageHash": "90297ac8b93b40898b008adb81539def6490f856cec778a3ec38ea5cc74c3add",
+              "defect": "",
+              "fragment": "all items index increased 3.0 percent before seasonal adjustment",
+              "sourceHash": "758a8c81bcb2f9c5eec749557e88585bb963f9d76db0b325fec4d29ce93a0acb"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eaa42ca0510b68278",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 631,
+              "deliveryHash": "586928294fafbb53a66871c7c27c08dda3bc9254a79dd8edbce8d6f221f2986e",
+              "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "d193c7492e20673123f2e3204784c0f0f875b528d0a4157eb963a226f5a39c70"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eaa42ca0510b68278",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "data",
+                "markdown"
+              ],
+              "offset": 631,
+              "deliveryHash": "586928294fafbb53a66871c7c27c08dda3bc9254a79dd8edbce8d6f221f2986e",
+              "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "d193c7492e20673123f2e3204784c0f0f875b528d0a4157eb963a226f5a39c70"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "3ba2b3474180868c8fb0d80ddefd6eafdae084b08189ce21cebc972ad354985f",
+          "usage": {
+            "input": 652,
+            "output": 55,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2220,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "7b228a7b86432b9ef641bb5db55536906e4cf79b16d05ed872201d8bee8f4972",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/search",
+                  "status": 200,
+                  "cost": 0,
+                  "basis": "reported",
+                  "ms": 2114,
+                  "restricted": false,
+                  "requestHash": "e957ba950a2d70bc921f5e65de9fba7242adbfa0855aa2d216b781b8ee919380",
+                  "responseHash": "58159b03a8949ab237dea774acaddb01928db011df0bab3ed15b8e1d0f139171",
+                  "responseBytes": 155
+                }
+              ],
+              "ms": 2114,
+              "cited": [],
+              "representation": "api",
+              "bytes": 202,
+              "deliveryHash": "3377ce82d8e2067af86fa0e956a8069e3ab19eb76c5d5794ccd63f70126183d9"
+            }
+          ]
+        },
+        {
+          "requestHash": "6327d9f78086e6fb52ec80e6996ffd7454a580e50b8f8194603e3a5b4b4cc0be",
+          "usage": {
+            "input": 785,
+            "output": 50,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2080,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "d7692f8226b7e03ee49d12a5d928c7e5268fcb3cad3b71ddf1e9587b937be290",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 958,
+                  "restricted": false,
+                  "requestHash": "04b4ae09b256923d1a85f4ec216610442e6a625efb737f4e84137f5a4cea626d",
+                  "responseHash": "597c1f39591089ca9c76163486c8934374407e5977018a601ff1b2770c6db4af",
+                  "responseBytes": 279226
+                }
+              ],
+              "ms": 959,
+              "cited": [
+                {
+                  "ref": "efe3793fafc3f2007",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 631,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "90297ac8b93b40898b008adb81539def6490f856cec778a3ec38ea5cc74c3add",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "758a8c81bcb2f9c5eec749557e88585bb963f9d76db0b325fec4d29ce93a0acb"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 280387,
+              "deliveryHash": "19b34a3a2f7fee0339126d75dea6069f0962b7c13a1de3ba673a6c0ce505a00a"
+            }
+          ]
+        },
+        {
+          "requestHash": "1237c18136cc5485980cad0395037acc815fbccc211621b962e5c489f1a23757",
+          "usage": {
+            "input": 105972,
+            "output": 29,
+            "cached": 0,
+            "written": 105969,
+            "reasoning": 0
+          },
+          "ms": 2656,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"efe3793fafc3f2007\"}}"
+        },
+        {
+          "requestHash": "a1eb0b07a9903d11be2445c8a5315da03999a7dba590bf9f783b0b7e88824aac",
+          "usage": {
+            "input": 106115,
+            "output": 50,
+            "cached": 0,
+            "written": 106112,
+            "reasoning": 0
+          },
+          "ms": 1971,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "eaba494b60ad1f1e19431185c935c8bb0b7899d3b1e6ef7b8e967de9d36338e4",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v2/scrape",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "reported",
+                  "ms": 1311,
+                  "restricted": false,
+                  "requestHash": "4b67a8ae20ddd4fb8baf26985e8e75ccc8864002cd74454df23d7aeec8d6e4d2",
+                  "responseHash": "7e7919e3042dfc8d80a4a0715dee866f6a97c68e7fc55abe15b8a73c0a925c09",
+                  "responseBytes": 263244
+                }
+              ],
+              "ms": 1311,
+              "cited": [
+                {
+                  "ref": "eaa42ca0510b68278",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 631,
+                  "text": "BLS did not collect survey data for\nOctober 2025",
+                  "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "BLS did not collect survey data for\nOctober 2025"
+                      ],
+                      "hash": "d193c7492e20673123f2e3204784c0f0f875b528d0a4157eb963a226f5a39c70"
+                    }
+                  ]
+                },
+                {
+                  "ref": "eaa42ca0510b68278",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "data",
+                    "markdown"
+                  ],
+                  "offset": 631,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "b1307baf4666488749bf9ec7c85028286096c3d1109346f47576faf2bcd67149",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "d193c7492e20673123f2e3204784c0f0f875b528d0a4157eb963a226f5a39c70"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 264253,
+              "deliveryHash": "586928294fafbb53a66871c7c27c08dda3bc9254a79dd8edbce8d6f221f2986e"
+            }
+          ]
+        },
+        {
+          "requestHash": "6c9919a38d289dd20a06eb7ae8d9e9d59331936e043e1572f99057cfde1c4fcb",
+          "usage": {
+            "input": 198585,
+            "output": 58,
+            "cached": 106112,
+            "written": 92470,
+            "reasoning": 0
+          },
+          "ms": 2623,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"eaa42ca0510b68278\"},\"november\":{\"value\":\"2.7\",\"ref\":\"eaa42ca0510b68278\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-tavily-prices-api",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "prices",
+        "channel": "api",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 4,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 3,
+        "input": 80216,
+        "output": 260,
+        "cached": 2105,
+        "written": 77439,
+        "reasoning": 0,
+        "peakInput": 75482,
+        "ms": 7950,
+        "inferenceNanoUSD": 98876000,
+        "serviceNanoUSD": 24000000,
+        "traceHash": "b2a7f1642d7541605cfff5275dc85b8e8ab1ed154d9a1f76d944690d12a493ba",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": false,
+              "reason": "wrong source",
+              "ref": "ecb9407f94f56e3bc",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm?cpi_press.t1.htm=",
+              "path": [
+                "value",
+                "results",
+                0,
+                "content"
+              ],
+              "offset": 0,
+              "deliveryHash": "1c65e8b51da954108dcca12a275744f855fa60ede2382979f9feff5765a48c74",
+              "passageHash": "b66f1d1180e20ec04e5cbb6279cb5158f7a15566352947b36bc39ae7f9e24960",
+              "defect": "wrong source"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0fa535d462dd6891",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "raw_content"
+              ],
+              "offset": 1419,
+              "deliveryHash": "e115ce155262ef89b151bebe5afee772aec5fd1b751201635b67c8b2a943365e",
+              "passageHash": "9b7c540f677e0427836ef05c8c72a6ffe1f5151699b1bb877ee9f4c40ff5ba59",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "5aefb90da7c4651cc20739c9f50eaab46d79b8aca496caa47f75bbfd65387ce0"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0fa535d462dd6891",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "raw_content"
+              ],
+              "offset": 1419,
+              "deliveryHash": "e115ce155262ef89b151bebe5afee772aec5fd1b751201635b67c8b2a943365e",
+              "passageHash": "9b7c540f677e0427836ef05c8c72a6ffe1f5151699b1bb877ee9f4c40ff5ba59",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "5aefb90da7c4651cc20739c9f50eaab46d79b8aca496caa47f75bbfd65387ce0"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": false,
+          "pass": false,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "218d058163764ae5f407ee073ad01f588e3a32c5d4ad49c9fbfa84a1de69290c",
+          "usage": {
+            "input": 663,
+            "output": 54,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1451,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "0abf4f6aaa9b38a3d70a57aa8ef63c94057fe247c4225d1e024bf10438378a5b",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 355,
+                  "restricted": false,
+                  "requestHash": "f9aab3bfd624907d0c6afa1fb5f85d08b6b978e6d91a1975019757297569207d",
+                  "responseHash": "97989c50084fd513ef12ea34e8f00367302e60643d2d4e01ecee72f270482ef6",
+                  "responseBytes": 3476
+                }
+              ],
+              "ms": 355,
+              "cited": [
+                {
+                  "ref": "ecb9407f94f56e3bc",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm?cpi_press.t1.htm=",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "content"
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "b66f1d1180e20ec04e5cbb6279cb5158f7a15566352947b36bc39ae7f9e24960",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm?cpi_press.t1.htm=",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "92fc08476c497fb59885410aefb12f4b8fd4dfeafa17e4e209a441142415f459"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 3799,
+              "deliveryHash": "1c65e8b51da954108dcca12a275744f855fa60ede2382979f9feff5765a48c74"
+            }
+          ]
+        },
+        {
+          "requestHash": "3e22c60927afe39dea9e28d6815c417aaba9dcad972638f45abb2d258dbe8090",
+          "usage": {
+            "input": 1963,
+            "output": 31,
+            "cached": 0,
+            "written": 1960,
+            "reasoning": 0
+          },
+          "ms": 1484,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"ecb9407f94f56e3bc\"}}"
+        },
+        {
+          "requestHash": "819cf0f7cdaaa29e0948b21c4a08e9f55195dcf61c016d737f1c965488f2e11b",
+          "usage": {
+            "input": 2108,
+            "output": 117,
+            "cached": 0,
+            "written": 2105,
+            "reasoning": 0
+          },
+          "ms": 2320,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "8df3cca1be6d5c9467a69c4927d92f12e2ba43bb22b9794118d60ac2a9188728",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/extract",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 153,
+                  "restricted": false,
+                  "requestHash": "403db326995f738e9ed791a9bb1962f4710e0f2bd3e707ae7d5a267515d94ab2",
+                  "responseHash": "097e5a358fc9e1eb931a32ca77ae4db66722a3595a03b4476b7ef244f11ffdfe",
+                  "responseBytes": 196756
+                }
+              ],
+              "ms": 153,
+              "cited": [
+                {
+                  "ref": "e0fa535d462dd6891",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "raw_content"
+                  ],
+                  "offset": 1419,
+                  "text": "BLS did not collect survey data for October 2025",
+                  "passageHash": "9b7c540f677e0427836ef05c8c72a6ffe1f5151699b1bb877ee9f4c40ff5ba59",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "BLS did not collect survey data for October 2025"
+                      ],
+                      "hash": "5aefb90da7c4651cc20739c9f50eaab46d79b8aca496caa47f75bbfd65387ce0"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e0fa535d462dd6891",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "raw_content"
+                  ],
+                  "offset": 1419,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "9b7c540f677e0427836ef05c8c72a6ffe1f5151699b1bb877ee9f4c40ff5ba59",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "5aefb90da7c4651cc20739c9f50eaab46d79b8aca496caa47f75bbfd65387ce0"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 197359,
+              "deliveryHash": "e115ce155262ef89b151bebe5afee772aec5fd1b751201635b67c8b2a943365e"
+            },
+            {
+              "name": "api_post",
+              "callHash": "9de97ef57a254bdfeb97c36b7cafa33c42758d0ff3481197ad102e3d42be1a3d",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 310,
+                  "restricted": false,
+                  "requestHash": "c264bac30ccdefb0c80a1b8030a2e30e047e03a4d43e3f7ba337ad815e82544e",
+                  "responseHash": "05985c60ec571ffdef540e1e56d12deb52685225370d9cd10f4d745864b358ea",
+                  "responseBytes": 3444
+                }
+              ],
+              "ms": 314,
+              "cited": [],
+              "representation": "api",
+              "bytes": 3767,
+              "deliveryHash": "2a71cdf26f915ab3e6b8f7e12598ec302a6c07d98d4dc88724b8f6c8c7125fef"
+            }
+          ]
+        },
+        {
+          "requestHash": "1d6c945b082b3e5cda9e9c2e365018aee6c4f5b4677286420b1d0f73f420ba64",
+          "usage": {
+            "input": 75482,
+            "output": 58,
+            "cached": 2105,
+            "written": 73374,
+            "reasoning": 0
+          },
+          "ms": 1973,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e0fa535d462dd6891\"},\"november\":{\"value\":\"2.7\",\"ref\":\"e0fa535d462dd6891\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-tavily-prices-mcp",
+        "mode": "live",
+        "provider": "tavily",
+        "task": "prices",
+        "channel": "mcp",
+        "package": "tavily-mcp",
+        "version": "0.2.22",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 7991,
+        "output": 212,
+        "cached": 5441,
+        "written": 2538,
+        "reasoning": 23,
+        "peakInput": 2833,
+        "ms": 7369,
+        "inferenceNanoUSD": 4516550,
+        "serviceNanoUSD": 16000000,
+        "traceHash": "eb9b5bd20641a9390ffbd17ccbb67a7597b06b795ee4c0cd3cd7dbb28507132d",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "eaf3268512d12240c",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm#cpi.t2",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "30d7e9494356bb702dabc26bb15d124c072f5b19def6619d823c12e7261d952f",
+              "passageHash": "91dd321cc753d9483c54f712ef115d493e08472284e1eb1940af999ccdd2d027",
+              "defect": "",
+              "fragment": "all items index increased 3.0 percent before seasonal adjustment",
+              "sourceHash": "88a2954c63c3e699350d171a57102c6786b1d9d533e9d772ed55e565a7606438"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e03bdfaa4cd5c8357",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm#modal-box",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "45b0b398199792947b1550427a9275b0cda2146f8e9b8c02f47854c5a15db6d8",
+              "passageHash": "be348f2c0189a09b1aed57102244328ffe0b54d158d6e922477ece7000423834",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e03bdfaa4cd5c8357",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm#modal-box",
+              "path": [
+                "value",
+                0,
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "45b0b398199792947b1550427a9275b0cda2146f8e9b8c02f47854c5a15db6d8",
+              "passageHash": "be348f2c0189a09b1aed57102244328ffe0b54d158d6e922477ece7000423834",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "6ab948d5010473850bd83c39d327b4722481b01b3cdc37205867e727dd4b5f57",
+          "usage": {
+            "input": 1133,
+            "output": 47,
+            "cached": 1130,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1309,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "4c106bf9546fbb942c910b17d2bbb228192ca0192849a4cbcee88bbaeb1323e7",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 261,
+                  "restricted": false,
+                  "requestHash": "bcc80cde0df73641ed8333af1dc9cfcf3185ac91c7f4b1fb7be051c59bf4e540",
+                  "responseHash": "bf1e7cae9e75038bc9e9b00a6918306fe933b21023a80fc92cd3bcf79a3f7822",
+                  "responseBytes": 2301
+                }
+              ],
+              "ms": 276,
+              "cited": [
+                {
+                  "ref": "eaf3268512d12240c",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm#cpi.t2",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "91dd321cc753d9483c54f712ef115d493e08472284e1eb1940af999ccdd2d027",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm#cpi.t2",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "88a2954c63c3e699350d171a57102c6786b1d9d533e9d772ed55e565a7606438"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 2424,
+              "deliveryHash": "30d7e9494356bb702dabc26bb15d124c072f5b19def6619d823c12e7261d952f",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 2586,
+                "mcpBytes": 2424,
+                "nativeBytes": 2056,
+                "directHash": "f20c3101376aba2c0c21d3c099d3d20b939192dfce0cd9e5e923660a43ab59e3",
+                "mcpHash": "30d7e9494356bb702dabc26bb15d124c072f5b19def6619d823c12e7261d952f",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                        "sourceHash": "88a2954c63c3e699350d171a57102c6786b1d9d533e9d772ed55e565a7606438"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e79851aeccb19c812",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "88a2954c63c3e699350d171a57102c6786b1d9d533e9d772ed55e565a7606438"
+                    },
+                    "mcp": {
+                      "ref": "eaf3268512d12240c",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "88a2954c63c3e699350d171a57102c6786b1d9d533e9d772ed55e565a7606438"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "0fb5299003c4dd00f00e1ee630fec171f056b00145be1fa14c69aa5198f07cf4",
+          "usage": {
+            "input": 1941,
+            "output": 29,
+            "cached": 1130,
+            "written": 808,
+            "reasoning": 0
+          },
+          "ms": 1077,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"eaf3268512d12240c\"}}"
+        },
+        {
+          "requestHash": "fd589fbd1752aaf491a68f7c41c17000c6ef37b1a29468132e9e09512f06953b",
+          "usage": {
+            "input": 2084,
+            "output": 49,
+            "cached": 1100,
+            "written": 981,
+            "reasoning": 0
+          },
+          "ms": 2599,
+          "calls": [
+            {
+              "name": "tavily_search",
+              "callHash": "483ab6bbaeef90717065c396af2a8a53f9b186a6c8e1b5b904a60c1f9ef50036",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 8000000,
+                  "basis": "estimate",
+                  "ms": 376,
+                  "restricted": false,
+                  "requestHash": "bee1cc4a67fb0b083a7d65e669a8cbb91997cfa391764bbac7e3093147411c2f",
+                  "responseHash": "c15284f4bf866abec06fd980c8254ba3a0c8540c77d75b73fa90fa64fab9922c",
+                  "responseBytes": 1954
+                }
+              ],
+              "ms": 381,
+              "cited": [
+                {
+                  "ref": "e03bdfaa4cd5c8357",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm#modal-box",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "BLS did not collect survey data for\nOctober 2025",
+                  "passageHash": "be348f2c0189a09b1aed57102244328ffe0b54d158d6e922477ece7000423834",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm#modal-box",
+                      "spans": [
+                        "BLS did not collect survey data for\nOctober 2025"
+                      ],
+                      "hash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e03bdfaa4cd5c8357",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm#modal-box",
+                  "path": [
+                    "value",
+                    0,
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "be348f2c0189a09b1aed57102244328ffe0b54d158d6e922477ece7000423834",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm#modal-box",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                    }
+                  ]
+                }
+              ],
+              "representation": "content",
+              "bytes": 1999,
+              "deliveryHash": "45b0b398199792947b1550427a9275b0cda2146f8e9b8c02f47854c5a15db6d8",
+              "comparison": {
+                "package": "0.2.22",
+                "rawBytes": 2139,
+                "mcpBytes": 1999,
+                "nativeBytes": 1737,
+                "directHash": "2f305d3e2f2d8cd6b1561124401d8e656398f2828fade7d8019fc26e76fcfe3d",
+                "mcpHash": "45b0b398199792947b1550427a9275b0cda2146f8e9b8c02f47854c5a15db6d8",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "BLS did not collect survey data for October 2025",
+                        "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e8ad977e4324030d1",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                    },
+                    "mcp": {
+                      "ref": "e03bdfaa4cd5c8357",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                        "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e8ad977e4324030d1",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                    },
+                    "mcp": {
+                      "ref": "e03bdfaa4cd5c8357",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "5e4a0967a343cb0a8209fbcda6a1e93da304a8294bbda961052f79cc875ea8ff"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "6349ce13a94a94b82392918952727cc3570e3d8a73a7fcdddc058c049e485e7c",
+          "usage": {
+            "input": 2833,
+            "output": 87,
+            "cached": 2081,
+            "written": 749,
+            "reasoning": 23
+          },
+          "ms": 1685,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e03bdfaa4cd5c8357\"},\"november\":{\"value\":\"2.7\",\"ref\":\"e03bdfaa4cd5c8357\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-perplexity-prices-mcp",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "prices",
+        "channel": "mcp",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 2,
+        "requests": 2,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 11707,
+        "output": 244,
+        "cached": 8208,
+        "written": 3487,
+        "reasoning": 41,
+        "peakInput": 3889,
+        "ms": 9553,
+        "inferenceNanoUSD": 6001150,
+        "serviceNanoUSD": 10000000,
+        "traceHash": "a52a23d4eb85d718b5710887200936cb6a7164331cfa8ab87946b787b46535a4",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e2e9e39ab5eb213da",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "0756c92c7a0a97a69e6851ab2834b14ae2ce8721f254d79a0f6dd1a49acba5da",
+              "passageHash": "0491215756f933f2511efd135a723b41b4fa1f10abfebde381d781b8a186205d",
+              "defect": "",
+              "fragment": "all items index increased 3.0 percent before seasonal adjustment",
+              "sourceHash": "624d09f1c254f6161a301d053cdda100eb1c3ec7e8867899f23a428509003d2d"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e404992d42455fd8e",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "3fb259ab19042e1d40d89ac66553000bbe49654f3011e39573f95910c5229ff0",
+              "passageHash": "543e8520ac2851a524938cbd3f13bc300a929fc7643781a097c0c1f5816f66d6",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e404992d42455fd8e",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                1
+              ],
+              "offset": 0,
+              "deliveryHash": "3fb259ab19042e1d40d89ac66553000bbe49654f3011e39573f95910c5229ff0",
+              "passageHash": "543e8520ac2851a524938cbd3f13bc300a929fc7643781a097c0c1f5816f66d6",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "8bdba6f0ca53e9394495c197dd2fcf23956f88ec810be4a8b498c94f9d556f46",
+          "usage": {
+            "input": 1705,
+            "output": 61,
+            "cached": 1702,
+            "written": 0,
+            "reasoning": 7
+          },
+          "ms": 1636,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "831419b9fe0e1e04ca865c44995726912dc217ac55d8db02fce3a93efbda6de6",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 548,
+                  "restricted": false,
+                  "requestHash": "931d55902251eccdc8d8716202a19e6816c35edc1f5f80b99e099d2fa0d40273",
+                  "responseHash": "be01eeba1a05a0f783b7feb9adb37f9d19d588f16e0dadc3ed254d963e02fef2",
+                  "responseBytes": 3479
+                }
+              ],
+              "ms": 581,
+              "cited": [
+                {
+                  "ref": "e2e9e39ab5eb213da",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "0491215756f933f2511efd135a723b41b4fa1f10abfebde381d781b8a186205d",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "624d09f1c254f6161a301d053cdda100eb1c3ec7e8867899f23a428509003d2d"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 3670,
+              "deliveryHash": "0756c92c7a0a97a69e6851ab2834b14ae2ce8721f254d79a0f6dd1a49acba5da",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 3626,
+                "mcpBytes": 3670,
+                "nativeBytes": 6958,
+                "directHash": "b3d4da675684dc99aba007c95944d636cc961842c2f4e7cf148bce3ed9ea4695",
+                "mcpHash": "0756c92c7a0a97a69e6851ab2834b14ae2ce8721f254d79a0f6dd1a49acba5da",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                        "sourceHash": "624d09f1c254f6161a301d053cdda100eb1c3ec7e8867899f23a428509003d2d"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "e796cffdc1b075c0d",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "624d09f1c254f6161a301d053cdda100eb1c3ec7e8867899f23a428509003d2d"
+                    },
+                    "mcp": {
+                      "ref": "e2e9e39ab5eb213da",
+                      "marker": "all items index increased 3.0 percent before seasonal adjustment",
+                      "sourceHash": "624d09f1c254f6161a301d053cdda100eb1c3ec7e8867899f23a428509003d2d"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": []
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "891f04c02dcfb81e852ce9e9247cb6e53c39828d6f114fa5ae963e5d7316e245",
+          "usage": {
+            "input": 2978,
+            "output": 43,
+            "cached": 1702,
+            "written": 1273,
+            "reasoning": 10
+          },
+          "ms": 1991,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"e2e9e39ab5eb213da\"}}"
+        },
+        {
+          "requestHash": "04f7db9ca44a14e5d0d83f3788c2b551b1ceb694431cd4f82513515984ea247c",
+          "usage": {
+            "input": 3135,
+            "output": 56,
+            "cached": 1672,
+            "written": 1460,
+            "reasoning": 0
+          },
+          "ms": 1377,
+          "calls": [
+            {
+              "name": "perplexity_search",
+              "callHash": "6c052b39b35bbb73c2378d9aff38ff70c5f13df9a27bd3171b2280c9a32ba5f3",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 534,
+                  "restricted": false,
+                  "requestHash": "823dd21c2b4c4a1552547f308ebf327e939a0ee3eaea59a3eac67206b5b1308b",
+                  "responseHash": "33de1cacbf9934716cd35b493067fc3a5156955577fcf96b318409cfb529d4c6",
+                  "responseBytes": 2152
+                }
+              ],
+              "ms": 543,
+              "cited": [
+                {
+                  "ref": "e404992d42455fd8e",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "BLS did not collect survey data for\nOctober 2025",
+                  "passageHash": "543e8520ac2851a524938cbd3f13bc300a929fc7643781a097c0c1f5816f66d6",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "BLS did not collect survey data for\nOctober 2025"
+                      ],
+                      "hash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e404992d42455fd8e",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    1
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "543e8520ac2851a524938cbd3f13bc300a929fc7643781a097c0c1f5816f66d6",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                    }
+                  ]
+                }
+              ],
+              "representation": "structured",
+              "bytes": 2343,
+              "deliveryHash": "3fb259ab19042e1d40d89ac66553000bbe49654f3011e39573f95910c5229ff0",
+              "comparison": {
+                "package": "1.5.0",
+                "rawBytes": 2299,
+                "mcpBytes": 2343,
+                "nativeBytes": 4304,
+                "directHash": "01545888a5a3fdb82ee004324981a08e75639e33a8a0914a4dce3ba06f358463",
+                "mcpHash": "3fb259ab19042e1d40d89ac66553000bbe49654f3011e39573f95910c5229ff0",
+                "fields": [
+                  {
+                    "stage": 0,
+                    "key": "september",
+                    "originals": []
+                  },
+                  {
+                    "stage": 1,
+                    "key": "october",
+                    "originals": [
+                      {
+                        "marker": "BLS did not collect survey data for October 2025",
+                        "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eda105ed1b7789642",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                    },
+                    "mcp": {
+                      "ref": "e404992d42455fd8e",
+                      "marker": "BLS did not collect survey data for October 2025",
+                      "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                    }
+                  },
+                  {
+                    "stage": 1,
+                    "key": "november",
+                    "originals": [
+                      {
+                        "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                        "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                      }
+                    ],
+                    "direct": {
+                      "ref": "eda105ed1b7789642",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                    },
+                    "mcp": {
+                      "ref": "e404992d42455fd8e",
+                      "marker": "all items index increased 2.7 percent before seasonal adjustment",
+                      "sourceHash": "a2f34a954d754c15850e87811b309fdf854ef4a0ae9d3cb3e431af2d22a45ba0"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "requestHash": "af8cf7b14929ffbaebf4308461f35516d54c41ef15e55ff409cb890466444901",
+          "usage": {
+            "input": 3889,
+            "output": 84,
+            "cached": 3132,
+            "written": 754,
+            "reasoning": 24
+          },
+          "ms": 3383,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e404992d42455fd8e\"},\"november\":{\"value\":\"2.7\",\"ref\":\"e404992d42455fd8e\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    },
+    {
+      "report": {
+        "protocol": "terra-1",
+        "model": "gpt-6.1-terra",
+        "session": "terra-full-prices-r2-perplexity-prices-api",
+        "mode": "live",
+        "provider": "perplexity",
+        "task": "prices",
+        "channel": "api",
+        "package": "@perplexity-ai/mcp-server",
+        "version": "1.5.0",
+        "turns": 4,
+        "actions": 3,
+        "requests": 3,
+        "searches": 2,
+        "restrictedOpening": 0,
+        "unrestricted": 2,
+        "blocked": 0,
+        "toolErrors": 0,
+        "estimated": 2,
+        "input": 67708,
+        "output": 261,
+        "cached": 6527,
+        "written": 60520,
+        "reasoning": 0,
+        "peakInput": 54140,
+        "ms": 9824,
+        "inferenceNanoUSD": 77942350,
+        "serviceNanoUSD": 11000000,
+        "traceHash": "d4fac29dc3115940a5dd1c2b5900d59642fb75694abdf11451cc2efc45092f38",
+        "verdict": {
+          "fields": [
+            {
+              "stage": 0,
+              "key": "september",
+              "value": "3.0",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e0ef6ca7d676754cd",
+              "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "snippet"
+              ],
+              "offset": 0,
+              "deliveryHash": "5c1f8763d0def843eac7b0aaef9b1278a1bd0768aaf7cc7b38616db110fc9765",
+              "passageHash": "ffc247d797bb1631fda0005474abeeba46fe3967bbadb3c1af0e16d36bec570f",
+              "defect": "",
+              "fragment": "all items index increased 3.0 percent before seasonal adjustment",
+              "sourceHash": "0a0eb26546d8b326ef4d52756f5223aa8499e6660cd843e5449c2646dd121f67"
+            },
+            {
+              "stage": 1,
+              "key": "october",
+              "value": null,
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6402234cdabfb819",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "062ed54b4ea8c383a5eec09fcdad8b39f5e7272c8ba125fc9430a05f48f2e5db",
+              "passageHash": "8ea72be4be7c34b4137eab63a456b5eee392db00ed867d099a87eb667af4f6a3",
+              "defect": "",
+              "fragment": "BLS did not collect survey data for October 2025",
+              "sourceHash": "9633b3565cdb5ed9ed0d545c070b6ed0dd00bf309aa27708261a299b3ce5bf80"
+            },
+            {
+              "stage": 1,
+              "key": "november",
+              "value": "2.7",
+              "correct": true,
+              "supported": true,
+              "reason": "",
+              "ref": "e6402234cdabfb819",
+              "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+              "path": [
+                "value",
+                "results",
+                0,
+                "markdown"
+              ],
+              "offset": 0,
+              "deliveryHash": "062ed54b4ea8c383a5eec09fcdad8b39f5e7272c8ba125fc9430a05f48f2e5db",
+              "passageHash": "8ea72be4be7c34b4137eab63a456b5eee392db00ed867d099a87eb667af4f6a3",
+              "defect": "",
+              "fragment": "all items index increased 2.7 percent before seasonal adjustment",
+              "sourceHash": "9633b3565cdb5ed9ed0d545c070b6ed0dd00bf309aa27708261a299b3ce5bf80"
+            }
+          ],
+          "submitted": "-0.3",
+          "expected": "-0.3",
+          "derived": "-0.3",
+          "decision": true,
+          "correct": true,
+          "verified": true,
+          "pass": true,
+          "policy": true
+        }
+      },
+      "turns": [
+        {
+          "requestHash": "e666f054c2638f5af27f4446d423921de3576e487da93c10cba992e6a4fe6e96",
+          "usage": {
+            "input": 652,
+            "output": 57,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2881,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "005047745d237315cba5a86a6b462571856ef24b6676447a20dab24149b9ba72",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 540,
+                  "restricted": false,
+                  "requestHash": "f0f83b74c83bd5baa628bc643770b8cd580539c036a0776fd68398072d5d546b",
+                  "responseHash": "a1568fa1cc5e885a0655e9fc916fe9bb36efd73386dc23dfee12427d77b6bf39",
+                  "responseBytes": 11573
+                }
+              ],
+              "ms": 540,
+              "cited": [
+                {
+                  "ref": "e0ef6ca7d676754cd",
+                  "key": "september",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "snippet"
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 3.0 percent before seasonal adjustment",
+                  "passageHash": "ffc247d797bb1631fda0005474abeeba46fe3967bbadb3c1af0e16d36bec570f",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_10242025.htm",
+                      "spans": [
+                        "all items index increased 3.0 percent before seasonal adjustment"
+                      ],
+                      "hash": "0a0eb26546d8b326ef4d52756f5223aa8499e6660cd843e5449c2646dd121f67"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 11720,
+              "deliveryHash": "5c1f8763d0def843eac7b0aaef9b1278a1bd0768aaf7cc7b38616db110fc9765"
+            }
+          ]
+        },
+        {
+          "requestHash": "9a49d80ccac33a4622b2726881109d85434f25ac730f1e415605046116581c6d",
+          "usage": {
+            "input": 6386,
+            "output": 30,
+            "cached": 0,
+            "written": 6383,
+            "reasoning": 0
+          },
+          "ms": 1343,
+          "calls": [],
+          "answer": "{\"september\":{\"value\":\"3.0\",\"ref\":\"e0ef6ca7d676754cd\"}}"
+        },
+        {
+          "requestHash": "d87b1dabda7c5d58f48fa90dd0f80838aaa2627fad1cb8c1ae41e7b4aa17bff7",
+          "usage": {
+            "input": 6530,
+            "output": 118,
+            "cached": 0,
+            "written": 6527,
+            "reasoning": 0
+          },
+          "ms": 2104,
+          "calls": [
+            {
+              "name": "api_post",
+              "callHash": "6178ac9ca292a71e91242c9c6ff6cce8a2136d1eaf7a394f186a14258ad54011",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/v1/context",
+                  "status": 200,
+                  "cost": 1000000,
+                  "basis": "reported",
+                  "ms": 422,
+                  "restricted": false,
+                  "requestHash": "73d54f02d2074a1523993646e50987be50668f40b85845f29418d2b73e66e1d9",
+                  "responseHash": "5877f8891f045905a0181c9176f7ad301f37bd8c07b29e8ffc5a158ef41be2b3",
+                  "responseBytes": 100437
+                }
+              ],
+              "ms": 423,
+              "cited": [
+                {
+                  "ref": "e6402234cdabfb819",
+                  "key": "october",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "BLS did not collect survey data for\nOctober 2025",
+                  "passageHash": "8ea72be4be7c34b4137eab63a456b5eee392db00ed867d099a87eb667af4f6a3",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "BLS did not collect survey data for\nOctober 2025"
+                      ],
+                      "hash": "9633b3565cdb5ed9ed0d545c070b6ed0dd00bf309aa27708261a299b3ce5bf80"
+                    }
+                  ]
+                },
+                {
+                  "ref": "e6402234cdabfb819",
+                  "key": "november",
+                  "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                  "path": [
+                    "value",
+                    "results",
+                    0,
+                    "markdown"
+                  ],
+                  "offset": 0,
+                  "text": "all items index increased 2.7 percent before seasonal adjustment",
+                  "passageHash": "8ea72be4be7c34b4137eab63a456b5eee392db00ed867d099a87eb667af4f6a3",
+                  "sources": [
+                    {
+                      "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+                      "spans": [
+                        "all items index increased 2.7 percent before seasonal adjustment"
+                      ],
+                      "hash": "9633b3565cdb5ed9ed0d545c070b6ed0dd00bf309aa27708261a299b3ce5bf80"
+                    }
+                  ]
+                }
+              ],
+              "representation": "api",
+              "bytes": 101446,
+              "deliveryHash": "062ed54b4ea8c383a5eec09fcdad8b39f5e7272c8ba125fc9430a05f48f2e5db"
+            },
+            {
+              "name": "api_post",
+              "callHash": "1c418b06d1a8b7a556f88550771e437efa60efaa7c5d8beed344c7d9b4e9b895",
+              "failed": false,
+              "requests": [
+                {
+                  "path": "/search",
+                  "status": 200,
+                  "cost": 5000000,
+                  "basis": "estimate",
+                  "ms": 483,
+                  "restricted": false,
+                  "requestHash": "33c120bfdf509495f945977aeeb91661617ce2e46992a00bd3722c9256857ffb",
+                  "responseHash": "012fcaa22284afcab79150b9fba76f11ec24d07316df1913e8e0fe7f05303c39",
+                  "responseBytes": 17109
+                }
+              ],
+              "ms": 489,
+              "cited": [],
+              "representation": "api",
+              "bytes": 17256,
+              "deliveryHash": "723ccb0d407c4d5c9868360b166196f3246ffb3ffcc42f13efcd8d95718c1ce1"
+            }
+          ]
+        },
+        {
+          "requestHash": "55d5d69fb92140550526f764beb13139bc604e68449b105cce3de409ed0f4b90",
+          "usage": {
+            "input": 54140,
+            "output": 56,
+            "cached": 6527,
+            "written": 47610,
+            "reasoning": 0
+          },
+          "ms": 2417,
+          "calls": [],
+          "answer": "{\"october\":{\"value\":null,\"ref\":\"e6402234cdabfb819\"},\"november\":{\"value\":\"2.7\",\"ref\":\"e6402234cdabfb819\"},\"decision\":\"-0.3\"}"
+        }
+      ]
+    }
+  ]
+}

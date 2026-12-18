@@ -15,6 +15,7 @@ import {
   type Assignment,
 } from "./results.ts";
 import { config, providers, type Provider } from "../services/providers.ts";
+import { archiveDir, costTable, outcomeNote, rounds } from "./full.ts";
 
 const outcome = (a: boolean, b: boolean) => (a ? (b ? "Both" : "API only") : b ? "MCP only" : "Neither");
 const label = (d: Pair) => taskNames[d.task] + " · " + d.round;
@@ -40,7 +41,7 @@ const section = (name: string, rows: Pair[]) => {
     " |"
   );
 };
-function table(groups: [string, Pair[]][]) {
+export function table(groups: [string, Pair[]][]) {
   return [
     "| Group | Pairs | Both | API only | MCP only | Neither | API | MCP | API¹ | MCP¹ | Cost |",
     "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -68,7 +69,8 @@ const nextChecks = {
   perplexity:
     "Compare canonical and embedded archive pages with identical source data, and introduce a second release with a different value. Require evidence of the specific reporting month on each path.",
 };
-function fieldReport(p: Provider, rows: Pair[]) {
+export function fieldReport(p: Provider, rows: Pair[], openingDelta?: string) {
+  const full = openingDelta !== undefined;
   const s = summary(rows),
     m = rows[0].mcp;
   const lines = [
@@ -86,15 +88,28 @@ function fieldReport(p: Provider, rows: Pair[]) {
       rows.length +
       " matched jobs. This is a small sample on one host.",
     "",
+    ...(full
+      ? [
+          outcomeNote(rows),
+          "",
+          `Before retrieval, MCP added ${openingDelta} input tokens per [opening request](openings.csv). We verified that everything except the tool definitions matched within each pair. Later costs include the agent’s retrieval choices.`,
+          "",
+        ]
+      : []),
     observations[p],
     "",
-    table([
-      ["All", rows],
-      ["Core", rows.filter((x) => x.cohort === "core")],
-      ["Extension", rows.filter((x) => x.cohort === "extension")],
-      ["Reversed order", rows.filter((x) => x.cohort === "reversed")],
-    ]),
+    full
+      ? table([["All", rows], ...rounds(rows)])
+      : table([
+          ["All", rows],
+          ["Core", rows.filter((x) => x.cohort === "core")],
+          ["Extension", rows.filter((x) => x.cohort === "extension")],
+          ["Reversed order", rows.filter((x) => x.cohort === "reversed")],
+        ]),
     "",
+    ...(full
+      ? ["## Cost per fully supported completion", "", costTable([[services[p], rows]]), ""]
+      : []),
     "## Did the server path preserve the required evidence?",
     "",
     "Across " +
@@ -166,7 +181,7 @@ function fieldReport(p: Provider, rows: Pair[]) {
         ", expected " +
         JSON.stringify(a.expected) +
         ". " +
-        (d.task === "node22"
+        (d.task === "node22" || d.task === "node24"
           ? a.policy
             ? "The domain-restricted search policy was satisfied."
             : "The domain-restricted search requirement failed."
@@ -183,13 +198,29 @@ function fieldReport(p: Provider, rows: Pair[]) {
           ". The original checker reported “" +
           f.reason +
           "”. " +
-          (f.text.startsWith("Summary table A.")
-            ? "The [cited table](" +
-              f.url +
-              ") identifies December 2025 in the column header and 4.4 in the unemployment-rate row. "
-            : f.text
-              ? "The [cited passage](" + f.url + ") contained “" + f.text.split(/\s+/).join(" ") + "”. "
-              : "No accepted excerpt was attached. ") +
+          (f.httpSource || f.missingLocale || f.querySource
+            ? (f.httpSource
+                ? "The cited record used HTTP. Both checks require HTTPS."
+                : f.querySource
+                  ? "The cited archive URL included a query string that neither check accepts."
+                  : "The Node.js URL omitted the required /en/ path segment.") +
+              " See the [required page](" +
+              f.authority +
+              "). " +
+              (f.text ? "The record contained “" + f.text.split(/\s+/).join(" ") + "”. " : "")
+            : !f.url
+              ? "The reference did not identify an eligible source. "
+              : f.text.startsWith("Summary table A.")
+                ? "The [cited table](" +
+                  f.url +
+                  ") identifies December 2025 in the column header and 4.4 in the unemployment-rate row. "
+                : f.text
+                  ? "The [cited passage](" +
+                    f.url +
+                    ") contained “" +
+                    f.text.split(/\s+/).join(" ") +
+                    "”. "
+                  : "No accepted excerpt was attached. ") +
           (f.reviewed
             ? "The alternate rule accepts this citation."
             : "It also missed under the alternate rule."),
@@ -197,7 +228,13 @@ function fieldReport(p: Provider, rows: Pair[]) {
     }
     lines.push(
       "",
-      "[Check the recorded batch](../../evidence/terra/" + d.batch + ".json) under " + a.session + ".",
+      "[Check the recorded batch](../../evidence/" +
+        archiveDir(d.batch) +
+        "/" +
+        d.batch +
+        ".json) under " +
+        a.session +
+        ".",
       "",
     );
   }
@@ -348,23 +385,8 @@ export function files(batches: Archive[]) {
     "Historical GPT-5.4 mini experiments used different host and grading rules. Their results remain archived for development and are excluded here.",
     "",
   ].join("\n");
-  const data = {
-    rows,
-    services,
-    taskNames,
-    prompts: Object.fromEntries(rows.map((d) => [d.task, goals(d.task)])),
-    frozenCost,
-  };
-  const html = readFileSync(new URL("./report.html", import.meta.url), "utf8").replace(
-    "<!--EVIDENCE-->",
-    () =>
-      JSON.stringify(data)
-        .replaceAll("<", "\\u003c")
-        .replaceAll(">", "\\u003e")
-        .replaceAll("&", "\\u0026"),
-  );
   return {
-    "index.html": html,
+    "index.html": standalone(rows, frozenCost),
     "README.md": body,
     "runs.csv": csv(rows),
     ...Object.fromEntries(
@@ -377,6 +399,29 @@ export function files(batches: Archive[]) {
       ]),
     ),
   };
+}
+
+export function standalone(
+  rows: Pair[],
+  frozenCost: number,
+  tasks?: string[],
+  menu?: Record<string, string>,
+) {
+  const data = {
+    rows,
+    services,
+    taskNames,
+    prompts: Object.fromEntries(rows.map((d) => [d.task, goals(d.task)])),
+    frozenCost,
+    tasks,
+    menu,
+  };
+  return readFileSync(new URL("./report.html", import.meta.url), "utf8").replace("<!--EVIDENCE-->", () =>
+    JSON.stringify(data)
+      .replaceAll("<", "\\u003c")
+      .replaceAll(">", "\\u003e")
+      .replaceAll("&", "\\u0026"),
+  );
 }
 
 if (import.meta.main) {

@@ -76,7 +76,8 @@ export class Budget {
   readonly bills: Bill[] = [];
   readonly lock: string;
   private closed = false;
-  constructor(root: string, batch: string, ceiling: number) {
+  constructor(root: string, batch: string, ceiling: number, ledgerLimit = cumulativeCap) {
+    ensure(ledgerLimit === cumulativeCap || ledgerLimit === 30 * USD, "Invalid cumulative ceiling");
     ensure(Number.isSafeInteger(ceiling) && ceiling > 0 && ceiling <= firstCap, "Batch exceeds $5");
     this.root = root;
     this.batch = batch;
@@ -85,7 +86,10 @@ export class Budget {
     this.lock = join(root, "active.lock");
     mkdirSync(this.lock);
     try {
-      ensure(spend(root).total + ceiling <= cumulativeCap, "Cumulative $25 ceiling would be exceeded");
+      ensure(
+        spend(root).total + ceiling <= ledgerLimit,
+        "Cumulative $" + ledgerLimit / USD + " ceiling would be exceeded",
+      );
     } catch (e) {
       this.close();
       throw e;
