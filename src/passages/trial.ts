@@ -65,6 +65,7 @@ export async function runWorkflow(
   gateway: Meter,
   spec?: WorkflowSpec,
   count?: Counter,
+  onInvalid?: (session: Session) => void,
 ): Promise<Workflow> {
   ensure(!!job.measured === !!count, "Unexpected admission policy");
   const frames: Frame[] = [],
@@ -90,6 +91,7 @@ export async function runWorkflow(
     },
     count,
   );
+  if (session.trace.status === "invalid") onInvalid?.(session);
   ensure(
     session.trace.status !== "invalid",
     "Invalid assignment " + job.id + " · " + session.trace.reason,

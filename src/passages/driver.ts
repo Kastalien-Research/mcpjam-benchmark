@@ -133,6 +133,17 @@ export async function execute(experiment: Driver) {
         gateway,
         spec,
         job.measured ? counter(openai, budget) : undefined,
+        job.measured
+          ? (session) => {
+              const record = { job, started, session, bills: budget.bills.slice(before) };
+              const json = JSON.stringify(record);
+              ensure(
+                !json.includes(openai) && access.keys.every((k) => !json.includes(k)),
+                "Credential reflected",
+              );
+              save(dir + "/invalid-" + ((checkpoint?.resumes.length ?? -1) + 2) + ".json", record);
+            }
+          : undefined,
       );
       const bills = budget.bills.slice(before),
         file = dir + "/" + job.id;

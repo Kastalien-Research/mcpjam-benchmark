@@ -300,9 +300,19 @@ export async function runAgent(
     }
     return end("exhausted", "turns");
   } catch (e) {
+    // Preserve the failure boundary without logging arbitrary exception text,
+    // which can contain provider responses or authorization headers.
+    const last = turns.at(-1);
+    const pending = last && last.calls[last.actions.length];
+    const boundary =
+      pending && setup.tools.some((t) => t.name === pending.name) ? pending.name : "generation";
+    const code =
+      record(e) && typeof e.code === "number" && Number.isSafeInteger(e.code) ? " code " + e.code : "";
     return end(
       "invalid",
-      e instanceof ServiceError ? e.message : "Model, budget or tool transport error",
+      e instanceof ServiceError
+        ? e.message
+        : "Model, budget or tool transport error at " + boundary + code,
     );
   }
 }
