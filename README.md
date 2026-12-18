@@ -2,7 +2,30 @@
 
 **What does a search MCP server add over using the same service's API?** Give an agent the same research job, permissions and budget through each path. Check whether it returns the right answers with evidence a recipient can verify. Count what it costs to get there.
 
-## Four servers, 48 matched pairs
+## Firecrawl after measuring before a stop
+
+**The earlier 6–1 gap did not repeat.** On the same four questions in a new run, the API passed 6/12 and MCP passed 5/12. On eight fresh questions in both orders, the API passed 6/16 and MCP passed 9/16. Two MCP gains came from measuring actual input before refusing a turn. Both were on Python 3.12. Omitting Python leaves a tie.
+
+[Read the results](reports/measured.md) · [Compare rules offline](reports/measured.html) · [Inspect all 156 attempts](reports/measured.csv) · [See the plan](docs/measured-plan.md) · [Review interruptions](docs/measured-deviations.md) · [Reproduce](docs/measured-reproduction.md)
+
+| Fresh questions | API | MCP | API only | MCP only |
+|---|---:|---:|---:|---:|
+| Exa | 9/16 | 9/16 | 3 | 3 |
+| Firecrawl | 6/16 | 9/16 | 2 | 5 |
+| Perplexity | 11/16 | 6/16 | 5 | 0 |
+| Tavily | 6/16 | 7/16 | 3 | 4 |
+
+Use Node.js 24.12 or newer. These commands verify the public evidence without credentials or paid calls. Open the HTML file locally to inspect individual pairs and switch the two grading rules independently.
+
+```sh
+npm ci --ignore-scripts
+npm run verify
+npm run measured:replay -- --explain ma-python312-1/firecrawl-python312-mcp
+```
+
+## Earlier comparison of four servers, 48 matched pairs
+
+These are frozen historical scores. The [literal quotation audit](reports/measured.md#rechecking-the-earlier-study) rescued 11 claims and one additional Tavily API pass in that comparison.
 
 [Read the findings](reports/services.md) · [Change task weights offline](reports/services-mix.html) · [Reproduce the experiment](docs/services-reproduction.md) · [Inspect individual attempts](reports/services.csv)
 

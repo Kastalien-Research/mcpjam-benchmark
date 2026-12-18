@@ -160,6 +160,54 @@ export function measuredTables(trials: Trial[]) {
       ]);
     add(
       "",
+      "### Work after the earlier stopping point",
+      "",
+      "This counts all subsequent generations and their upstream requests on the same histories. It excludes earlier calls, count allowances and interruptions. A gained pass here keeps literal copying enabled in both comparisons.",
+      "",
+      "| Provider | Path | Jobs continued | Further generations | Further requests | Further workload | Passes gained |",
+      "|---|---|---:|---:|---:|---:|---:|",
+    );
+    for (const g of byPath)
+      line([
+        g[0].provider,
+        g[0].channel,
+        g.filter((t) => t.allowed > 0).length,
+        total(g, "continuedTurns"),
+        total(g, "continuedRequests"),
+        dollars(total(g, "continuedWorkUSD")),
+        total(g, "gainedByAdmission"),
+      ]);
+    if (sections.some((s) => s.trials.some((t) => t.interruptions))) {
+      add(
+        "",
+        "### Interruptions",
+        "",
+        "The comparison above retains every scheduled pair. Here we omit both paths whenever either path needed a resume, including a restored first turn. These counts are a sensitivity check.",
+        "",
+        "| Provider | Pairs omitted | Pairs left | API passes | MCP passes |",
+        "|---|---:|---:|---:|---:|",
+      );
+      for (const s of sections) {
+        const interrupted = new Set(
+          s.trials.filter((t) => t.interruptions).map((t) => t.label + "/" + t.task),
+        );
+        if (!interrupted.size) continue;
+        const keep = s.trials.filter((t) => !interrupted.has(t.label + "/" + t.task));
+        line([
+          s.provider,
+          interrupted.size,
+          keep.length / 2,
+          ...paths.map((p) =>
+            total(
+              keep.filter((t) => t.channel === p),
+              "strict",
+            ),
+          ),
+        ]);
+      }
+    }
+    add(
+      "",
       "### Task results",
       "",
       "| Provider | Task | Pairs | API passes | MCP passes | API input stops | MCP input stops |",

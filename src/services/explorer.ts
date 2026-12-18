@@ -56,6 +56,8 @@ export function explorerData(run: ReturnType<typeof results>) {
         reason: e.packet.reason,
         answers: e.packet.stages.map((s) => s.answer),
         rejections: t.invalidParameters,
+        interruption: t.interruptions,
+        first: t.firstInPair,
         keys: e.packet.stages.map((s) => Object.keys(parse(s.answer)).join(", ").slice(0, 135)),
         issues: r.verdict.issues.filter((s) => s.includes("keys") || s.includes("search")),
         fields,

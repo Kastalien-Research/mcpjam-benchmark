@@ -1,5 +1,7 @@
 # Tavily and the limits of an extract
 
+> **Follow-up.** This report preserves the original 2 API and 4 MCP passes. [Rechecking literal quotations](../measured.md#rechecking-the-earlier-study) brings the API to 3. The [new comparison](../measured.md) also includes fresh questions.
+
 **On this workload, MCP completed two more jobs at lower recorded cost.** The two extra passes came from the Node.js task. One further MCP-only win on Python offset an API-only win on SQLite.
 
 We tested `tavily-mcp@0.2.22` against the service’s own API using GPT-5.4 mini (2026-03-17). Each job had a hidden follow-up. A pass required the specified source, displayed support, accurate values, a correct decision and compliance with the task rules. These are three repeats of each of four development tasks. The findings apply to the selected tools, host and budget.

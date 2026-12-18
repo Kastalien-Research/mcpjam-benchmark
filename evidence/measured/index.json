@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "batches": [
+    {
+      "label": "ma-pilot",
+      "hash": "5e676d2112a93c02c905b4fdfe8848fedc1fa8ae698d396fe9521bfcf7fd659a"
+    },
+    {
+      "label": "ma-control-1",
+      "hash": "bf6808a0c84bcb27812be90047bc1e3a33792961e5e9f4e7492857e934f2c08d"
+    },
+    {
+      "label": "ma-node22-1",
+      "hash": "d2c72e3342264847c5bfd4c7233991917923ab95b6d26ff80b62b1aba83ac9aa"
+    },
+    {
+      "label": "ma-prices-1",
+      "hash": "05a4b3cb65ef57c691ca187b7b31754a4fcbeefbf4a4028748c1dc55a43f5949"
+    },
+    {
+      "label": "ma-python39-1",
+      "hash": "61a32fa29ab396fc482ca2dcd491d21a837a5c9a57b01ec86223e3b8f9d4e78e"
+    },
+    {
+      "label": "ma-sqlite43-1",
+      "hash": "5868cada8c73a3695ff7552fd2baa3184a8e45f9335908391ede9d97688d729d"
+    },
+    {
+      "label": "ma-employment-1",
+      "hash": "97aac5d9ff0a7fae0ce295f1116596cdb9f0dd783e242a6a7cdc2e7a75f66914"
+    },
+    {
+      "label": "ma-node24-1",
+      "hash": "cddfe70e3988a031e768ac81acc95369e7a7369b1040bcea0a46834d8620d3b4"
+    },
+    {
+      "label": "ma-sqlite49-1",
+      "hash": "5d47b04323ebed8c6a88823cb358cfa57f6276ae1eec4fedeb404c5cfc959c75"
+    },
+    {
+      "label": "ma-python312-1",
+      "hash": "ae596d77e475bb686dd645da75ae6ccf15aa3ab3b875bf6db58b8b87d83e5664"
+    },
+    {
+      "label": "ma-control-2",
+      "hash": "d5be2a148e2cc440a506070b5e2cf88a09038d4a8e5770ff6fca9b75a5858a53"
+    },
+    {
+      "label": "ma-node22-2",
+      "hash": "42d4ae5fb95186d7c375728075ea05041ba4c364057cab3e5fe9f2bf4191c826"
+    },
+    {
+      "label": "ma-prices-2",
+      "hash": "a72e7343496edfa6142a13795affdde357ac87c0cb7b0c59419f8889d27e8506"
+    },
+    {
+      "label": "ma-python39-2",
+      "hash": "9c6f47ae3f47445a8a67ac9a96736cda83c5a53ab460b12b6ce21c14d9dae269"
+    },
+    {
+      "label": "ma-sqlite43-2",
+      "hash": "39f864e423a0363985a82d050c2d33551b4b709a0a42577608ed6510f4a3b5aa"
+    },
+    {
+      "label": "ma-employment-2",
+      "hash": "48106095a32d0200e3fee7f274489284df3f02c62084d0f10e3bbf183c12235f"
+    },
+    {
+      "label": "ma-node24-2",
+      "hash": "736163b24d6242b18be5e9fd8ffe9660e85e9c0894cac9390f4c60e0b750dc27"
+    },
+    {
+      "label": "ma-sqlite49-2",
+      "hash": "1852e43f7e86f0770f4037a350be1adb7dca92453f5cb6d1ad4c7cd55d7bcd3f"
+    },
+    {
+      "label": "ma-python312-2",
+      "hash": "537a81e89834883c113f707e10587627616e009640d5e0fca058bfd5161d8bf8"
+    },
+    {
+      "label": "ma-control-3",
+      "hash": "570cadff03e4d2294b5f4094cc5cfd13eef4b1e14532bf1ff39203ee81445377"
+    }
+  ],
+  "charge": 5937246000,
+  "supplementHash": "f5bfe1c03ca5074d807565bb6b9f7a3bbcb03ce97497e78e54670134393f781a"
+}

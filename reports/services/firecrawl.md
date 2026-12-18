@@ -1,5 +1,7 @@
 # Firecrawl and the cost of stopping early
 
+> **Follow-up.** The 6 versus 1 result below used a conservative input forecast. [The measured comparison](../measured.md) checks threatened requests against the actual budget and separates the repeat of these four questions from eight fresh ones.
+
 **The original comparison gave the API six passes and MCP one.** Five MCP attempts stopped at input admission. One subsequent model call with the same evidence recovered three of them. The host policy accounts for a meaningful part of the observed gap.
 
 We tested `firecrawl-mcp@3.43.0` against the service’s own API using GPT-5.4 mini (2026-03-17). Each job had a hidden follow-up. A pass required the specified source, displayed support, accurate values, a correct decision and compliance with the task rules. These are three repeats of each of four development tasks. The findings apply to the selected tools, host and budget.

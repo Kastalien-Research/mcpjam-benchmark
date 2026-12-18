@@ -1,5 +1,5 @@
 import { digest, ensure } from "../core.ts";
-import { limits, USD } from "../budget.ts";
+import { inferenceCost, limits, USD } from "../budget.ts";
 import { allowance } from "../counting.ts";
 import { grade } from "../passages/grade.ts";
 import { recompute } from "../passages/derive.ts";
@@ -18,6 +18,9 @@ export function results(batches: Batch[]) {
   const trials = rows.map(({ job, entry: e, label, verdict }, i) => {
     const m = obs[i],
       measurements = e.admissions;
+    const batch = batches.find((b) => b.manifest.design.label === label)!;
+    const position = batch.entries.findIndex((v) => v.id === job.id);
+    const interruptions = (batch.resumes ?? []).filter((c) => c.next === job.id);
     ensure(
       job.measured && job.literalCopies && measurements && e.countAllowance !== undefined,
       "Expected a measured job",
@@ -44,6 +47,16 @@ export function results(batches: Batch[]) {
     const allowed = measurements.filter((c) => c.turn < e.turns.length).length;
     const checkMs = measurements.reduce((s, c) => s + c.ms, 0);
     const rawCost = e.charge - e.countAllowance;
+    // Sunk calls that produced the last display before a forecast denial
+    // belong to both paths. Only subsequent generations and their own
+    // upstream requests can be attributed to continuing past that point.
+    const first = measurements[0]?.turn ?? e.turns.length;
+    const priorActions = e.turns.slice(0, first).flatMap((t) => t.actions).length;
+    const priorRequests = priorActions ? e.spans[priorActions - 1].exchanges[1] : 0;
+    const continuedPages = e.pages.slice(priorRequests).filter((p) => p.basis !== "blocked");
+    const extraModel = e.turns.slice(first).reduce((s, t) => s + inferenceCost(job.model, t.usage), 0);
+    const extraWork = extraModel + continuedPages.reduce((s, p) => s + p.cost, 0);
+    ensure(extraWork <= rawCost && (allowed > 0 || extraWork === 0), "Wrong cost after old stop");
     // Descriptive only. Rewrite just an existing decision string from
     // submitted values and retain procedure, evidence and format checks.
     const derived = recompute(rows[i]);
@@ -52,6 +65,9 @@ export function results(batches: Batch[]) {
     ensure(rawCost <= job.cap && checkMs <= e.ms + measurements.length, "Metering discrepancy");
     return {
       ...m,
+      firstInPair: +(position % 2 === 0),
+      interruptions: interruptions.map((r) => r.reason).join("|"),
+      restoredOpening: +interruptions.some((r) => r.restored),
       invalidParameters: e.parameterErrors?.length ?? 0,
       formatOnly: +(!m.strict && verdict.issues.every((issue) => issue.endsWith("wrong keys"))),
       recomputed,
@@ -67,6 +83,9 @@ export function results(batches: Batch[]) {
       threatened: +threatened,
       counts: measurements.length,
       allowed,
+      continuedTurns: e.turns.length - first,
+      continuedRequests: continuedPages.length,
+      continuedWorkUSD: extraWork / USD,
       checkMs,
       firstCountTurn: measurements.length ? measurements[0].turn + 1 : "",
       countHoldUSD: e.countAllowance / USD,
@@ -86,7 +105,7 @@ export function results(batches: Batch[]) {
       forecast: r.forecast,
       measured: r.count,
       remaining: limits.input - r.used - r.count,
-      actual: e.turns[r.turn]?.usage.input ?? "",
+      actual: e.turns.at(r.turn)?.usage.input ?? "",
       outcome: e.turns[r.turn] ? "executed" : e.packet.reason === "time" ? "time" : "over budget",
       countMs: r.ms,
       holdUSD: allowance(job.model, r.forecast) / USD,

@@ -1,5 +1,7 @@
 # How much does the search interface change a research result?
 
+> **Follow-up.** These are the original scores. A [literal-copy audit](measured.md#rechecking-the-earlier-study) adds one Tavily API pass. A [new paired experiment](measured.md) measures token use before refusing a turn and tests eight fresh questions.
+
 **Our host stopped an agent 17 times even though the next request fit its token budget.** With those stops in place, the direct APIs delivered 24 usable answers in 48 attempts. The MCP servers delivered 17. Giving each stopped agent just the denied turn, without another search, brought the counts to 25 and 22. The measured gap narrowed from seven jobs to three.
 
 The useful finding for server developers is where a job broke. Across the MCP attempts, we found **all 140 target passages returned by the services in the servers’ text replies**. Only 128 reached an actual model request in time. The agents submitted 96 correctly supported claims. Two agents supported every fact and still made a wrong decision.

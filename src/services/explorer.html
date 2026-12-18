@@ -47,7 +47,8 @@ select{display:block;width:100%;background:transparent;font-size:16px;font-weigh
 .cell.stop{background:repeating-linear-gradient(135deg,#603c29,#603c29 5px,#805239 5px,#805239 7px);color:#ffd8b1}
 .cell:hover,.cell[aria-pressed="true"]{outline:2px solid white;outline-offset:1px}
 .delta{border-left:1px solid #66817c;padding:5px 0 5px 27px}
-.delta strong{display:block;font:normal clamp(42px,4.8vw,59px)/1.15 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:-.035em;white-space:nowrap;color:#adf0d5}
+.delta strong{display:block;font:normal clamp(36px,3.7vw,47px)/1.15 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:-.035em;white-space:nowrap;color:#adf0d5}
+.delta strong span{font-size:.6em;letter-spacing:0}
 .delta strong.negative{color:#ffc296}
 .score p{font-size:13px;line-height:1.4;margin-top:6px}
 .legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:11px;font-size:12px;color:#d3e6e1}
@@ -98,7 +99,7 @@ a{color:var(--sea);text-underline-offset:3px}
 @media(max-width:720px){
  main{padding:13px 15px 32px}header{gap:4px}.brand{font-size:14px;gap:7px}.logo{width:22px}
  header small{font-size:9px}.lead{margin:22px 0 18px}
- .tools{grid-template-columns:1fr 1fr;gap:16px 10px;padding:12px 0 18px}.tools>label:first-child{grid-column:1/-1}
+ .tools{grid-template-columns:1fr 1fr;gap:16px 10px;padding:12px 0 18px;align-items:start}.tools>label:first-child{grid-column:1/-1}
  .switch{align-items:start}.switch strong{font-size:14px}.switch span span{font-size:12px}
  .score{display:block;padding:16px}.path{min-height:42px}.cells{gap:3px}.cell{font-size:12px;height:28px}
  .scoreHead small{display:none}.delta{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 16px;margin-top:12px;border:0;border-top:1px solid #66817c;padding:13px 0 0}
@@ -183,6 +184,8 @@ function focusPair(i){
     const [label,cls]=verdict(p),card=node("section",undefined,"card");
     const header=node("strong",(j?"MCP":"API")+"  ·  "+label,cls);
     card.append(header);focus.append(card);
+    card.append(node("span",p.first?"  /  Ran first":"  /  Ran second","meta"));
+    if(p.interruption)card.append(node("p",p.interruption==="tool-parameters"?"Resumed with the original paid first turn after a parameter rejection.":"Resumed after an interrupted attempt. This is the completed record.","meta"));
     if(oldStop(p)){
       const [turn,used,forecast]=p.checks[0];
       card.append(node("p","The old rule refuses turn "+turn+". The forecast of "+number(forecast)+" input tokens exceeds the remaining "+number(64000-used)+".","check halt"));
@@ -204,7 +207,10 @@ function focusPair(i){
       card.append(node("p","Turn "+turn+" "+(ran?"ran":p.reason==="time"?"ran out of time":"stopped")+". Measured "+number(count)+" of "+number(left)+" remaining. Forecast was "+number(forecast)+".",ran?"check":"check halt"));
     }
     const details=node("details");
-    details.open=supportedCount<3&&!p.issues.length&& !p.reason;
+    if(supportedCount<3&&!p.reason){
+      const defects=p.fields.filter(f=>!supported(f)).map(f=>f[0]+" — "+(f[5]||"literal copy excluded"));
+      card.append(node("p",defects.join(" · "),"stopText"));
+    }
     details.append(node("summary","Inspect claims and evidence"));
     for(const field of p.fields){
       const [name,value,target,where,ok,defect,copy,quote,url,cited]=field;
@@ -240,7 +246,10 @@ function render(change=false){
     const tr=node("tr"),td=node("td"),name=node("button",names[row.task]);
     name.dataset.pair=String(i);name.setAttribute("aria-label",names[row.task]+", round "+row.round);
     td.append(name);tr.append(td,node("td",row.round));
-    tr.addEventListener("click",()=>focusPair(i));
+    tr.addEventListener("click",()=>{
+      focusPair(i);
+      if(window.matchMedia("(max-width:720px)").matches)byId("focus").scrollIntoView({block:"start"});
+    });
     for(const [j,p] of row.paths.entries()){
       const [text,cls,glyph,kind]=verdict(p);
       totals[j]+=p.scores[idx];baseline[j]+=p.scores[0];
@@ -249,14 +258,18 @@ function render(change=false){
       cell.dataset.pair=String(i);
       cell.title=names[row.task]+", round "+row.round+", "+(j?"MCP":"API")+" — "+text;
       cell.setAttribute("aria-label",cell.title);
-      cell.addEventListener("click",()=>focusPair(i));
+      cell.addEventListener("click",()=>{
+        focusPair(i);
+        if(window.matchMedia("(max-width:720px)").matches)byId("focus").scrollIntoView({block:"start"});
+      });
       byId(j?"mcp":"api").append(cell);
     }
     tbody.append(tr);
   }
   byId("at").textContent=totals[0]+"/"+n;byId("mt").textContent=totals[1]+"/"+n;
   const diff=totals[1]-totals[0];
-  byId("difference").textContent=sign(100*diff/n,1)+" pp";
+  byId("difference").replaceChildren(sign(100*diff/n,1),node("span"," pp"));
+  byId("difference").setAttribute("aria-label",sign(100*diff/n,1)+" percentage points");
   byId("difference").classList.toggle("negative",diff<0);
   byId("caption").textContent=diff?Math.abs(diff)+" more "+(diff>0?"MCP":"API")+" "+(Math.abs(diff)===1?"pass":"passes")+" in "+n+" pairs.":"Equal pass counts in "+n+" pairs.";
   byId("mode").textContent=["Previous rules","Measurement only","Citation fix only","Live rules"][idx];

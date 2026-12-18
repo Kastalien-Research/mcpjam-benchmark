@@ -20,11 +20,15 @@
     "services:continue": "node src/services/continue.ts",
     "services:count": "node src/services/count.ts",
     "services:replay": "node src/services/replay.ts",
+    "measured:replay": "node src/services/replay.ts --dir evidence/measured --scheduled",
+    "measured:audit": "node src/services/regrade.ts",
+    "measured:sensitivity": "node src/services/sensitivity.ts",
+    "measured:rehearse": "node src/services/rehearse.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write src test",
     "check": "npm run typecheck && npm test",
-    "verify": "npm run check && npm run replay && npm run passages:replay && npm run services:replay && npm run services:continue"
+    "verify": "npm run check && npm run replay && npm run passages:replay && npm run services:replay && npm run services:continue && npm run measured:replay && npm run measured:audit && npm run measured:sensitivity"
   },
   "dependencies": {
     "@mcpjam/sdk": "12.5.0",
