@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { join } from "node:path";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { Budget, cumulativeCap, firstCap, money, spend } from "../budget.ts";
+import { Budget, cumulativeCap, firstCap, money, spend, USD } from "../budget.ts";
 import { digest, ensure, read, save } from "../core.ts";
 import { availableModels, secret } from "../credentials.ts";
 import { isLabel } from "../local.ts";
@@ -90,10 +90,26 @@ export function replay(root: string, label: string) {
   return { manifest, reports, complete };
 }
 
-async function execute(d: Design, root: string, project?: string, version?: string) {
+export function spendingLimit(d: Design, root: string, completeStudy = false) {
+  if (!completeStudy) return cumulativeCap;
+  const task = d.tasks[0];
+  ensure(
+    root === "runs" &&
+      d.mode === "live" &&
+      d.tasks.length === 1 &&
+      ["sqlite43", "node24", "python39", "prices"].includes(task) &&
+      d.ps.join(",") === providers.join(",") &&
+      [1, 2].includes(d.round) &&
+      d.label === "terra-full-" + task + "-r" + d.round,
+    "Only the eight remaining Terra batches can use the study extension",
+  );
+  return 30 * USD;
+}
+
+async function execute(d: Design, root: string, limit: number, project?: string, version?: string) {
   const dir = join(root, d.label);
   ensure(!existsSync(dir) && !spend(root, d.label).total, "Use a new batch label");
-  const ceiling = Math.min(firstCap, cumulativeCap - spend(root).total);
+  const ceiling = Math.min(firstCap, limit - spend(root).total);
   ensure(ceiling >= reservation, "Insufficient funds to reserve a native generation");
   const key = await secret("OPENAI_API_KEY", project, version);
   ensure((await availableModels(key)).includes(model), "Terra unavailable. No model substitution.");
@@ -112,7 +128,7 @@ async function execute(d: Design, root: string, project?: string, version?: stri
     ensure(!privateKeys.some((k) => s.includes(k)), "Credential in output. Stopping.");
     return s;
   };
-  const budget = new Budget(root, d.label, ceiling);
+  const budget = new Budget(root, d.label, ceiling, limit);
   const reports: Report[] = [];
   try {
     mkdirSync(dir, { mode: 0o700 });
@@ -197,6 +213,7 @@ async function main() {
       "secret-version": { type: "string" },
       frozen: { type: "boolean" },
       live: { type: "boolean" },
+      "complete-study": { type: "boolean" },
     },
   });
   ensure(positionals.length <= 1, "Use plan, run or replay");
@@ -214,10 +231,11 @@ async function main() {
     v.tasks.split(",") as FreshTask[],
     Number(v.round),
   );
+  const limit = spendingLimit(d, v.root, v["complete-study"]);
   if (op === "plan") {
     console.log("Preview only. Run with run --live to incur charges.");
     const exposure = spend(v.root).total;
-    const room = Math.max(0, Math.min(firstCap, cumulativeCap - exposure));
+    const room = Math.max(0, Math.min(firstCap, limit - exposure));
     console.log("Ledger exposure", money(exposure), "available for this batch", money(room));
     console.log(
       "Required headroom before each model request",
@@ -229,7 +247,7 @@ async function main() {
     return;
   }
   ensure(op === "run" && v.live && v.label, "Use run --live --label NAME for billable inference");
-  await execute(d, v.root, v.project, v["secret-version"]);
+  await execute(d, v.root, limit, v.project, v["secret-version"]);
 }
 if (import.meta.main)
   main().catch((e) => {
