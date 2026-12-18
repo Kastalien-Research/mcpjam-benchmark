@@ -1,0 +1,3301 @@
+{
+  "records": [
+    {
+      "link": {
+        "label": "terra-sql-r1",
+        "p": "exa",
+        "session": "terra-sql-r1-exa-sqlite49-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "4e0af6fd58343755da738582e85b74ee3285ac9ed4e513e6428acd526db82427",
+        "tool": "web_search_exa",
+        "responseHash": "640d685d2370b0ef4e30231e03241b046fdbb4b40e75d05fb3e75d52d4f33dad",
+        "apiHash": "1cf4b690a4382d51c6b47376f3c6f7d093242c2e17a354fc75c95eccd093dbab",
+        "mcpHash": "f2c40dd311092d06b62521e91cda67d960f671afcbaedc17306ae0544d345a66"
+      },
+      "ids": [
+        "fb8e0aa5590a299adcc6f79608a8bca1dcbcea4286eccf361cd884f04d696f02",
+        "fb8e0aa5590a299adcc6f79608a8bca1dcbcea4286eccf361cd884f04d696f02",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+          "urls": [
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657"
+          ]
+        },
+        {
+          "urlHash": "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+          "urls": [
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8"
+          ]
+        },
+        {
+          "urlHash": "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+          "urls": [
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079"
+          ]
+        },
+        {
+          "urlHash": "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+          "urls": [
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-sql-r1",
+        "p": "exa",
+        "session": "terra-sql-r1-exa-sqlite49-mcp",
+        "t": 2,
+        "i": 1,
+        "traceHash": "4e0af6fd58343755da738582e85b74ee3285ac9ed4e513e6428acd526db82427",
+        "tool": "web_search_exa",
+        "responseHash": "749a13e4fd456f1c753ed5e739f28a486f279b5f1f8af31deafb6bf4c11d247e",
+        "apiHash": "09a1daccc8329ee9fb70490776aa3b4bcfa4a7d98aae0b4ed683ceefe9d8d0bc",
+        "mcpHash": "f9bec221d0954b42ff9cedb80e944f8fc7786cbe5feeff9dd58a02b7be082ad6"
+      },
+      "ids": [
+        "2d894e342eee14938c003abcaeff93d623ce0a8ab1f66278a799d3910bfd74ed",
+        "2d894e342eee14938c003abcaeff93d623ce0a8ab1f66278a799d3910bfd74ed",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+          "urls": [
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a"
+          ]
+        },
+        {
+          "urlHash": "311bc77dd9fdb496c2f0b96faa312258a3f29f9232006bdb70a5be9f9836299a",
+          "urls": [
+            "311bc77dd9fdb496c2f0b96faa312258a3f29f9232006bdb70a5be9f9836299a",
+            "311bc77dd9fdb496c2f0b96faa312258a3f29f9232006bdb70a5be9f9836299a",
+            "311bc77dd9fdb496c2f0b96faa312258a3f29f9232006bdb70a5be9f9836299a",
+            "311bc77dd9fdb496c2f0b96faa312258a3f29f9232006bdb70a5be9f9836299a"
+          ]
+        },
+        {
+          "urlHash": "4a561b54f5b6b81562a6ee6d8f42871a0ee574906b4b72fd10bda940383ea6c9",
+          "urls": [
+            "4a561b54f5b6b81562a6ee6d8f42871a0ee574906b4b72fd10bda940383ea6c9",
+            "4a561b54f5b6b81562a6ee6d8f42871a0ee574906b4b72fd10bda940383ea6c9",
+            "4a561b54f5b6b81562a6ee6d8f42871a0ee574906b4b72fd10bda940383ea6c9",
+            "4a561b54f5b6b81562a6ee6d8f42871a0ee574906b4b72fd10bda940383ea6c9"
+          ]
+        },
+        {
+          "urlHash": "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+          "urls": [
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-sql-r1",
+        "p": "exa",
+        "session": "terra-sql-r1-exa-sqlite49-mcp",
+        "t": 2,
+        "i": 2,
+        "traceHash": "4e0af6fd58343755da738582e85b74ee3285ac9ed4e513e6428acd526db82427",
+        "tool": "web_search_exa",
+        "responseHash": "3c322b30addb087dc91c90339926e40b14f4641c7e0326401927a48eaad2f88f",
+        "apiHash": "37f3e52e1f99357dc504ff7cf6e1b14e90c28c8f4bc746227ad8df81d33fcdc7",
+        "mcpHash": "5346572d3470da3fea4c8453e379f233c1619092cc14145ea8783cb461cd2b3a"
+      },
+      "ids": [
+        "1d1cba1baf4cf4e667ff8629a48acd15883443f2b529c6a3a9d1524ce0031279",
+        "1d1cba1baf4cf4e667ff8629a48acd15883443f2b529c6a3a9d1524ce0031279",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "9fd745e5e62a5cd690c09ae222c89fdb3cddc56797580c23243cd7ec878b219c",
+          "urls": [
+            "9fd745e5e62a5cd690c09ae222c89fdb3cddc56797580c23243cd7ec878b219c",
+            "9fd745e5e62a5cd690c09ae222c89fdb3cddc56797580c23243cd7ec878b219c",
+            "9fd745e5e62a5cd690c09ae222c89fdb3cddc56797580c23243cd7ec878b219c",
+            "9fd745e5e62a5cd690c09ae222c89fdb3cddc56797580c23243cd7ec878b219c"
+          ]
+        },
+        {
+          "urlHash": "755a4eb668900aa5b1d8967a01c6c53b625f86bd3abc29837f02f9eb4ebbe939",
+          "urls": [
+            "755a4eb668900aa5b1d8967a01c6c53b625f86bd3abc29837f02f9eb4ebbe939",
+            "755a4eb668900aa5b1d8967a01c6c53b625f86bd3abc29837f02f9eb4ebbe939",
+            "755a4eb668900aa5b1d8967a01c6c53b625f86bd3abc29837f02f9eb4ebbe939",
+            "755a4eb668900aa5b1d8967a01c6c53b625f86bd3abc29837f02f9eb4ebbe939"
+          ]
+        },
+        {
+          "urlHash": "ac2dde401b4d9dc6e5788d472e12470ce6b14ff2ce479d6ae79a74baf40d4ddc",
+          "urls": [
+            "ac2dde401b4d9dc6e5788d472e12470ce6b14ff2ce479d6ae79a74baf40d4ddc",
+            "ac2dde401b4d9dc6e5788d472e12470ce6b14ff2ce479d6ae79a74baf40d4ddc",
+            "ac2dde401b4d9dc6e5788d472e12470ce6b14ff2ce479d6ae79a74baf40d4ddc",
+            "ac2dde401b4d9dc6e5788d472e12470ce6b14ff2ce479d6ae79a74baf40d4ddc"
+          ]
+        },
+        {
+          "urlHash": "427cb1cd9f22c706ff47d05f25a36826d1452db6359c38b7974ced77e62e32d4",
+          "urls": [
+            "427cb1cd9f22c706ff47d05f25a36826d1452db6359c38b7974ced77e62e32d4",
+            "427cb1cd9f22c706ff47d05f25a36826d1452db6359c38b7974ced77e62e32d4",
+            "427cb1cd9f22c706ff47d05f25a36826d1452db6359c38b7974ced77e62e32d4",
+            "427cb1cd9f22c706ff47d05f25a36826d1452db6359c38b7974ced77e62e32d4"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-sql-r1",
+        "p": "tavily",
+        "session": "terra-sql-r1-tavily-sqlite49-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "f18e6bd84ebd6ea6678edf99468609b11a06e5a77691852c88814c91384647f7",
+        "tool": "tavily_search",
+        "responseHash": "b4a00711f07bda2de3f857d091a88e2658c46f7d0e7b790176202c9aa4c2041a",
+        "apiHash": "ae60ebecf869d1202b5eba7b20e51cb39953dd978116adeb31d28267b0d73387",
+        "mcpHash": "2253de7053d3c68abb56861971d6b7144ed46e51bae969180e2a26f1f3d64ea2"
+      },
+      "ids": [
+        "d6b8160d66e48891385dfa85db46169a1b1764a8dc6fbdb8b707f0971d8340e4",
+        "d6b8160d66e48891385dfa85db46169a1b1764a8dc6fbdb8b707f0971d8340e4",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+          "urls": [
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa"
+          ],
+          "scores": [
+            0.8562122,
+            0.8562122,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-sql-r1",
+        "p": "perplexity",
+        "session": "terra-sql-r1-perplexity-sqlite49-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "37306260fa5fb9ed172a03aa12e6713940c66091791c540840bd3efd3af70246",
+        "tool": "perplexity_search",
+        "responseHash": "330828500ef5769b08866ac251ee20eeab95ea82541252accea61004504231c0",
+        "apiHash": "1392daaec2cda45e6dc85676afa58665637e3d349aeafc5f53822a39fb4718b2",
+        "mcpHash": "31c8b9b8a273f6da77f481510ea07f8650ec0a4c6d05ff12aa390f268a345b11"
+      },
+      "ids": [
+        "54b70fcbd7765e7bee54c5ce9cbbc9cffc8820b3fd0ff6f42532e243481139ab",
+        "54b70fcbd7765e7bee54c5ce9cbbc9cffc8820b3fd0ff6f42532e243481139ab",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+          "urls": [
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657"
+          ]
+        },
+        {
+          "urlHash": "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+          "urls": [
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-sql-r1",
+        "p": "perplexity",
+        "session": "terra-sql-r1-perplexity-sqlite49-mcp",
+        "t": 2,
+        "i": 1,
+        "traceHash": "37306260fa5fb9ed172a03aa12e6713940c66091791c540840bd3efd3af70246",
+        "tool": "perplexity_search",
+        "responseHash": "7721a001312b0e704a21befb4337438ba4e7120c1f910d6e3303da632aa9f51e",
+        "apiHash": "a891956e75aac39fa03b8f934790efe99a993a76876a78486aa8c3cb830254de",
+        "mcpHash": "b3a97c9d18ed0c602334a9999dc5b85d50926cc00a73fb8dec328ce3955c4aa7"
+      },
+      "ids": [
+        "93a3228469de5fb10787d7a03b18fc4fb585796f523d7601801328f98a5afc38",
+        "93a3228469de5fb10787d7a03b18fc4fb585796f523d7601801328f98a5afc38",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+          "urls": [
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-sql-r1",
+        "p": "perplexity",
+        "session": "terra-sql-r1-perplexity-sqlite49-mcp",
+        "t": 2,
+        "i": 2,
+        "traceHash": "37306260fa5fb9ed172a03aa12e6713940c66091791c540840bd3efd3af70246",
+        "tool": "perplexity_search",
+        "responseHash": "1a604dc42e3bdd9608fb7bf756dde1151e28442bdd5fcb76600f8d41cef1f694",
+        "apiHash": "db5d48131b3f325b090e4aa5d9250cc55685a1881d03db731a0ae34455296499",
+        "mcpHash": "3d4bbf4d92ca7a62c23cc4f34cdccc3959c5f55140f0b19b912d883593427a59"
+      },
+      "ids": [
+        "b7f6b880e3cab918e674c2b3547542de39e27dd30608181d72130b73e59714e6",
+        "b7f6b880e3cab918e674c2b3547542de39e27dd30608181d72130b73e59714e6",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+          "urls": [
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "firecrawl",
+        "session": "terra-node-r1-firecrawl-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "bfd94fa3d0af7ffd9da291f11d9bc1054e239eb001001404daadd51efc8c95de",
+        "tool": "firecrawl_search",
+        "responseHash": "a6bada3dcd72964337e950f2965495404da64441b67d3be8e076d09ca5971496",
+        "apiHash": "70bb163542889678ad96005eb516e4c7867d8ab30fc25feeb1abdb23d9fa6a3a",
+        "mcpHash": "852dbb7865c03277e29daa734d210e65a21926575eaf0868878549f1228c9dc3"
+      },
+      "ids": [
+        "c862f3f0b141ff02005aae6c2235ad12c8cee1fa01a2d2c3d5cb63a44f21af13",
+        "c862f3f0b141ff02005aae6c2235ad12c8cee1fa01a2d2c3d5cb63a44f21af13",
+        "c862f3f0b141ff02005aae6c2235ad12c8cee1fa01a2d2c3d5cb63a44f21af13",
+        "c862f3f0b141ff02005aae6c2235ad12c8cee1fa01a2d2c3d5cb63a44f21af13"
+      ],
+      "hits": [
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ]
+        },
+        {
+          "urlHash": "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+          "urls": [
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863"
+          ]
+        },
+        {
+          "urlHash": "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+          "urls": [
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6"
+          ]
+        },
+        {
+          "urlHash": "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+          "urls": [
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1"
+          ]
+        },
+        {
+          "urlHash": "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+          "urls": [
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "firecrawl",
+        "session": "terra-node-r1-firecrawl-node22-mcp",
+        "t": 3,
+        "i": 0,
+        "traceHash": "bfd94fa3d0af7ffd9da291f11d9bc1054e239eb001001404daadd51efc8c95de",
+        "tool": "firecrawl_search",
+        "responseHash": "f7bcd24ca6ae1f981ad4094483140a6c55d2bb0c82b6478bc6eb9c186e4c5978",
+        "apiHash": "306b5a007693ddd445cfbf74c2d54b7254a738ceb8521be7835d12cde1418223",
+        "mcpHash": "7904c1c4c6c1eef93c1fa9333936a6fe8bcb6be2852c4b57f348cc4d3ec30533"
+      },
+      "ids": [
+        "c526d398e1549fff3049161423ca7d796546bd80f194d3f86979cda4c0c22a75",
+        "c526d398e1549fff3049161423ca7d796546bd80f194d3f86979cda4c0c22a75",
+        "c526d398e1549fff3049161423ca7d796546bd80f194d3f86979cda4c0c22a75",
+        "c526d398e1549fff3049161423ca7d796546bd80f194d3f86979cda4c0c22a75"
+      ],
+      "hits": [
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ]
+        },
+        {
+          "urlHash": "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+          "urls": [
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f"
+          ]
+        },
+        {
+          "urlHash": "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+          "urls": [
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6"
+          ]
+        },
+        {
+          "urlHash": "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+          "urls": [
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7"
+          ]
+        },
+        {
+          "urlHash": "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+          "urls": [
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "exa",
+        "session": "terra-node-r1-exa-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "deb0ae73f218bc1e6f1868c52c5dba8980a07b11640c27daeaac3fc4b67588ea",
+        "tool": "web_search_advanced_exa",
+        "responseHash": "3ab915a099c4eaf9d4c63d4197e68d63dde472b5af632e37f2c146dac00c824a",
+        "apiHash": "ccd02e49da98d382b4fe8ff4489544b57092d420ceb112499d696e4c169e50bd",
+        "mcpHash": "e478bafddda29ac827f632a1f13c79d26d1dda1456a3905e4618904796962853"
+      },
+      "ids": [
+        "49befca7d09cc40ed4104c28abaa520e5a11777284fd996fbb7748da6b27b7b8",
+        "49befca7d09cc40ed4104c28abaa520e5a11777284fd996fbb7748da6b27b7b8",
+        "49befca7d09cc40ed4104c28abaa520e5a11777284fd996fbb7748da6b27b7b8",
+        "49befca7d09cc40ed4104c28abaa520e5a11777284fd996fbb7748da6b27b7b8"
+      ],
+      "hits": [
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ]
+        },
+        {
+          "urlHash": "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+          "urls": [
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956"
+          ]
+        },
+        {
+          "urlHash": "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+          "urls": [
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116"
+          ]
+        },
+        {
+          "urlHash": "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+          "urls": [
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b"
+          ]
+        },
+        {
+          "urlHash": "d3483a011d3f68a76909bd17672080c1c7722e7dc7e1233c0345c4ef73dd7742",
+          "urls": [
+            "d3483a011d3f68a76909bd17672080c1c7722e7dc7e1233c0345c4ef73dd7742",
+            "d3483a011d3f68a76909bd17672080c1c7722e7dc7e1233c0345c4ef73dd7742",
+            "d3483a011d3f68a76909bd17672080c1c7722e7dc7e1233c0345c4ef73dd7742",
+            "d3483a011d3f68a76909bd17672080c1c7722e7dc7e1233c0345c4ef73dd7742"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "exa",
+        "session": "terra-node-r1-exa-node22-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "deb0ae73f218bc1e6f1868c52c5dba8980a07b11640c27daeaac3fc4b67588ea",
+        "tool": "web_search_advanced_exa",
+        "responseHash": "8042d81475ae53e3bcd45d887c7f335d85b7e45c73cae31351a55dded257dff6",
+        "apiHash": "bba51b11587e8eed44c5fed67739c5935c85f053197cbe9bfd9c3f020ad5972a",
+        "mcpHash": "4c55a317d64c3ef2ab23ed45a9a696d1acd72ec7a5b5e43a0abdbd4f8915ccb8"
+      },
+      "ids": [
+        "35e29a8e5aef76f3b23fc90139f1673445c663edfa87f4eecc36c6f97e623168",
+        "35e29a8e5aef76f3b23fc90139f1673445c663edfa87f4eecc36c6f97e623168",
+        "35e29a8e5aef76f3b23fc90139f1673445c663edfa87f4eecc36c6f97e623168",
+        "35e29a8e5aef76f3b23fc90139f1673445c663edfa87f4eecc36c6f97e623168"
+      ],
+      "hits": [
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ]
+        },
+        {
+          "urlHash": "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+          "urls": [
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5"
+          ]
+        },
+        {
+          "urlHash": "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+          "urls": [
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a"
+          ]
+        },
+        {
+          "urlHash": "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+          "urls": [
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e"
+          ]
+        },
+        {
+          "urlHash": "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+          "urls": [
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "tavily",
+        "session": "terra-node-r1-tavily-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "bb8622eca9aada1ef9820995c9348e5090b96145b70fd688c3147e5e86bd0524",
+        "tool": "tavily_search",
+        "responseHash": "6c7899e24fb942752e0966f3db376ea75df09a0c87196cb779c5fb8680cf41b8",
+        "apiHash": "4163585fedda46beea19e7e84018784e011608c4f69b878bdc32110bde7c4244",
+        "mcpHash": "b634e5b5783be1e431e482cce567d4600e01b2092185616ea92403b3a7113ed1"
+      },
+      "ids": [
+        "e1532cba6fe184b60ea1df9494131871bc39bc1a355aaa78fd83b73fa33df0ad",
+        "e1532cba6fe184b60ea1df9494131871bc39bc1a355aaa78fd83b73fa33df0ad",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+          "urls": [
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a"
+          ],
+          "scores": [
+            0.81227237,
+            0.81227237,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+          "urls": [
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a"
+          ],
+          "scores": [
+            0.8095773,
+            0.8095773,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+          "urls": [
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0"
+          ],
+          "scores": [
+            0.7967673,
+            0.7967673,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ],
+          "scores": [
+            0.7913377,
+            0.7913377,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+          "urls": [
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e"
+          ],
+          "scores": [
+            0.630685,
+            0.630685,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+          "urls": [
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56"
+          ],
+          "scores": [
+            0.61566573,
+            0.61566573,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+          "urls": [
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b"
+          ],
+          "scores": [
+            0.5994265,
+            0.5994265,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+          "urls": [
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83"
+          ],
+          "scores": [
+            0.58575296,
+            0.58575296,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+          "urls": [
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5"
+          ],
+          "scores": [
+            0.5641585,
+            0.5641585,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+          "urls": [
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536"
+          ],
+          "scores": [
+            0.55187565,
+            0.55187565,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "tavily",
+        "session": "terra-node-r1-tavily-node22-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "bb8622eca9aada1ef9820995c9348e5090b96145b70fd688c3147e5e86bd0524",
+        "tool": "tavily_search",
+        "responseHash": "b2cacb8cb4be31e67704427e55d32a058e42d7adfb8db5bfd117062914380d2b",
+        "apiHash": "d82e2164d96be1a6a8a10c389dacbc849caa945321e890a9d13a47ba67aeaf9b",
+        "mcpHash": "0891f0bab3edbfc4babe5db11ef93fef176d5dc955af98bb8233b1efed1a7a99"
+      },
+      "ids": [
+        "6d9ddab3dfaf5fd93358eba21da0161afca4993c5cf8c14cbde0921f9ef654ac",
+        "6d9ddab3dfaf5fd93358eba21da0161afca4993c5cf8c14cbde0921f9ef654ac",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ],
+          "scores": [
+            0.7992857,
+            0.7992857,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+          "urls": [
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9"
+          ],
+          "scores": [
+            0.79613405,
+            0.79613405,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+          "urls": [
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356"
+          ],
+          "scores": [
+            0.7937462,
+            0.7937462,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+          "urls": [
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a"
+          ],
+          "scores": [
+            0.65390086,
+            0.65390086,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+          "urls": [
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40"
+          ],
+          "scores": [
+            0.64299315,
+            0.64299315,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+          "urls": [
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e"
+          ],
+          "scores": [
+            0.6389479,
+            0.6389479,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "86d9f14acd336ea71bd6551554bc8bc14a58e5463c8a29dd50e4745a7a39897c",
+          "urls": [
+            "86d9f14acd336ea71bd6551554bc8bc14a58e5463c8a29dd50e4745a7a39897c",
+            "86d9f14acd336ea71bd6551554bc8bc14a58e5463c8a29dd50e4745a7a39897c",
+            "86d9f14acd336ea71bd6551554bc8bc14a58e5463c8a29dd50e4745a7a39897c",
+            "86d9f14acd336ea71bd6551554bc8bc14a58e5463c8a29dd50e4745a7a39897c"
+          ],
+          "scores": [
+            0.6387226,
+            0.6387226,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+          "urls": [
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a"
+          ],
+          "scores": [
+            0.62452257,
+            0.62452257,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+          "urls": [
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4"
+          ],
+          "scores": [
+            0.59649193,
+            0.59649193,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "22c792865ca50afd66e55fb7628de8ff9bdb9bfd4ee5009552405e0b2557d602",
+          "urls": [
+            "22c792865ca50afd66e55fb7628de8ff9bdb9bfd4ee5009552405e0b2557d602",
+            "22c792865ca50afd66e55fb7628de8ff9bdb9bfd4ee5009552405e0b2557d602",
+            "22c792865ca50afd66e55fb7628de8ff9bdb9bfd4ee5009552405e0b2557d602",
+            "22c792865ca50afd66e55fb7628de8ff9bdb9bfd4ee5009552405e0b2557d602"
+          ],
+          "scores": [
+            0.5604632,
+            0.5604632,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "perplexity",
+        "session": "terra-node-r1-perplexity-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "7bc97f62d6e3c361320fa4f8f06eeb66db4023f671d129b00560ae30e3241d48",
+        "tool": "perplexity_search",
+        "responseHash": "8ec27c9e81cf56aba2009d080593b1bdedebaa6719340b25d28a4b2fc70383f9",
+        "apiHash": "90caa00612ed7939401ab838224e4dc2f363859abb70f978247414a2994778a6",
+        "mcpHash": "241df8c8bb7ff5747bf88cd09221a893e2ae86e974ef660e36a2f2d2d1895ac6"
+      },
+      "ids": [
+        "7d253d931ed2221c38dd45797f62137abf0db01b441f03197db557b81e9d25dd",
+        "7d253d931ed2221c38dd45797f62137abf0db01b441f03197db557b81e9d25dd",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ]
+        },
+        {
+          "urlHash": "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+          "urls": [
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c"
+          ]
+        },
+        {
+          "urlHash": "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+          "urls": [
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b"
+          ]
+        },
+        {
+          "urlHash": "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+          "urls": [
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7"
+          ]
+        },
+        {
+          "urlHash": "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+          "urls": [
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-node-r1",
+        "p": "perplexity",
+        "session": "terra-node-r1-perplexity-node22-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "7bc97f62d6e3c361320fa4f8f06eeb66db4023f671d129b00560ae30e3241d48",
+        "tool": "perplexity_search",
+        "responseHash": "cae7b9239b5621fb32fb435a2a42a83a6a96eaeff5f60387a41fc3517d5a4bd1",
+        "apiHash": "d949b8e0517feb0cb1d3d5dd6c4f7963d92aaa119e0de5806b47ad14f7d516a1",
+        "mcpHash": "3190473557de3938ede48fa09a22ad655b164dfce16f6efad61c3230b8505051"
+      },
+      "ids": [
+        "6f364aee7c719e0c425b045a88ddd4a8f0c0193f184febecc5a5542509f293ec",
+        "6f364aee7c719e0c425b045a88ddd4a8f0c0193f184febecc5a5542509f293ec",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ]
+        },
+        {
+          "urlHash": "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+          "urls": [
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6"
+          ]
+        },
+        {
+          "urlHash": "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+          "urls": [
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0"
+          ]
+        },
+        {
+          "urlHash": "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+          "urls": [
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7"
+          ]
+        },
+        {
+          "urlHash": "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+          "urls": [
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "firecrawl",
+        "session": "terra-python-r1-firecrawl-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "977e869a365b8a352e9350d09b9b56dee59a498f121349f5676ff75c2ab0045f",
+        "tool": "firecrawl_search",
+        "responseHash": "76c3771e0a87b32ce457fce81d33ad99953265a2ba8264c7f4787122977cfd19",
+        "apiHash": "6a19c93c5dbbde6bc4d2f420f99eaa39ba4903a868465a186b16b4c81559697b",
+        "mcpHash": "817a9d89da72c42ac69d8fbf430b4b90270efdd81cb8f2a419f00cc61684b250"
+      },
+      "ids": [
+        "5340439a8393ae60874972e371abce13b0b4f9c8f349751a42f41b30686b95d6",
+        "5340439a8393ae60874972e371abce13b0b4f9c8f349751a42f41b30686b95d6",
+        "5340439a8393ae60874972e371abce13b0b4f9c8f349751a42f41b30686b95d6",
+        "5340439a8393ae60874972e371abce13b0b4f9c8f349751a42f41b30686b95d6"
+      ],
+      "hits": []
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "exa",
+        "session": "terra-python-r1-exa-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "bd462f3d5206b0e7f26d7f0cc976bdf080100d4c7be82aa1e089aae34444fc7f",
+        "tool": "web_search_exa",
+        "responseHash": "11a0022176c82066783c2a4f3c6382e324ee7737a00df1c1ec877771378deea2",
+        "apiHash": "0ebc1aefc9f51e2679dcb4706c002bc8621116bac39ab3a375b5b6aa18323225",
+        "mcpHash": "dbf81d82dea3a5b743a1d40071596685227a22b4dd8d63d24bcb2cc9114cf283"
+      },
+      "ids": [
+        "431ad6f7b803731c4100d344e603053b4d05a54de3381d6ccb9ea675db082f39",
+        "431ad6f7b803731c4100d344e603053b4d05a54de3381d6ccb9ea675db082f39",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+          "urls": [
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "exa",
+        "session": "terra-python-r1-exa-python312-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "bd462f3d5206b0e7f26d7f0cc976bdf080100d4c7be82aa1e089aae34444fc7f",
+        "tool": "web_search_exa",
+        "responseHash": "a80cfd995c66e699fc4a7edd33d15b39e7ba65a82a2de17c8755dfd50ed2d8c1",
+        "apiHash": "6716991628072c0a646a7c8bbd70d356418ee80b2d7f3e0bffb6aa4081f0f194",
+        "mcpHash": "1c8458e8988f781c4b19ad2ca79f4c58add5b0051963c0748a4b1c32da399eb7"
+      },
+      "ids": [
+        "d9ee0ee397c2168aab306d08edeb864308c4e65672ec1073cb3aa97d0649d4b9",
+        "d9ee0ee397c2168aab306d08edeb864308c4e65672ec1073cb3aa97d0649d4b9",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+          "urls": [
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "tavily",
+        "session": "terra-python-r1-tavily-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "bd25268fcfe845c4d841003f5e27f93fbae67ad42a0580bbc2a56504cb0216d7",
+        "tool": "tavily_search",
+        "responseHash": "728cc3368076788cd111c08acd1695b86e96461b4578b78ead35e0b004415cd0",
+        "apiHash": "ffde863039751fac1a523dcbd793d57c4a7fb15749ef1c048a43f97b2e310904",
+        "mcpHash": "909d64862ee5a9e0ad7275ba458e46bfe58738cbbfc714559d0f44c7e34ee08a"
+      },
+      "ids": [
+        "df179ed56f28eb12852c844a5268e8501543b36ce58cf892cd27bb26ace83623",
+        "df179ed56f28eb12852c844a5268e8501543b36ce58cf892cd27bb26ace83623",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+          "urls": [
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1"
+          ],
+          "scores": [
+            0.8465777,
+            0.8465777,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "tavily",
+        "session": "terra-python-r1-tavily-python312-mcp",
+        "t": 3,
+        "i": 0,
+        "traceHash": "bd25268fcfe845c4d841003f5e27f93fbae67ad42a0580bbc2a56504cb0216d7",
+        "tool": "tavily_search",
+        "responseHash": "dcf050d58ba8cbcd7e7f10742de9f001afb44f9828de6b0fb944662f6340b4dd",
+        "apiHash": "1dd09a5c7cfa10792f83cc747ebf9ca9c3463c21778b35b8911e391302968e01",
+        "mcpHash": "c2734a14cd80f0eef1ae7d7cf9072bef20526fa7d5db207ac36d6b8b34c2e598"
+      },
+      "ids": [
+        "ff96fbcc2304a2cf733b622bb32619de56f7179adfc2ae6ee355bab3fa4ab70c",
+        "ff96fbcc2304a2cf733b622bb32619de56f7179adfc2ae6ee355bab3fa4ab70c",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+          "urls": [
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1"
+          ],
+          "scores": [
+            0.6072557,
+            0.6072557,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "tavily",
+        "session": "terra-python-r1-tavily-python312-mcp",
+        "t": 4,
+        "i": 0,
+        "traceHash": "bd25268fcfe845c4d841003f5e27f93fbae67ad42a0580bbc2a56504cb0216d7",
+        "tool": "tavily_search",
+        "responseHash": "d9337349b62c378beb6d9f915c16576ef455874154ade444c9fb5a5806166804",
+        "apiHash": "a149fc17ef1fb80be1ffa2ba4257708d3dbbe4c2d16680396bcf6b44ca0486e5",
+        "mcpHash": "95220d7aaa3864859bec32bf4dff2e7f63d81f3f12e97ccf6678bf680e8e699a"
+      },
+      "ids": [
+        "d26e0e8b3fb766b4f4e1e6c008fe16b73681d972b3511ee8d77b4d1413ff377d",
+        "d26e0e8b3fb766b4f4e1e6c008fe16b73681d972b3511ee8d77b4d1413ff377d",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "7d561fd695d5806b23d74e0a375b5c25e9cbb46709a9add3fad24e456749506e",
+          "urls": [
+            "7d561fd695d5806b23d74e0a375b5c25e9cbb46709a9add3fad24e456749506e",
+            "7d561fd695d5806b23d74e0a375b5c25e9cbb46709a9add3fad24e456749506e",
+            "7d561fd695d5806b23d74e0a375b5c25e9cbb46709a9add3fad24e456749506e",
+            "7d561fd695d5806b23d74e0a375b5c25e9cbb46709a9add3fad24e456749506e"
+          ],
+          "scores": [
+            0.8645393,
+            0.8645393,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "perplexity",
+        "session": "terra-python-r1-perplexity-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "004ec807f7123bd2cd4a24bad7818b150c8f062c531d69c962b39baae59c6a06",
+        "tool": "perplexity_search",
+        "responseHash": "e894ffbe60608feb3f7d102e3c98c6eb1bd5fbb60229f8decafa5dcefb849693",
+        "apiHash": "f818561ea3a436f8a12a03e27cede129cb0631b22076a146d52650d36d4864d3",
+        "mcpHash": "538fb2f27cc4525b5ce33038410c53b04f8e3ca0e52195d2f1f225ba8c2bec9a"
+      },
+      "ids": [
+        "bcaf198f06d94c2ec71e2c785b3a13118e42854777c4b89a0fa3b731acc1761e",
+        "bcaf198f06d94c2ec71e2c785b3a13118e42854777c4b89a0fa3b731acc1761e",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+          "urls": [
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-python-r1",
+        "p": "perplexity",
+        "session": "terra-python-r1-perplexity-python312-mcp",
+        "t": 2,
+        "i": 1,
+        "traceHash": "004ec807f7123bd2cd4a24bad7818b150c8f062c531d69c962b39baae59c6a06",
+        "tool": "perplexity_search",
+        "responseHash": "7c8231b81a107ea1e98b8bd544cddb8e9876c52c8881cffc9ec20330c7ffe30a",
+        "apiHash": "e2e1673a6788875f56a914b1f74c47f040937d136fadef26f8608f3ac666e4fd",
+        "mcpHash": "c789b74e4295cee6b3b05fad6bdb73dca311e5008faa51ede2fbb8ae322e889a"
+      },
+      "ids": [
+        "aa19fd85d15625571106e9f3d0d92607d7ebc88871f0e0c05ede64cfde41dece",
+        "aa19fd85d15625571106e9f3d0d92607d7ebc88871f0e0c05ede64cfde41dece",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+          "urls": [
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-bls-r1",
+        "p": "firecrawl",
+        "session": "terra-bls-r1-firecrawl-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "6f12313999927c86cc0270f5f395276433a8f2ebd7827c80aae33635bdcdeb82",
+        "tool": "firecrawl_search",
+        "responseHash": "83dac03c35d5df6523a52a6fc0b1e33e5421bc8f0f700535b178a9b5c9988b77",
+        "apiHash": "c633fc2b0c8cfd548df81c1f216822d274dd94c8a5fed51dc169afa4831f2e27",
+        "mcpHash": "59923327a96da2dd914e06d310fa5be8e3befd71fc98b3b73941e96aa5d12b6d"
+      },
+      "ids": [
+        "098bdf0dd76c6c2f3ce2cba25c879aacee2d3ed74a7e85a432a0bb03dc30bf85",
+        "098bdf0dd76c6c2f3ce2cba25c879aacee2d3ed74a7e85a432a0bb03dc30bf85",
+        "098bdf0dd76c6c2f3ce2cba25c879aacee2d3ed74a7e85a432a0bb03dc30bf85",
+        "098bdf0dd76c6c2f3ce2cba25c879aacee2d3ed74a7e85a432a0bb03dc30bf85"
+      ],
+      "hits": []
+    },
+    {
+      "link": {
+        "label": "terra-bls-r1",
+        "p": "exa",
+        "session": "terra-bls-r1-exa-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "8becd646b77628342992ae2fc2f50edcf8af9c0d1f993ed659e10104743cb084",
+        "tool": "web_search_exa",
+        "responseHash": "a6f2657106a974187e118437131e136aa6ac4c75f17ac915dca2a5e75c06bc65",
+        "apiHash": "99e903947fe9334902eb2f5f56d36534cdfef28dc8f15bb295eb0211427a3fa5",
+        "mcpHash": "2502d4ef78e3595e05df812ccba23b4b5331b0a15e2e4e2b274224dcd824688d"
+      },
+      "ids": [
+        "6d70a8ec6ec157d95949a57db55eb907201e0a4b99d03d3fa64b6b9cc2815e08",
+        "6d70a8ec6ec157d95949a57db55eb907201e0a4b99d03d3fa64b6b9cc2815e08",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+          "urls": [
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-bls-r1",
+        "p": "exa",
+        "session": "terra-bls-r1-exa-employment-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "8becd646b77628342992ae2fc2f50edcf8af9c0d1f993ed659e10104743cb084",
+        "tool": "web_search_exa",
+        "responseHash": "5fbe8551908092698713341303766a6198a867b02ef6cc55d66bafe30238d458",
+        "apiHash": "2aec80ce73801ffb9b47f1e65b70b8c7451ca3adccab664f8522016f1f33279f",
+        "mcpHash": "c4d05fdc6eacc42da04e1b6d4bf3986180213b63d4534538384f7f8ef325fe37"
+      },
+      "ids": [
+        "f4d2d1ca29c309b8ab569457b5d5d0ae8d3fd72867c9a3611294267b5fddfead",
+        "f4d2d1ca29c309b8ab569457b5d5d0ae8d3fd72867c9a3611294267b5fddfead",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+          "urls": [
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-bls-r1",
+        "p": "tavily",
+        "session": "terra-bls-r1-tavily-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "9cc8269d882724ed1c70efa70a5bb5ba2507a40a8a6607c87f0c3ae6e8ae902e",
+        "tool": "tavily_search",
+        "responseHash": "61c96c453d9d1511a2de4ded099ae2eb7f435f03707be0b55113fe47d994d746",
+        "apiHash": "2a961b779ed5a2a9a703a7eef69be7b7d4306413005af2843effab7693382878",
+        "mcpHash": "526720f26e2d84672042d31d769012351ef538c3ece8f40a65df1137fe3d23ba"
+      },
+      "ids": [
+        "ed59604b96bf38725809a1249f7a84f0424a5ad257e982b798b8bd092caa5baf",
+        "ed59604b96bf38725809a1249f7a84f0424a5ad257e982b798b8bd092caa5baf",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+          "urls": [
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5"
+          ],
+          "scores": [
+            0.8010035,
+            0.8010035,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+          "urls": [
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063"
+          ],
+          "scores": [
+            0.77218723,
+            0.77218723,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-bls-r1",
+        "p": "tavily",
+        "session": "terra-bls-r1-tavily-employment-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "9cc8269d882724ed1c70efa70a5bb5ba2507a40a8a6607c87f0c3ae6e8ae902e",
+        "tool": "tavily_search",
+        "responseHash": "1efe004ec96d027637d649f84b13bbaa246574b292427d5620b0a96d39f58200",
+        "apiHash": "1e6bbe6d787bc7c81578fed13eb16745d985ce770ee08d6f31f6e05c3ec48c7a",
+        "mcpHash": "5cf8265f15b08d50247d84b4100c7c10b0b1807b18d74bb38254fdb88073c91c"
+      },
+      "ids": [
+        "c4ccd86e42dea28fa1fdf1b00804facad25090a048a078515f776ac2963dcf4f",
+        "c4ccd86e42dea28fa1fdf1b00804facad25090a048a078515f776ac2963dcf4f",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+          "urls": [
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1"
+          ],
+          "scores": [
+            0.741674,
+            0.741674,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-bls-r1",
+        "p": "perplexity",
+        "session": "terra-bls-r1-perplexity-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "3ffab5254e14f776a87dc8421e7c5440eebb9605dcbfc907af845cde4c2c1895",
+        "tool": "perplexity_search",
+        "responseHash": "0535aa5cf904992e3ec4150f1ea822968864a1292246d225243ea52b6d8d774e",
+        "apiHash": "bdc8ab1b17cb5f5bf0076f27ea21ffb7f831e71845d6c42ef19852717f1f9d1c",
+        "mcpHash": "8f81f0319488a1ca3bbacbfb53877173d9bf1497ce92ac167a42e2d4b4c40b24"
+      },
+      "ids": [
+        "909f108d85c8cc9c08a0250ef5cbb2067f70b3671e20f73356307e88d58eb477",
+        "909f108d85c8cc9c08a0250ef5cbb2067f70b3671e20f73356307e88d58eb477",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+          "urls": [
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5"
+          ]
+        },
+        {
+          "urlHash": "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+          "urls": [
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-bls-r1",
+        "p": "perplexity",
+        "session": "terra-bls-r1-perplexity-employment-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "3ffab5254e14f776a87dc8421e7c5440eebb9605dcbfc907af845cde4c2c1895",
+        "tool": "perplexity_search",
+        "responseHash": "954804e6b7ed94519889a48f167bf801821e786c4f9af37150670f57de8a94a4",
+        "apiHash": "1a0831487a1e6d73a789ac24c0eb58c6ddc759832c5a79efc056d51748232291",
+        "mcpHash": "07e4bde63e3d0a7de356c38aa9f613c8a00753b3b070f508ab54516e2724387a"
+      },
+      "ids": [
+        "4107c4ddb2583e04018ee598fa8bf83b70e8705ea95c307a9d3fd04097459346",
+        "4107c4ddb2583e04018ee598fa8bf83b70e8705ea95c307a9d3fd04097459346",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+          "urls": [
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "exa",
+        "session": "terra-core-r2-exa-sqlite49-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "bdc05d17df31c94eec38122c9a6f831e209f4558e0b4dd7ff515da9c29e11c7f",
+        "tool": "web_search_exa",
+        "responseHash": "45effcb110d030ab2e8ab15150b175e5265df105e9e369db4bed1c6507fa16a2",
+        "apiHash": "75047da290379fd1111f1b6b972448bbe1b226741c4b108f7b9f3c92821a7c7a",
+        "mcpHash": "78186c6b2477729c600d64d81ff717dfadaeb42c3a63958a78ad4d7a48570cb1"
+      },
+      "ids": [
+        "4e1458abf1097ea94fe89018be263fb7074ae82f228c9fd619f256756436133f",
+        "4e1458abf1097ea94fe89018be263fb7074ae82f228c9fd619f256756436133f",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+          "urls": [
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657"
+          ]
+        },
+        {
+          "urlHash": "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+          "urls": [
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8",
+            "100cf2989007d22b737ad3db856878867cc711548ea89d168b24b41ae098c5e8"
+          ]
+        },
+        {
+          "urlHash": "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+          "urls": [
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079",
+            "3660ac5534516eaef175c7a5cfb8b656f9e5c486e650d9d96ca7324c4d30a079"
+          ]
+        },
+        {
+          "urlHash": "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+          "urls": [
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6",
+            "6a395f988be8f68c79cd194439d36f2488f87f4e10d1916afe7d82cafb4c57a6"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "tavily",
+        "session": "terra-core-r2-tavily-sqlite49-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "fd02ee179942582b89e532ccc51f589693b1cf36c296536effe746f26b0acedc",
+        "tool": "tavily_search",
+        "responseHash": "47f296c46edf99e20971e2e5e4554d2878c87800d858507665ac3e33a0250659",
+        "apiHash": "0ce4932c0d68c89306629a67e88610a0b89ae1e22345e59d47fdc70c8fa2c82a",
+        "mcpHash": "fa56902a07b7afed56ff9afc37fde4432e098865e7e62518da4ae75755335127"
+      },
+      "ids": [
+        "ae6e41f1a23032072942a22647c57b3d0742fd147870654344a1a5812fb1dc86",
+        "ae6e41f1a23032072942a22647c57b3d0742fd147870654344a1a5812fb1dc86",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+          "urls": [
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa",
+            "364ddce596fc3a08bc0ec8dc901300f9e78d10fe14cd81328bdf51252d7f9daa"
+          ],
+          "scores": [
+            0.8456877,
+            0.8456877,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "tavily",
+        "session": "terra-core-r2-tavily-sqlite49-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "fd02ee179942582b89e532ccc51f589693b1cf36c296536effe746f26b0acedc",
+        "tool": "tavily_search",
+        "responseHash": "d575a82e59d2d52f538b92b10fa36d35631f0a972f5696f6c849d4d063069dce",
+        "apiHash": "e54dd79340bd046d2242cc4138797e84bc0ef4c61c750c36353c21bbf18c759f",
+        "mcpHash": "0c0a03f6146863db8baa8115eaff7fc21b9b91e1c8f83e4971d1708546d8a92c"
+      },
+      "ids": [
+        "82f5d01b94b38cb38f1003458ee9a6b09869aeb5aad5c78c2f51e9d830678ad0",
+        "82f5d01b94b38cb38f1003458ee9a6b09869aeb5aad5c78c2f51e9d830678ad0",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+          "urls": [
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15",
+            "f05d31b7abf7ae48b8a0fd91443d41be1a82c617aa2cf50fd6171b2046088f15"
+          ],
+          "scores": [
+            0.8449215,
+            0.8449215,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "tavily",
+        "session": "terra-core-r2-tavily-sqlite49-mcp",
+        "t": 2,
+        "i": 1,
+        "traceHash": "fd02ee179942582b89e532ccc51f589693b1cf36c296536effe746f26b0acedc",
+        "tool": "tavily_search",
+        "responseHash": "557bb21d70df6fc846eb000f23bc12f3d04855e1ca8a31b51d8107dad56e26cb",
+        "apiHash": "17ff0b851662ee322ba5bffb4fb232f750d45747e9623605cd81fe57c0436e20",
+        "mcpHash": "f6c01bef746ea148bb9448318aeba02a8ce995552eab75269cbf07c4973eb1c7"
+      },
+      "ids": [
+        "eb405db1310fda6951657f7b9915d20b5b20d9ddbfb706f6d7054fa298d14d8c",
+        "eb405db1310fda6951657f7b9915d20b5b20d9ddbfb706f6d7054fa298d14d8c",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+          "urls": [
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2"
+          ],
+          "scores": [
+            0.8631611,
+            0.8631611,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "perplexity",
+        "session": "terra-core-r2-perplexity-sqlite49-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "da8c1446a7f23ad1a1bdef9be46ce6f7060b89309086003c35a8d8c9ebdba451",
+        "tool": "perplexity_search",
+        "responseHash": "1df39ad493496ae8d42fdbb38601d6945d431fa288f082134af52e9848e5983a",
+        "apiHash": "efd14d87952cc19a202d39f1010f7fb8e0b46f571cde192f509efd7ab1349697",
+        "mcpHash": "540a9955db52a47fa1f388b0e3082bcd2f2ab8cc6d260954da6a5d3706b272eb"
+      },
+      "ids": [
+        "4d4e19e489e4a16e55da366bf96c0ce1daa7cd10bef04a13e3deae7ac5929dfe",
+        "4d4e19e489e4a16e55da366bf96c0ce1daa7cd10bef04a13e3deae7ac5929dfe",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+          "urls": [
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657",
+            "4a64f11f485f27b53848974a1210f6aa64729ac8a0c271965e3bdc8d2c4e9657"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "perplexity",
+        "session": "terra-core-r2-perplexity-sqlite49-mcp",
+        "t": 2,
+        "i": 1,
+        "traceHash": "da8c1446a7f23ad1a1bdef9be46ce6f7060b89309086003c35a8d8c9ebdba451",
+        "tool": "perplexity_search",
+        "responseHash": "664a4fdd8773027a0f36504bd4d230996261d0ab0d9fcc1af03d2f956e9b6118",
+        "apiHash": "fa638afebe119beebd3e215069a7a6334d7104dcf121796919835b3f1813c2af",
+        "mcpHash": "113f13a78ff872331f49a8eb62f55f614d5b197133771f011ca598803b153b62"
+      },
+      "ids": [
+        "aa62d3f7022ef466da95311e45942e1d5e058ad8076a93eaaca2e471e709ac93",
+        "aa62d3f7022ef466da95311e45942e1d5e058ad8076a93eaaca2e471e709ac93",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+          "urls": [
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a",
+            "6dd6f291594d3deb62923bb66c12e34c3c94c5bb88e78da09b5591efa171ce4a"
+          ]
+        },
+        {
+          "urlHash": "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+          "urls": [
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336",
+            "b9ddfdee05e44648ee5f06f7d365cdea4a2dd81856a36d87a880c401ea90b336"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "perplexity",
+        "session": "terra-core-r2-perplexity-sqlite49-mcp",
+        "t": 2,
+        "i": 2,
+        "traceHash": "da8c1446a7f23ad1a1bdef9be46ce6f7060b89309086003c35a8d8c9ebdba451",
+        "tool": "perplexity_search",
+        "responseHash": "b1ce4c098d422c6a841cdf7575833174b64d918becb543c329d40a7007d2818f",
+        "apiHash": "55a062a7a491fb5832ebd6c9c31ed12e0c4fcbbd82474fd95123b279d93d04b5",
+        "mcpHash": "cb54fe81c4e8c71749594a56bb09c7c221929fdcc38278a2577046500038f030"
+      },
+      "ids": [
+        "2c1e5a45376fae8edd5fac5c4ea523cc2970d382ed75d6bacd81f7f214fb8b48",
+        "2c1e5a45376fae8edd5fac5c4ea523cc2970d382ed75d6bacd81f7f214fb8b48",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+          "urls": [
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2",
+            "b64e60fc94fe6c7822a02633c16e88b2f4ac997ac009b2fc52db6b80e85d3bf2"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "firecrawl",
+        "session": "terra-core-r2-firecrawl-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "064197550b2ad7eb37b362d0f9c4712c3c42adca71e2c0366ad2fb21a29c6cbb",
+        "tool": "firecrawl_search",
+        "responseHash": "3fbdbe0862f54944e9d7ebb5d101f911a7978d081d0002e0d71b549c6ef2c024",
+        "apiHash": "a26e5cd5b3fc87663ffd012fc01200cdac2e61df8528a72bb3aea74cc923c75a",
+        "mcpHash": "34536f9af54f77eeaf177a00f1a103aa59b0f354c914f19307150028ff757985"
+      },
+      "ids": [
+        "1a8a9ad8f0d813b8cdc740b9695ea650ad2be07041a35d7b26de33238bdb6e85",
+        "1a8a9ad8f0d813b8cdc740b9695ea650ad2be07041a35d7b26de33238bdb6e85",
+        "1a8a9ad8f0d813b8cdc740b9695ea650ad2be07041a35d7b26de33238bdb6e85",
+        "1a8a9ad8f0d813b8cdc740b9695ea650ad2be07041a35d7b26de33238bdb6e85"
+      ],
+      "hits": [
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ]
+        },
+        {
+          "urlHash": "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+          "urls": [
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863"
+          ]
+        },
+        {
+          "urlHash": "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+          "urls": [
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6",
+            "a7dc3891b274cdf2e74108771154f1fbb94894d69612951f55b12b73076a50b6"
+          ]
+        },
+        {
+          "urlHash": "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+          "urls": [
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1"
+          ]
+        },
+        {
+          "urlHash": "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+          "urls": [
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f",
+            "18e63e203934fa682e3b97e634636209a7d7ed7dbfdc7796925e8f89de3d9b6f"
+          ]
+        },
+        {
+          "urlHash": "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+          "urls": [
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0"
+          ]
+        },
+        {
+          "urlHash": "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+          "urls": [
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4"
+          ]
+        },
+        {
+          "urlHash": "ea8f0396f3e9a483883e695bff26113371ef1e3e301c70dd92006b92cb9a7d06",
+          "urls": [
+            "ea8f0396f3e9a483883e695bff26113371ef1e3e301c70dd92006b92cb9a7d06",
+            "ea8f0396f3e9a483883e695bff26113371ef1e3e301c70dd92006b92cb9a7d06",
+            "ea8f0396f3e9a483883e695bff26113371ef1e3e301c70dd92006b92cb9a7d06",
+            "ea8f0396f3e9a483883e695bff26113371ef1e3e301c70dd92006b92cb9a7d06"
+          ]
+        },
+        {
+          "urlHash": "2d6ee6cc5fe3835bae77761537eeefed5783c4960f278f886852d27cdcbcf193",
+          "urls": [
+            "2d6ee6cc5fe3835bae77761537eeefed5783c4960f278f886852d27cdcbcf193",
+            "2d6ee6cc5fe3835bae77761537eeefed5783c4960f278f886852d27cdcbcf193",
+            "2d6ee6cc5fe3835bae77761537eeefed5783c4960f278f886852d27cdcbcf193",
+            "2d6ee6cc5fe3835bae77761537eeefed5783c4960f278f886852d27cdcbcf193"
+          ]
+        },
+        {
+          "urlHash": "b6b7e68b7ac90a45d99fec5ec782a1659cf2bf935ecc027f47dfd4835edd6557",
+          "urls": [
+            "b6b7e68b7ac90a45d99fec5ec782a1659cf2bf935ecc027f47dfd4835edd6557",
+            "b6b7e68b7ac90a45d99fec5ec782a1659cf2bf935ecc027f47dfd4835edd6557",
+            "b6b7e68b7ac90a45d99fec5ec782a1659cf2bf935ecc027f47dfd4835edd6557",
+            "b6b7e68b7ac90a45d99fec5ec782a1659cf2bf935ecc027f47dfd4835edd6557"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "firecrawl",
+        "session": "terra-core-r2-firecrawl-node22-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "064197550b2ad7eb37b362d0f9c4712c3c42adca71e2c0366ad2fb21a29c6cbb",
+        "tool": "firecrawl_search",
+        "responseHash": "b9b7863260cae2f79102c7fa380b6f06ad561a98da245fabc87eec6283a6c431",
+        "apiHash": "6493602431b0bf688f3c49fabce72713e376197430ff158cd38cf0266371a323",
+        "mcpHash": "e1c4bd6a298cfe09343f0968de83aad51ff665db2aa23baeabe5263709de2e7f"
+      },
+      "ids": [
+        "96229af9e4748c076ae0be4bd2f00a079a28c6bf40d103d06c1d4ccc6d1db844",
+        "96229af9e4748c076ae0be4bd2f00a079a28c6bf40d103d06c1d4ccc6d1db844",
+        "96229af9e4748c076ae0be4bd2f00a079a28c6bf40d103d06c1d4ccc6d1db844",
+        "96229af9e4748c076ae0be4bd2f00a079a28c6bf40d103d06c1d4ccc6d1db844"
+      ],
+      "hits": [
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ]
+        },
+        {
+          "urlHash": "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+          "urls": [
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f",
+            "52d79b835e7eeaf6d08161b8b46a71f71f9c02369d428c6adc7819a76c86090f"
+          ]
+        },
+        {
+          "urlHash": "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+          "urls": [
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6",
+            "7deaa2f6a1133c3e4349aa9e7017ebcbb90d5a3a4ab11fda1749bd28bfafa9a6"
+          ]
+        },
+        {
+          "urlHash": "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+          "urls": [
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863",
+            "f4cda31ba33b0cb07551879256ebbb0167b1c89c48a8c7d364b9a12cfaf0d863"
+          ]
+        },
+        {
+          "urlHash": "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+          "urls": [
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7"
+          ]
+        },
+        {
+          "urlHash": "59d5500e56e7080bf9ceb8e514e77f996e1940487f3cc98db00c87faedc8ee71",
+          "urls": [
+            "59d5500e56e7080bf9ceb8e514e77f996e1940487f3cc98db00c87faedc8ee71",
+            "59d5500e56e7080bf9ceb8e514e77f996e1940487f3cc98db00c87faedc8ee71",
+            "59d5500e56e7080bf9ceb8e514e77f996e1940487f3cc98db00c87faedc8ee71",
+            "59d5500e56e7080bf9ceb8e514e77f996e1940487f3cc98db00c87faedc8ee71"
+          ]
+        },
+        {
+          "urlHash": "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+          "urls": [
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1",
+            "2a46e5560cc46d9e958d646be7e24c6029e6f301d9744a9bf9afc0ce7918d4d1"
+          ]
+        },
+        {
+          "urlHash": "4f3a7422a9b8e0aa94230cb2c4431cb30b8e456c93aad3a17793a6d6c9e04e05",
+          "urls": [
+            "4f3a7422a9b8e0aa94230cb2c4431cb30b8e456c93aad3a17793a6d6c9e04e05",
+            "4f3a7422a9b8e0aa94230cb2c4431cb30b8e456c93aad3a17793a6d6c9e04e05",
+            "4f3a7422a9b8e0aa94230cb2c4431cb30b8e456c93aad3a17793a6d6c9e04e05",
+            "4f3a7422a9b8e0aa94230cb2c4431cb30b8e456c93aad3a17793a6d6c9e04e05"
+          ]
+        },
+        {
+          "urlHash": "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+          "urls": [
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4",
+            "1976c187742033f5f23117cb9a87d91e3e16fcc1ee25c1bb12e620f982b463b4"
+          ]
+        },
+        {
+          "urlHash": "e26ebe0e22568d55cc09a8303ab7c6ac79047920516600abeec4dafaad041395",
+          "urls": [
+            "e26ebe0e22568d55cc09a8303ab7c6ac79047920516600abeec4dafaad041395",
+            "e26ebe0e22568d55cc09a8303ab7c6ac79047920516600abeec4dafaad041395",
+            "e26ebe0e22568d55cc09a8303ab7c6ac79047920516600abeec4dafaad041395",
+            "e26ebe0e22568d55cc09a8303ab7c6ac79047920516600abeec4dafaad041395"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "exa",
+        "session": "terra-core-r2-exa-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "a79d979958dcac768e6f8cd96046e87e2027be70d082254678d9e84b1bb7aa51",
+        "tool": "web_search_advanced_exa",
+        "responseHash": "502a62180a1bccb1345864f426160e5ab8b19871e71e489d700cd57710f9eb1d",
+        "apiHash": "1c1426855d0b5b5dc1ab7241a98cf043413c7440a946ca1d77351d950bf54e4d",
+        "mcpHash": "767ae88ea5274127849719978b4d48612f8104576510e2303d42397cb0c9e8af"
+      },
+      "ids": [
+        "9e3483557d1324684a2f324896ea9a81f457a5d7e1da58db70a974e8a010c289",
+        "9e3483557d1324684a2f324896ea9a81f457a5d7e1da58db70a974e8a010c289",
+        "9e3483557d1324684a2f324896ea9a81f457a5d7e1da58db70a974e8a010c289",
+        "9e3483557d1324684a2f324896ea9a81f457a5d7e1da58db70a974e8a010c289"
+      ],
+      "hits": [
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ]
+        },
+        {
+          "urlHash": "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+          "urls": [
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116",
+            "db6ead2087ecf26fb00ba9fd7d0b9b85036210833fbffd96d8331a41bc6fb116"
+          ]
+        },
+        {
+          "urlHash": "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+          "urls": [
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b"
+          ]
+        },
+        {
+          "urlHash": "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+          "urls": [
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956",
+            "3c691e6ef3c0e51c10e5de557bebb5d95cf3f6abd7057cfb559c666c5dcea956"
+          ]
+        },
+        {
+          "urlHash": "6b2709d73cf8f2d8853f3e089ff6b2f79fd7ad01d60159c554618a27b86de320",
+          "urls": [
+            "6b2709d73cf8f2d8853f3e089ff6b2f79fd7ad01d60159c554618a27b86de320",
+            "6b2709d73cf8f2d8853f3e089ff6b2f79fd7ad01d60159c554618a27b86de320",
+            "6b2709d73cf8f2d8853f3e089ff6b2f79fd7ad01d60159c554618a27b86de320",
+            "6b2709d73cf8f2d8853f3e089ff6b2f79fd7ad01d60159c554618a27b86de320"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "exa",
+        "session": "terra-core-r2-exa-node22-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "a79d979958dcac768e6f8cd96046e87e2027be70d082254678d9e84b1bb7aa51",
+        "tool": "web_search_advanced_exa",
+        "responseHash": "e1e14a23e8f139568c03656ffac98920c908046b3d6da65f41719c170387c9fc",
+        "apiHash": "aec8eb9081f696ffc63ec5437113df26296b78350aef0ebd598381b2d7b97bcd",
+        "mcpHash": "c11ab22d974e836b8c2764fdeb3349c4bdceb1d64c5cda542b11fa10c91564ff"
+      },
+      "ids": [
+        "4ffb9e2ab7dbf9b1f6a533270c1be444d50e317bfde2106933650bf2e46bc591",
+        "4ffb9e2ab7dbf9b1f6a533270c1be444d50e317bfde2106933650bf2e46bc591",
+        "4ffb9e2ab7dbf9b1f6a533270c1be444d50e317bfde2106933650bf2e46bc591",
+        "4ffb9e2ab7dbf9b1f6a533270c1be444d50e317bfde2106933650bf2e46bc591"
+      ],
+      "hits": [
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ]
+        },
+        {
+          "urlHash": "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+          "urls": [
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5",
+            "977eb9d1bf6502b1dd66eae4b96648fbfc20dc4514b819fe52bc2248b00b0ba5"
+          ]
+        },
+        {
+          "urlHash": "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+          "urls": [
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a"
+          ]
+        },
+        {
+          "urlHash": "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+          "urls": [
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e",
+            "ed4fa471da609b0715fd1a3f5c991c16316cfccb4bcee4fd1701f49b5cf6f09e"
+          ]
+        },
+        {
+          "urlHash": "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+          "urls": [
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "tavily",
+        "session": "terra-core-r2-tavily-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "6691582b8658015c2c0b777a69ce954cee00e6006f660ebd881bbd3944caeafc",
+        "tool": "tavily_search",
+        "responseHash": "69b776b075b65d070e9a4be060963cfeaf2a076cf10c1994fdc5ab5a16261416",
+        "apiHash": "85f7565803f188c6370178e8e71e5cda2ff31a279a003df75abe2da520214f29",
+        "mcpHash": "15cf943f4c264c1e2c053aba85de35dadf5dc8f99c3cefb1c6174b1820d20172"
+      },
+      "ids": [
+        "18bfbd0f67c6416da91436d34972d54d97604a239b669e8427d8ee41ed88eea9",
+        "18bfbd0f67c6416da91436d34972d54d97604a239b669e8427d8ee41ed88eea9",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+          "urls": [
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a",
+            "6ab087d40f5bdbef804ad6f5d9cc193e1292e81132bba408d8a3d7788679708a"
+          ],
+          "scores": [
+            0.81227237,
+            0.81227237,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+          "urls": [
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a",
+            "06f33d0b7a6b0b5e6f787384968255fad24ddd47a0f74dc9194991c4196e7e2a"
+          ],
+          "scores": [
+            0.8095773,
+            0.8095773,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+          "urls": [
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0",
+            "e70f31d16aca311924654c7186d0cbd47cb5239669287c62c9520d81443551d0"
+          ],
+          "scores": [
+            0.7967673,
+            0.7967673,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ],
+          "scores": [
+            0.7913377,
+            0.7913377,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+          "urls": [
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e",
+            "b36fa904f10c670456ddf74c0be7f3c5c0a853f86ea0d8ad0630d348c7ec074e"
+          ],
+          "scores": [
+            0.630685,
+            0.630685,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+          "urls": [
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56",
+            "4d7b27ba6a7e20a40ed42d83434711cfedc539dd1538aed69b023fd88d83ba56"
+          ],
+          "scores": [
+            0.61566573,
+            0.61566573,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+          "urls": [
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b"
+          ],
+          "scores": [
+            0.5994265,
+            0.5994265,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+          "urls": [
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83",
+            "4231e71299bafa40f18c724646b98d042902db2e3179f0e33a475c8aea093c83"
+          ],
+          "scores": [
+            0.58575296,
+            0.58575296,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+          "urls": [
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5",
+            "f02edfd3d6dfb0ef7e387c0885581908d13038435c11710cd7cd9211d3ae06d5"
+          ],
+          "scores": [
+            0.5641585,
+            0.5641585,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+          "urls": [
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536",
+            "5489f1e9f2978b02045e39fd02a7a49408fae686ba7f8ea0bf2eba7820a68536"
+          ],
+          "scores": [
+            0.55187565,
+            0.55187565,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "tavily",
+        "session": "terra-core-r2-tavily-node22-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "6691582b8658015c2c0b777a69ce954cee00e6006f660ebd881bbd3944caeafc",
+        "tool": "tavily_search",
+        "responseHash": "d9bc298f88532ad0250a68df4e0794f4d8c4213e3bd232a9f6995cb41ed4e428",
+        "apiHash": "739387cc0bf12dc2bda498eb8253dd9180c6b8eca92f42e2cfd91e1643dfae53",
+        "mcpHash": "4e152e4604541a5e85c9e88c37e9b9432f881fed2c82d0b314ed97b6a3409624"
+      },
+      "ids": [
+        "1fca3a4fee7e629819ea02fb1892c02fd81d4a016faf74823615033b2baf15f3",
+        "1fca3a4fee7e629819ea02fb1892c02fd81d4a016faf74823615033b2baf15f3",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+          "urls": [
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356",
+            "cd762131ee148a539209f704e2611483460f38bbdf8634aad950263a49d57356"
+          ],
+          "scores": [
+            0.7725307,
+            0.7725307,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+          "urls": [
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9",
+            "1b7c7b62f1c82dce9774610594fd26b8f611c898d084797988654ab42256c4e9"
+          ],
+          "scores": [
+            0.7648916,
+            0.7648916,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ],
+          "scores": [
+            0.76242405,
+            0.76242405,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+          "urls": [
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a",
+            "3ede4b787b9d90025aa9e781808a0b7be1d02de2cd03e4b3689aee62fc55cb0a"
+          ],
+          "scores": [
+            0.60323083,
+            0.60323083,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+          "urls": [
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4",
+            "573b95a8ab314c7813033442a1d8b6c8c2be9f1a2b49378c57956c2203eceaa4"
+          ],
+          "scores": [
+            0.581719,
+            0.581719,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+          "urls": [
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a"
+          ],
+          "scores": [
+            0.5644586,
+            0.5644586,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+          "urls": [
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40",
+            "5b17bcd58dba8043a81f202d0e55c20a913ab616d9469a44117c8ce30274ae40"
+          ],
+          "scores": [
+            0.5545308,
+            0.5545308,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+          "urls": [
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e",
+            "b8044aa8b62a83335751b93cb3ce32d2260c9f747d183312483ebf2374f45b3e"
+          ],
+          "scores": [
+            0.55353546,
+            0.55353546,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "3951612544c0ebbe0fe648c4513f9a93d7b9edc785564bb5e1fb940d791510a9",
+          "urls": [
+            "3951612544c0ebbe0fe648c4513f9a93d7b9edc785564bb5e1fb940d791510a9",
+            "3951612544c0ebbe0fe648c4513f9a93d7b9edc785564bb5e1fb940d791510a9",
+            "3951612544c0ebbe0fe648c4513f9a93d7b9edc785564bb5e1fb940d791510a9",
+            "3951612544c0ebbe0fe648c4513f9a93d7b9edc785564bb5e1fb940d791510a9"
+          ],
+          "scores": [
+            0.47295734,
+            0.47295734,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "20710cb6bd2d470feb6f8c0d2bdf791c79831dbd6867fdbce2235a0e44a93e24",
+          "urls": [
+            "20710cb6bd2d470feb6f8c0d2bdf791c79831dbd6867fdbce2235a0e44a93e24",
+            "20710cb6bd2d470feb6f8c0d2bdf791c79831dbd6867fdbce2235a0e44a93e24",
+            "20710cb6bd2d470feb6f8c0d2bdf791c79831dbd6867fdbce2235a0e44a93e24",
+            "20710cb6bd2d470feb6f8c0d2bdf791c79831dbd6867fdbce2235a0e44a93e24"
+          ],
+          "scores": [
+            0.44549936,
+            0.44549936,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "perplexity",
+        "session": "terra-core-r2-perplexity-node22-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "69e0b419af8e6dfba687f1501ae1b9d4a8c0c7f4b01f6188a006700059982abf",
+        "tool": "perplexity_search",
+        "responseHash": "d865afd43ca84dbb05b2a81a17f5856aeb96c2604a0a05e36e4cf0a677617970",
+        "apiHash": "7381b21e2b069988f9b81f93e4324729099805b1c391e6cd5d02cb7ab57bbe2b",
+        "mcpHash": "a003dee949e1d8a4813b723bef349f5a063551e21d2bc7b54feb8fc681b3ad04"
+      },
+      "ids": [
+        "8f8b767b66b517ee818ce5a5d195f9bb3f4098bc85821a070313c8c62f891a2f",
+        "8f8b767b66b517ee818ce5a5d195f9bb3f4098bc85821a070313c8c62f891a2f",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+          "urls": [
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5",
+            "09b392b2a32bdfb45f231d468db3312036616eeebddd40fcb27b7fc4d0f4ceb5"
+          ]
+        },
+        {
+          "urlHash": "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+          "urls": [
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c",
+            "b70fa952255d9eee4b3469787aa7ce739dbcd45e91db0cae14c74740051c3c9c"
+          ]
+        },
+        {
+          "urlHash": "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+          "urls": [
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b",
+            "f1dc4c43a18208730babcbcb9d16fba382b6606006f9b1b5531b6d50b901879b"
+          ]
+        },
+        {
+          "urlHash": "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+          "urls": [
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7",
+            "56c7db9650b02f8c3a830b00b0e08815eb02d671bca2f22bd7d8026aee543ae7"
+          ]
+        },
+        {
+          "urlHash": "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+          "urls": [
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800",
+            "3078b2f558603ccf2274b34629cfbfad55fd0e449d9d1bca259d8d33072ea800"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-core-r2",
+        "p": "perplexity",
+        "session": "terra-core-r2-perplexity-node22-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "69e0b419af8e6dfba687f1501ae1b9d4a8c0c7f4b01f6188a006700059982abf",
+        "tool": "perplexity_search",
+        "responseHash": "90428b0ed7b6ce7cfe16fec44cce6dab7c4ca9c9fc3c0c86caaec15976cd2b63",
+        "apiHash": "eb8112d4c5e6984172418fdfebd9b92f6b0a9a5461978664f6d9cc12eaa76af0",
+        "mcpHash": "9f94387f92bb9a26d7abfd1eac02d82e6d0a6302ba3d71da9c9ddf4230fc3630"
+      },
+      "ids": [
+        "8f0dcdac62d2106959550a06bf3aa5a52b9a21d22b794840025dcb6f3bda4350",
+        "8f0dcdac62d2106959550a06bf3aa5a52b9a21d22b794840025dcb6f3bda4350",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+          "urls": [
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba",
+            "f8d3250fd2854e61d44e75f7d62b15cf00d656884408273066feb7359403d7ba"
+          ]
+        },
+        {
+          "urlHash": "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+          "urls": [
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6",
+            "63dff1236a5c1bf9175bb57d7052adb605708ad4f88b2b34a48df9c0b42bb2c6"
+          ]
+        },
+        {
+          "urlHash": "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+          "urls": [
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0",
+            "16d6795abb6ee95c764416fba2342191f65f7d198d37f2d4770c375f5911c4e0"
+          ]
+        },
+        {
+          "urlHash": "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+          "urls": [
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7",
+            "939cef6ea28ea63350098e0d84f854928a3fcaa1da52db95a2238f3434fdc6a7"
+          ]
+        },
+        {
+          "urlHash": "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+          "urls": [
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a",
+            "87b5bf8d1977b77f38b7b25a52ccd5a11e4df631e26f12b2b38cbc4b27134f7a"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "firecrawl",
+        "session": "terra-extension-r2-firecrawl-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "25b9fbc6bae94aef25091081c67659d104aea3721930958116b0d76748a3fff5",
+        "tool": "firecrawl_search",
+        "responseHash": "2cd9b02c27bae9e8838cc60f0a84b7ea0dd706b48612319a03a70f8c4cf3c231",
+        "apiHash": "676a7dafde36a03ce51b60b92fe701b68db07f5395f12cdf1937cd0077cf453a",
+        "mcpHash": "3deaad44497509d9288c1c72de01567112efbb13c19c277bee1a90b38721549e"
+      },
+      "ids": [
+        "17a4984b61584f8b759ace4b8997c0cb00463c4e4f1cc5deecf63fdc10e1f2e8",
+        "17a4984b61584f8b759ace4b8997c0cb00463c4e4f1cc5deecf63fdc10e1f2e8",
+        "17a4984b61584f8b759ace4b8997c0cb00463c4e4f1cc5deecf63fdc10e1f2e8",
+        "17a4984b61584f8b759ace4b8997c0cb00463c4e4f1cc5deecf63fdc10e1f2e8"
+      ],
+      "hits": []
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "exa",
+        "session": "terra-extension-r2-exa-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "8aecbf4d71b76708eabb81065a3a1ca4f95f6a15de61c3ab1e2859e39f5cf867",
+        "tool": "web_search_exa",
+        "responseHash": "ab891ffe5d5ae85b077f1a029eec4390abd99f092a6cc06ec7b7eb18f18459f9",
+        "apiHash": "ed91f06507c421fe66de886d0cfaaa17d52e78364929a7708732056931271900",
+        "mcpHash": "8ddbc09a998f4c037c8dcde2f2a478ef08affa63ccd5da3625519328a85ecef6"
+      },
+      "ids": [
+        "a492bde40b7a1f03a96c97aeaa842824f9b812679a464c9d4587fd20be219b04",
+        "a492bde40b7a1f03a96c97aeaa842824f9b812679a464c9d4587fd20be219b04",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+          "urls": [
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "exa",
+        "session": "terra-extension-r2-exa-python312-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "8aecbf4d71b76708eabb81065a3a1ca4f95f6a15de61c3ab1e2859e39f5cf867",
+        "tool": "web_search_exa",
+        "responseHash": "5bc3190ebad9c9b72af644f8c435e7a84bf12ff613aae94bbf31d3e447c82c08",
+        "apiHash": "0dca070bc231cedba68fd81ff0b6b3af8861a12d8b572aaf8791bd6cc02c199f",
+        "mcpHash": "3e82838ef3315ed414be2761a67fc07ed30c71f02d17f8abecbbf83c50fc2864"
+      },
+      "ids": [
+        "9c34ce029f6f2df6b399523c3d625bb06a1a46a8a27c6bc3b4ca3d9729ae9eda",
+        "9c34ce029f6f2df6b399523c3d625bb06a1a46a8a27c6bc3b4ca3d9729ae9eda",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+          "urls": [
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "tavily",
+        "session": "terra-extension-r2-tavily-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "554dfc08618bd6c7e0503c5c5a69b0ab31b8e9ac5437b998060bbbd4ecb1ff3d",
+        "tool": "tavily_search",
+        "responseHash": "f2aaa1f486a7dc98cd5fc26a25528841ee0f061b7b1da2ca48dfb9c882efc001",
+        "apiHash": "363019385978646675523fae151d077f713f3542119a1348f84dfeb8e92f6792",
+        "mcpHash": "05b32ed65dd0166b3a756ff0d0089a38180df379c310933704e4b82f1a1f40c8"
+      },
+      "ids": [
+        "ed3c97984d571f26c849ae761dd8486e3de39fb6bea91cd10d6aa3114d3e0151",
+        "ed3c97984d571f26c849ae761dd8486e3de39fb6bea91cd10d6aa3114d3e0151",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+          "urls": [
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1"
+          ],
+          "scores": [
+            0.8465777,
+            0.8465777,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "tavily",
+        "session": "terra-extension-r2-tavily-python312-mcp",
+        "t": 3,
+        "i": 0,
+        "traceHash": "554dfc08618bd6c7e0503c5c5a69b0ab31b8e9ac5437b998060bbbd4ecb1ff3d",
+        "tool": "tavily_search",
+        "responseHash": "f732d2c88a9f00767cb75e829b755f6f1c1fea64f063d6be5939309576b81c5e",
+        "apiHash": "48753ad51a7b219b2bcf9b29acba1cf0dd199f3f08e0bd77f294fc8a2c93824f",
+        "mcpHash": "0134a6e3d970ba8ad959791ee1545bc99c4933ccdd615ddaef9475450c0524b0"
+      },
+      "ids": [
+        "4fc8037940bec0aa92c64af868617b106749f8358e3c70b4e7231c67e1166559",
+        "4fc8037940bec0aa92c64af868617b106749f8358e3c70b4e7231c67e1166559",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+          "urls": [
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1"
+          ],
+          "scores": [
+            0.059537485,
+            0.059537485,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "tavily",
+        "session": "terra-extension-r2-tavily-python312-mcp",
+        "t": 4,
+        "i": 0,
+        "traceHash": "554dfc08618bd6c7e0503c5c5a69b0ab31b8e9ac5437b998060bbbd4ecb1ff3d",
+        "tool": "tavily_search",
+        "responseHash": "11dd0c1554f7eaf68c5d3ced10ead955d228a4d13cd50b9f83af5649dfbb6c9c",
+        "apiHash": "1a32c85723354b5cd06df30d78bf471ca267e5d88a05aedbf83dce8d4e13e616",
+        "mcpHash": "00cb543db3608aba91dc2495ad073a1f1d4414e6916d5b1f23edf564d9d68ed8"
+      },
+      "ids": [
+        "29e2ec443ff3c12f34985cdd40f9f0d42ea1d2bbdfaa55475feed91e8e27f309",
+        "29e2ec443ff3c12f34985cdd40f9f0d42ea1d2bbdfaa55475feed91e8e27f309",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "22af3936aad2cc97018119675229e864c5955292b2b83866fb5891aa6eebfdf7",
+          "urls": [
+            "22af3936aad2cc97018119675229e864c5955292b2b83866fb5891aa6eebfdf7",
+            "22af3936aad2cc97018119675229e864c5955292b2b83866fb5891aa6eebfdf7",
+            "22af3936aad2cc97018119675229e864c5955292b2b83866fb5891aa6eebfdf7",
+            "22af3936aad2cc97018119675229e864c5955292b2b83866fb5891aa6eebfdf7"
+          ],
+          "scores": [
+            0.72535694,
+            0.72535694,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "853809c1ba7c5bc0e55cf68ca3ffa34b5a6b72a8aee12be7bebb81a70e557dfc",
+          "urls": [
+            "853809c1ba7c5bc0e55cf68ca3ffa34b5a6b72a8aee12be7bebb81a70e557dfc",
+            "853809c1ba7c5bc0e55cf68ca3ffa34b5a6b72a8aee12be7bebb81a70e557dfc",
+            "853809c1ba7c5bc0e55cf68ca3ffa34b5a6b72a8aee12be7bebb81a70e557dfc",
+            "853809c1ba7c5bc0e55cf68ca3ffa34b5a6b72a8aee12be7bebb81a70e557dfc"
+          ],
+          "scores": [
+            0.6543072953462091,
+            0.6543072953462091,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "024e4652e105dc0cf6c6456132985475a0f345ccee794bbcd54555e1f539c206",
+          "urls": [
+            "024e4652e105dc0cf6c6456132985475a0f345ccee794bbcd54555e1f539c206",
+            "024e4652e105dc0cf6c6456132985475a0f345ccee794bbcd54555e1f539c206",
+            "024e4652e105dc0cf6c6456132985475a0f345ccee794bbcd54555e1f539c206",
+            "024e4652e105dc0cf6c6456132985475a0f345ccee794bbcd54555e1f539c206"
+          ],
+          "scores": [
+            0.6243748243207813,
+            0.6243748243207813,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "33935b97f5ab5fb72fab9f5477195485956edf3e127b74d3338453d1a45f49b4",
+          "urls": [
+            "33935b97f5ab5fb72fab9f5477195485956edf3e127b74d3338453d1a45f49b4",
+            "33935b97f5ab5fb72fab9f5477195485956edf3e127b74d3338453d1a45f49b4",
+            "33935b97f5ab5fb72fab9f5477195485956edf3e127b74d3338453d1a45f49b4",
+            "33935b97f5ab5fb72fab9f5477195485956edf3e127b74d3338453d1a45f49b4"
+          ],
+          "scores": [
+            0.5618361134418447,
+            0.5618361134418447,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "31a00e6430cb01c2acb573777d6f52aec93520c6c2a8fa24416033d776170bdb",
+          "urls": [
+            "31a00e6430cb01c2acb573777d6f52aec93520c6c2a8fa24416033d776170bdb",
+            "31a00e6430cb01c2acb573777d6f52aec93520c6c2a8fa24416033d776170bdb",
+            "31a00e6430cb01c2acb573777d6f52aec93520c6c2a8fa24416033d776170bdb",
+            "31a00e6430cb01c2acb573777d6f52aec93520c6c2a8fa24416033d776170bdb"
+          ],
+          "scores": [
+            0.5428187495307631,
+            0.5428187495307631,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "474e5b86871c87bab59b48cbf4cf85c1e7b34f4dfef0ebe768c9f4bf6e8ee403",
+          "urls": [
+            "474e5b86871c87bab59b48cbf4cf85c1e7b34f4dfef0ebe768c9f4bf6e8ee403",
+            "474e5b86871c87bab59b48cbf4cf85c1e7b34f4dfef0ebe768c9f4bf6e8ee403",
+            "474e5b86871c87bab59b48cbf4cf85c1e7b34f4dfef0ebe768c9f4bf6e8ee403",
+            "474e5b86871c87bab59b48cbf4cf85c1e7b34f4dfef0ebe768c9f4bf6e8ee403"
+          ],
+          "scores": [
+            0.5284408487561444,
+            0.5284408487561444,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "472f1a73b3af8c7c57a3e767286998247f70086e788e2964bd567d1e63f368cb",
+          "urls": [
+            "472f1a73b3af8c7c57a3e767286998247f70086e788e2964bd567d1e63f368cb",
+            "472f1a73b3af8c7c57a3e767286998247f70086e788e2964bd567d1e63f368cb",
+            "472f1a73b3af8c7c57a3e767286998247f70086e788e2964bd567d1e63f368cb",
+            "472f1a73b3af8c7c57a3e767286998247f70086e788e2964bd567d1e63f368cb"
+          ],
+          "scores": [
+            0.48314511132897225,
+            0.48314511132897225,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "7f507dc40c7ad418c95317000a75c71fa740023e544971747402f9bb97fbf089",
+          "urls": [
+            "7f507dc40c7ad418c95317000a75c71fa740023e544971747402f9bb97fbf089",
+            "7f507dc40c7ad418c95317000a75c71fa740023e544971747402f9bb97fbf089",
+            "7f507dc40c7ad418c95317000a75c71fa740023e544971747402f9bb97fbf089",
+            "7f507dc40c7ad418c95317000a75c71fa740023e544971747402f9bb97fbf089"
+          ],
+          "scores": [
+            0.47852314801249735,
+            0.47852314801249735,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "2ba65cf6ee9c90d2ef1c6bca91d39d947b40b91e8a88c33886b1343de7351ca5",
+          "urls": [
+            "2ba65cf6ee9c90d2ef1c6bca91d39d947b40b91e8a88c33886b1343de7351ca5",
+            "2ba65cf6ee9c90d2ef1c6bca91d39d947b40b91e8a88c33886b1343de7351ca5",
+            "2ba65cf6ee9c90d2ef1c6bca91d39d947b40b91e8a88c33886b1343de7351ca5",
+            "2ba65cf6ee9c90d2ef1c6bca91d39d947b40b91e8a88c33886b1343de7351ca5"
+          ],
+          "scores": [
+            0.47654707908711647,
+            0.47654707908711647,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "6ebbf386f8bd9de422045abfc5dfafb25fcc0e01486b1bb100c98512d7ad6470",
+          "urls": [
+            "6ebbf386f8bd9de422045abfc5dfafb25fcc0e01486b1bb100c98512d7ad6470",
+            "6ebbf386f8bd9de422045abfc5dfafb25fcc0e01486b1bb100c98512d7ad6470",
+            "6ebbf386f8bd9de422045abfc5dfafb25fcc0e01486b1bb100c98512d7ad6470",
+            "6ebbf386f8bd9de422045abfc5dfafb25fcc0e01486b1bb100c98512d7ad6470"
+          ],
+          "scores": [
+            0.45772998974502965,
+            0.45772998974502965,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "tavily",
+        "session": "terra-extension-r2-tavily-python312-mcp",
+        "t": 6,
+        "i": 0,
+        "traceHash": "554dfc08618bd6c7e0503c5c5a69b0ab31b8e9ac5437b998060bbbd4ecb1ff3d",
+        "tool": "tavily_search",
+        "responseHash": "a4d911d7d6c65167048d72148d03466114471c9ca8fcba75fc19cbaf32649bde",
+        "apiHash": "81be5eb704bbd7d0e9537e3bf555bd4382518b24af9c952ac7196092f0b939a4",
+        "mcpHash": "b09498409e68f7dfd0f91fbd64d7b0a9be47a3e9ca77f99ceae592ea835b8431"
+      },
+      "ids": [
+        "63d5a945ad448eab5a24c1a2e4a443e8e13118775a23b73cca1d19dc00733c71",
+        "63d5a945ad448eab5a24c1a2e4a443e8e13118775a23b73cca1d19dc00733c71",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+          "urls": [
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1",
+            "fdb00f70f58ccada39337c798ca3c177faecd889c2709f72dff34fcd5485b8f1"
+          ],
+          "scores": [
+            0.81242126,
+            0.81242126,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "perplexity",
+        "session": "terra-extension-r2-perplexity-python312-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "83a0181095acbc2ddd651c53fda505020ed8458a8240d6e5528def6529292d85",
+        "tool": "perplexity_search",
+        "responseHash": "f6b0aa856b038285b1b462c1cf98976b92ce5e47067e135136beb3203432cc81",
+        "apiHash": "bbcce13638adc359863523d48e2c9f20ee3961a3caf1d8484e19572e0f99429a",
+        "mcpHash": "8221fd1b23afa89345e3e773103580192dd97b83064b6b8567f8ea335e36d900"
+      },
+      "ids": [
+        "e40e1521d3d97fa8edcbb4fb032a4def8a6f3897abc4651fa9ad4b267a84b9b5",
+        "e40e1521d3d97fa8edcbb4fb032a4def8a6f3897abc4651fa9ad4b267a84b9b5",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+          "urls": [
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f",
+            "1fec8a7b5749557e270e487f32f8af8bd01cc714b3f372ce81f919f9d60fb65f"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "perplexity",
+        "session": "terra-extension-r2-perplexity-python312-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "83a0181095acbc2ddd651c53fda505020ed8458a8240d6e5528def6529292d85",
+        "tool": "perplexity_search",
+        "responseHash": "98cc7360bd3b55b6156a8ea023bcfde0a67a418f36aca9f29820ba6c3a35ba84",
+        "apiHash": "a3fcd8a89f74ce34440031acea31bbd3f5b40c02b37320fc588e6592484169f9",
+        "mcpHash": "0ac0e4d0c08c09d45e75a4fb701a9c754efc274cf7a81f8a53479d027abdd036"
+      },
+      "ids": [
+        "d556fc4f4d389b93f023f03e4c3ba83445f13fd648f7a8088420f25a83657cf8",
+        "d556fc4f4d389b93f023f03e4c3ba83445f13fd648f7a8088420f25a83657cf8",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+          "urls": [
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203",
+            "a0a4775dbf246ca5683ebea4c79c8b2c02b521c639270ec6c3a18a026fb11203"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "firecrawl",
+        "session": "terra-extension-r2-firecrawl-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "4653c1d9b1079efb5406b038d9d4d82293458e50d7e8bf949b9ed61301708643",
+        "tool": "firecrawl_search",
+        "responseHash": "7c8d756dca68b118c51732fcf55c137c45823dd13367b59823c0f3951a548d0a",
+        "apiHash": "648d60bb2cc74f7fc4bfd77c821c4a784d53f3bc436105ba1da970fd30d0b4b3",
+        "mcpHash": "2874f0b0779fee40f2a57614ab9cd7e6477c1461c017507bde0bf12ca0f06d4d"
+      },
+      "ids": [
+        "d16d72e713c429baca38e05b4cbb5c29bada29df6e6bbf6ebfdd0f2cf1fe8efd",
+        "d16d72e713c429baca38e05b4cbb5c29bada29df6e6bbf6ebfdd0f2cf1fe8efd",
+        "d16d72e713c429baca38e05b4cbb5c29bada29df6e6bbf6ebfdd0f2cf1fe8efd",
+        "d16d72e713c429baca38e05b4cbb5c29bada29df6e6bbf6ebfdd0f2cf1fe8efd"
+      ],
+      "hits": []
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "exa",
+        "session": "terra-extension-r2-exa-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "288c978388c914c3e804c8cb271cfdacd022420143b2893aca9dd8025debb812",
+        "tool": "web_search_exa",
+        "responseHash": "8982261148b4e9064b24d990c34c142d00f4a8a2345f36f01ecf4aec834ea3e0",
+        "apiHash": "f6a8f185f1b15331c0214610b4121279328cb4dd87821cc8ac3a3036f1350db5",
+        "mcpHash": "58ea4fbbe2386a0ac6ee7ffa9de24f491fe60ebc762adf005a3603c85a6a1b5a"
+      },
+      "ids": [
+        "ffc4a079e54c51ca2a4105580af522a91ac49c7137fd5bbb2255c3a326e02725",
+        "ffc4a079e54c51ca2a4105580af522a91ac49c7137fd5bbb2255c3a326e02725",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+          "urls": [
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "exa",
+        "session": "terra-extension-r2-exa-employment-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "288c978388c914c3e804c8cb271cfdacd022420143b2893aca9dd8025debb812",
+        "tool": "web_search_exa",
+        "responseHash": "0d4af3a22e8b545b76f8bac6f8562216deb226237a9d999a8216bc88a21311f1",
+        "apiHash": "b1c9aa12c955b0dfaead39d3195fc62cbd7772ca88cca2021fdf5c74b72f2bd6",
+        "mcpHash": "f5ce107a01783d87b2e3bf971742604e6f97627fcdce4e68c0af7fdbcb89aecd"
+      },
+      "ids": [
+        "babec14178173825ab533355222bc2d47b481ac2d563d8361e2468312726b42a",
+        "babec14178173825ab533355222bc2d47b481ac2d563d8361e2468312726b42a",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+          "urls": [
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96",
+            "1b245735d489f82ba882396798c904f251166f301227d70da0f1e091fb415d96"
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "tavily",
+        "session": "terra-extension-r2-tavily-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "f9fa4210dbfd7bafd1c30bf14717cb75656f50e10e33e70073a22da96aa0c5ca",
+        "tool": "tavily_search",
+        "responseHash": "33765d61a4fa64fe4f3334b460a75a503366731d4975154ed4f0179f464ea8d8",
+        "apiHash": "b977867f5f82e406f6ca1bf86e4af37b65992b468705083b513bc58fea940ac3",
+        "mcpHash": "5fa141b82ed24b561f59db86057b01927a2892c9164190092b6df739b25dc5e0"
+      },
+      "ids": [
+        "d341f2f0c1481325e6c5f4076a0eb989124f5134d4d139f6ec2effcd3b3ec8d9",
+        "d341f2f0c1481325e6c5f4076a0eb989124f5134d4d139f6ec2effcd3b3ec8d9",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+          "urls": [
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5",
+            "010985aded686d7c3e03ff0e1f4d38ce82d09974f7354904a9f3410050fecbe5"
+          ],
+          "scores": [
+            0.7989722,
+            0.7989722,
+            null,
+            null
+          ]
+        },
+        {
+          "urlHash": "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+          "urls": [
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063"
+          ],
+          "scores": [
+            0.7764535,
+            0.7764535,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "tavily",
+        "session": "terra-extension-r2-tavily-employment-mcp",
+        "t": 2,
+        "i": 0,
+        "traceHash": "f9fa4210dbfd7bafd1c30bf14717cb75656f50e10e33e70073a22da96aa0c5ca",
+        "tool": "tavily_search",
+        "responseHash": "bfe27da4bbd9cf6dba177c10e8abf9f8545fe2b5220837603204a885833f5192",
+        "apiHash": "0f9b9f0e9f57a1ee9423622068e1d971071c0fb51a09263b559c27456ef4f041",
+        "mcpHash": "4e546d584baed004061d68b7f93ddfaeb9b4a751233e885adf1d4440a3d29005"
+      },
+      "ids": [
+        "30346f3fbd9330afdcbf0bd6474ced3135255d3aa1383b89e5d21dd3391d1bb0",
+        "30346f3fbd9330afdcbf0bd6474ced3135255d3aa1383b89e5d21dd3391d1bb0",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+          "urls": [
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1",
+            "9bebfa915b5388f617844f46622436d4a9c09c44318d7126992b9dc79cbd31f1"
+          ],
+          "scores": [
+            0.741674,
+            0.741674,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "link": {
+        "label": "terra-extension-r2",
+        "p": "perplexity",
+        "session": "terra-extension-r2-perplexity-employment-mcp",
+        "t": 0,
+        "i": 0,
+        "traceHash": "c72aa3bae26071077bddf92d33d5a36686682e693b0dfac7d113241bfc4d4fad",
+        "tool": "perplexity_search",
+        "responseHash": "1279ca8fff4d7274cc538dfb9b5f59df0d6c073027b0248c154cb356fe98afdf",
+        "apiHash": "1cd5c1da92e749c88b3f4fbdf5a542c318df00c1462446e24754154bc3bb9b1c",
+        "mcpHash": "ec40e9ad31189db0469945b8dd6de192493b5dc329e85cff72dc7021bbf5c2dc"
+      },
+      "ids": [
+        "49361b915128a702fa54c23a710edb3aa46f4c63b70f4d1ec2cde065871e18c6",
+        "49361b915128a702fa54c23a710edb3aa46f4c63b70f4d1ec2cde065871e18c6",
+        null,
+        null
+      ],
+      "hits": [
+        {
+          "urlHash": "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+          "urls": [
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063",
+            "a01a6ddb1811dd83571bee248796655ba1c3d411ad1d2a0230eca502d6729063"
+          ]
+        }
+      ]
+    }
+  ],
+  "seal": "619b8463a1821f19cda93ee66de9d1e44bb9bc8ad630b0850fec11d021ee9f31"
+}
