@@ -1,5 +1,5 @@
 import { digest, ensure, record, type Args } from "../core.ts";
-import { page } from "../passages/sources.ts";
+import { authority, tableA } from "./bls.ts";
 import { fresh, type FreshTask } from "../passages/fresh.ts";
 import { derive } from "../passages/derive.ts";
 import type { Provider } from "../services/providers.ts";
@@ -120,6 +120,7 @@ function words(value: string, task: FreshTask) {
 // without a release date or a codename. The codename still needs its own
 // full witness. Exclude SQLite headings about changes in a prior patch.
 const alternateHeadings: Record<string, Record<string, string>> = {
+  employment: { december: "unemployment rate (4.4 percent) changed little in December" },
   node22: { first_status: "Node.js 22.9.0 (Current)", status: "Node.js 22.12.0 (LTS)" },
   node24: { first_status: "Node.js 24.9.0 (Current)", status: "Node.js 24.11.0 (LTS)" },
   sqlite49: {
@@ -131,11 +132,12 @@ const alternateHeadings: Record<string, Record<string, string>> = {
     date_c: "Changes in this specific patch release, version 3.43.2 (2023-10-10)",
   },
 };
-export function support(task: FreshTask, key: string, s: string, review = false) {
+export function support(task: FreshTask, key: string, s: string, review = false, required?: string) {
   const text = words(s, task);
   const alternate = review && alternateHeadings[task]?.[key];
   const accepted = markers(task, key);
   for (const candidate of alternate ? [...accepted, alternate] : accepted) {
+    if (required && candidate !== required) continue;
     const marker = candidate.toLowerCase();
     let pos = text.indexOf(marker);
     while (pos >= 0) {
@@ -144,6 +146,10 @@ export function support(task: FreshTask, key: string, s: string, review = false)
       if (!/[\p{L}\p{N}_]/u.test(before) && !/[\p{L}\p{N}_]/u.test(after)) return candidate;
       pos = text.indexOf(marker, pos + 1);
     }
+  }
+  if (review && task === "employment" && key === "december") {
+    const table = tableA(s);
+    if (table && (!required || table === required)) return table;
   }
 }
 
@@ -156,14 +162,17 @@ function check(
   review: boolean,
 ) {
   if (!r) return { defect: "missing, unknown or late reference" };
-  if (!page(url) || page(r.url) !== page(url)) return { defect: "wrong source" };
+  if (!authority(url, review) || authority(r.url, review) !== authority(url, review))
+    return { defect: "wrong source" };
   const fragment = support(task, key, r.text, review);
   if (!fragment) return { defect: "passage does not establish this fact" };
   // Require the same accepted fragment from a single field of the same page.
   const source = r.upstream.find(
     (item) =>
-      page(sourceURL(item)) === page(url) &&
-      sections(p, item).some((section) => support(task, key, section, review) === fragment),
+      authority(sourceURL(item), review) === authority(url, review) &&
+      sections(p, item).some(
+        (section) => support(task, key, section, review, review ? fragment : undefined) === fragment,
+      ),
   );
   if (!source) return { defect: "no matching upstream record" };
   return { defect: "", fragment, sourceHash: digest(source) };

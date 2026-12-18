@@ -337,3 +337,23 @@ test("the Node title can establish its own status only in the sensitivity check 
   assert.equal(support("node22", "first_status", title, true), undefined);
   assert.equal(support("node22", "status", title.replace("22.12.0", "22.10.0"), true), undefined);
 });
+
+test("alternate BLS check requires one named, ordered household table and never treats a dash as proof", () => {
+  const caption = "Summary table A. Household data, seasonally adjusted [Numbers in thousands]";
+  const header =
+    "| Category | Dec. 2024 | Oct. 2025 | Nov. 2025 | Dec. 2025 | Change from: Nov. 2025- Dec. 2025 |";
+  const row = "| Unemployment rate | 4.1 | - | 4.5 | 4.4 | -0.1 |";
+  const s = [caption, header, row].join("\n");
+  assert.equal(support("employment", "december", s), undefined);
+  assert.equal(support("employment", "december", s, true), s);
+  for (const bad of [
+    header + "\n" + row,
+    s.replace("Dec. 2025", "Jan. 2026"),
+    s.replace("4.5 | 4.4", "4.4 | 4.5"),
+    s.replace("Unemployment rate", "Adult men"),
+    s.replace(row, "Summary table B.\n" + row),
+  ]) {
+    assert.equal(support("employment", "december", bad, true), undefined);
+  }
+  assert.equal(support("employment", "october", s, true), undefined);
+});

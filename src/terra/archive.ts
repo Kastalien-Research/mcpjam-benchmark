@@ -12,15 +12,17 @@ import { grade, present, support, type Receipt, type Submission } from "./judge.
 import { cost, unpack } from "./model.ts";
 import { parseAnswer, protocol, model, type Stage } from "./protocol.ts";
 import { audit, type Trace, type Report } from "./session.ts";
+import { compareDelivery, coverage, type Comparison } from "./preservation.ts";
 
 type Batch = ReturnType<typeof replay>;
 // Extract a minimal, contiguous span of the actual decoded document. The raw
 // paragraph and source object remain private. Never synthesize a quote from
 // the expected value, a different field, or a concatenation of snippets.
-function excerpt(task: FreshTask, key: string, s: string) {
-  const found = support(task, key, s, true);
+function excerpt(task: FreshTask, key: string, s: string, required?: string) {
+  const found = support(task, key, s, true, required);
   if (!found) return "";
-  const same = (text: string) => support(task, key, text, true) === found;
+  if (found.includes("\n")) return found;
+  const same = (text: string) => support(task, key, text, true, required) === found;
   let lo = 0,
     hi = s.length;
   while (hi - lo > 1) {
@@ -42,9 +44,10 @@ function excerpt(task: FreshTask, key: string, s: string) {
 
 function witness(r: Receipt, key: string, p: Provider, task: FreshTask) {
   const text = excerpt(task, key, r.text);
+  const target = support(task, key, r.text, true);
   const sources = r.upstream.flatMap((item) => {
     const extracts = sections(p, item)
-      .map((s) => excerpt(task, key, s))
+      .map((s) => excerpt(task, key, s, target))
       .filter(Boolean);
     return extracts.length ? [{ url: sourceURL(item), spans: extracts, hash: digest(item) }] : [];
   });
@@ -100,6 +103,7 @@ export function compact(trace: Trace) {
             : content(a.reply).representation,
         bytes: bytes(v.body),
         deliveryHash: v.deliveryHash,
+        comparison: channel === "mcp" ? compareDelivery(provider, task, session, a) : undefined,
       };
     });
     return {
@@ -115,6 +119,30 @@ export function compact(trace: Trace) {
 export type Packet = ReturnType<typeof compact>;
 export type Archive = Omit<Batch, "reports"> & { packets: Packet[] };
 
+export function pairedResponses(packet: Packet) {
+  const events: { stage: number; comparison: Comparison }[] = [];
+  let stage = 0;
+  for (const t of packet.turns) {
+    if (t.answer !== undefined) stage++;
+    for (const call of t.calls) {
+      const d = call.comparison;
+      const expected = packet.report.channel === "mcp" && call.requests.some((e) => e.status === 200);
+      ensure(!!d === expected, "Missing same-response comparison");
+      if (!d) continue;
+      ensure(
+        d.package === packet.report.version &&
+          d.mcpHash === call.deliveryHash &&
+          d.mcpBytes === call.bytes &&
+          d.rawBytes > 0 &&
+          hash(d.directHash),
+        "Mismatched comparison",
+      );
+      events.push({ stage, comparison: d });
+    }
+  }
+  return { events, fields: coverage(packet.report.task, events) };
+}
+
 const hash = (s: string) => typeof s === "string" && /^[a-f0-9]{64}$/.test(s);
 const count = (n: number) => Number.isSafeInteger(n) && n >= 0;
 function outcome(v: Report["verdict"]) {
@@ -128,6 +156,7 @@ function outcome(v: Report["verdict"]) {
   };
 }
 export function verifyPacket(packet: Packet, review = false) {
+  pairedResponses(packet);
   const { report: r, turns } = packet;
   const { provider: p, channel, task } = r;
   const cfg = config[p],
