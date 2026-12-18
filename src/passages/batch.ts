@@ -5,7 +5,7 @@ import { digest, ensure, read, save } from "../core.ts";
 import { isLabel } from "../local.ts";
 import { designHash, policy, prompts } from "./tasks.ts";
 import { plan } from "./plan.ts";
-import { summarizeRaw, verifyEntry, type Entry, type Raw } from "./record.ts";
+import { summarizeRaw, verifyEntry, type Entry, type Raw, type Study } from "./record.ts";
 
 export function design(label: string, suite: string, round: number, seed: string) {
   ensure(isLabel(seed) && isLabel(label), "Bad label or seed");
@@ -24,6 +24,11 @@ export function design(label: string, suite: string, round: number, seed: string
     study: digest([designHash(), policy, jobs.map((j) => prompts(j.task, j.mode, j.contract))]),
   };
 }
+export type Experiment = {
+  design: typeof design;
+  spec?: (job: Raw["job"]) => Study;
+};
+const original: Experiment = { design };
 export type Manifest = {
   design: ReturnType<typeof design>;
   date: string;
@@ -52,15 +57,21 @@ export type Batch = {
   finish: string;
   resumes?: Resume[];
 };
-export function verify(b: Batch) {
+export const verify = (batch: Batch) => verifyBatch(batch, original);
+export function verifyBatch(b: Batch, experiment: Experiment) {
   const d = b.manifest.design;
   ensure(
-    digest(d) === digest(design(d.label, d.suite, d.round, d.seed)) &&
+    digest(d) === digest(experiment.design(d.label, d.suite, d.round, d.seed)) &&
       b.entries.length === d.jobs.length,
     "Different or incomplete batch design",
   );
-  const rows = b.entries.map((entry, i) => verifyEntry(entry, d.jobs[i], d.label));
-  for (const group of Map.groupBy(rows, (r) => r.job.channel).values())
+  const rows = b.entries.map((entry, i) =>
+    verifyEntry(entry, d.jobs[i], d.label, experiment.spec?.(d.jobs[i])),
+  );
+  for (const group of Map.groupBy(
+    rows,
+    (r) => (experiment.spec?.(r.job).provider ?? "exa") + r.job.channel,
+  ).values())
     ensure(
       new Set(group.map((r) => r.entry.policy)).size === 1,
       "Policy or tools changed within a channel",
@@ -93,12 +104,17 @@ export function verify(b: Batch) {
 }
 // Replay the full contiguous prefix before allowing any more paid work.
 // A missing export or a completed assignment beyond a gap is a hard stop.
-export function prefix(label: string, root = "runs", restoreExports = false) {
+export function prefix(
+  label: string,
+  root = "runs",
+  restoreExports = false,
+  experiment: Experiment = original,
+) {
   ensure(isLabel(label), "Invalid batch label");
   const path = join(root, label),
     manifest = read<Manifest>(join(path, "manifest.json"));
   const { suite, round, seed } = manifest.design;
-  const expected = design(label, suite, round, seed);
+  const expected = experiment.design(label, suite, round, seed);
   ensure(digest(manifest.design) === digest(expected), "Local design mismatch");
   if (restoreExports)
     ensure(!existsSync(join(path, "complete.json")), "Cannot restore a completed batch");
@@ -114,7 +130,7 @@ export function prefix(label: string, root = "runs", restoreExports = false) {
     );
     const raw = read<Raw>(file + ".json");
     ensure(digest(raw.job) === digest(job), "Local job mismatch");
-    const { entry, scored, sdk } = summarizeRaw(raw, label);
+    const { entry, scored, sdk } = summarizeRaw(raw, label, experiment.spec?.(job));
     if (restoreExports && !present[1]) save(file + ".grade.json", scored);
     if (restoreExports && !present[2]) save(file + ".inspector.json", sdk);
     ensure(
@@ -129,12 +145,13 @@ export function prefix(label: string, root = "runs", restoreExports = false) {
     .map((_, i) => read<Resume>(join(path, "resume-" + (i + 1) + ".json")));
   return { manifest, entries, resumes };
 }
-export function local(label: string) {
-  const { manifest, entries, resumes } = prefix(label);
+export const local = (label: string) => localBatch(label, original);
+export function localBatch(label: string, experiment: Experiment) {
+  const { manifest, entries, resumes } = prefix(label, "runs", false, experiment);
   const { charge, finish } = read<{ charge: number; finish: string }>(
     join("runs", label, "complete.json"),
   );
   const batch = { manifest, entries, charge, finish, ...(resumes.length ? { resumes } : {}) };
-  verify(batch);
+  verifyBatch(batch, experiment);
   return batch;
 }

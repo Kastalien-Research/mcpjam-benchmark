@@ -4,7 +4,7 @@ import { idFor, sources, wordLimit, type Passage } from "./index.ts";
 import type { Job } from "./plan.ts";
 import { page } from "./sources.ts";
 import { jobCase } from "./tasks.ts";
-import { auditWorkflow, parse, scopeFor, type View, type Workflow } from "./trial.ts";
+import { auditWorkflow, parse, scopeFor, type View, type Workflow, type WorkflowSpec } from "./trial.ts";
 
 type Witness = {
   exchange: number;
@@ -58,8 +58,8 @@ export function findWitness(views: View[], url: string, needle: string | RegExp)
   return closest;
 }
 
-export function project(job: Job, label: string, t: Workflow) {
-  const { views, stages } = auditWorkflow(job, label, t);
+export function project(job: Job, label: string, t: Workflow, spec?: WorkflowSpec) {
+  const { views, stages } = auditWorkflow(job, label, t, spec);
   const task = jobCase(job.task);
   ensure(t.trace.status !== "invalid", "Invalid trace");
   const packet: Packet = {

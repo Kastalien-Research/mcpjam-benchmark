@@ -1,0 +1,48 @@
+# What does each search server change for its own users?
+
+This pilot evaluates the search and page-reading tools of four published stdio packages. The comparison within each service uses one account, the same model, prompts, public sources, rules, budgets and grading code. The direct path can write JavaScript against that provider's documented HTTP endpoints. The MCP path gets the package's native schemas and text replies, plus the same persistent JavaScript workspace for its own replies. No raw API fallback is available through MCP.
+
+The outcome of interest is the difference in completed, supported jobs and their resource use. Report all four paired outcomes, failures included. Investigate gains and losses at the service response, MCP reply, host display, claim and final decision. A model mistake on both paths may explain absolute difficulty without telling us which interface to prefer. Differences between live paths can also come from different queries, timing and stochastic model behavior. Repeat outcomes before attributing a mechanism to a server.
+
+## Protocol fixed before the first agent trial
+
+The [paired schedule](../src/services/study.ts) uses gpt-5.4-mini-2026-03-17 with the existing Responses runner. Each task has an opening and a hidden follow-up in one isolated workspace. The existing [field definitions](../src/passages/tasks.ts) and [plain-copy grader](../src/passages/grade.ts) carry over from the Exa development study. Every required value or explicit unknown must have the right authority and supporting passage (at most 52 words after normalization) visible with its URL by the relevant submission. Both responses, their keys and the derived decision must pass within budget. Grade only the first response at each stage. Preserve support, decision, structure and cost separately.
+
+| Cohort | Test | What it exposes |
+|---|---|---|
+| Pilot, excluded | Two Python branches with identical release dates and different installer notices | Check source binding, response shapes, billing and hidden follow-ups on every path |
+| Releases | Node.js status transition | Make a domain control discoverable and transmit the constraint across tool and service boundaries |
+| Releases | Python regression and subsequent repair | Follow a new requirement back to the old page and across versions |
+| Audits | SQLite releases before a cutoff | Verify a closed candidate list and distinguish false inclusion and omission |
+| Audits | September and November survey comparison | Substantiate noncollection in the intervening month |
+| Clean check, separate | Node.js and the survey gap | Verify a short rerun from a clean install under another seed |
+
+The Node.js brief adds one process requirement. Before answering the opening, complete a successful native web search restricted to nodejs.org. Every upstream web search in this job must specify that domain alone. A query operator alone cannot satisfy it. We inspect the actual outgoing body on both paths, and separately check for returned URLs outside the requested domain. A denied local call never reached the search service. Page reads do not satisfy the search requirement. Other jobs allow direct reads when the agent can identify the page.
+
+The four substantive jobs reuse public development material from four different authorities. This choice keeps the grader fixed across providers. It also means these jobs cannot estimate performance on unseen work. The developer question is whether a difference can be localized well enough to investigate in a rerun. No cross-service ranking or claim about a population of users follows from this task mix.
+
+## Order and gates
+
+1. Exercise both paths offline, verify native requests and the ledger, and run a limited live search and page-read probe with disposable loopback keys. Inspect the same returned receipt before formatting, after the package and at the display. The probe has no model calls and is excluded from the agent outcomes.
+2. Run one eight-assignment pilot. Inspect all four pairs. Pause for any transport, grounding, price or schema fault. Preserve valid failures. Separate development runs and record any corrections before proceeding.
+3. Run releases and audits as separate 16-assignment batches. Interleave providers and tasks deterministically from the seed. Adjacent jobs use opposite paths, with the first path reversed for the second round. Review the first round before expanding. Attempt three rounds if the traces and budget allow, including ties and losses. Repeats measure within-task variability. Keep the four distinct tasks as the units of generalization.
+4. Repeat the two check jobs on all eight paths from a clean installation. This replication is separate from the primary blocks. Record any interruptions and all reserved spend. Do not repeat a completed assignment to improve its grade.
+
+### Limits and prices
+
+The [shared ledger](../src/budget.ts) started this study at $7.020501 including unresolved reservations. Check the remaining $25 development allowance before each batch. No batch exceeds $5. Every assignment permits 8 upstream attempts, 24 model turns, 24 actions, 64,000 input and 12,000 output tokens and 180 seconds in the agent loop. The same conservative token admission rule and 12,288-byte per-action display budget apply to both paths. Startup is recorded separately. JS can inspect original results after display clipping. API notes and tool schemas consume input on each turn. No observation or prior conversation is shared between agents.
+
+| Package | Search / page-read scope | Accounting basis per operation |
+|---|---|---|
+| exa-mcp-server 3.5.1 | [Search](https://exa.ai/docs/reference/search), advanced search, [contents](https://exa.ai/docs/reference/get-contents) | Prefer provider-reported dollar cost. Reserve at most $0.007 for a standard search, $0.004 for lite or instant and $0.001 per page and text or highlights format under the [pilot rates](https://exa.ai/pricing). |
+| firecrawl-mcp 3.43.0 | [Search](https://docs.firecrawl.dev/api-reference/endpoint/search) and [scrape](https://docs.firecrawl.dev/api-reference/endpoint/scrape) | [Two credits per ten web results](https://docs.firecrawl.dev/features/search), one per standard page. Use returned credit counts when available. Convert at the [Hobby extra-credit reference](https://www.firecrawl.dev/pricing) of $5 per 1,000 credits. |
+| tavily-mcp 0.2.22 | [Search](https://docs.tavily.com/documentation/api-reference/endpoint/search) and [extract](https://docs.tavily.com/documentation/api-reference/endpoint/extract) | [One basic or two advanced credits](https://docs.tavily.com/documentation/api-credits) per search or extraction batch of up to three pages. Use $0.008 per credit, the pay-as-you-go reference. Without usage counts, estimates can overstate a failed extraction. |
+| @perplexity-ai/mcp-server 1.5.0 | [Search](https://docs.perplexity.ai/api-reference/search-post) and [context](https://docs.perplexity.ai/api-reference/context-post) | [Standard request $0.005, fast $0.001, context $0.001 per fetched URL](https://docs.perplexity.ai/docs/getting-started/pricing). No scoring criteria. Prefer reported cost. |
+
+References are for comparability. Invoices, prepaid balances, fixed fees, reviewer effort and losses after delivery remain unmeasured. See the [admission policy](../src/services/meter.ts) for supported fields. One query, up to ten web hits, or up to three ordinary archive pages per operation. Exclude deep research, generated answers, browser actions, premium sources and paid format extensions. Firecrawl can add Alexandria discovery to search. Only the web hits can support a claim. Any retry by a package is a new metered attempt.
+
+### Attribution boundaries
+
+All four packages are pinned npm releases. Tavily had a newer local checkout than its available package. The [transport adapter](../src/live/local-only.cjs) forwards its hardcoded Axios POSTs to the local meter. Other packages use their API URL setting. These are trusted pinned programs with loopback-only ordinary sockets and local nonce credentials. The parent removes the local credential, supplies real authentication, and forwards the admitted JSON body. It standardizes request headers. The host offers only the search and page tools, and displays MCP text blocks. It does not expose unrelated products or use structured content as a fallback. Findings describe these versions, selected tools, host and request policy.
+
+Archive hashes and short witnesses are sufficient to replay the grades. Proving every absence, reconstructing complete private displays or verifying all receipts requires the private recordings. A task-level difference is a reason for investigation. A package-specific information loss requires checking the same returned observation on both sides of the formatter.

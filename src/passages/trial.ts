@@ -1,16 +1,22 @@
 import { actions, instructions, submissions, type Infer } from "../agent.ts";
 import { bytes, digest, ensure, now, record, type Input } from "../core.ts";
-import { auditSession, searchSession, type Session } from "../live/trial.ts";
-import { type Gateway } from "../live/gateway.ts";
+import { auditSession, searchSession, type Session, type Workspace } from "../live/trial.ts";
+import { type Meter } from "../live/gateway.ts";
 import { hitsFor, maxDisplay, render, type Hit, type Passage, type Render } from "./index.ts";
 import { jobCase, policy, prompts } from "./tasks.ts";
 import type { Job } from "./plan.ts";
 
-const setup = (job: Job) => {
-  const [content, followup] = prompts(job.task, job.mode, job.contract);
+export type WorkflowSpec = {
+  workspace: Workspace;
+  policy: string;
+  questions: readonly [string, string];
+  hits: typeof hitsFor;
+};
+const setup = (job: Job, spec?: WorkflowSpec) => {
+  const [content, followup] = spec?.questions ?? prompts(job.task, job.mode, job.contract);
   return {
     input: [{ role: "user", content }] as Input[],
-    instructions: instructions + "\n" + policy,
+    instructions: instructions + "\n" + (spec?.policy ?? policy),
     followup,
     maxBytes: maxDisplay,
   };
@@ -55,7 +61,8 @@ export async function runWorkflow(
   job: Job,
   label: string,
   infer: Infer,
-  gateway: Gateway,
+  gateway: Meter,
+  spec?: WorkflowSpec,
 ): Promise<Workflow> {
   const frames: Frame[] = [],
     hits: Hit[] = [],
@@ -63,15 +70,15 @@ export async function runWorkflow(
     book = new Map<string, Passage>();
   const scope = scopeFor(label, job);
   const session = await searchSession(
-    job,
+    { ...job, workspace: spec?.workspace },
     job.model,
     infer,
     gateway,
-    setup(job),
+    setup(job, spec),
     (native, error, span) => {
       const start = now(),
         enabled = job.mode !== "plain";
-      if (enabled) hits.push(...hitsFor(span, gateway.exchanges, gateway.wire));
+      if (enabled) hits.push(...(spec?.hits ?? hitsFor)(span, gateway.exchanges, gateway.wire));
       const view = enabled && !error ? render(native, hits, frames.length, scope, ids) : noLabel(native);
       for (const row of view.rows) book.set(row.id, row);
       const micros = enabled ? code(now() - start) : 0;
@@ -102,7 +109,7 @@ export async function runWorkflow(
 
 // Rebuild every label from the original service object, wire reply and
 // unannotated display, then check the exact request the agent received.
-export function auditWorkflow(job: Job, label: string, t: Workflow) {
+export function auditWorkflow(job: Job, label: string, t: Workflow, spec?: WorkflowSpec) {
   const calls = actions(t.trace);
   ensure(t.trace.model === job.model, "Wrong workflow model");
   const hits: Hit[] = [],
@@ -120,7 +127,7 @@ export function auditWorkflow(job: Job, label: string, t: Workflow) {
         f.micros >= 0,
       "Invalid host frame",
     );
-    const obtained = hitsFor(t.spans[k], t.exchanges, t.wire);
+    const obtained = (spec?.hits ?? hitsFor)(t.spans[k], t.exchanges, t.wire);
     hits.push(...obtained);
     const view = render(f.native, hits, views.length, scope, ids, job.mode !== "plain" && !a.error);
     ensure(
@@ -131,7 +138,7 @@ export function auditWorkflow(job: Job, label: string, t: Workflow) {
     return f.native;
   });
   ensure(views.length === t.frames.length, "Extra frame");
-  auditSession(t, job, setup(job), native);
+  auditSession(t, { ...job, workspace: spec?.workspace }, setup(job, spec), native);
   const task = jobCase(job.task);
   const stages = [task.opening, task.followup].map((brief, i) => {
     const end = endOf(t, i),

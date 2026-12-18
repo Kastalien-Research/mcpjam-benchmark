@@ -11,7 +11,7 @@ export const apiNotes = [
   "results[] can include url, title, publishedDate, text and highlights (strings in an array). Return the URL and relevant source passage together to make them visible for citations.",
 ].join("\n");
 
-export const compute = (direct: boolean, guide = false) =>
+export const compute = (direct: boolean, guide = false, notes = apiNotes) =>
   tool(
     "execute_js",
     (direct && guide
@@ -19,7 +19,7 @@ export const compute = (direct: boolean, guide = false) =>
       : "Run a JavaScript function body in a private QuickJS workspace. ") +
       "Use return to display a string or JSON value. No console, imports, system or network access except as described here. Globals and the object state persist across calls within this trial. responses is an array of " +
       (direct
-        ? "all previous post response objects. " + apiNotes
+        ? "all previous post response objects. " + notes
         : "all previous MCP result strings before host display truncation, in order. No direct API access."),
     { code: stringParam("Synchronous JavaScript function body, e.g. return responses.length") },
   );

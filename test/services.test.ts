@@ -1,0 +1,205 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { Infer } from "../src/agent.ts";
+import { Budget, current, inferenceCost, USD } from "../src/budget.ts";
+import { digest, type Args } from "../src/core.ts";
+import { summarizeRaw, verifyEntry } from "../src/passages/record.ts";
+import { urls } from "../src/passages/sources.ts";
+import { runWorkflow } from "../src/passages/trial.ts";
+import { config, providers, type Provider } from "../src/services/providers.ts";
+import { authorize, maxRequest, SearchMeter } from "../src/services/meter.ts";
+import { design, restricted, study } from "../src/services/study.ts";
+
+const params: Record<Provider, Args> = {
+  exa: { includeDomains: ["nodejs.org"], numResults: 3 },
+  firecrawl: { includeDomains: ["nodejs.org"], limit: 3 },
+  tavily: { include_domains: ["nodejs.org"], max_results: 3 },
+  perplexity: { search_domain_filter: ["nodejs.org"], max_results: 3 },
+};
+
+test("paired jobs alternate first path, carry equal caps, and keep changes in the second stage", () => {
+  for (const s of ["pilot", "releases", "audits", "check"]) {
+    const a = design("test", s, 1, "seed"),
+      b = design("test", s, 2, "seed");
+    assert.ok(a.cap <= 5 * USD);
+    assert.equal(a.jobs.length, s === "pilot" ? 8 : 16);
+    for (let i = 0; i < a.jobs.length; i += 2) {
+      const [left, right] = a.jobs.slice(i);
+      assert.equal(left.provider, right.provider);
+      assert.equal(left.task, right.task);
+      assert.notEqual(left.channel, right.channel);
+      assert.equal(left.cap, right.cap);
+      assert.equal(
+        b.jobs.find((j) => j.task === left.task && j.provider === left.provider)?.id,
+        right.id,
+      );
+      assert.deepEqual(study(left).questions, study(right).questions);
+      assert.equal(study(left).questions[0].includes('"decision"'), false);
+    }
+  }
+  assert.throws(() => design("../x", "pilot", 1, "seed"));
+  assert.throws(() => design("x", "other", 1, "seed"));
+});
+
+test("admission denies extra products, generated answers, unsupported domains and hidden cost multipliers", () => {
+  for (const p of providers) {
+    const c = config[p];
+    assert.ok(restricted(p, params[p]));
+    assert.ok(!restricted(p, { query: "site:nodejs.org" }));
+    assert.ok(authorize(p, c.search, { query: "node", ...params[p] }) <= maxRequest[p]);
+    for (const [path, body] of [
+      [c.search, { query: "a", numResults: 20, limit: 20, max_results: 20 }],
+      [c.search, { query: "a", scrapeOptions: { formats: ["json"] } }],
+      [c.search, { query: ["one", "two"] }],
+      [c.read, { url: "https://example.org/", urls: ["https://example.org/"] }],
+      [c.read, { url: urls.py4, urls: [urls.py4], criteria: { extra: "more" } }],
+      ["/crawl", { query: "a" }],
+    ] as const)
+      assert.equal(authorize(p, path, body), 0);
+  }
+  assert.equal(authorize("tavily", "/search", { query: "x", search_depth: "advanced" }), 16_000_000);
+  assert.equal(authorize("firecrawl", "/v2/scrape", { url: urls.py4, actions: [{}] }), 0);
+});
+
+const first = "2024-10-16, Version 22.10.0 (Current)";
+const second = "2024-10-29, Version 22.11.0 'Jod' (LTS)";
+const claim = (value: string, url: string, quote: string) => ({ value, url, quote });
+function response(p: Provider, read: boolean) {
+  const url = read ? urls.node11 : urls.node10,
+    text = read ? second : first;
+  const item = { url, title: "Node release" };
+  switch (p) {
+    case "firecrawl":
+      return {
+        success: true,
+        data: read
+          ? { metadata: { sourceURL: url }, markdown: text }
+          : { web: [{ ...item, description: text }] },
+      };
+    case "perplexity":
+      return {
+        results: [
+          read
+            ? { url, status: { type: "ok", status_code: 200 }, markdown: text }
+            : { ...item, snippet: text },
+        ],
+      };
+    case "tavily":
+      return {
+        results: [read ? { ...item, raw_content: text } : { ...item, content: text }],
+        failed_results: [],
+      };
+    case "exa":
+      return { results: [{ ...item, text }] };
+  }
+}
+
+// Each real package has to carry a domain filter and return the second page via
+// its own native format. No network outside the local fixture and no API keys.
+for (const p of providers)
+  for (const path of ["mcp", "api"]) {
+    test(
+      p + " " + path + " through two submissions, sealed source proof and Inspector export",
+      async () => {
+        const root = mkdtempSync(join(tmpdir(), "paired-"));
+        const label = "demo",
+          job = design(label, "releases", 1, "seed").jobs.find(
+            (j) => j.task === "runtime" && j.provider === p && j.channel === path,
+          )!;
+        const b = new Budget(root, label, job.cap),
+          c = config[p];
+        try {
+          const meter = new SearchMeter(
+            p,
+            async (url) => ({ status: 200, response: response(p, url === c.read) }),
+            b,
+          );
+          let n = 0;
+          const infer: Infer = async () => {
+            const i = n++,
+              isRead = i === 2;
+            const args = isRead
+              ? p === "firecrawl"
+                ? { url: urls.node11, formats: ["markdown"] }
+                : { urls: [urls.node11], ...(p === "exa" && path === "api" ? { text: true } : {}) }
+              : { query: "release", ...params[p] };
+            const name = c.names.at(isRead ? -1 : p === "exa" ? 1 : 0)!;
+            const usage = { input: 500, cached: 0, output: 90 };
+            const cost = inferenceCost(current, usage);
+            b.reserve("openai", cost)(cost);
+            return {
+              status: "completed",
+              model: current,
+              usage,
+              responseHash: digest(i),
+              calls:
+                i % 2
+                  ? []
+                  : [
+                      {
+                        name: path === "mcp" ? name : "execute_js",
+                        id: "test" + i,
+                        args: JSON.stringify(
+                          path === "mcp"
+                            ? args
+                            : {
+                                code:
+                                  "return post(" +
+                                  JSON.stringify(isRead ? c.read : c.search) +
+                                  "," +
+                                  JSON.stringify(args) +
+                                  ")",
+                              },
+                        ),
+                      },
+                    ],
+              text:
+                i === 1
+                  ? JSON.stringify({ october_status: claim("Current", urls.node10, first) })
+                  : i === 3
+                    ? JSON.stringify({
+                        status: claim("LTS", urls.node11, second),
+                        codename: claim("Jod", urls.node11, second),
+                        decision: "22.11.0",
+                      })
+                    : "",
+            };
+          };
+          const spec = study(job);
+          const trial = await runWorkflow(job, label, infer, meter, spec);
+          assert.deepEqual(
+            trial.exchanges.map((e) => e.status),
+            [200, 200],
+          );
+          assert.ok(restricted(p, trial.exchanges[0].body));
+          assert.equal(trial.wire.length, path === "mcp" ? 2 : 0);
+          assert.ok(!JSON.stringify(trial.exchanges).includes("api_key"));
+          const raw = {
+            trial,
+            job,
+            hash: digest(trial),
+            started: new Date().toISOString(),
+            bills: b.bills,
+          };
+          const { entry, scored, sdk } = summarizeRaw(raw, label, spec);
+          assert.ok(scored.pass, JSON.stringify(scored.issues));
+          assert.equal(sdk.passed, true);
+          assert.equal(entry.pages[0].info?.operation, "search");
+          assert.ok(verifyEntry(entry, job, label, spec).verdict.pass);
+          const altered = structuredClone(entry);
+          altered.pages[0].info!.domainRestricted = false;
+          assert.throws(() => verifyEntry(altered, job, label, spec), /verdict/);
+          const later = structuredClone(entry);
+          later.packet.stages[0].claims.october_status.required!.display = 1;
+          assert.throws(() => verifyEntry(later, job, label, spec));
+          assert.ok(spec.check(entry.pages, 0).length);
+        } finally {
+          b.close();
+          rmSync(root, { recursive: true, force: true });
+        }
+      },
+    );
+  }

@@ -2,7 +2,12 @@ import { GoogleAuth } from "google-auth-library";
 
 // Only the runner has credentials. Neither child processes nor traces receive the
 // environment or request headers. Google error objects may carry headers.
-type Secret = "OPENAI_API_KEY" | "EXA_API_KEY";
+export type Secret =
+  | "OPENAI_API_KEY"
+  | "EXA_API_KEY"
+  | "FIRECRAWL_API_KEY"
+  | "TAVILY_API_KEY"
+  | "PERPLEXITY_API_KEY";
 
 export async function secret(name: Secret, project?: string, version = "1"): Promise<string> {
   if (!project) {

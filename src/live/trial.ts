@@ -1,7 +1,7 @@
 import { actions, audit, instructions, runAgent, visible, type Infer, type Trace } from "../agent.ts";
 import { digest, elapsed, ensure, now, record, type Tools } from "../core.ts";
 import type { Model } from "../budget.ts";
-import { exaServer, exaTools, Gateway, type Exchange, type Wire } from "./gateway.ts";
+import { exaServer, exaTools, Gateway, type Exchange, type Wire, type Meter } from "./gateway.ts";
 import { compute, sandbox } from "./sandbox.ts";
 import { prompt, policy, tasks, type LiveCondition } from "./tasks.ts";
 
@@ -42,7 +42,12 @@ export async function liveTrial(
   return { kind: "live", cond, trace, spans, wire, exchanges, startupMs };
 }
 
-type Route = Pick<LiveCondition, "channel" | "guide">;
+export type Workspace = {
+  notes: string;
+  names: string[];
+  start: (meter: Meter) => Promise<Tools>;
+};
+type Route = Pick<LiveCondition, "channel" | "guide"> & { workspace?: Workspace };
 export type Session = Omit<LiveTrial, "kind" | "cond">;
 export type Present = (native: string, error: boolean, span: Span) => string;
 // Keep both studies on the same host. The optional display treatment never
@@ -51,18 +56,18 @@ export async function searchSession(
   cond: Route,
   model: Model,
   infer: Infer,
-  gateway: Gateway,
+  gateway: Meter,
   setup: Pick<Trace, "instructions" | "input" | "followup" | "maxBytes">,
   present?: Present,
 ): Promise<Session> {
   const start = now();
   const spans: Span[] = [];
   const direct = cond.channel === "api";
-  const server = direct ? undefined : await exaServer(gateway);
+  const server = direct ? undefined : await (cond.workspace?.start ?? exaServer)(gateway);
   try {
     const js = await sandbox(direct ? (path, body) => gateway.post(path, body) : undefined);
     const tools: Tools = {
-      list: [...(server?.list ?? []), compute(direct, cond.guide)],
+      list: [...(server?.list ?? []), compute(direct, cond.guide, cond.workspace?.notes)],
       close: async () => js.close(),
       invoke: async (call) => {
         const e = gateway.exchanges.length,
@@ -133,7 +138,8 @@ export function auditSession(
   );
   const direct = cond.channel === "api";
   ensure(
-    (direct || !cond.guide) && digest(trace.tools.at(-1)) === digest(compute(direct, cond.guide)),
+    (direct || !cond.guide) &&
+      digest(trace.tools.at(-1)) === digest(compute(direct, cond.guide, cond.workspace?.notes)),
     "Wrong sandbox",
   );
   ensure(
@@ -142,7 +148,7 @@ export function auditSession(
         .slice(0, -1)
         .map((t) => t.name)
         .sort(),
-    ) === digest(direct ? [] : [...exaTools].sort()),
+    ) === digest(direct ? [] : [...(cond.workspace?.names ?? exaTools)].sort()),
     "Wrong tool set",
   );
   audit(trace);

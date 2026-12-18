@@ -155,13 +155,39 @@ export class Gateway {
   }
 }
 
-export async function exaServer(gateway: Gateway) {
+export type Meter = Pick<Gateway, "wire" | "post" | "exchanges" | "fatal">;
+export type PackageSpec = {
+  entry: string;
+  names: string[];
+  env: (base: string, nonce: string) => Record<string, string>;
+  credential: "x-api-key" | "bearer" | "tavily";
+};
+
+export function exaServer(gateway: Meter) {
+  return stdioServer(gateway, {
+    entry: "exa-mcp-server/dist/stdio.cjs",
+    names: exaTools,
+    credential: "x-api-key",
+    env: (base, nonce) => ({
+      EXA_API_BASE_URL: base,
+      EXA_API_KEY: nonce,
+      ENABLED_TOOLS: exaTools.join(","),
+    }),
+  });
+}
+
+// A server sees a disposable local credential. Only allow the selected read
+// tools into the model session. The parent admits and meters each actual POST.
+export async function stdioServer(gateway: Meter, spec: PackageSpec) {
   const nonce = randomBytes(24).toString("hex");
   const server = createServer(async (req, res) => {
     res.setHeader("content-type", "application/json");
     try {
       ensure(
-        req.method === "POST" && req.headers["x-api-key"] === nonce,
+        req.method === "POST" &&
+          (spec.credential === "x-api-key"
+            ? req.headers["x-api-key"] === nonce
+            : req.headers.authorization === "Bearer " + nonce),
         "Unauthorized loopback request",
       );
       let string = "";
@@ -172,6 +198,15 @@ export async function exaServer(gateway: Gateway) {
       }
       const body = JSON.parse(string);
       ensure(record(body), "Bad body");
+      if (spec.credential === "tavily") {
+        ensure(body.api_key === nonce, "Missing local authorization");
+        delete body.api_key;
+      }
+      ensure(
+        !string.includes(nonce) ||
+          (spec.credential === "tavily" && !JSON.stringify(body).includes(nonce)),
+        "Reflected credential",
+      );
       const result = await gateway.post(req.url ?? "", body);
       res.statusCode = result.status;
       res.end(JSON.stringify(result.response));
@@ -190,6 +225,8 @@ export async function exaServer(gateway: Gateway) {
   const preload = join(here, "local-only.cjs");
   const transport = new StdioClientTransport({
     command: process.execPath,
+    // Keep dotenv discovery in the installed package, away from project credentials.
+    cwd: dirname(join(modules, spec.entry)),
     args: [
       "--permission",
       ...(process.allowedNodeEnvironmentFlags.has("--allow-net") ? ["--allow-net"] : []),
@@ -197,15 +234,14 @@ export async function exaServer(gateway: Gateway) {
       "--allow-fs-read=" + preload,
       "--require",
       preload,
-      join(modules, "exa-mcp-server/dist/stdio.cjs"),
+      join(modules, spec.entry),
     ],
     env: {
       HOME: "",
       USER: "",
       LOGNAME: "",
-      EXA_API_BASE_URL: base,
-      EXA_API_KEY: nonce,
-      ENABLED_TOOLS: exaTools.join(","),
+      BENCHMARK_LOOPBACK: base,
+      ...spec.env(base, nonce),
     },
     stderr: "ignore",
   });
@@ -218,17 +254,18 @@ export async function exaServer(gateway: Gateway) {
       ensure(!JSON.stringify(reply).includes(nonce), "Local authorization reflected");
       gateway.wire.push({ call, reply });
     });
-    if (
-      client.list
-        .map((t) => t.name)
-        .sort()
-        .join() !== [...exaTools].sort().join()
-    ) {
+    const list = client.list.filter((t) => spec.names.includes(t.name));
+    if (list.length !== spec.names.length) {
       await client.close();
-      throw new Error("Unexpected Exa tool inventory");
+      throw new Error("Missing search tools in " + client.list.map((t) => t.name).join(", "));
     }
     return {
       ...client,
+      list,
+      invoke: (call: Call) => {
+        ensure(spec.names.includes(call.name), "Tool outside study");
+        return client.invoke(call);
+      },
       close: async () => {
         try {
           await client.close();

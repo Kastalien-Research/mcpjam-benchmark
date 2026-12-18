@@ -2,33 +2,61 @@ import { actions, usage, audit, request, forecast } from "../agent.ts";
 import { inferenceCost, limits, requestsPerTrial, searchCap, type Bill } from "../budget.ts";
 import { bytes, digest, ensure, record } from "../core.ts";
 import { inspector } from "../inspector.ts";
-import { price } from "../live/gateway.ts";
+import { price, type Exchange } from "../live/gateway.ts";
 import { archivePages } from "./sources.ts";
 import { grade, project, displaced, type Grade } from "./grade.ts";
 import { maxDisplay } from "./index.ts";
 import { prompts } from "./tasks.ts";
 import { witnessForOpening, rewrapped } from "./opening.ts";
 import type { Job } from "./plan.ts";
-import { type Workflow } from "./trial.ts";
+import { type Workflow, type WorkflowSpec } from "./trial.ts";
 
+export type RequestInfo = {
+  operation: "search" | "read" | "other";
+  domainRestricted: boolean;
+  outsideDomain: number;
+  bytes: number;
+};
+type Projected = {
+  status: number;
+  basis: Exchange["basis"];
+  info?: RequestInfo;
+};
+export type Study = WorkflowSpec & {
+  provider: string;
+  requestCap: number;
+  reserve: (exchange: Exchange) => number;
+  items: (exchange: Exchange) => unknown[];
+  describe: (exchange: Exchange) => RequestInfo;
+  check: (pages: Projected[], openingEnd: number) => string[];
+};
+function withChecks(g: Grade, pages: Projected[], openingEnd: number, study?: Study) {
+  const issues = study?.check(pages, openingEnd) ?? [];
+  return issues.length ? { ...g, pass: false, issues: [...g.issues, ...issues] } : g;
+}
 export type Raw = { job: Job; started: string; trial: Workflow; bills: Bill[]; hash: string };
 // Full private trials can reconstruct the compact evidence and the original SDK export.
 // No raw pages, search queries, JS programs or request identifiers in the projection.
-export function summarizeRaw(raw: Raw, label: string) {
+export function summarizeRaw(raw: Raw, label: string, study?: Study) {
   const { job, trial: t } = raw;
   ensure(raw.hash === digest(t), "Changed workflow trace");
-  const { views, packet } = project(job, label, t);
-  const scored = grade(job, label, packet);
-  const sdk = inspector(job.id, t.trace, scored);
+  const { views, packet } = project(job, label, t, study);
   const { trace } = t;
   const pages = t.exchanges.map((e) => {
     if (e.basis === "reserved")
       ensure(
-        [400, 422].includes(e.status) && e.cost === price(e.path, e.body, archivePages) && e.cost > 0,
+        (study ? [400, 404, 422] : [400, 422]).includes(e.status) &&
+          e.cost === (study?.reserve(e) ?? price(e.path, e.body, archivePages)) &&
+          e.cost > 0,
         "Unexpected pending service operation",
       );
-    const results = record(e.response) && Array.isArray(e.response.results) ? e.response.results : [];
+    const results = study
+      ? study.items(e)
+      : record(e.response) && Array.isArray(e.response.results)
+        ? e.response.results
+        : [];
     return {
+      ...(study ? { info: study.describe(e) } : {}),
       request: digest([e.path, e.body]),
       hits: results.map(digest),
       basis: e.basis,
@@ -37,6 +65,14 @@ export function summarizeRaw(raw: Raw, label: string) {
       ms: e.ms,
     };
   });
+  const openingEnd = packet.stages[0].end;
+  const openingCalls =
+    t.spans
+      .filter((_, i) => !actions(t.trace)[i].rejected)
+      .slice(0, openingEnd)
+      .at(-1)?.exchanges[1] ?? 0;
+  const scored = withChecks(grade(job, label, packet), pages, openingCalls, study);
+  const sdk = inspector(job.id, t.trace, scored);
   const frames = views.map((v, i) => {
     const f = t.frames[i];
     return {
@@ -70,7 +106,7 @@ export function summarizeRaw(raw: Raw, label: string) {
     ...trace.turns.map((r) => ["openai", inferenceCost(job.model, r.usage), false]),
     ...t.exchanges
       .filter((e) => e.basis !== "blocked")
-      .map((e) => ["exa" + e.path, e.cost, e.basis === "reserved"]),
+      .map((e) => [(study?.provider ?? "exa") + e.path, e.cost, e.basis === "reserved"]),
   ];
   ensure(digest(actual.sort()) === digest(expected.sort()), "Unreconciled workflow costs");
   const u = usage(trace.turns);
@@ -107,12 +143,12 @@ export function summarizeRaw(raw: Raw, label: string) {
     replies: t.wire.map((w) => digest(w.reply)),
     truncations: actions(trace).filter((a) => a.output.endsWith("[output truncated by host]")).length,
   };
-  verifyEntry(entry, job, label);
+  verifyEntry(entry, job, label, study);
   return { entry, scored, sdk };
 }
 export type Entry = ReturnType<typeof summarizeRaw>["entry"];
 type Scored = { entry: Entry; job: Job; verdict: Grade; label: string };
-export function verifyEntry(e: Entry, job: Job, label: string): Scored {
+export function verifyEntry(e: Entry, job: Job, label: string, study?: Study): Scored {
   const { packet, turns, frames, spans, pages } = e;
   ensure(
     Number.isSafeInteger(e.admissionOver) &&
@@ -120,7 +156,7 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
       e.admissionOver > 0 === (packet.reason === "input admission"),
     "Unmatched budget denial",
   );
-  const [content, followup] = prompts(job.task, job.mode, job.contract);
+  const [content, followup] = study?.questions ?? prompts(job.task, job.mode, job.contract);
   ensure(e.input === digest([[{ role: "user", content }], followup]), "Unmatched research instructions");
   const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
   const hash = (s: string) => typeof s === "string" && /^[0-9a-f]{64}$/.test(s);
@@ -185,13 +221,16 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
     );
   for (const [i, p] of pages.entries()) {
     ensure(hash(p.request) && p.hits.every(hash) && natural(p.ms), "Invalid service record");
-    ensure(Number.isSafeInteger(p.cost) && p.cost >= 0 && p.cost <= searchCap, "Invalid retrieval cost");
+    ensure(
+      Number.isSafeInteger(p.cost) && p.cost >= 0 && p.cost <= (study?.requestCap ?? searchCap),
+      "Invalid retrieval cost",
+    );
     if (p.basis === "blocked")
       ensure(p.cost === 0 && p.status === 400 && p.hits.length === 0, "Billed denial");
     else if (p.basis === "reserved")
       ensure(
         i < requestsPerTrial &&
-          [400, 422].includes(p.status) &&
+          (study ? [400, 404, 422] : [400, 422]).includes(p.status) &&
           !p.hits.length &&
           p.cost > 0 &&
           p.cost % 1_000_000 === 0,
@@ -278,7 +317,8 @@ export function verifyEntry(e: Entry, job: Job, label: string): Scored {
       }
     }
   }
-  const verdict = grade(job, label, packet);
+  const openingEnd = retrievalAt.filter((i) => i < packet.stages[0].end).length;
+  const verdict = withChecks(grade(job, label, packet), pages, openingEnd, study);
   rewrapped(job, label, packet, e.alternateOpening);
   const lost = new Set<string>();
   for (const { name, at } of e.displaced) {
