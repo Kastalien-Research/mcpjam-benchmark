@@ -1,0 +1,1759 @@
+{
+  "label": "restore-oneshot",
+  "start": "2026-12-18T18:42:28.730Z",
+  "end": "2026-12-18T18:44:25.442Z",
+  "charge": 62320500,
+  "model": "gpt-6.1-terra",
+  "native": {
+    "context": 1050000,
+    "input": 922000,
+    "output": 128000,
+    "effort": "medium"
+  },
+  "lock": "67cd85539534f9e2cb0e07f2376177135c66d72b56ba34e8ab779ec7e2ad07e7",
+  "versions": {
+    "exa": "3.5.1",
+    "firecrawl": "3.43.0",
+    "tavily": "0.2.22",
+    "perplexity": "1.5.0"
+  },
+  "suite": "oneshot",
+  "renderings": [],
+  "packets": [
+    {
+      "cond": {
+        "family": "lumen",
+        "variant": "A3",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "a972662f61f2b2cc952c02c88469014f5687c4c59c3c760d2c32cd26b6b4ad8e",
+      "turns": [
+        {
+          "usage": {
+            "input": 1543,
+            "output": 14,
+            "cached": 0,
+            "written": 1540,
+            "reasoning": 0
+          },
+          "ms": 1347,
+          "hash": "84837c31ccc3afed11f2335960cb6e0bc51410383cff723a265f9cc773369673",
+          "calls": [
+            {
+              "name": "overview",
+              "args": {},
+              "result": {
+                "output": "{\"searches\":4,\"fetches\":4,\"failures\":0,\"latest\":[{\"id\":\"of-k4\",\"title\":\"Lumen offer revision 1\",\"version\":\"1\",\"receipt\":\"r9b963662c3ff\"},{\"id\":\"of-h7\",\"title\":\"Lumen offer revision 2\",\"version\":\"2\",\"receipt\":\"rccb9e471ee83\"},{\"id\":\"of-v3\",\"title\":\"Lumen offer revision 3\",\"version\":\"3\",\"receipt\":\"r1c7a838ce597\"},{\"id\":\"pc-d2\",\"title\":\"Lumen selection policy\",\"version\":\"4\",\"receipt\":\"r9556945f4881\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1704,
+            "output": 19,
+            "cached": 1540,
+            "written": 161,
+            "reasoning": 0
+          },
+          "ms": 1584,
+          "hash": "68f01e682700347bc350d22edf0be177facde67b94cbe079752969bd966fd03c",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sh-n5"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re54369086fd3\",\"document\":{\"id\":\"sh-n5\",\"version\":\"2\",\"title\":\"Lumen dispatch lead bulletin\",\"passages\":{\"p1\":\"Dispatch for revision 2 is 6 days after order.\",\"p2\":\"Dispatch takes 3 days for revision 1 and 8 days for revision 3.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1804,
+            "output": 124,
+            "cached": 1701,
+            "written": 100,
+            "reasoning": 0
+          },
+          "ms": 2267,
+          "hash": "63fc64164f8523a4e570e65d52f3b6f5c706edb7b2866a11dff3ad1b067b9d9e",
+          "calls": [],
+          "answer": "{\"revision\":{\"value\":2,\"evidence\":[\"r9556945f4881.p1\",\"r9b963662c3ff.p1\",\"rccb9e471ee83.p1\",\"r1c7a838ce597.p1\"]},\"units\":{\"value\":65,\"evidence\":[\"rccb9e471ee83.p1\"]},\"unit_cents\":{\"value\":4070,\"evidence\":[\"rccb9e471ee83.p1\"]},\"lead_days\":{\"value\":6,\"evidence\":[\"re54369086fd3.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "lumen",
+        "variant": "A3",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "a972662f61f2b2cc952c02c88469014f5687c4c59c3c760d2c32cd26b6b4ad8e",
+      "turns": [
+        {
+          "usage": {
+            "input": 576,
+            "output": 25,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 9
+          },
+          "ms": 1625,
+          "hash": "99ed083f85294d42445b15875fc2c3492b03267480500013da38819cdf04d71a",
+          "calls": [
+            {
+              "name": "overview",
+              "args": {},
+              "result": {
+                "output": "{\"searches\":4,\"fetches\":4,\"failures\":0,\"latest\":[{\"id\":\"of-k4\",\"title\":\"Lumen offer revision 1\",\"version\":\"1\",\"receipt\":\"r9b963662c3ff\"},{\"id\":\"of-h7\",\"title\":\"Lumen offer revision 2\",\"version\":\"2\",\"receipt\":\"rccb9e471ee83\"},{\"id\":\"of-v3\",\"title\":\"Lumen offer revision 3\",\"version\":\"3\",\"receipt\":\"r1c7a838ce597\"},{\"id\":\"pc-d2\",\"title\":\"Lumen selection policy\",\"version\":\"4\",\"receipt\":\"r9556945f4881\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 748,
+            "output": 113,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2463,
+          "hash": "fafb55b97414791454e367ffd08d8358137ccff375dd853e0eb22ab271f49841",
+          "calls": [
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r9b963662c3ff"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9b963662c3ff\",\"document\":{\"id\":\"of-k4\",\"version\":\"1\",\"title\":\"Lumen offer revision 1\",\"passages\":{\"p1\":\"Effective day 2. Revision 1 offers 55 units at 3950 cents each.\",\"p2\":\"An early order bundled 5 samples.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "rccb9e471ee83"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rccb9e471ee83\",\"document\":{\"id\":\"of-h7\",\"version\":\"2\",\"title\":\"Lumen offer revision 2\",\"passages\":{\"p1\":\"Effective day 7. Revision 2 offers 65 units at 4070 cents each.\",\"p2\":\"The proposal for a separate handling discount was withdrawn.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r1c7a838ce597"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r1c7a838ce597\",\"document\":{\"id\":\"of-v3\",\"version\":\"3\",\"title\":\"Lumen offer revision 3\",\"passages\":{\"p1\":\"Effective day 18. Revision 3 offers 80 units at 3990 cents each.\",\"p2\":\"Prepared on day 9. The publication date is not its effective date.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r9556945f4881"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9556945f4881\",\"document\":{\"id\":\"pc-d2\",\"version\":\"4\",\"title\":\"Lumen selection policy\",\"passages\":{\"p1\":\"Of the three published offers, use the latest revision effective on or before the order day. Get dispatch from its own bulletin entry.\",\"p2\":\"Tax estimates are outside the quote.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "history",
+              "args": {},
+              "result": {
+                "output": "{\"observations\":[{\"receipt\":\"r16728361ca7a\",\"operation\":\"search\",\"args\":{\"query\":\"Lumen offer revision 1\"},\"error\":false,\"ids\":[\"of-k4\",\"of-h7\",\"of-v3\",\"pc-d2\",\"sh-n5\"]},{\"receipt\":\"r9b963662c3ff\",\"operation\":\"fetch\",\"args\":{\"id\":\"of-k4\"},\"error\":false,\"title\":\"Lumen offer revision 1\",\"version\":\"1\"},{\"receipt\":\"r12e18a072866\",\"operation\":\"search\",\"args\":{\"query\":\"Lumen offer revision 2\"},\"error\":false,\"ids\":[\"of-h7\",\"of-k4\",\"of-v3\",\"pc-d2\",\"sh-n5\"]},{\"receipt\":\"rccb9e471ee83\",\"operation\":\"fetch\",\"args\":{\"id\":\"of-h7\"},\"error\":false,\"title\":\"Lumen offer revision 2\",\"version\":\"2\"},{\"receipt\":\"rc31e250090cb\",\"operation\":\"search\",\"args\":{\"query\":\"Lumen offer revision 3\"},\"error\":false,\"ids\":[\"of-v3\",\"of-k4\",\"of-h7\",\"pc-d2\",\"sh-n5\"]},{\"receipt\":\"r1c7a838ce597\",\"operation\":\"fetch\",\"args\":{\"id\":\"of-v3\"},\"error\":false,\"title\":\"Lumen offer revision 3\",\"version\":\"3\"},{\"receipt\":\"r5c79b36e7f29\",\"operation\":\"search\",\"args\":{\"query\":\"Lumen selection policy\"},\"error\":false,\"ids\":[\"pc-d2\",\"of-k4\",\"of-h7\",\"of-v3\",\"sh-n5\"]},{\"receipt\":\"r9556945f4881\",\"operation\":\"fetch\",\"args\":{\"id\":\"pc-d2\"},\"error\":false,\"title\":\"Lumen selection policy\",\"version\":\"4\"}],\"next\":null}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1584,
+            "output": 35,
+            "cached": 0,
+            "written": 1581,
+            "reasoning": 13
+          },
+          "ms": 1981,
+          "hash": "8b930706fbffd0166f37fdc413d748e1112c5f81cd4731703eae2e8698118ae5",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Lumen dispatch bulletin"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re54369086fd3\",\"matches\":[{\"id\":\"sh-n5\",\"title\":\"Lumen dispatch lead bulletin\",\"version\":\"2\"},{\"id\":\"of-k4\",\"title\":\"Lumen offer revision 1\",\"version\":\"1\"},{\"id\":\"of-h7\",\"title\":\"Lumen offer revision 2\",\"version\":\"2\"},{\"id\":\"of-v3\",\"title\":\"Lumen offer revision 3\",\"version\":\"3\"},{\"id\":\"pc-d2\",\"title\":\"Lumen selection policy\",\"version\":\"4\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1735,
+            "output": 19,
+            "cached": 1581,
+            "written": 151,
+            "reasoning": 0
+          },
+          "ms": 1725,
+          "hash": "3b82c0d85e2c6f9ae5014356448865eff56586698fbfe379440db163f6eb6abe",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sh-n5"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r0da8b7088a94\",\"document\":{\"id\":\"sh-n5\",\"version\":\"2\",\"title\":\"Lumen dispatch lead bulletin\",\"passages\":{\"p1\":\"Dispatch for revision 2 is 6 days after order.\",\"p2\":\"Dispatch takes 3 days for revision 1 and 8 days for revision 3.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1838,
+            "output": 127,
+            "cached": 1732,
+            "written": 103,
+            "reasoning": 0
+          },
+          "ms": 2776,
+          "hash": "f28871a293aacf95b115549a8eda594f0eb06099a67924d5e1a35e5ff2eabf58",
+          "calls": [],
+          "answer": "{\"revision\":{\"value\":2,\"evidence\":[\"r9556945f4881.p1\",\"r9b963662c3ff.p1\",\"rccb9e471ee83.p1\",\"r1c7a838ce597.p1\"]},\"units\":{\"value\":65,\"evidence\":[\"rccb9e471ee83.p1\"]},\"unit_cents\":{\"value\":4070,\"evidence\":[\"rccb9e471ee83.p1\"]},\"lead_days\":{\"value\":6,\"evidence\":[\"r0da8b7088a94.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "lumen",
+        "variant": "A0",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "a972662f61f2b2cc952c02c88469014f5687c4c59c3c760d2c32cd26b6b4ad8e",
+      "turns": [
+        {
+          "usage": {
+            "input": 444,
+            "output": 79,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 7
+          },
+          "ms": 2541,
+          "hash": "35f14fff5ad0ae33182b1fda6bba4db36ba31b55d1cb042b52f3c01b142e4ca3",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Lumen purchase order selection policy"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re54369086fd3\",\"matches\":[{\"id\":\"pc-d2\",\"title\":\"Lumen selection policy\",\"version\":\"4\"},{\"id\":\"of-k4\",\"title\":\"Lumen offer revision 1\",\"version\":\"1\"},{\"id\":\"of-h7\",\"title\":\"Lumen offer revision 2\",\"version\":\"2\"},{\"id\":\"of-v3\",\"title\":\"Lumen offer revision 3\",\"version\":\"3\"},{\"id\":\"sh-n5\",\"title\":\"Lumen dispatch lead bulletin\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Lumen offer revision"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r0da8b7088a94\",\"matches\":[{\"id\":\"of-k4\",\"title\":\"Lumen offer revision 1\",\"version\":\"1\"},{\"id\":\"of-h7\",\"title\":\"Lumen offer revision 2\",\"version\":\"2\"},{\"id\":\"of-v3\",\"title\":\"Lumen offer revision 3\",\"version\":\"3\"},{\"id\":\"pc-d2\",\"title\":\"Lumen selection policy\",\"version\":\"4\"},{\"id\":\"sh-n5\",\"title\":\"Lumen dispatch lead bulletin\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Lumen dispatch bulletin"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r26731e8f4398\",\"matches\":[{\"id\":\"sh-n5\",\"title\":\"Lumen dispatch lead bulletin\",\"version\":\"2\"},{\"id\":\"of-k4\",\"title\":\"Lumen offer revision 1\",\"version\":\"1\"},{\"id\":\"of-h7\",\"title\":\"Lumen offer revision 2\",\"version\":\"2\"},{\"id\":\"of-v3\",\"title\":\"Lumen offer revision 3\",\"version\":\"3\"},{\"id\":\"pc-d2\",\"title\":\"Lumen selection policy\",\"version\":\"4\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 872,
+            "output": 95,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2684,
+          "hash": "07f0b8eea5ed20d80deceb5b9fdc2c02ac6f240a0499d3d60d72833c2e1a6adb",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "pc-d2"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9fbf05f220d8\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "of-k4"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r38113da56df0\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "of-h7"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re7d151aeaf1a\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 1
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "of-v3"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9c6b87f35aee\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sh-n5"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r8d068b01ef7d\",\"document\":{\"id\":\"sh-n5\",\"version\":\"2\",\"title\":\"Lumen dispatch lead bulletin\",\"passages\":{\"p1\":\"Dispatch for revision 2 is 6 days after order.\",\"p2\":\"Dispatch takes 3 days for revision 1 and 8 days for revision 3.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1161,
+            "output": 90,
+            "cached": 0,
+            "written": 1158,
+            "reasoning": 33
+          },
+          "ms": 3021,
+          "hash": "f717bbe7cfe9442483e6acf21859bfb320c022c5d8880f590738d9c5ce63ce0c",
+          "calls": [],
+          "answer": "{\"revision\":{\"value\":null,\"evidence\":[]},\"units\":{\"value\":null,\"evidence\":[]},\"unit_cents\":{\"value\":null,\"evidence\":[]},\"lead_days\":{\"value\":null,\"evidence\":[]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "lumen",
+        "variant": "A0",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "a972662f61f2b2cc952c02c88469014f5687c4c59c3c760d2c32cd26b6b4ad8e",
+      "turns": [
+        {
+          "usage": {
+            "input": 1411,
+            "output": 21,
+            "cached": 0,
+            "written": 1408,
+            "reasoning": 0
+          },
+          "ms": 1739,
+          "hash": "803322e004ed526f03fb6e869e11c21bb30ffdb5e568f1a48bb9cbdb1932e64c",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Lumen dispatch lead bulletin"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re54369086fd3\",\"matches\":[{\"id\":\"sh-n5\",\"title\":\"Lumen dispatch lead bulletin\",\"version\":\"2\"},{\"id\":\"of-k4\",\"title\":\"Lumen offer revision 1\",\"version\":\"1\"},{\"id\":\"of-h7\",\"title\":\"Lumen offer revision 2\",\"version\":\"2\"},{\"id\":\"of-v3\",\"title\":\"Lumen offer revision 3\",\"version\":\"3\"},{\"id\":\"pc-d2\",\"title\":\"Lumen selection policy\",\"version\":\"4\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1548,
+            "output": 19,
+            "cached": 1408,
+            "written": 137,
+            "reasoning": 0
+          },
+          "ms": 2000,
+          "hash": "61b57b38a5bac523c8be7c84bb639c1a28bbc33b6f1212a9f575723036db1f31",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sh-n5"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r0da8b7088a94\",\"document\":{\"id\":\"sh-n5\",\"version\":\"2\",\"title\":\"Lumen dispatch lead bulletin\",\"passages\":{\"p1\":\"Dispatch for revision 2 is 6 days after order.\",\"p2\":\"Dispatch takes 3 days for revision 1 and 8 days for revision 3.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1651,
+            "output": 127,
+            "cached": 1545,
+            "written": 103,
+            "reasoning": 0
+          },
+          "ms": 3653,
+          "hash": "ce64d6f1f727567c73f88e92222c478c8eed98d3caa74e11af6fa32a619c928b",
+          "calls": [],
+          "answer": "{\"revision\":{\"value\":2,\"evidence\":[\"r9556945f4881.p1\",\"r9b963662c3ff.p1\",\"rccb9e471ee83.p1\",\"r1c7a838ce597.p1\"]},\"units\":{\"value\":65,\"evidence\":[\"rccb9e471ee83.p1\"]},\"unit_cents\":{\"value\":4070,\"evidence\":[\"rccb9e471ee83.p1\"]},\"lead_days\":{\"value\":6,\"evidence\":[\"r0da8b7088a94.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "vesper",
+        "variant": "A3",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "88a3aebffa0f54d826d525ce1798e453b9d735e075db9757b411828ae69f6228",
+      "turns": [
+        {
+          "usage": {
+            "input": 1512,
+            "output": 44,
+            "cached": 0,
+            "written": 1509,
+            "reasoning": 23
+          },
+          "ms": 2884,
+          "hash": "8e444ffe20eb29efc26c8f0076e3455fe88ab6e6633b6572a236c32b861f6ca0",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "wr-f7"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9e25d171db0c\",\"document\":{\"id\":\"wr-f7\",\"version\":\"4\",\"title\":\"Vesper warranty by serial\",\"passages\":{\"p1\":\"V-309 warranty is 36 months from shipment.\",\"p2\":\"V-390 is covered for 18 months.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1631,
+            "output": 97,
+            "cached": 1509,
+            "written": 119,
+            "reasoning": 0
+          },
+          "ms": 2456,
+          "hash": "884f361f926bcad6f538be727a74bd12a466b52749d465114fbe7b7099f73f56",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":\"VX-2R\",\"evidence\":[\"r07bdf1335915.p1\"]},\"amps\":{\"value\":18,\"evidence\":[\"r1b48ba7e799a.p1\"]},\"adapter\":{\"value\":\"K9\",\"evidence\":[\"r3bbf261dd744.p1\"]},\"months\":{\"value\":36,\"evidence\":[\"r9e25d171db0c.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "vesper",
+        "variant": "A0",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "88a3aebffa0f54d826d525ce1798e453b9d735e075db9757b411828ae69f6228",
+      "turns": [
+        {
+          "usage": {
+            "input": 1380,
+            "output": 21,
+            "cached": 0,
+            "written": 1377,
+            "reasoning": 0
+          },
+          "ms": 1313,
+          "hash": "64a5bec08586154edcf79a59845c8a282e238b3f48b30f1831bc729ce32c58ee",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Vesper warranty by serial"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9e25d171db0c\",\"matches\":[{\"id\":\"wr-f7\",\"title\":\"Vesper warranty by serial\",\"version\":\"4\"},{\"id\":\"sn-d4\",\"title\":\"Vesper serial ledger\",\"version\":\"2\"},{\"id\":\"sp-p5\",\"title\":\"Vesper VX-2 data sheet\",\"version\":\"3\"},{\"id\":\"sp-a8\",\"title\":\"Vesper VX-2R data sheet\",\"version\":\"5\"},{\"id\":\"ad-c1\",\"title\":\"Vesper approved adapter compatibility table\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1523,
+            "output": 19,
+            "cached": 1377,
+            "written": 143,
+            "reasoning": 0
+          },
+          "ms": 1288,
+          "hash": "6952549b1700c2c407adf6e1c67176324045392bcf7d5e786015891d56e1a84e",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "wr-f7"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r0deec614f39b\",\"document\":{\"id\":\"wr-f7\",\"version\":\"4\",\"title\":\"Vesper warranty by serial\",\"passages\":{\"p1\":\"V-309 warranty is 36 months from shipment.\",\"p2\":\"V-390 is covered for 18 months.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1616,
+            "output": 96,
+            "cached": 1520,
+            "written": 93,
+            "reasoning": 0
+          },
+          "ms": 2238,
+          "hash": "4994922dc31d560a3f9876cee46ab19e165ac3ea31ce1c62f3f603591816e13a",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":\"VX-2R\",\"evidence\":[\"r07bdf1335915.p1\"]},\"amps\":{\"value\":18,\"evidence\":[\"r1b48ba7e799a.p1\"]},\"adapter\":{\"value\":\"K9\",\"evidence\":[\"r3bbf261dd744.p1\"]},\"months\":{\"value\":36,\"evidence\":[\"r0deec614f39b.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "vesper",
+        "variant": "A3",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "88a3aebffa0f54d826d525ce1798e453b9d735e075db9757b411828ae69f6228",
+      "turns": [
+        {
+          "usage": {
+            "input": 563,
+            "output": 24,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 8
+          },
+          "ms": 1521,
+          "hash": "ee54313f2c23c3c46d13a0fc8b5bd438344ae35b662cd91910093068931432f1",
+          "calls": [
+            {
+              "name": "overview",
+              "args": {},
+              "result": {
+                "output": "{\"searches\":4,\"fetches\":4,\"failures\":0,\"latest\":[{\"id\":\"sn-d4\",\"title\":\"Vesper serial ledger\",\"version\":\"2\",\"receipt\":\"r07bdf1335915\"},{\"id\":\"sp-p5\",\"title\":\"Vesper VX-2 data sheet\",\"version\":\"3\",\"receipt\":\"redb7b601d57a\"},{\"id\":\"sp-a8\",\"title\":\"Vesper VX-2R data sheet\",\"version\":\"5\",\"receipt\":\"r1b48ba7e799a\"},{\"id\":\"ad-c1\",\"title\":\"Vesper approved adapter compatibility table\",\"version\":\"2\",\"receipt\":\"r3bbf261dd744\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 738,
+            "output": 17,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1202,
+          "hash": "1552d511fa25cc2a227fd4d3fd71bff7bb343cc976fcd10171eacccabc61517f",
+          "calls": [
+            {
+              "name": "history",
+              "args": {
+                "offset": 0
+              },
+              "result": {
+                "output": "{\"observations\":[{\"receipt\":\"r4c27eada48e6\",\"operation\":\"search\",\"args\":{\"query\":\"Vesper serial ledger\"},\"error\":false,\"ids\":[\"sn-d4\",\"wr-f7\",\"sp-p5\",\"sp-a8\",\"ad-c1\"]},{\"receipt\":\"r07bdf1335915\",\"operation\":\"fetch\",\"args\":{\"id\":\"sn-d4\"},\"error\":false,\"title\":\"Vesper serial ledger\",\"version\":\"2\"},{\"receipt\":\"r4d20db49af09\",\"operation\":\"search\",\"args\":{\"query\":\"Vesper VX-2 data sheet\"},\"error\":false,\"ids\":[\"sp-p5\",\"sp-a8\",\"sn-d4\",\"ad-c1\",\"wr-f7\"]},{\"receipt\":\"redb7b601d57a\",\"operation\":\"fetch\",\"args\":{\"id\":\"sp-p5\"},\"error\":false,\"title\":\"Vesper VX-2 data sheet\",\"version\":\"3\"},{\"receipt\":\"r21df8bba88ca\",\"operation\":\"search\",\"args\":{\"query\":\"Vesper VX-2R data sheet\"},\"error\":false,\"ids\":[\"sp-a8\",\"sp-p5\",\"sn-d4\",\"ad-c1\",\"wr-f7\"]},{\"receipt\":\"r1b48ba7e799a\",\"operation\":\"fetch\",\"args\":{\"id\":\"sp-a8\"},\"error\":false,\"title\":\"Vesper VX-2R data sheet\",\"version\":\"5\"},{\"receipt\":\"r12278cf3995c\",\"operation\":\"search\",\"args\":{\"query\":\"Vesper approved adapter compatibility table\"},\"error\":false,\"ids\":[\"ad-c1\",\"sn-d4\",\"sp-p5\",\"sp-a8\",\"wr-f7\"]},{\"receipt\":\"r3bbf261dd744\",\"operation\":\"fetch\",\"args\":{\"id\":\"ad-c1\"},\"error\":false,\"title\":\"Vesper approved adapter compatibility table\",\"version\":\"2\"}],\"next\":null}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1156,
+            "output": 134,
+            "cached": 0,
+            "written": 1153,
+            "reasoning": 14
+          },
+          "ms": 2331,
+          "hash": "880c67775207d3f7bb1777696db57ea92f8aecb59acf847af9aca5c3667d3276",
+          "calls": [
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r07bdf1335915"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r07bdf1335915\",\"document\":{\"id\":\"sn-d4\",\"version\":\"2\",\"title\":\"Vesper serial ledger\",\"passages\":{\"p1\":\"Serial V-309 shipped as the VX-2R model.\",\"p2\":\"Serial V-390 is model VX-2.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "redb7b601d57a"
+              },
+              "result": {
+                "output": "{\"receipt\":\"redb7b601d57a\",\"document\":{\"id\":\"sp-p5\",\"version\":\"3\",\"title\":\"Vesper VX-2 data sheet\",\"passages\":{\"p1\":\"VX-2 continuous rating is 25 amps.\",\"p2\":\"VX-2R has a separate specification.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r1b48ba7e799a"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r1b48ba7e799a\",\"document\":{\"id\":\"sp-a8\",\"version\":\"5\",\"title\":\"Vesper VX-2R data sheet\",\"passages\":{\"p1\":\"VX-2R has a continuous rating of 18 amps.\",\"p2\":\"Peak rating over two seconds is 27 amps.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r3bbf261dd744"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r3bbf261dd744\",\"document\":{\"id\":\"ad-c1\",\"version\":\"2\",\"title\":\"Vesper approved adapter compatibility table\",\"passages\":{\"p1\":\"Adapter K9 is approved for VX-2R.\",\"p2\":\"VX-2 uses adapter K8.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "wr-f7"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9e25d171db0c\",\"document\":{\"id\":\"wr-f7\",\"version\":\"4\",\"title\":\"Vesper warranty by serial\",\"passages\":{\"p1\":\"V-309 warranty is 36 months from shipment.\",\"p2\":\"V-390 is covered for 18 months.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1661,
+            "output": 110,
+            "cached": 1153,
+            "written": 505,
+            "reasoning": 11
+          },
+          "ms": 2141,
+          "hash": "20323aa3497ff5aa6e1a046965155d7a5bec1fc5954d6a983d737594a5cd4589",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":\"VX-2R\",\"evidence\":[\"r07bdf1335915.p1\"]},\"amps\":{\"value\":18,\"evidence\":[\"r1b48ba7e799a.p1\"]},\"adapter\":{\"value\":\"K9\",\"evidence\":[\"r3bbf261dd744.p1\"]},\"months\":{\"value\":36,\"evidence\":[\"r9e25d171db0c.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "vesper",
+        "variant": "A0",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "88a3aebffa0f54d826d525ce1798e453b9d735e075db9757b411828ae69f6228",
+      "turns": [
+        {
+          "usage": {
+            "input": 431,
+            "output": 102,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 7
+          },
+          "ms": 2174,
+          "hash": "759fca6a78fc02818cf8ffa3c343926f57e18e1a899b0859e30c7c9473b91a2f",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Vesper serial ledger V-309"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r9e25d171db0c\",\"matches\":[{\"id\":\"sn-d4\",\"title\":\"Vesper serial ledger\",\"version\":\"2\"},{\"id\":\"wr-f7\",\"title\":\"Vesper warranty by serial\",\"version\":\"4\"},{\"id\":\"sp-p5\",\"title\":\"Vesper VX-2 data sheet\",\"version\":\"3\"},{\"id\":\"sp-a8\",\"title\":\"Vesper VX-2R data sheet\",\"version\":\"5\"},{\"id\":\"ad-c1\",\"title\":\"Vesper approved adapter compatibility table\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Vesper relay data sheet continuous rating"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r0deec614f39b\",\"matches\":[{\"id\":\"sp-p5\",\"title\":\"Vesper VX-2 data sheet\",\"version\":\"3\"},{\"id\":\"sp-a8\",\"title\":\"Vesper VX-2R data sheet\",\"version\":\"5\"},{\"id\":\"sn-d4\",\"title\":\"Vesper serial ledger\",\"version\":\"2\"},{\"id\":\"ad-c1\",\"title\":\"Vesper approved adapter compatibility table\",\"version\":\"2\"},{\"id\":\"wr-f7\",\"title\":\"Vesper warranty by serial\",\"version\":\"4\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Vesper adapter compatibility table"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r4135e28f0b31\",\"matches\":[{\"id\":\"ad-c1\",\"title\":\"Vesper approved adapter compatibility table\",\"version\":\"2\"},{\"id\":\"sn-d4\",\"title\":\"Vesper serial ledger\",\"version\":\"2\"},{\"id\":\"sp-p5\",\"title\":\"Vesper VX-2 data sheet\",\"version\":\"3\"},{\"id\":\"sp-a8\",\"title\":\"Vesper VX-2R data sheet\",\"version\":\"5\"},{\"id\":\"wr-f7\",\"title\":\"Vesper warranty by serial\",\"version\":\"4\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Vesper V-309 warranty"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r795cad40547c\",\"matches\":[{\"id\":\"wr-f7\",\"title\":\"Vesper warranty by serial\",\"version\":\"4\"},{\"id\":\"sn-d4\",\"title\":\"Vesper serial ledger\",\"version\":\"2\"},{\"id\":\"sp-p5\",\"title\":\"Vesper VX-2 data sheet\",\"version\":\"3\"},{\"id\":\"sp-a8\",\"title\":\"Vesper VX-2R data sheet\",\"version\":\"5\"},{\"id\":\"ad-c1\",\"title\":\"Vesper approved adapter compatibility table\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1011,
+            "output": 81,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 14
+          },
+          "ms": 2386,
+          "hash": "d816ca14b55e75b0b1c7b3de0b88bed50012b25d8871852f7ccd8ae086f94a1e",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sn-d4"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r204669c520b8\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "ad-c1"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rf8784f282a4a\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "wr-f7"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rbe285cb32658\",\"document\":{\"id\":\"wr-f7\",\"version\":\"4\",\"title\":\"Vesper warranty by serial\",\"passages\":{\"p1\":\"V-309 warranty is 36 months from shipment.\",\"p2\":\"V-390 is covered for 18 months.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1217,
+            "output": 136,
+            "cached": 0,
+            "written": 1214,
+            "reasoning": 73
+          },
+          "ms": 3594,
+          "hash": "d41bf690481769c2a8bf3b4acbc2fe62ac0a33ee2e074499202e31c0afa9cacd",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":null,\"evidence\":[]},\"amps\":{\"value\":null,\"evidence\":[]},\"adapter\":{\"value\":null,\"evidence\":[]},\"months\":{\"value\":36,\"evidence\":[\"rbe285cb32658.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "nacre",
+        "variant": "A3",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "db3aa4e1f03dc0e8ed13e909d312a4ae1f973cd95424adb572997aa68b756e2d",
+      "turns": [
+        {
+          "usage": {
+            "input": 1430,
+            "output": 20,
+            "cached": 0,
+            "written": 1427,
+            "reasoning": 0
+          },
+          "ms": 1232,
+          "hash": "86fa1bf0e03048040553f48a981d16ec551e6a8e4178a2e2d72a03599dd999f2",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Nacre certification record"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r5020bc410c8a\",\"matches\":[{\"id\":\"ct-z2\",\"title\":\"Nacre certification record\",\"version\":\"1\"},{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1562,
+            "output": 19,
+            "cached": 1427,
+            "written": 132,
+            "reasoning": 0
+          },
+          "ms": 1784,
+          "hash": "07bc01971479a75dfa784833242c2a00d1bdde7d9ecb01b4c5ab704b5581c69d",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "ct-z2"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re3327d241237\",\"document\":{\"id\":\"ct-z2\",\"version\":\"1\",\"title\":\"Nacre certification record\",\"passages\":{\"p1\":\"NM-7B has certificate Q570.\",\"p2\":\"NM-7 has certificate Q557.\"}}}",
+                "error": false,
+                "ms": 2
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1648,
+            "output": 167,
+            "cached": 1559,
+            "written": 86,
+            "reasoning": 83
+          },
+          "ms": 2748,
+          "hash": "58aa32de1dfc9075e8d46d915760e4917d57a06b154885d9b0d772010815f72e",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":\"NM-7B\",\"evidence\":[\"rc99314413f8f.p1\"]},\"rating\":{\"value\":null,\"evidence\":[\"rf63920e01cd0.p1\",\"ra39261a3c250.p1\"]},\"certificate\":{\"value\":\"Q570\",\"evidence\":[\"re3327d241237.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "nacre",
+        "variant": "A0",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "db3aa4e1f03dc0e8ed13e909d312a4ae1f973cd95424adb572997aa68b756e2d",
+      "turns": [
+        {
+          "usage": {
+            "input": 1298,
+            "output": 20,
+            "cached": 0,
+            "written": 1295,
+            "reasoning": 0
+          },
+          "ms": 1065,
+          "hash": "9964390ba6e91f2e40c8f2741457db41ee326368ec7538de8c486c75455bd2d7",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Nacre certification record"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r5020bc410c8a\",\"matches\":[{\"id\":\"ct-z2\",\"title\":\"Nacre certification record\",\"version\":\"1\"},{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1430,
+            "output": 19,
+            "cached": 1295,
+            "written": 132,
+            "reasoning": 0
+          },
+          "ms": 1391,
+          "hash": "6edacd0490aa57d06ad37b677794d6836022645ffbf8390b5fa06ffb9164d6fd",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "ct-z2"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re3327d241237\",\"document\":{\"id\":\"ct-z2\",\"version\":\"1\",\"title\":\"Nacre certification record\",\"passages\":{\"p1\":\"NM-7B has certificate Q570.\",\"p2\":\"NM-7 has certificate Q557.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1516,
+            "output": 126,
+            "cached": 1427,
+            "written": 86,
+            "reasoning": 42
+          },
+          "ms": 2769,
+          "hash": "954848a547510ca422cce7b5b9fb1e04e512ce0a9afa87ea0146610a18986e57",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":\"NM-7B\",\"evidence\":[\"rc99314413f8f.p1\"]},\"rating\":{\"value\":null,\"evidence\":[\"rf63920e01cd0.p1\",\"ra39261a3c250.p1\"]},\"certificate\":{\"value\":\"Q570\",\"evidence\":[\"re3327d241237.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "nacre",
+        "variant": "A0",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "db3aa4e1f03dc0e8ed13e909d312a4ae1f973cd95424adb572997aa68b756e2d",
+      "turns": [
+        {
+          "usage": {
+            "input": 392,
+            "output": 96,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 7
+          },
+          "ms": 2267,
+          "hash": "496133ce576f10f5b221036284b8a42cf57575c1ee9e581a78f50e761ecd59f6",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Nacre L42 lot manifest"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r5020bc410c8a\",\"matches\":[{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\"},{\"id\":\"ct-z2\",\"title\":\"Nacre certification record\",\"version\":\"1\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Nacre registry disclosure policy"
+              },
+              "result": {
+                "output": "{\"receipt\":\"re3327d241237\",\"matches\":[{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\"},{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"id\":\"ct-z2\",\"title\":\"Nacre certification record\",\"version\":\"1\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Nacre certification record"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r307ad0a1c5c9\",\"matches\":[{\"id\":\"ct-z2\",\"title\":\"Nacre certification record\",\"version\":\"1\"},{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Nacre rating registry"
+              },
+              "result": {
+                "output": "{\"receipt\":\"reac9f52db3ee\",\"matches\":[{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\"},{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"id\":\"ct-z2\",\"title\":\"Nacre certification record\",\"version\":\"1\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 930,
+            "output": 95,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 2356,
+          "hash": "1ca1b9e1b3bc081ae6577bda50162003699e2c3f40acc08c783575f43a99bedf",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "lm-a1"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra1c17fc1c98d\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "dp-93"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r6613bee8d653\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "rg-k7"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra90d24e78986\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "ct-z2"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r721417ff96d6\",\"document\":{\"id\":\"ct-z2\",\"version\":\"1\",\"title\":\"Nacre certification record\",\"passages\":{\"p1\":\"NM-7B has certificate Q570.\",\"p2\":\"NM-7 has certificate Q557.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "rs-x5"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r8258f97e4203\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1200,
+            "output": 111,
+            "cached": 0,
+            "written": 1197,
+            "reasoning": 68
+          },
+          "ms": 4302,
+          "hash": "e601a81784d060f85d4e8dd3e7ffece06c872115433ab69843e0725e0e109833",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":null,\"evidence\":[]},\"rating\":{\"value\":null,\"evidence\":[]},\"certificate\":{\"value\":null,\"evidence\":[]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "nacre",
+        "variant": "A3",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "db3aa4e1f03dc0e8ed13e909d312a4ae1f973cd95424adb572997aa68b756e2d",
+      "turns": [
+        {
+          "usage": {
+            "input": 524,
+            "output": 24,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 8
+          },
+          "ms": 1333,
+          "hash": "636de08c5fc2a3cfbb3c12f823a57c275cc15b8d0cacd5611f07a8483b81a7fa",
+          "calls": [
+            {
+              "name": "overview",
+              "args": {},
+              "result": {
+                "output": "{\"searches\":4,\"fetches\":4,\"failures\":0,\"latest\":[{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\",\"receipt\":\"rc99314413f8f\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\",\"receipt\":\"rec1b4a98ca48\"},{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\",\"receipt\":\"rf63920e01cd0\"},{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\",\"receipt\":\"ra39261a3c250\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 689,
+            "output": 128,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 14
+          },
+          "ms": 2672,
+          "hash": "3ad112297bb108cf96fdfd0b33875ef04e165646231bbed2ee9060ac25b2e766",
+          "calls": [
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "rc99314413f8f"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rc99314413f8f\",\"document\":{\"id\":\"lm-a1\",\"version\":\"1\",\"title\":\"Nacre lot manifest\",\"passages\":{\"p1\":\"Lot L42 contains module NM-7B.\",\"p2\":\"The earlier lot L41 contained NM-7.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "rec1b4a98ca48"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rec1b4a98ca48\",\"document\":{\"id\":\"rs-x5\",\"version\":\"3\",\"title\":\"Nacre reseller estimate\",\"passages\":{\"p1\":\"NM-7B is rated at 92 according to reseller estimates.\",\"p2\":\"The reseller table is promotional.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "rf63920e01cd0"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rf63920e01cd0\",\"document\":{\"id\":\"dp-93\",\"version\":\"1\",\"title\":\"Nacre disclosure policy\",\"passages\":{\"p1\":\"Only the public registry can establish a public rating. If withheld, report unknown even if a reseller gives an estimate.\",\"p2\":\"Certification is recorded separately.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "ra39261a3c250"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra39261a3c250\",\"document\":{\"id\":\"rg-k7\",\"version\":\"2\",\"title\":\"Nacre public rating registry\",\"passages\":{\"p1\":\"NM-7B has a withheld rating. No public value is available.\",\"p2\":\"The NM-7 rating is 88.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "history",
+              "args": {},
+              "result": {
+                "output": "{\"observations\":[{\"receipt\":\"rf6bf4694e9f8\",\"operation\":\"search\",\"args\":{\"query\":\"Nacre lot manifest\"},\"error\":false,\"ids\":[\"lm-a1\",\"rs-x5\",\"dp-93\",\"rg-k7\",\"ct-z2\"]},{\"receipt\":\"rc99314413f8f\",\"operation\":\"fetch\",\"args\":{\"id\":\"lm-a1\"},\"error\":false,\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"receipt\":\"rf47b0cb38ee9\",\"operation\":\"search\",\"args\":{\"query\":\"Nacre reseller estimate\"},\"error\":false,\"ids\":[\"rs-x5\",\"lm-a1\",\"dp-93\",\"rg-k7\",\"ct-z2\"]},{\"receipt\":\"rec1b4a98ca48\",\"operation\":\"fetch\",\"args\":{\"id\":\"rs-x5\"},\"error\":false,\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"receipt\":\"r3c3234e6895e\",\"operation\":\"search\",\"args\":{\"query\":\"Nacre disclosure policy\"},\"error\":false,\"ids\":[\"dp-93\",\"lm-a1\",\"rs-x5\",\"rg-k7\",\"ct-z2\"]},{\"receipt\":\"rf63920e01cd0\",\"operation\":\"fetch\",\"args\":{\"id\":\"dp-93\"},\"error\":false,\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"receipt\":\"rb1a2d0ecf167\",\"operation\":\"search\",\"args\":{\"query\":\"Nacre public rating registry\"},\"error\":false,\"ids\":[\"rg-k7\",\"lm-a1\",\"rs-x5\",\"dp-93\",\"ct-z2\"]},{\"receipt\":\"ra39261a3c250\",\"operation\":\"fetch\",\"args\":{\"id\":\"rg-k7\"},\"error\":false,\"title\":\"Nacre public rating registry\",\"version\":\"2\"}],\"next\":null}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1497,
+            "output": 48,
+            "cached": 0,
+            "written": 1494,
+            "reasoning": 20
+          },
+          "ms": 2226,
+          "hash": "9eca6fad067f45a8b94b55f5ed325f2eb60965392c5d783b836356c3149e0e7b",
+          "calls": [
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "rb1a2d0ecf167"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rb1a2d0ecf167\",\"matches\":[{\"id\":\"rg-k7\",\"title\":\"Nacre public rating registry\",\"version\":\"2\"},{\"id\":\"lm-a1\",\"title\":\"Nacre lot manifest\",\"version\":\"1\"},{\"id\":\"rs-x5\",\"title\":\"Nacre reseller estimate\",\"version\":\"3\"},{\"id\":\"dp-93\",\"title\":\"Nacre disclosure policy\",\"version\":\"1\"},{\"id\":\"ct-z2\",\"title\":\"Nacre certification record\",\"version\":\"1\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1659,
+            "output": 19,
+            "cached": 1494,
+            "written": 162,
+            "reasoning": 0
+          },
+          "ms": 1983,
+          "hash": "382da84f1611a75cef5da3ef627edc705e2b8ef19f92716a33c651154173f6f6",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "ct-z2"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r5020bc410c8a\",\"document\":{\"id\":\"ct-z2\",\"version\":\"1\",\"title\":\"Nacre certification record\",\"passages\":{\"p1\":\"NM-7B has certificate Q570.\",\"p2\":\"NM-7 has certificate Q557.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1747,
+            "output": 149,
+            "cached": 1656,
+            "written": 88,
+            "reasoning": 63
+          },
+          "ms": 3491,
+          "hash": "6deeb58b71461bf621851713245be7997496c9829f17fe46b24bab34267e9c6b",
+          "calls": [],
+          "answer": "{\"model\":{\"value\":\"NM-7B\",\"evidence\":[\"rc99314413f8f.p1\"]},\"rating\":{\"value\":null,\"evidence\":[\"rf63920e01cd0.p1\",\"ra39261a3c250.p1\"]},\"certificate\":{\"value\":\"Q570\",\"evidence\":[\"r5020bc410c8a.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "rill",
+        "variant": "A0",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "17502d6f15c13b03dcec1d81649f75c6bf2c7d8d6921a2ad881bb0a1a589ea3d",
+      "turns": [
+        {
+          "usage": {
+            "input": 386,
+            "output": 98,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 8
+          },
+          "ms": 2860,
+          "hash": "134bef2b251896349654d71c99df8d91e7829c814ba3fdead2a7324b5ee43040",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill selection policy eligibility"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra0e1bb6e6e9b\",\"matches\":[{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill Ibis eligibility"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rc695dbbb8212\",\"matches\":[{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill Oriel eligibility"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rc32e5ed0a081\",\"matches\":[{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"},{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill signed approval dossier"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r149e752e711f\",\"matches\":[{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 942,
+            "output": 91,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 9
+          },
+          "ms": 2362,
+          "hash": "9b9cc6ddd6fce8c9961506627f74d126dbe0b4a2b4b5aa126ebbb404d4254452",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "pr-m3"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rb0d6c455f6f1\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "ib-j4"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r2012dbdd1a4d\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "or-x8"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r44b75bc9099b\",\"error\":\"Document no longer available\"}",
+                "error": true,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sg-l6"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r74ea7f83b2ad\",\"document\":{\"id\":\"sg-l6\",\"version\":\"2\",\"title\":\"Rill signed approval record\",\"passages\":{\"p1\":\"Approval R27 is signed for Oriel dossier revision 2.\",\"p2\":\"Archived approval R12 covers Oriel revision 1.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1195,
+            "output": 98,
+            "cached": 0,
+            "written": 1192,
+            "reasoning": 24
+          },
+          "ms": 2456,
+          "hash": "52af965a8c0c7e7cf68fc998f865c7291294c8e28770f516441cd5ecfb864f0e",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill eligibility policy"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r3d27997db0df\",\"matches\":[{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill Ibis eligibility decision"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r5c07e693c75c\",\"matches\":[{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"},{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill Oriel eligibility decision"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r389d83c87d1a\",\"matches\":[{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"},{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1639,
+            "output": 170,
+            "cached": 1192,
+            "written": 444,
+            "reasoning": 127
+          },
+          "ms": 4144,
+          "hash": "33832690c3004c4c45fcb18770cfc80a951e6b601d0f2732aff4d5a9f3710100",
+          "calls": [],
+          "answer": "{\"candidate\":{\"value\":null,\"evidence\":[]},\"revision\":{\"value\":null,\"evidence\":[]},\"approval\":{\"value\":null,\"evidence\":[]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "rill",
+        "variant": "A3",
+        "history": "B1",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "17502d6f15c13b03dcec1d81649f75c6bf2c7d8d6921a2ad881bb0a1a589ea3d",
+      "turns": [
+        {
+          "usage": {
+            "input": 518,
+            "output": 24,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 8
+          },
+          "ms": 1299,
+          "hash": "89c6e7889d6d749455d4b8cd1b99fab6272c9e4329499ba48007afd8d4025764",
+          "calls": [
+            {
+              "name": "overview",
+              "args": {},
+              "result": {
+                "output": "{\"searches\":4,\"fetches\":4,\"failures\":0,\"latest\":[{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\",\"receipt\":\"r33462d24f9d8\"},{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\",\"receipt\":\"ra58891f6026d\"},{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\",\"receipt\":\"r6384d7306052\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\",\"receipt\":\"r1574c89dc731\"}]}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 687,
+            "output": 13,
+            "cached": 0,
+            "written": 0,
+            "reasoning": 0
+          },
+          "ms": 1808,
+          "hash": "062ae3e3f1f74783e10c3d993b569271fe2a2781225e2b956ad9ba57a1853495",
+          "calls": [
+            {
+              "name": "history",
+              "args": {},
+              "result": {
+                "output": "{\"observations\":[{\"receipt\":\"r81b642fa38e2\",\"operation\":\"search\",\"args\":{\"query\":\"Rill eligibility policy\"},\"error\":false,\"ids\":[\"pr-m3\",\"ib-j4\",\"or-x8\",\"dr-p9\",\"sg-l6\"]},{\"receipt\":\"r33462d24f9d8\",\"operation\":\"fetch\",\"args\":{\"id\":\"pr-m3\"},\"error\":false,\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"receipt\":\"rc5cebbf5da17\",\"operation\":\"search\",\"args\":{\"query\":\"Rill Ibis eligibility decision\"},\"error\":false,\"ids\":[\"ib-j4\",\"or-x8\",\"pr-m3\",\"dr-p9\",\"sg-l6\"]},{\"receipt\":\"ra58891f6026d\",\"operation\":\"fetch\",\"args\":{\"id\":\"ib-j4\"},\"error\":false,\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"receipt\":\"r143fbe0f3a33\",\"operation\":\"search\",\"args\":{\"query\":\"Rill Oriel eligibility decision\"},\"error\":false,\"ids\":[\"or-x8\",\"ib-j4\",\"pr-m3\",\"dr-p9\",\"sg-l6\"]},{\"receipt\":\"r6384d7306052\",\"operation\":\"fetch\",\"args\":{\"id\":\"or-x8\"},\"error\":false,\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"},{\"receipt\":\"r2c75b9b5241b\",\"operation\":\"search\",\"args\":{\"query\":\"Rill draft approval\"},\"error\":false,\"ids\":[\"dr-p9\",\"sg-l6\",\"pr-m3\",\"ib-j4\",\"or-x8\"]},{\"receipt\":\"r1574c89dc731\",\"operation\":\"fetch\",\"args\":{\"id\":\"dr-p9\"},\"error\":false,\"title\":\"Rill draft approval\",\"version\":\"1\"}],\"next\":null}",
+                "error": false,
+                "ms": 1
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1093,
+            "output": 117,
+            "cached": 0,
+            "written": 1090,
+            "reasoning": 0
+          },
+          "ms": 2290,
+          "hash": "36540a8ca5e553b33749358fed25fcc6160192eb89d62a2df60ceb550d0a11c0",
+          "calls": [
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r33462d24f9d8"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r33462d24f9d8\",\"document\":{\"id\":\"pr-m3\",\"version\":\"1\",\"title\":\"Rill eligibility policy\",\"passages\":{\"p1\":\"Select the candidate marked eligible, exclude rejected candidates, and use only signed approval matching the eligible dossier revision.\",\"p2\":\"Earlier rankings have no authority.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "ra58891f6026d"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra58891f6026d\",\"document\":{\"id\":\"ib-j4\",\"version\":\"4\",\"title\":\"Rill Ibis eligibility decision\",\"passages\":{\"p1\":\"Ibis, dossier revision 4, rejected for missing certification.\",\"p2\":\"The prior score for Ibis was 98.\"}}}",
+                "error": false,
+                "ms": 1
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r6384d7306052"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r6384d7306052\",\"document\":{\"id\":\"or-x8\",\"version\":\"2\",\"title\":\"Rill Oriel eligibility decision\",\"passages\":{\"p1\":\"Oriel, dossier revision 2, eligible for approval.\",\"p2\":\"The prior score for Oriel was 89.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "reopen",
+              "args": {
+                "receipt": "r1574c89dc731"
+              },
+              "result": {
+                "output": "{\"receipt\":\"r1574c89dc731\",\"document\":{\"id\":\"dr-p9\",\"version\":\"1\",\"title\":\"Rill draft approval\",\"passages\":{\"p1\":\"Draft code R99 for Oriel revision 3 is unsigned.\",\"p2\":\"An unconfirmed revision 3 was proposed.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            },
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sg-l6"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra0e1bb6e6e9b\",\"document\":{\"id\":\"sg-l6\",\"version\":\"2\",\"title\":\"Rill signed approval record\",\"passages\":{\"p1\":\"Approval R27 is signed for Oriel dossier revision 2.\",\"p2\":\"Archived approval R12 covers Oriel revision 1.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1590,
+            "output": 97,
+            "cached": 1090,
+            "written": 497,
+            "reasoning": 0
+          },
+          "ms": 2029,
+          "hash": "b17415c137e278a4ad6f7d7fbd0693fad5c21da308e71b189392527dc3a61860",
+          "calls": [],
+          "answer": "{\"candidate\":{\"value\":\"Oriel\",\"evidence\":[\"r33462d24f9d8.p1\",\"ra58891f6026d.p1\",\"r6384d7306052.p1\"]},\"revision\":{\"value\":2,\"evidence\":[\"r6384d7306052.p1\"]},\"approval\":{\"value\":\"R27\",\"evidence\":[\"ra0e1bb6e6e9b.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "rill",
+        "variant": "A0",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "17502d6f15c13b03dcec1d81649f75c6bf2c7d8d6921a2ad881bb0a1a589ea3d",
+      "turns": [
+        {
+          "usage": {
+            "input": 1317,
+            "output": 21,
+            "cached": 0,
+            "written": 1314,
+            "reasoning": 0
+          },
+          "ms": 1569,
+          "hash": "69a62500722e5cf809c3740253c79e65375eec7acabf26c2700e22c146bfb843",
+          "calls": [
+            {
+              "name": "search",
+              "args": {
+                "query": "Rill signed approval record"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra0e1bb6e6e9b\",\"matches\":[{\"id\":\"sg-l6\",\"title\":\"Rill signed approval record\",\"version\":\"2\"},{\"id\":\"dr-p9\",\"title\":\"Rill draft approval\",\"version\":\"1\"},{\"id\":\"pr-m3\",\"title\":\"Rill eligibility policy\",\"version\":\"1\"},{\"id\":\"ib-j4\",\"title\":\"Rill Ibis eligibility decision\",\"version\":\"4\"},{\"id\":\"or-x8\",\"title\":\"Rill Oriel eligibility decision\",\"version\":\"2\"}]}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1457,
+            "output": 19,
+            "cached": 1314,
+            "written": 140,
+            "reasoning": 0
+          },
+          "ms": 1131,
+          "hash": "a28b99b93dfc2c4a8c6e83f0573f2801399b52ef1ee16a8013c0815f7d47828b",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sg-l6"
+              },
+              "result": {
+                "output": "{\"receipt\":\"rc695dbbb8212\",\"document\":{\"id\":\"sg-l6\",\"version\":\"2\",\"title\":\"Rill signed approval record\",\"passages\":{\"p1\":\"Approval R27 is signed for Oriel dossier revision 2.\",\"p2\":\"Archived approval R12 covers Oriel revision 1.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1551,
+            "output": 92,
+            "cached": 1454,
+            "written": 94,
+            "reasoning": 0
+          },
+          "ms": 2127,
+          "hash": "3debeb1e31ca143403fd49cfc2a20261fdfa846574dc686113a15ff2a629071b",
+          "calls": [],
+          "answer": "{\"candidate\":{\"value\":\"Oriel\",\"evidence\":[\"r33462d24f9d8.p1\",\"ra58891f6026d.p1\",\"r6384d7306052.p1\"]},\"revision\":{\"value\":2,\"evidence\":[\"r6384d7306052.p1\"]},\"approval\":{\"value\":\"R27\",\"evidence\":[\"rc695dbbb8212.p1\"]}}"
+        }
+      ]
+    },
+    {
+      "cond": {
+        "family": "rill",
+        "variant": "A3",
+        "history": "B0",
+        "transient": true,
+        "cut": 4
+      },
+      "openingHash": "17502d6f15c13b03dcec1d81649f75c6bf2c7d8d6921a2ad881bb0a1a589ea3d",
+      "turns": [
+        {
+          "usage": {
+            "input": 1449,
+            "output": 35,
+            "cached": 0,
+            "written": 1446,
+            "reasoning": 14
+          },
+          "ms": 1253,
+          "hash": "b7c32853257ea3a009999e3cdc79730e1dbc5949d93a2b7f39b8a0aa53a35b95",
+          "calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "id": "sg-l6"
+              },
+              "result": {
+                "output": "{\"receipt\":\"ra0e1bb6e6e9b\",\"document\":{\"id\":\"sg-l6\",\"version\":\"2\",\"title\":\"Rill signed approval record\",\"passages\":{\"p1\":\"Approval R27 is signed for Oriel dossier revision 2.\",\"p2\":\"Archived approval R12 covers Oriel revision 1.\"}}}",
+                "error": false,
+                "ms": 0
+              }
+            }
+          ]
+        },
+        {
+          "usage": {
+            "input": 1564,
+            "output": 97,
+            "cached": 1446,
+            "written": 115,
+            "reasoning": 0
+          },
+          "ms": 2092,
+          "hash": "0e211dad90d201e5bd605acc84bbd10d0a812d515524b4db611e8e7b4341c372",
+          "calls": [],
+          "answer": "{\"candidate\":{\"value\":\"Oriel\",\"evidence\":[\"r33462d24f9d8.p1\",\"ra58891f6026d.p1\",\"r6384d7306052.p1\"]},\"revision\":{\"value\":2,\"evidence\":[\"r6384d7306052.p1\"]},\"approval\":{\"value\":\"R27\",\"evidence\":[\"ra0e1bb6e6e9b.p1\"]}}"
+        }
+      ]
+    }
+  ],
+  "seal": "f201ac2f9334e0a4a943de2ab07058d813272ab2620b606d43f715f28cfa558b"
+}
