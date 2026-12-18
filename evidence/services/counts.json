@@ -1,0 +1,230 @@
+{
+  "measures": [
+    {
+      "rawHash": "6ca5dd4fa4196a997377a8417c0285c1f89c55e706768284cb709ac2d9f91c9b",
+      "kind": "control",
+      "requestHash": "0af39ddfab52c8437c511128878f3677719221ae0f51ac6c3639859d010b6f5b",
+      "countHash": "0634c7bf5b5066ab91ed06ebc3515b058c6316532544477eb00405d72a7107d7",
+      "forecastInput": 33531,
+      "allowance": 25148250,
+      "count": 9224
+    },
+    {
+      "rawHash": "70f8e6056a5f709fef005f960b92ebaecc9890296d352de787137088735143f2",
+      "kind": "control",
+      "requestHash": "5fd71902f30c8e7f4a605ec0ebd05d176d945cfddc0d02ad54425fcc12746886",
+      "countHash": "4bb7496ca32839126ca0b8f31f8ecf42ea7682e14d3346ed7127f8908d948f6c",
+      "forecastInput": 33858,
+      "allowance": 25393500,
+      "count": 10640
+    },
+    {
+      "rawHash": "8c44d78def15b4ecf6246fadf0a4231bf6ce76c98909fb2714b925c83db07522",
+      "kind": "control",
+      "requestHash": "371777c4f3d6420d18fb63587fa9b1d1afe6e37f22bdd3d464ccee43e11af5c3",
+      "countHash": "1e8f0eb3a4fa9ddd5ca16f2894cfd7dd4577c7393dd3031c50765f440aa3094a",
+      "forecastInput": 40508,
+      "allowance": 30381000,
+      "count": 10437
+    },
+    {
+      "rawHash": "2c69837be85480d1d87b36dd116482e36a4f6b1be62cb647925192223baebeef",
+      "kind": "control",
+      "requestHash": "0335bafab6630eea04df375ee43c328b9ba8e242a229017e7bc6d38734d3a7e3",
+      "countHash": "4059135935a5b4690cfbe51c9e37ff342725e6fc2d991e107529bb6cb4bc553e",
+      "forecastInput": 31196,
+      "allowance": 23397000,
+      "count": 9766
+    },
+    {
+      "rawHash": "8e4be6f5b9628bf4e4b7042467b01edb5c3b3fb9fcac4e519440c8ee3dbf64e5",
+      "kind": "control",
+      "requestHash": "3ec3a3d700c7bebe851f54591658b04f892d0481fc006888e3c7e41355ccd353",
+      "countHash": "e2f81454694562a3002c3a3e9dc858c97f2602309dad9d62ca251ee2222abe7f",
+      "forecastInput": 21097,
+      "allowance": 15822750,
+      "count": 5584
+    },
+    {
+      "rawHash": "f716866e38d3c851598b3614ad1c958fb009bbdcc80ed2c83fe54c00db1c73e8",
+      "kind": "control",
+      "requestHash": "f34d376445e2e609f85bb1c370f4771d7e9e6c5abec52c746a5f74b0bce339e1",
+      "countHash": "0d26614eca9b86e174867480d453ec1d979f2d6ee774af062a21485f3d2d29bb",
+      "forecastInput": 30117,
+      "allowance": 22587750,
+      "count": 7096
+    },
+    {
+      "rawHash": "8679d5846b7c23bdcba9e152179c74e9cbc074ef867982f510441f6c288e4a23",
+      "kind": "control",
+      "requestHash": "18f1d7a32a048a6dba0f21b40cff16ed0165a5a34f3c0f50c5fb1d00babb00ed",
+      "countHash": "c4140a75a2a18231bb88dc93c9efda05d87903e861d85aacd7a3d7f28389aeb3",
+      "forecastInput": 45000,
+      "allowance": 33750000,
+      "count": 15909
+    },
+    {
+      "rawHash": "af9d9a4caeffcbb13fb7a2b4ee4c71747277315c4a61197015a1a5c1114e68b4",
+      "kind": "control",
+      "requestHash": "cf45a2f96f3b0d85820a517b47a59ec6c5d0f290a82a7f5710accee6cd385a37",
+      "countHash": "ee8d82cd4fa170192554f9d31437b61e6232e85f8dd60852b03d900929ff04d8",
+      "forecastInput": 35383,
+      "allowance": 26537250,
+      "count": 9834
+    },
+    {
+      "rawHash": "6ca5dd4fa4196a997377a8417c0285c1f89c55e706768284cb709ac2d9f91c9b",
+      "kind": "stop",
+      "requestHash": "2714f88f66acc3b7f0b4f585667829567655fa2116d4f79daf49d2b714433b47",
+      "countHash": "d8dd6e3c30d4ab163929b5dbef9889139d2742675218a1d437e6e1c2c69d40e4",
+      "forecastInput": 43765,
+      "allowance": 32823750,
+      "count": 13376
+    },
+    {
+      "rawHash": "f716866e38d3c851598b3614ad1c958fb009bbdcc80ed2c83fe54c00db1c73e8",
+      "kind": "stop",
+      "requestHash": "004ca1693e57a0fa72646a54518d25f4ebd955a6b87ff7c27f16392ff2145cf8",
+      "countHash": "f0c47e84854b029e09ec9d8ca019802c0de4ea907edd420f5ec5b6760de9e528",
+      "forecastInput": 56173,
+      "allowance": 42129750,
+      "count": 15073
+    },
+    {
+      "rawHash": "0b7fb35bf4e6e752b0507119693ce8f98a8f46991905ad65f9a867a7def7cc16",
+      "kind": "stop",
+      "requestHash": "4a28e3a3345841a84016d4f30cc4f91a111aeb471522018a16813b0d0b7a7ec5",
+      "countHash": "3ad1dea8684ea66f7a1758658f52afec990c5ba63e07f30dc62adc71cb26d10a",
+      "forecastInput": 48152,
+      "allowance": 36114000,
+      "count": 13220
+    },
+    {
+      "rawHash": "5e41d0aca3be45f7d3611e67afc40d32b260c0e7b027652adbdf9996ff5af356",
+      "kind": "stop",
+      "requestHash": "d46ce51dd7b79fc0e51ca04edba55752c661d23f6e3620069ad99e5f859ef642",
+      "countHash": "4fc519fa3f166e218b5651d4c3f3c15df1da0524d23f586d2949ea5e2905917f",
+      "forecastInput": 43386,
+      "allowance": 32539500,
+      "count": 14382
+    },
+    {
+      "rawHash": "7018732f342e72f0cf5717937678fda79a73b1f073fb97b2d4e7d5dfa5c96805",
+      "kind": "stop",
+      "requestHash": "2e4391a491d9ce6adb7396f7597568c78f545307b9276f4b7ee337184f758ce8",
+      "countHash": "4f7f394a951ae90b760187589978d010474b3fef8d9a4b33146717a7167657b9",
+      "forecastInput": 51083,
+      "allowance": 38312250,
+      "count": 13931
+    },
+    {
+      "rawHash": "fca8a47e395f71383c980d0452a61bec4227b2bc8930586965932f34b398a53a",
+      "kind": "stop",
+      "requestHash": "9789d3edb631db4ba19c88eb977bf058b265e84ba6b895d193ae7796c1496542",
+      "countHash": "f4e81e501e3377c6974b123fd99d1872b7c23e5a6bc0ab32d5b5bd37ecb25f74",
+      "forecastInput": 49436,
+      "allowance": 37077000,
+      "count": 16286
+    },
+    {
+      "rawHash": "fe0e634971927d8e9f9a020f940a655f77dd7527ed537f2b1ee1dfea659b21da",
+      "kind": "stop",
+      "requestHash": "ea10bddfd5aac5468d0aefd56e7ea5ee21c6c7c9336a79c2b8396280eff8f572",
+      "countHash": "06a21628fefbbddb72b152bc51a9aee8f9e4c0f0a7738832f8953f7c37f3cc30",
+      "forecastInput": 54505,
+      "allowance": 40878750,
+      "count": 15979
+    },
+    {
+      "rawHash": "4f6f2f35b04b4eac0029004f93c383b4e6bd3abbc075f6fc0c0249257b2b4fd2",
+      "kind": "stop",
+      "requestHash": "c0ef511ccb14befca127cabbb0d0330d98adba846dec8adcdead501473388890",
+      "countHash": "407f16942f51ae850a2f42a6761aab9698297542f107a2f4b7e20ad3fe501559",
+      "forecastInput": 62164,
+      "allowance": 46623000,
+      "count": 14845
+    },
+    {
+      "rawHash": "50b1a601ca049f0bec6a3dd909cbbeb468cbd8607665aa190352d460022aa014",
+      "kind": "stop",
+      "requestHash": "d863f3056b0e0d7c56e3c193906044a473501069e59b445bce2133e398d52800",
+      "countHash": "4de41728eb34188609aa065b09a5ac1d7cad8901d6f6a281a717a688d1736220",
+      "forecastInput": 45739,
+      "allowance": 34304250,
+      "count": 11121
+    },
+    {
+      "rawHash": "88f1ae6c281223ddce3dbe960cc9df60aee23f28464f70e1016936e0be2df6da",
+      "kind": "stop",
+      "requestHash": "3695048cb62f5cd1344fe0332deab492f61f4ca918abeda46ab82dcd390cfb8b",
+      "countHash": "f833ad831348565220dc7b2ad50724dd2915f686486c0f04234a977d256de780",
+      "forecastInput": 44125,
+      "allowance": 33093750,
+      "count": 12708
+    },
+    {
+      "rawHash": "90ce6b68665aa289059009eb1a4ac6bd66b642cf43379d4f2e45b3f2024e8642",
+      "kind": "stop",
+      "requestHash": "52d6bde4fa3ffc27845275388a77e9aed9d614d9da76c79abde1c0e7a0e1a9a6",
+      "countHash": "15175d1859943f04cdf3389dd22cd235161ae080382f736dbabd6514c42258d6",
+      "forecastInput": 44062,
+      "allowance": 33046500,
+      "count": 9450
+    },
+    {
+      "rawHash": "73f7ddb93d8e91a9bb2595cb64ce036771fd20659a78466a4d22486f46227ee2",
+      "kind": "stop",
+      "requestHash": "f7210d80b246091f63b9583f71e5fcde60795cfc0864dd65e7daf7d1b3046721",
+      "countHash": "3f81c8ac5ae1fc1e8a17972f00f8e4ddd1f025715b9c058daf0de6745539be2e",
+      "forecastInput": 44122,
+      "allowance": 33091500,
+      "count": 10663
+    },
+    {
+      "rawHash": "3ca5c80169edb5d05feb16187584a68570b08a058693cba3fd947909d18a6ad8",
+      "kind": "stop",
+      "requestHash": "eebf5a2d2251054604d4ea9a86e674ecfe23c25c9f20513ae639546b505e223f",
+      "countHash": "a58a366aa08b6c772f19832e34bffc803f5f578da510a3041c75833d6f0d19ba",
+      "forecastInput": 45005,
+      "allowance": 33753750,
+      "count": 14306
+    },
+    {
+      "rawHash": "a266df9b924fc0c27470f4d2955b75fa790954c64f3011e810c8be8dc3e0866b",
+      "kind": "stop",
+      "requestHash": "f812a634a2ab5b9cc43c8e3fa9270eeae749a168b3a981680a2b7643e44692f8",
+      "countHash": "1a43799cefcbbb51fb775de123b528b7d8e45b4af3fdebc3c697b3c1913b4f2e",
+      "forecastInput": 43971,
+      "allowance": 32978250,
+      "count": 11709
+    },
+    {
+      "rawHash": "371c9832d3c377d4dd7ed8646cdcdbe8cd243df2d46603a3d7559d20f68094f5",
+      "kind": "stop",
+      "requestHash": "6c260f37b64041ee23aa5fadf77565716e41bae6a174bb35cf69d5ff1963bdf4",
+      "countHash": "28704547ffb7107e4a9c980a81a0c3b9f44988bebed0fa0057f8a022a926216c",
+      "forecastInput": 47139,
+      "allowance": 35354250,
+      "count": 10761
+    },
+    {
+      "rawHash": "936f26183914647efd14bcd537963dc0015dcf08ad26f84c901698cf0f8258ee",
+      "kind": "stop",
+      "requestHash": "474e42e1dd5351d531e3b09d626a66ac99fad9d2ad338b0bc7441e2b3fda668f",
+      "countHash": "786928c87e0ec8009b8018cbd3ee68d4bb97e72c7e359c37796aa8cb14f4b256",
+      "forecastInput": 56914,
+      "allowance": 42685500,
+      "count": 15334
+    },
+    {
+      "rawHash": "4cee224c4d7cc8a375caa85b953ffcd73bb94eea5447976040e7a534979160b3",
+      "kind": "stop",
+      "requestHash": "1af214ef5d3cf7b0c3873f2390e1d4e41ea388bde932f3a4777351352ab4353a",
+      "countHash": "b456c532da1861edb245fbc59dbd38af28e7ceab36a423f4669514df67b599e3",
+      "forecastInput": 49601,
+      "allowance": 37200750,
+      "count": 12699
+    }
+  ],
+  "reserved": 825024000
+}

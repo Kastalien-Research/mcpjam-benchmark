@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "batches": [
+    {
+      "label": "a-lumen",
+      "sha256": "95eec31f5d494a50c41b0b41203da89172dba3a685ef2703fcf3e6e44f4d16a6"
+    },
+    {
+      "label": "b-initial",
+      "sha256": "af2e322ee963b3165d49918ab762272cd8e7c25018dc62b88667dc5dc5823d9c"
+    },
+    {
+      "label": "c-lumen",
+      "sha256": "6c701b3bc450a80ffc251eeb6bade9c31cc309c6710ef1981ab171c58ecae559"
+    },
+    {
+      "label": "c-others",
+      "sha256": "ad53782fd737c660e4d2bedd34b30b7cfea202b72c838c686884e93b97d8f15e"
+    },
+    {
+      "label": "d-live-1",
+      "sha256": "ca3e7843a4524d87dc042293169031ce197f9486e7b41d820d3da4914e7c193b"
+    },
+    {
+      "label": "d-live-2",
+      "sha256": "e19f14aef777296e3044de714571452b052b8b8019e76bd81ca0ec5d29b6e76a"
+    },
+    {
+      "label": "d-live-3",
+      "sha256": "3205311088b580559870677d64f726434724f180e5c436bbcb0e3bed9fb5306c"
+    },
+    {
+      "label": "d-frozen-1",
+      "sha256": "a01e44e3b17b23c80dbf508c67a5acfa5799977a8162125eeb16cfc40994d3ef"
+    },
+    {
+      "label": "d-frozen-2",
+      "sha256": "5a71ef413aa0f4c7cee1f7ee65b31d5b00eb0f83e3e3bcad92993c1db233eee2"
+    },
+    {
+      "label": "d-frozen-3",
+      "sha256": "3357618544fed936ac3fbb9f6b5012dab999bde5856251ab78d8b0858d89e1f6"
+    },
+    {
+      "label": "c-cue-1",
+      "sha256": "57cf8d2cc2e7ef91d77233bb1b1470faa5f7fce8027381682519626b6a456ff9"
+    },
+    {
+      "label": "c-cue-2",
+      "sha256": "8828f01f98b2de8763292ed8c71f112d31b50f76d5fb8c6c0a9aa37453b4007f"
+    },
+    {
+      "label": "c-transient",
+      "sha256": "72622d4471f2eaebf0fa614cfa9cc06709812ee62a26346706ec2fc5542fb350"
+    },
+    {
+      "label": "c-transient-2",
+      "sha256": "c308bebc945cc2cc5a133665950ba93015fd2cb1dfde6a1bb27d10fa4d8be623"
+    },
+    {
+      "label": "host-1",
+      "sha256": "8424145423f41f581527f644260f106ec74ec5566b37d19309651f558096e5ff"
+    },
+    {
+      "label": "host-2",
+      "sha256": "a3a57ee59cd64a4a378b4d2a3ef7f092be013b6ce2ba492a27e892ac8416e067"
+    },
+    {
+      "label": "host-3",
+      "sha256": "48502b5dd66c1398721916f2ac336aae4fbc7b6fb976b92cbde4d65191ed6af0"
+    },
+    {
+      "label": "independent",
+      "sha256": "22a2a59b5e682cc83f1753ae246787f49e29f6d914a2dd8f80852b71936a43a4"
+    },
+    {
+      "label": "refs-1",
+      "sha256": "86772ec09a4e63cc4ad4930c3d0ba7f8bbd0f6c36164da85705e2e8283a9a577"
+    },
+    {
+      "label": "refs-2",
+      "sha256": "071497661e7029064104b0a4203cbe5491ce1bc54e2bce55d13e1724725be217"
+    },
+    {
+      "label": "refs-3",
+      "sha256": "3d45ae41149ae5c97b4c9c74b46c34302fd477420e4c1779e5306405432abe97"
+    }
+  ],
+  "sources": [
+    {
+      "label": "capture",
+      "date": "2026-12-17T21:20:09.823Z",
+      "charge": 7000000,
+      "probe": {
+        "source": "6fac977ca5d00a85f0979ee3bd04573e76b4beab957d6aa9cd0b98bf512be6c1",
+        "version": "3.5.1",
+        "queryHash": "dd03b99d6390f2bbd092b231e1486f9fba372548cceaa4ea480931c82fbad2f5",
+        "replyHash": "d52130f2f1aa7e33bfe36e70803debab29d1019c0b01491270dd4af07c87e532",
+        "bytes": {
+          "full": 3041,
+          "historical": 600,
+          "current": 3041,
+          "display": 3041
+        },
+        "hasInstallerSentence": {
+          "full": true,
+          "historical": false,
+          "current": true,
+          "display": true
+        }
+      }
+    },
+    {
+      "label": "check-capture",
+      "date": "2026-12-17T21:33:51.324Z",
+      "charge": 7000000,
+      "probe": {
+        "source": "3c5e9a9a395b27ff1861d3b008d6a808d47e0f5b34a875703885f7bd8162982b",
+        "version": "3.5.1",
+        "queryHash": "dd03b99d6390f2bbd092b231e1486f9fba372548cceaa4ea480931c82fbad2f5",
+        "replyHash": "0d1d529117ab0880b1a8be7b682f8b2bfe953163c44d5c4a0e99257d9e883633",
+        "bytes": {
+          "full": 3041,
+          "historical": 600,
+          "current": 3041,
+          "display": 3041
+        },
+        "hasInstallerSentence": {
+          "full": true,
+          "historical": false,
+          "current": true,
+          "display": true
+        }
+      }
+    }
+  ],
+  "charge": 1255151650
+}

@@ -1,0 +1,166 @@
+[
+  {
+    "provider": "exa",
+    "version": "3.5.1",
+    "hash": "d6d6fbdefdf0dbf573209d40bd0e931805defc8f8250976ad92007a7ae52595d",
+    "records": [
+      {
+        "tool": "web_search_advanced_exa",
+        "bytes": 20847,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 1,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "5078a3e4b27d15ec38ac31d3797a1316bc3d9b6a91e834e46653517d3e532832",
+        "responseHash": "87abfde09780ddfcea362a23e43f6f974c4df4b6c52c8efb2369805948e14326",
+        "wireHash": "53354b84861078308f386d284b3f999cc0e17b7ee6148209e8c28f59991ed832",
+        "basis": "reported",
+        "cost": 7000000
+      },
+      {
+        "tool": "web_fetch_exa",
+        "bytes": 2207,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 1,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "9911c2c0ecb27181682b2b6a312b247937d6d4dda4b6a581f97d3521df4fdf13",
+        "responseHash": "6d745cf01d437ba9eaad9a9a35750bb321c8c2d009597257fa875eecaae44961",
+        "wireHash": "fd45da9deeb7d9eb5e6fc89cfbab18c62a85c018e1773454b01d5a9ba730676b",
+        "basis": "reported",
+        "cost": 1000000
+      }
+    ]
+  },
+  {
+    "provider": "firecrawl",
+    "version": "3.43.0",
+    "hash": "c636b059bb4905f2b28c1559a25ec27f87a72cf4377f99c15e8ccd19d673fff0",
+    "records": [
+      {
+        "tool": "firecrawl_search",
+        "bytes": 2563,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 2,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "da996a03c53c319e9e0aa70a4937657e485768134ec6b7a7ce8f3d0359e54fad",
+        "responseHash": "7f68747542b6ecb6b39183631c24c8d88cc31fa0f203090b708b56c79a5cf157",
+        "wireHash": "382b290bfba5107a0b26b8a81770128a93d8d6d385d25904a24cdb6d64c1e84f",
+        "basis": "reported",
+        "cost": 10000000
+      },
+      {
+        "tool": "firecrawl_scrape",
+        "bytes": 6812,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 1,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "8592ceaa2d355514f77b6803e162e696f42fb8ee686a5666af18af5721ab368a",
+        "responseHash": "23fe6dcb1f8a9332792037f8a3dd40c00548662ef12f9d293702ee4801b97248",
+        "wireHash": "63ebf070c4a5051b3e0890e512e5bb5d77a41516b2ebbfe3275f8d00a0ef7f6b",
+        "basis": "reported",
+        "cost": 5000000
+      }
+    ]
+  },
+  {
+    "provider": "tavily",
+    "version": "0.2.22",
+    "hash": "7fc4b7aa3e44a0ff5c9645ff8a8253d8ffe85ba24ea26af7b77b2e36d16d8c3a",
+    "records": [
+      {
+        "tool": "tavily_search",
+        "bytes": 3799,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 1,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "ca2e41383b9743654b14719484dd57cb382fa6ebbc8dea5465a8d36c4dac8163",
+        "responseHash": "a135fc2c56be829b4036dfc5ce495f515112486b79570b8bb3ec1aeef6f63a04",
+        "wireHash": "770ffe030f957e51f1b35a25ac512d6f2f2ada28738ebdfd8a32873657d5bff6",
+        "basis": "estimate",
+        "cost": 8000000
+      },
+      {
+        "tool": "tavily_extract",
+        "bytes": 2730,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 1,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "1208c3cd5d0a78a71b3ad0b33f6cf7785386a05e1cc910634e9e8083e57e0c51",
+        "responseHash": "b2f1dea55e3f9525567335c86841a46d4ca421a007efd2ee408fec367b8fe82b",
+        "wireHash": "528db92b1365d433aa48bf0914a36ce457f418858c78076b54af331fedbd8f02",
+        "basis": "estimate",
+        "cost": 8000000
+      }
+    ]
+  },
+  {
+    "provider": "perplexity",
+    "version": "1.5.0",
+    "hash": "f087c9fefa728cf4f57b8ba043f9b663eb66d77281d88ea73a81f51c6d7a64b9",
+    "records": [
+      {
+        "tool": "perplexity_search",
+        "bytes": 3379,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 1,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "a515a315f1665d7ad1812a2288acc83d4b360b46a9502ec3faa0bdb00116b6d1",
+        "responseHash": "430f80e9704b36e9a1542249def1adc6056adb2f694e4b3698ff254a747cd85f",
+        "wireHash": "209eff030c260a4ac98cdfa73c25ebd5f162e1070a1d08a8ef83d4a8f7c48015",
+        "basis": "estimate",
+        "cost": 5000000
+      },
+      {
+        "tool": "perplexity_context",
+        "bytes": 3559,
+        "error": false,
+        "status": [
+          200
+        ],
+        "hits": 1,
+        "anchor": true,
+        "preserved": true,
+        "shown": true,
+        "requestHash": "e0ab455b8189a98a77b722721c7668391d2aa361b1edee390cafaa283ff20603",
+        "responseHash": "9edc7e2b76e5656cf78d379d03a451d9b256158735cb372ebe623a7e64c2753d",
+        "wireHash": "96fca75ef7cdab6f53a134007703f946768e2aa117b587eda7a60fcf9a3412f2",
+        "basis": "reported",
+        "cost": 1000000
+      }
+    ]
+  }
+]

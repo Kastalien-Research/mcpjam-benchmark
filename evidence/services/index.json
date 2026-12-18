@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "batches": [
+    {
+      "label": "sv-pilot",
+      "hash": "2d8fe866bffa14274c2f69da36a9a6b49fa2bdee84ec533c70c0325048517037"
+    },
+    {
+      "label": "sv-releases-r1",
+      "hash": "1277af47f02bdad78a0e276d9657538a6638942803c0494665b39093553d8f9b"
+    },
+    {
+      "label": "sv-filter-r1",
+      "hash": "e340060c992d4270675f0d0739cf1e0b6cd4f29d6ba98fffa01f48d567491e2d"
+    },
+    {
+      "label": "sv-filter-fixed",
+      "hash": "bec61faf475e0cb3840d9bb9caa690920db749c35041c4d0453c8ad368168fc8"
+    },
+    {
+      "label": "sv-audits-r1",
+      "hash": "2a459832ffd169ed7149857072b569dc26874dbd3db7d9dfb6ca34ea7b03f97e"
+    },
+    {
+      "label": "sv-releases-r2",
+      "hash": "b50a8cf5287a3b058415524162f69e80f6763227b3826addcb3aadd84640322b"
+    },
+    {
+      "label": "sv-audits-r2",
+      "hash": "6047cbf9ae6bc6f31766d15bbc39383f8a6217800f74f533ee721f356d6374e0"
+    },
+    {
+      "label": "sv-releases-r3",
+      "hash": "443f6ebe047d84b0928ee17494e6b196fba5819897de4d2517208fb11df13302"
+    },
+    {
+      "label": "sv-audits-r3",
+      "hash": "7b1351c7bb0f9d97775d4d68115ea341882cfb3c6370a7b66b1f057c8a939196"
+    },
+    {
+      "label": "sv-check",
+      "hash": "e3a370943e52c1f3be704423ea970801eab947289ae96c106f11412344b090d3"
+    }
+  ],
+  "charge": 3437723300,
+  "supplementHash": "a6fcfee3ec5f9458ef6029db4eb3029234727c5abbb43a2f980076222531f274"
+}

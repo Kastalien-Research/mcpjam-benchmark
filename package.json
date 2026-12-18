@@ -1,0 +1,48 @@
+{
+  "name": "mcpjam-benchmark",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Matched web search and recovery experiments for Model Context Protocol servers",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "bench": "node src/cli.ts",
+    "capture": "node src/capture.ts",
+    "replay": "node src/replay.ts",
+    "passages": "node src/passages/run.ts",
+    "passages:probe": "node src/passages/probe.ts",
+    "passages:replay": "node src/passages/replay.ts",
+    "passages:review": "node src/passages/review.ts",
+    "services": "node src/services/run.ts",
+    "services:probe": "node src/services/probe.ts",
+    "services:continue": "node src/services/continue.ts",
+    "services:count": "node src/services/count.ts",
+    "services:replay": "node src/services/replay.ts",
+    "measured:replay": "node src/services/replay.ts --dir evidence/measured --scheduled",
+    "measured:audit": "node src/services/regrade.ts",
+    "measured:sensitivity": "node src/services/sensitivity.ts",
+    "measured:rehearse": "node src/services/rehearse.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src test",
+    "check": "npm run typecheck && npm test",
+    "verify": "npm run check && npm run replay && npm run passages:replay && npm run services:replay && npm run services:continue && npm run measured:replay && npm run measured:audit && npm run measured:sensitivity"
+  },
+  "dependencies": {
+    "@mcpjam/sdk": "12.5.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@perplexity-ai/mcp-server": "1.5.0",
+    "exa-mcp-server": "3.5.1",
+    "firecrawl-mcp": "3.43.0",
+    "google-auth-library": "11.4.1",
+    "quickjs-emscripten": "0.32.0",
+    "tavily-mcp": "0.2.22"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  }
+}

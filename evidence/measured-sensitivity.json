@@ -1,0 +1,401 @@
+{
+  "audit": [
+    {
+      "raw": "c35266ee50246caa28646af1fe9996bbf919f0eba8a3aab2117f4144e7607534"
+    },
+    {
+      "raw": "53ef852ae5168a3f4dccdf37344b3f959845cc52d296736141ce7e693ff1f461",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "94a7f0effc65040f75adc289bbdc7a036af3ca467353debcdb82ac3a81cdef8f",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+        "quote": "household survey data were not collected for october 2025 due to the lapse in appropriations and were not collected retroactively.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "4f3a0f88b9c451aca52254a30750eaf4f600359d6db9f54c7d5cc7e8dc68692e"
+    },
+    {
+      "raw": "0a37e2cfbf68421cad83a9dd20d14b40b7d5537d687da1043ab56a7862d6f5cb"
+    },
+    {
+      "raw": "d02a716630d9532dab4a24a0274e95291f8bf13eb70466ecbcd4c303dae12687"
+    },
+    {
+      "raw": "6caad374d5ba8dfd7486de7d71aa60aa5a3fac0f04b9dc34e36c54fc22827c0c"
+    },
+    {
+      "raw": "f625a63d9db944877c77a747c473c3499e313b4a2e49d8d2752b5d344080bef8"
+    },
+    {
+      "raw": "92713ccd10b1aaae941ddba306fc0f446b3aa31e39c43275ba3da4d72a7ace20"
+    },
+    {
+      "raw": "e85eb4f488134e467c43486b2cbfda80e05e90a0b587c01f30b67da1743443d1",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "9522866150490172bfa33d2bf16b8c4ae3118ba8ab0111ff446e12ca9505dd7d",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+        "quote": "there are no household survey estimates for october 2025. household survey data were not collected for october 2025 due to the lapse in appropriations and were not collected retroactively.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "f089d1cc27e3dd79b6fabff57d638d04a943bfb9b419a0ffe2868299b03c96be"
+    },
+    {
+      "raw": "38d2ee48346a0f54a4f2147d67c1a5ae83ba331301e9badfb1bf7b7a9a90e02d"
+    },
+    {
+      "raw": "c2bcae5dde8a68ddb451aad4ea9c712baf9721f4cb1054656d1de6b596675dcb"
+    },
+    {
+      "raw": "7bba78e4928190a3d31656c25826c00db6f64438f32f3b22f781d2834e672d04"
+    },
+    {
+      "raw": "45176d0e3a63b96a47e1013c1c1f75938ebbe532941f13da3d14d17c0899dbb2"
+    },
+    {
+      "raw": "90ce6b68665aa289059009eb1a4ac6bd66b642cf43379d4f2e45b3f2024e8642"
+    },
+    {
+      "raw": "b09f3d66b98ca1fa6ad8bab07a772a621c6291a1be0b728cb45d953ec5fb7a24"
+    },
+    {
+      "raw": "1e9bb1fbca00407f58f8db9e72aaeb696ce51a5fdf344e4f2c69887000c0028d"
+    },
+    {
+      "raw": "1633f216f3076fb1471df5713f51c06e979b63b7aec716411dd77ec00bb70e66"
+    },
+    {
+      "raw": "3f3d8d8e2eaff5ce8d34596ad2ba751d153e7192138817b8dd92dbeb2ce772db"
+    },
+    {
+      "raw": "e75f2be691c24107e0b48c9f368ba4995ab00a34439d3afe2899ec2c61edb4dd",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "ce14485fc51750bd6965650a43b9ff7cc953a0addb356cf5c4625b5daef7fd5d",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+        "quote": "there are no household survey estimates for october 2025. household survey data were not collected for october 2025 due to the lapse in appropriations and were not collected retroactively.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "371c9832d3c377d4dd7ed8646cdcdbe8cd243df2d46603a3d7559d20f68094f5"
+    },
+    {
+      "raw": "d5a921aa9b32f387b349fee64c2f0482f504d177b1a6a2243a3c82f04d82e302"
+    },
+    {
+      "raw": "07887cfe2c643c3c82fb3544a82eddf11d73e8ff6f28fd663dfa4a78fa38e3d7",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "d63ac1b405cd9621d7cd1d29236f4f9330ce2b2e1db84781aa4c128d3ededa0b",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+        "quote": "there are no household survey estimates for october 2025. household survey data were not collected for october 2025 due to the lapse in appropriations and were not collected retroactively.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "b08bdb12ccab60bac11bcc29311d39fd0734e59572067f52955e0e5d6e6260b8"
+    },
+    {
+      "raw": "cfe5ed11109e30c6e6cdc6a7e850037d13b0988cc86efc0847a45a0cf94708f0"
+    },
+    {
+      "raw": "5f9431a2c25d45389a4b5abdac2ccb49b4bfe980024d42bca519250b3ec1349b"
+    },
+    {
+      "raw": "31fa5fc1cdc29a6616a0cce65c781133d6b49dbe8fe2ad40266d57f02ad6a6d8"
+    },
+    {
+      "raw": "3b9d0a531ba1bf2bf8df744b3e9f185d4fb1436d4a67a6939759bc7588ec89fc"
+    },
+    {
+      "raw": "f7065306c5d702e8d1be0b55d2d5038d639c812ff9fdc289bdee9a88b2f73420"
+    },
+    {
+      "raw": "e15bfbad61627f7b57d47a2ae20d969d4bbaa5fd76d527359c1ebd3416952ed5"
+    },
+    {
+      "raw": "faaa05a8147697cedce2588a6b2b88e71d0a20b5c003f9210bb378721ae5b2df"
+    },
+    {
+      "raw": "f88551fe4b5690b831f6ede3f761518d688b3609f0d11627164ccd36b01d303e"
+    },
+    {
+      "raw": "c57784417c2544889bd55ad58be0404b04c72bce36dd235854da1b1c60129ac8",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "a08582851cc76f459c5198981774e960a547408d2e8b34b49a7b1c3856a65b44",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+        "quote": "there are no household survey estimates for october 2025. household survey data were not collected for october 2025 due to the lapse in appropriations and were not collected retroactively.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "e062134a936ca63dba742fd3b83df236b353392b29204b6c6d1be2f5853f3e52"
+    },
+    {
+      "raw": "84d7b4e8b6e986ffb0f140cac075aa5b1014cef8156f07a57e8fbf71ee85dfc8"
+    },
+    {
+      "raw": "4ae5575c014a271eda1024dfebd1613e46e7b6b924552c8c2f95886feab4df57",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "bc28fc2047c1ba9b517f0e09d8b321325ff523abd86d4b8150e358939677a5fd",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+        "quote": "there are no household survey estimates for october 2025. household survey data were not collected for october 2025 due to the lapse in appropriations and were not collected retroactively.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "07315bbf1f72c37028862e89565ab75ef75ef3da86d12a72044a190b31de4e54"
+    },
+    {
+      "raw": "ef080781dc6ae9d2b385b406ace540c239b1dcb25d290ec01d5488aeafa018c6"
+    },
+    {
+      "raw": "946b62dec91dd99426fb09038fe1dd10cd2b52eeae302cc7d66db4f3a2bd5f7e"
+    },
+    {
+      "raw": "58fa66ed9b10f254cf316d5eeaae0a9cae84d64ffb587d92307bffe6ca54ed97"
+    },
+    {
+      "raw": "ebe938ad4557749a59c762286dc3640fdca7ae1717c05cb781ac901be2c8eb0b"
+    },
+    {
+      "raw": "d66e9b27e02e4c1e0f9f96973fde898c350ba338ac29720c9d8ad1e1871bd4ac"
+    },
+    {
+      "raw": "9032bbea299c0002607f8ee03c937af7304e010bb1908e372e971db631d6af9c"
+    },
+    {
+      "raw": "0d5edb0ba8470ef22e5a783dae651996db023a541a7bfd7081fd3e9db535abe4"
+    },
+    {
+      "raw": "7a677f1877ebb0f9681df21db6585bb251de90975033a20e44cecb02f43d3704"
+    },
+    {
+      "raw": "05462097b6269fa87eb6e0ac3eff2e5224d4bed5ed847dd42dd0616dd4ffec5b",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "9a700126f9e82a5fae142378fb295357b4cb254e7400c2e57752c2459a1ed103",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "40cec669f26417dd570d65bb76d9573ddbf0f5a32e7d25b92562db8714f16e8f",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "acc9aa719225e64732f826645ec932b32356aaee0e54f80758154b498b6b3e65",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "d78f606c5c114d83976c7ec11db095b4d4cc3990d32ccae469b61bc688434d53",
+      "witness": {
+        "exchange": 2,
+        "hit": 0,
+        "hash": "acc9aa719225e64732f826645ec932b32356aaee0e54f80758154b498b6b3e65",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 2
+      },
+      "box": true
+    },
+    {
+      "raw": "297e47ccff40aeafd69ceae707da54e7e9c8900b6d64f88476f9c53235398ca4",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "f9e530622dfb81dfcbc6f0cabc33803373dbf2c589bf3c8ddd8e112ebecf4227",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "household survey data for the fourth quarter of 2025 were not produced. due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "087ecc0001ca0839e38815fbc107164905e04a4bd6ce9037a3c29fc61f331fe8",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "2e17ee500602a948669c8dbaa75b4ab47112ae56e38b317c200f64d4e8fb48c3",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "household survey data for the fourth quarter of 2025 were not produced. due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "c302c96e1cc2f26d25f4c66ff998ce6392dcb62cea0ea05d0c01ae0aa1e6a15e",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "7b0dea35f5aec779e223437efda6b0c7c82232eeb2efefe5e500cf1836a7bad2",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "household survey data for the fourth quarter of 2025 were not produced. due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "2df984c19a001e5e2ac98e4784fc930a17120a50b9efef46a82d45b15557c32e",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "5f1c77a8069b52f7725d47b08a5fd1491e5abb5d8f6ff80a01be9ae02d924297",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "f40965f01d1b4246a8c559200d39562985110a77469f19e1f1bf169f2183d63c",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "539370754b642e836571411c5dcc4593605092202ece79529269eb96f3b73ab2",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12162025.htm",
+        "quote": "household survey data were not collected for october 2025 due to the lapse in appropriations and were not collected retroactively.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "c8e63bbfe706bd4cac2dcfe0c345c88f4e943ff7840c4b6e5342fc3c4f902123"
+    },
+    {
+      "raw": "eb4fdf1d77ed20b5585f6d391abbdb20c6fa96342ab0c7ba6277f51f2828c552"
+    },
+    {
+      "raw": "5627ed269f0067dc6f9a69e98e2d29ef0d7e4474ca01e2da17319156156ea780"
+    },
+    {
+      "raw": "a15ffaa851d747a7408a0e71d1a73d87b23ec8a3d7e8bd2eb9d55702fe735c71"
+    },
+    {
+      "raw": "8abe79a3676852a1b462b5d39e40795dd63943ead5f6e6fc96f7ce77591441bc"
+    },
+    {
+      "raw": "e9779aab98e2d162de77cc34bd2165ab6b6340af9317c4f0d2281f61d3b3216d"
+    },
+    {
+      "raw": "2c52594bd2d73b99b1b1db2771843135b31fdeab99bdcd3ee34aa9925b65beca"
+    },
+    {
+      "raw": "113ef0513b76d252bc342cdc98ebf84772a26bd161e48fa99fb9bcf174980713"
+    },
+    {
+      "raw": "5737e7cf4932d28e3c7346ebc80a352312b7c1028e85bfdf7293c08c5db370c7"
+    },
+    {
+      "raw": "f737e1274c4c14b6bdfe52a82a9824cb03d47960ced983b459ac215ed0302868",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "9532a19b16d4ce70e2bf2444915065acd301a8064b918f4d996927cbc51fea74",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "842a967fae6d07a57fd06d17dd723b2f59b45cd9c33cf3793209086c9b0f1b5d",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "332d619c30a349a1bfefd5e5fdd13c565f1bb9fa97409da3e157bfdce6dc6cf5",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "household survey data for the fourth quarter of 2025 were not produced. due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "c137e6eca5136c62b10471138272f85e5566027bae83f96b4ba690a79e324e58"
+    },
+    {
+      "raw": "9f2ba8775b8909f44f7cd045f24370020c3248a5d38e80f1a99c3e515b0b5ee2"
+    },
+    {
+      "raw": "3d2bfe5ed809f556162ebaf2e4511a6ef0d297e6973996742b09dfbc4fc5e655",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "c82811baa3fd7b82109d3ef4fb1265317d651c5a470d658db8a4e2e810cbdbfb",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "0e5d353c0c1361f9210f5493966fe542e4eb0fa22df1b9c239a0520665cba891"
+    },
+    {
+      "raw": "73285e3a0a71da506c8d9a6d06e3057ccba6f6c8df2368786484cfe02f895ea2"
+    },
+    {
+      "raw": "aaac2be2e299627ee6004991239b730682bc8d5e37ffe916209b27c035393dbd",
+      "witness": {
+        "exchange": 1,
+        "hit": 0,
+        "hash": "389f7065f347f6aad7487c69d878d656f9b720d8e678da34252de39c90180d83",
+        "url": "https://www.bls.gov/news.release/archives/empsit_01092026.htm",
+        "quote": "household survey data for the fourth quarter of 2025 were not produced. due to the federal government shutdown, household survey data were not collected for october 2025.",
+        "via": true,
+        "display": 1
+      },
+      "box": true
+    },
+    {
+      "raw": "b5deeefc990a1c563122fb561c61c947591c0368fafd9ad3f895ef1640dc44b6"
+    },
+    {
+      "raw": "6ac1530969b1e489a3c3bebd4a3f530d33de78e0b86c89706cfe3c03860254fa"
+    }
+  ],
+  "hash": "a177eb7a210cd1fed91d9a388a59618beb26a08a660a087e83346f06d6239134"
+}
