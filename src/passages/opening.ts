@@ -1,5 +1,5 @@
 import { ensure, record } from "../core.ts";
-import { normalize } from "../live/grade.ts";
+import { matchingText } from "./grade.ts";
 import { findWitness, grade, type Packet, type Evidence } from "./grade.ts";
 import { parse, type View } from "./trial.ts";
 import type { Job } from "./plan.ts";
@@ -23,7 +23,8 @@ export function opening(packet: Packet) {
   return { name: names[0], candidate };
 }
 export type Alternative = Pick<Evidence, "selected" | "copied">;
-export function witnessForOpening(packet: Packet, views: View[]): Alternative | undefined {
+export function witnessForOpening(packet: Packet, views: View[], job?: Job): Alternative | undefined {
+  const normalize = matchingText(job);
   const alt = opening(packet);
   if (!alt) return;
   const c = alt.candidate,
@@ -31,7 +32,7 @@ export function witnessForOpening(packet: Packet, views: View[]): Alternative | 
   const selected = observations.flatMap((v) => v.rows).find((r) => r.id === c.ref);
   const copied =
     typeof c.url === "string" && typeof c.quote === "string"
-      ? findWitness(observations, c.url, normalize(c.quote))
+      ? findWitness(observations, c.url, normalize(c.quote), normalize)
       : undefined;
   return { selected, copied };
 }

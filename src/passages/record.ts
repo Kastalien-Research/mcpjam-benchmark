@@ -135,7 +135,7 @@ export function summarizeRaw(raw: Raw, label: string, study?: Study) {
     ),
     charge,
     packet,
-    alternateOpening: witnessForOpening(packet, views),
+    alternateOpening: witnessForOpening(packet, views, job),
     turns,
     frames,
     pages,

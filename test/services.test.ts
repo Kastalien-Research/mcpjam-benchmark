@@ -1,3 +1,4 @@
+import { matchingText } from "../src/passages/grade.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -203,3 +204,12 @@ for (const p of providers)
       },
     );
   }
+
+test("Markdown-equivalent text across services, with the original pilot fixed", () => {
+  const old = matchingText(design("t", "pilot", 1, "a").jobs[0]);
+  const v2 = matchingText(design("t", "audits", 1, "a").jobs[0]);
+  assert.equal(old("_bugfix release_"), "_bugfix release_");
+  assert.equal(v2("a _bugfix release_ with __installers__"), "a bugfix release with installers");
+  assert.equal(v2("3_46_1 rc_a_b_c first_last"), "3_46_1 rc_a_b_c first_last");
+  assert.equal(v2("unpaired _v2 text"), "unpaired _v2 text");
+});

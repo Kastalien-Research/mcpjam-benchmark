@@ -1,10 +1,22 @@
 import { digest, ensure, record } from "../core.ts";
-import { normalize } from "../live/grade.ts";
+import { normalize as standard } from "../live/grade.ts";
 import { idFor, sources, wordLimit, type Passage } from "./index.ts";
 import type { Job } from "./plan.ts";
 import { page } from "./sources.ts";
 import { jobCase } from "./tasks.ts";
 import { auditWorkflow, parse, scopeFor, type View, type Workflow, type WorkflowSpec } from "./trial.ts";
+
+// Keep old evidence and the pilot on their original matching rule. In the
+// multi-service study, ignore balanced Markdown emphasis like _bugfix release_.
+// Preserve internal underscores (including names, release codes and paths).
+export function matchingText(job?: Job) {
+  if (!job?.markdownEmphasis) return standard;
+  return (s: string) =>
+    standard(s).replace(
+      /(?<![\p{L}\p{N}_])(_{1,2})(?=[^_\s])([^_]{1,140}?)(?<!\s)\1(?![\p{L}\p{N}_])/gu,
+      "$2",
+    );
+}
 
 type Witness = {
   exchange: number;
@@ -22,7 +34,7 @@ export type Packet = { status: "complete" | "exhausted"; reason: string; stages:
 // An untrusted program printing the expected answer cannot create evidence.
 // Also require the returned URL, service hit, server reply where relevant,
 // and an observed display before that particular submission.
-export function findWitness(views: View[], url: string, needle: string | RegExp) {
+export function findWitness(views: View[], url: string, needle: string | RegExp, normalize = standard) {
   const key = page(url);
   if (!key || !needle) return;
   let closest: Witness | undefined;
@@ -59,6 +71,7 @@ export function findWitness(views: View[], url: string, needle: string | RegExp)
 }
 
 export function project(job: Job, label: string, t: Workflow, spec?: WorkflowSpec) {
+  const normalize = matchingText(job);
   const { views, stages } = auditWorkflow(job, label, t, spec);
   const task = jobCase(job.task);
   ensure(t.trace.status !== "invalid", "Invalid trace");
@@ -74,14 +87,14 @@ export function project(job: Job, label: string, t: Workflow, spec?: WorkflowSpe
       for (const [k, rule] of Object.entries(facts)) {
         const raw = input[k],
           c = record(raw) ? raw : {};
-        const required = findWitness(observations, rule.url, rule.anchor);
+        const required = findWitness(observations, rule.url, rule.anchor, normalize);
         const offered = cards.find(
           (r) => page(r.url) === page(rule.url) && rule.anchor.test(normalize(r.quote)),
         );
         const selected = cards.find((r) => r.id === c.ref);
         const copied =
           typeof c.url === "string" && typeof c.quote === "string"
-            ? findWitness(observations, c.url, normalize(c.quote))
+            ? findWitness(observations, c.url, normalize(c.quote), normalize)
             : undefined;
         claims[k] = { required, offered, selected, copied };
       }
@@ -100,7 +113,12 @@ export function displaced(job: Job, before: string[], views: View[], packet: Pac
     const facts = (i ? task.followup : task.opening).facts;
     return Object.entries(facts).flatMap(([name, rule]) => {
       if (stage.claims[name].required?.display !== undefined) return [];
-      const at = findWitness(native.slice(0, stage.end), rule.url, rule.anchor)?.display;
+      const at = findWitness(
+        native.slice(0, stage.end),
+        rule.url,
+        rule.anchor,
+        matchingText(job),
+      )?.display;
       return at !== undefined && views[at].lostBytes > 0 ? [{ name, at }] : [];
     });
   });
@@ -110,6 +128,7 @@ const exactKeys = (obj: Record<string, unknown>, keys: string[]) =>
 const lengthOK = (q: string) => q.length > 0 && q.split(/\s+/).length <= wordLimit;
 
 export function grade(job: Job, label: string, packet: Packet) {
+  const normalize = matchingText(job);
   const task = jobCase(job.task),
     problems: string[] = [];
   const scope = scopeFor(label, job);

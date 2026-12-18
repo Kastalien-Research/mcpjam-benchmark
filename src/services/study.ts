@@ -159,6 +159,7 @@ export function design(label: string, suite: string, round: number, seed: string
         channel,
         model: current,
         mode: "plain",
+        ...(suite === "pilot" ? {} : { markdownEmphasis: true as const }),
         cap: inferenceCap(current) + requestsPerTrial * maxRequest[provider],
       });
   }

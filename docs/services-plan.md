@@ -46,3 +46,13 @@ References are for comparability. Invoices, prepaid balances, fixed fees, review
 All four packages are pinned npm releases. Tavily had a newer local checkout than its available package. The [transport adapter](../src/live/local-only.cjs) forwards its hardcoded Axios POSTs to the local meter. Other packages use their API URL setting. These are trusted pinned programs with loopback-only ordinary sockets and local nonce credentials. The parent removes the local credential, supplies real authentication, and forwards the admitted JSON body. It standardizes request headers. The host offers only the search and page tools, and displays MCP text blocks. It does not expose unrelated products or use structured content as a fallback. Findings describe these versions, selected tools, host and request policy.
 
 Archive hashes and short witnesses are sufficient to replay the grades. Proving every absence, reconstructing complete private displays or verifying all receipts requires the private recordings. A task-level difference is a reason for investigation. A package-specific information loss requires checking the same returned observation on both sides of the formatter.
+
+## Pilot review before the main blocks
+
+All eight preflight operations returned the designated date and its URL through the same underlying result, server reply and displayed action. The check used $0.045 at the reference rates.
+
+The pilot used $0.283652 including $0.016 held against two HTTP 400 responses from Tavily. Two of eight jobs passed. Three ended at conservative input admission, two returned quotes above the word limit, and one returned correct values without displaying the corresponding URLs and text together. Each of the eight recordings replayed through the local Inspector export.
+
+The grader recognized asterisk emphasis but treated paired underscores around words as content. Firecrawl returned Markdown using the second style. We kept the pilot at its original revision and added the same paired-underscore normalization to all main and check paths before those calls. Embedded underscores in names and tokens survive. A private replay of all eight recordings under that single change recognized two more service passages per Firecrawl path and two more visible fields on MCP. It changed zero supported fields and zero job outcomes. No other pilot path changed. Appearance on the service side still cannot rescue a missing display or submission.
+
+Keep the original admission and quote budgets. Show when they bind. Do not treat their impact as evidence that the backend failed. Freeze the workloads and evaluation settings for the main blocks.

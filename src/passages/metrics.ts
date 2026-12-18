@@ -1,7 +1,7 @@
 import { inferenceCost, USD } from "../budget.ts";
 import { bytes, digest, ensure, record } from "../core.ts";
 import { parse } from "./trial.ts";
-import { normalize } from "../live/grade.ts";
+import { matchingText } from "./grade.ts";
 import { pending } from "./batch.ts";
 import { recompute } from "./derive.ts";
 import { rewrapped } from "./opening.ts";
@@ -81,7 +81,7 @@ export function data(rows: Result[], batches: Batch[]) {
           field.correct &&
           !!field.delivered &&
           page(field.delivered.url) === page(rule.url) &&
-          rule.anchor.test(normalize(field.delivered.quote));
+          rule.anchor.test(matchingText(job)(field.delivered.quote));
         return { supplied, bound, field, selected: proof.selected?.id, labelCopied, linked };
       }),
     );
@@ -219,7 +219,7 @@ export function series(r: Row) {
       : r.suite;
 }
 export type Row = ReturnType<typeof data>[number];
-export function sheet(rows: Row[]) {
+export function sheet(rows: object[]) {
   return (
     [
       Object.keys(rows[0]).join(","),
