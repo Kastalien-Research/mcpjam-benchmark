@@ -19,6 +19,54 @@ import {
 import { csv, summary, dollars, taskNames, services, type Pair } from "./results.ts";
 import { fieldReport, standalone, table } from "./report.ts";
 
+const remaining = [
+  [
+    "Validate the citation rules",
+    "All 128 answers contained the correct values and decision. The three misses under the expanded rule came from Tavily API source addresses. Review the HTTP, language-path and query-string variants against the authoritative pages. Test any revised rule on unseen valid and misleading citations. Keep the original grades available.",
+  ],
+  [
+    "Test harder research decisions",
+    "Both renderings preserved all 192 required facts in the same-response check. Add independent tasks with conflicting sources, revisions, missing evidence and follow-ups that require interpretation. Include cases where the correct action is to withhold a conclusion.",
+  ],
+  [
+    "Separate interface effects from retrieval choices",
+    "Repeat the comparison with another model snapshot and fixed service replies. Check whether the same omitted field changes the decision. Test recovery after interruption on deployed servers before generalizing from the controlled recovery study.",
+  ],
+  [
+    "Calibrate the value of a result",
+    "Use blinded pairwise choices to estimate the relative costs of unsupported claims, false inclusions, missed results and human rechecking. Validate the weights on held-out cases before publishing a composite score.",
+  ],
+  [
+    "Verify independent reproduction",
+    "Have a maintainer replay the evidence and repeat a small live sample with independent credentials. Compare the charges with the reference estimates and check that the report identifies a change the maintainer could test.",
+  ],
+];
+const followups = {
+  exa: "Check whether long tables retain the association between rows and column headers.",
+  firecrawl: "Compare full-page and section reads for the same evidence and input cost.",
+  tavily: "Test adjacent release headings and source URL variants against misleading matches.",
+  perplexity: "Check that embedded and canonical archives preserve the correct reporting month.",
+};
+const remainingIntro =
+  "The eight-task comparison is complete. Its results apply to this host, model and workload. The following work would support broader claims about search MCP servers.";
+const serverLinks = providers.map((p) => `[${services[p]}](${p}.pdf)`).join(" · ");
+
+function withNextSteps(html: string) {
+  const section = `<section class="part" id="what-remains" style="break-before:page;padding:12px 18px">
+    <div class="spread"><h2>What remains</h2><span class="eyebrow">Web search · Next steps</span></div>
+    <p class="meta" style="margin-top:10px;font-size:10.6pt">${remainingIntro}</p>
+    ${remaining.map(([heading, body]) => `<h3 style="margin:14px 0 4px;font-size:11.5pt">${heading}</h3><p class="meta" style="font-size:10.4pt;line-height:1.4">${body}</p>`).join("")}
+    <div class="tip" style="margin-top:18px;font-size:10pt"><h3 style="font-size:12pt">Server reports and next checks</h3>
+    ${providers.map((p) => `<p style="margin-top:7px"><a href="https://github.com/Kastalien-Research/mcpjam-benchmark/blob/main/reports/web-search/${p}.md"><b>${services[p]}</b></a> · ${followups[p]}</p>`).join("")}</div></section>`;
+  ensure(html.includes("</main>"), "Missing report body");
+  return html
+    .replace(
+      '<main class="wrap">',
+      '<main class="wrap"><nav class="interactive" style="padding-top:14px"><a href="#what-remains">What remains and individual server reports ↓</a></nav>',
+    )
+    .replace("</main>", () => section + "</main>");
+}
+
 function report(rows: Pair[], menu: Record<string, string>) {
   const s = summary(rows),
     t = summary(rows, "reviewed");
@@ -34,6 +82,10 @@ function report(rows: Pair[], menu: Record<string, string>) {
     "# Web search through MCP · Eight research tasks",
     "",
     "[PDF brief](brief.pdf) · [Interactive evidence](index.html) · [Adjust task weights](services-mix.html) · [All attempts](runs.csv) · [Batches](batches.csv) · [Reproduction](../../docs/terra-full.md)",
+    "",
+    "**[Full report with all four servers](full-report.pdf)** · " +
+      serverLinks +
+      " · [What remains](#what-remains)",
     "",
     "How often can the same agent make a correct, verifiable decision using a service’s MCP server compared with the service’s direct API?",
     "",
@@ -91,6 +143,15 @@ function report(rows: Pair[], menu: Record<string, string>) {
     "",
     "The [expanded evidence rule](../../docs/terra-review.md) was calibrated on the first 16 pairs and frozen before the first four tasks were repeated. It was already fixed for all 32 pairs on the remaining four tasks. The original rule remains primary. Neither score estimates a general provider ranking.",
     "",
+    "## What remains",
+    "",
+    remainingIntro,
+    "",
+    ...remaining.flatMap(([heading, body]) => [`### ${heading}`, "", body, ""]),
+    "### Server reports and next checks",
+    "",
+    ...providers.map((p) => `- [${services[p]}](${p}.pdf) · ${followups[p]}`),
+    "",
   ].join("\n");
 }
 
@@ -135,7 +196,7 @@ export function fullFiles() {
   ].join("\n");
   return {
     "README.md": report(rows, menu),
-    "index.html": standalone(rows, frozenCost, tasks, menu),
+    "index.html": withNextSteps(standalone(rows, frozenCost, tasks, menu)),
     "openings.csv": openingCsv(openings),
     "services-mix.html": mix(rows),
     "runs.csv": csv(rows, true),
