@@ -1,5 +1,5 @@
-import { providers, read, root } from '../src/plan.ts'
-import { type Request } from '../src/swarm.ts'
+import { providers, read, root, hash } from '../src/plan.ts'
+import { type Request, toolReviewDigest } from '../src/swarm.ts'
 import assert from 'node:assert/strict'
 
 export const fixtureKey = (id: string) => ({
@@ -7,22 +7,52 @@ export const fixtureKey = (id: string) => ({
   version: 'projects/123/secrets/' + id + '/versions/1',
 })
 export function toolsFor(id: string) {
-  if (id === 'exa') return ['web_search_exa', 'web_fetch_exa']
-  if (id === 'firecrawl') return ['firecrawl_search', 'firecrawl_scrape']
-  if (id === 'parallel') return ['web_search', 'web_fetch']
-  if (id === 'context') return ['search', 'scrape']
-  if (id === 'perplexity') return ['perplexity_search', 'perplexity_context']
+  if (id === 'exa') return ['web_search_exa', 'web_fetch_exa', 'agent_run', 'agent_run_status']
+  if (id === 'firecrawl')
+    return ['firecrawl_search', 'firecrawl_scrape', 'firecrawl_map', 'firecrawl_crawl']
+  if (id === 'parallel')
+    return [
+      'web_search',
+      'web_fetch',
+      'web_research',
+      'web_decisions',
+      'find_verticals',
+      'search_vertical',
+      'image_search',
+    ]
+  if (id === 'context') return ['search', 'scrape', 'answer', 'map', 'usage', 'enrich']
+  if (id === 'perplexity')
+    return [
+      'perplexity_search',
+      'perplexity_context',
+      'perplexity_ask',
+      'perplexity_reason',
+      'perplexity_research',
+    ]
   throw Error('Unknown provider')
 }
 
 export function simulation(scope = 'sample') {
   const cfg = read(root + 'configs/live.example.json')
+  const clientConfig = { model: 'm1' }
   Object.assign(cfg, {
     projectId: 'project1',
     clientId: 'client1',
     modelId: 'm1',
     clientVersion: 'v1',
-    reviewedReadOnlyTools: true,
+    reviewedToolDigest: toolReviewDigest(
+      clientConfig,
+      providers.map(({ id }) => ({
+        provider: id,
+        serverId: id,
+        serverUpdated: 1,
+        schemaDigest: hash(
+          toolsFor(id)
+            .toSorted((a, b) => a.localeCompare(b))
+            .map((name) => ({ name })),
+        ),
+      })),
+    ),
     scope,
     maxSessions: scope === 'sample' ? 15 : 100,
   })
@@ -43,7 +73,7 @@ export function simulation(scope = 'sample') {
     const tail = path.replace('/projects/project1/', '')
     if (path === '/projects') return { items: [{ id: cfg.projectId, visibility: 'private' }] }
     if (key && keys.has(key)) return keys.get(key)
-    if (tail === 'clients/client1') return { id: 'client1', config: { model: 'm1' } }
+    if (tail === 'clients/client1') return { id: 'client1', config: clientConfig }
     if (tail === 'servers')
       return {
         items: providers.map((p) => ({

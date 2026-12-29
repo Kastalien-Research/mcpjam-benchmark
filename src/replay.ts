@@ -11,7 +11,7 @@ function mask(value: any): any {
   if (typeof value === 'string')
     return value
       .replace(
-        /\b(?:web_search_exa|web_fetch_exa|firecrawl_\w+|perplexity_\w+|search_vertical|find_verticals|web_decisions|web_search|web_fetch|web_research|image_search)\b/gi,
+        /\b(?:web_search_exa|web_fetch_exa|agent_run(?:_[\w-]+)?|alexandria_library_\w+|people_company_\w+|jobs_search|shopping_search|firecrawl_\w+|perplexity_\w+|search_vertical|find_verticals|web_decisions|web_search|web_fetch|web_research|image_search)\b/gi,
         '[tool]',
       )
       .replace(
@@ -23,7 +23,7 @@ function mask(value: any): any {
     return Object.fromEntries(
       Object.entries(value)
         .filter(([key]) => !/(server|provider|model|metadata|^_meta|account|sessionId)/i.test(key))
-        .map(([k, v]) => [k, mask(v)]),
+        .map(([k, v]) => [k, /^tool_?name$/i.test(k) && typeof v === 'string' ? '[tool]' : mask(v)]),
     )
   return value
 }

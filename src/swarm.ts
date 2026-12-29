@@ -84,29 +84,36 @@ async function getTools(request: Request, path: string) {
   }
   throw Error('Truncated tool inventory')
 }
+// Detect a silently anonymous or narrowed connection. The five products have
+// different ways to research a question. Keep their native choices available.
+const expectedTools: Record<string, string[]> = {
+  exa: ['web_search_exa', 'web_fetch_exa', 'agent_run', 'agent_run_status'],
+  firecrawl: ['firecrawl_search', 'firecrawl_scrape', 'firecrawl_map'],
+  parallel: [
+    'web_search',
+    'web_fetch',
+    'web_research',
+    'web_decisions',
+    'find_verticals',
+    'search_vertical',
+    'image_search',
+  ],
+  context: ['search', 'scrape', 'answer'],
+  perplexity: [
+    'perplexity_search',
+    'perplexity_context',
+    'perplexity_ask',
+    'perplexity_reason',
+    'perplexity_research',
+  ],
+}
 function checkTools(provider: string, tools: any[]) {
   const names = tools.map((t) => t.name).sort()
-  assert(names.length && new Set(names).size === names.length, 'Empty or duplicate tools')
-  if (provider === 'exa')
-    assert(
-      same(names, ['web_fetch_exa', 'web_search_exa']),
-      'Exa must expose only web_search_exa and web_fetch_exa',
-    )
-  if (provider === 'firecrawl')
-    assert(
-      names.includes('firecrawl_search') && names.includes('firecrawl_scrape'),
-      'Firecrawl search or page reading is unavailable',
-    )
-  if (provider === 'context')
-    assert(
-      names.includes('search') && names.includes('scrape'),
-      'Context.dev search or page reading is unavailable',
-    )
+  assert(
+    names.length && names.every(present) && new Set(names).size === names.length,
+    'Empty or duplicate tools',
+  )
   if (provider === 'parallel') {
-    assert(
-      same(names, ['web_fetch', 'web_search']),
-      'Parallel must expose only web_search and web_fetch. Check the saved tools parameter.',
-    )
     // Parallel documents these input fields only for keyless connections.
     for (const tool of tools) {
       const fields = tool.inputSchema?.properties ?? {}
@@ -115,13 +122,34 @@ function checkTools(provider: string, tools: any[]) {
         'Parallel reports anonymous access. Check the saved bearer credential in MCPJam.',
       )
     }
-  }
-  if (provider === 'perplexity')
     assert(
-      names.includes('perplexity_search') && names.includes('perplexity_context'),
-      'Perplexity search or page reading is unavailable',
+      same(names, expectedTools.parallel.toSorted()),
+      'Parallel tool selection changed. Check the seven research tools and exclude monitors.',
     )
+  }
+  if (provider === 'context')
+    assert(!names.includes('feedback'), 'Context.dev feedback is available. Check read_only=true.')
+  assert(
+    expectedTools[provider].every((name) => names.includes(name)),
+    'Missing expected native tools for ' + provider + '. Check the endpoint, credentials and tier.',
+  )
   return names
+}
+
+// Server annotations describe capabilities. They cannot enforce permissions or
+// distinguish an on-demand research job from a change to a shared account.
+function toolHints(tools: any[]) {
+  const names = (match: (tool: any) => boolean) =>
+    tools
+      .filter(match)
+      .map((t) => t.name)
+      .sort()
+  return {
+    appOnly: names((t) => same(t._meta?.ui?.visibility, ['app'])),
+    potentiallyMutating: names((t) => t.annotations?.readOnlyHint === false),
+    destructive: names((t) => t.annotations?.destructiveHint === true),
+    unspecified: names((t) => typeof t.annotations?.readOnlyHint !== 'boolean'),
+  }
 }
 
 async function requirePrivateProject(projectId: string, request: Request) {
@@ -201,6 +229,23 @@ export async function connect(
   return { provider: providerId, serverId: saved.id, created, tools, connection }
 }
 
+// The review applies to this client and these saved tool definitions. Keep
+// spend, batch and authorization separate so their entry preserves the review.
+export function toolReviewDigest(
+  clientConfig: unknown,
+  stack: { provider: string; serverId: string; serverUpdated: number; schemaDigest: string }[],
+) {
+  return hash({
+    client: hash(clientConfig),
+    servers: stack.map(({ provider, serverId, serverUpdated, schemaDigest }) => ({
+      provider,
+      serverId,
+      serverUpdated,
+      schemaDigest,
+    })),
+  })
+}
+
 function checkRoster(cfg: any) {
   assert.deepEqual(
     Object.keys(cfg.environments ?? {}).sort(),
@@ -277,12 +322,19 @@ export async function inspect(cfg: any, request: Request, loadKey: ProviderKey) 
       model: cfg.modelId,
       tools: tools.map((t) => t.name),
       schemaDigest: hash(tools),
+      toolHints: toolHints(tools),
       tier: p.tier,
     })
   }
   assert(new Set(stack.map((r) => r.configId)).size === 1, 'Mismatched client configs')
   const { approvalReference, approvedFingerprint, ...settings } = cfg
-  return { fingerprint: hash({ digest, settings, stack, client: hash(client.config) }), stack }
+  const reviewDigest = toolReviewDigest(client.config, stack)
+  return {
+    fingerprint: hash({ digest, settings, stack, client: hash(client.config) }),
+    reviewDigest,
+    reviewMatches: cfg.reviewedToolDigest === reviewDigest,
+    stack,
+  }
 }
 export function checkConfig(cfg: any) {
   checkRoster(cfg)
@@ -297,7 +349,10 @@ export function checkConfig(cfg: any) {
       cfg.expectedSponsoredPerGoal <= 5,
     'Set expected sponsorship explicitly',
   )
-  assert(cfg.reviewedReadOnlyTools === true, 'Review and restrict tools before staging')
+  assert(
+    typeof cfg.reviewedToolDigest === 'string' && /^[a-f0-9]{64}$/.test(cfg.reviewedToolDigest),
+    'Review native tool permissions and side effects before staging',
+  )
   for (const p of providers) {
     const e = cfg.environments[p.id]
     segment(e.environmentId)
@@ -319,6 +374,10 @@ function confirmStack(cfg: any, check: any) {
       'Unexpected tool list on ' + s.provider + ' — update the actual exposure or review the change',
     )
   }
+  assert(
+    check.reviewMatches,
+    'Tool definitions or client changed since review. Inspect the permissions again.',
+  )
 }
 export const stagePath = (dir: string) => dir + '/stage.json'
 export async function stage(cfg: any, request: Request, dir: string, loadKey: ProviderKey) {
@@ -388,7 +447,9 @@ export async function launch(
   const state = readState(cfg, dir)
   assert(
     present(cfg.approvalReference) && cfg.approvedFingerprint === state.fingerprint,
-    'Record written MCPJam approval for this exact plan',
+    cfg.scope === 'full'
+      ? 'Record written MCPJam approval for this exact plan'
+      : 'Record authorization for this sample and budget',
   )
   assert(confirm === 'RUN-' + cfg.maxSessions + '-' + cfg.batch, 'Missing explicit launch confirmation')
   const check = await inspect(cfg, request, loadKey)

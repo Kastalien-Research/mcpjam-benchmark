@@ -2,7 +2,7 @@
   {
     "id": "exa",
     "label": "Exa",
-    "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa",
+    "url": "https://mcp.exa.ai/mcp",
     "auth": "x-api-key for the study, keyless for discovery",
     "docs": "https://exa.ai/mcp",
     "required": true
@@ -18,7 +18,7 @@
   {
     "id": "parallel",
     "label": "Parallel",
-    "url": "https://mcp.parallel.ai/mcp?tools=web_search,web_fetch",
+    "url": "https://mcp.parallel.ai/mcp?tools=web_search,web_fetch,web_research,web_decisions,find_verticals,search_vertical,image_search",
     "auth": "Authorization Bearer for the study, keyless for discovery",
     "docs": "https://docs.parallel.ai/integrations/mcp/quickstart",
     "required": true
@@ -26,7 +26,7 @@
   {
     "id": "context",
     "label": "Context.dev",
-    "url": "https://mcp.context.dev/mcp",
+    "url": "https://mcp.context.dev/mcp?read_only=true",
     "auth": "Authorization Bearer for the study, keyless for discovery",
     "docs": "https://docs.context.dev/authentication",
     "required": false

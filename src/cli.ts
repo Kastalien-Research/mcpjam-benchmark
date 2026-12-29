@@ -73,7 +73,8 @@ async function main() {
     )
     if (connection) {
       cfg.environments[arg].connection = connection
-      cfg.reviewedReadOnlyTools = false
+      delete cfg.reviewedReadOnlyTools
+      cfg.reviewedToolDigest = ''
       save(config, cfg)
     }
     return { ...result, credentialUpdated: !!connection }

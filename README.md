@@ -2,6 +2,8 @@
 
 This benchmark compares **Exa, Firecrawl, Parallel, Context.dev and Perplexity** with the same client and model in MCPJam Swarms. It asks how often each server helps an agent give a correct, complete, verifiable answer within the user's time limit, and how much each supported answer costs.
 
+The assistant chooses how to use the assigned server. A single cited synthesis, a research job and several individual page reads earn the same credit for the same answer. The [permission review](docs/diagnostics.md#authenticated-connections) separates those capabilities from unrelated actions such as changing account settings.
+
 **Status** · The runner and offline rehearsal are ready. The first authenticated comparison is pending. [Endpoint checks](docs/diagnostics.md) cover connectivity only. There is no provider ranking yet.
 
 | Workload | Typical decision | Goals | Proposed budget |
@@ -36,6 +38,6 @@ npm run doctor
 npm run check
 ```
 
-Expect the bank label `hosted v1`, **20 cases, 88 checks, 100 planned and 0 started**. The [updated roster changes the plan digest](docs/run.md#import-the-evaluation-tasks) while preserving the original private cases. Only the evaluation prompts and their cutoff dates go to simulated users. For live work, [configure Google Cloud Secret Manager](docs/run.md#load-credentials-from-google-cloud) and run `node src/cli.ts check-keys`. The runner reads the MCPJam key and five provider keys through gcloud. Hosted sessions use encrypted provider connections saved in the private MCPJam project. The runner checks for changed versions before staging and launch.
+Expect the bank label `hosted v1`, **20 cases, 88 checks, 100 planned and 0 started**. The [native tool settings change the plan digest](docs/run.md#import-the-evaluation-tasks) while preserving the original private cases. Only the evaluation prompts and their cutoff dates go to simulated users. For live work, [configure Google Cloud Secret Manager](docs/run.md#load-credentials-from-google-cloud) and run `node src/cli.ts check-keys`. The runner reads the MCPJam key and five provider keys through gcloud. Hosted sessions use encrypted provider connections saved in the private MCPJam project. The runner checks for changed versions before staging and launch.
 
 The [earlier API comparison](https://github.com/Kastalien-Research/mcpjam-benchmark/tree/217863d760d8edfbe989191ed6eab45d56d045c3) remains available with its original data and reproduction instructions. Its results answer a different question and are excluded from this benchmark.

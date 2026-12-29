@@ -6,7 +6,7 @@
   "clientId": "",
   "modelId": "",
   "clientVersion": "",
-  "reviewedReadOnlyTools": false,
+  "reviewedToolDigest": "",
   "approvalReference": "",
   "approvedFingerprint": "",
   "expectedSponsoredPerGoal": 5,

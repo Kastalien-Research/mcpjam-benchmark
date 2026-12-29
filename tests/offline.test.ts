@@ -35,7 +35,7 @@ function complete(task = t, id = 'a') {
   return r
 }
 const m = { ...emptyMetrics(), elapsedMs: 60000, modelUSD: 0.3, serviceUSD: 0.01 }
-test('the roster matches the live template and pins both permitted tools queries', async () => {
+test('the roster pins native research endpoints and excludes monitoring and feedback selectors', async () => {
   const ids = ['exa', 'firecrawl', 'parallel', 'context', 'perplexity']
   assert.deepEqual(
     providers.map((p) => p.id),
@@ -45,14 +45,28 @@ test('the roster matches the live template and pins both permitted tools queries
   for (const row of [...plan(), ...plan('sample')])
     assert.deepEqual(row.order.toSorted(), ids.toSorted())
   const exa = providers.find((p) => p.id === 'exa')!
-  assert.equal(exa.url, 'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa')
-  for (const url of ['https://mcp.exa.ai/mcp', exa.url + ',agent_run', exa.url + '&token=fixture'])
+  assert.equal(exa.url, 'https://mcp.exa.ai/mcp')
+  for (const url of [
+    'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa',
+    exa.url + '?token=fixture',
+  ])
     await assert.rejects(() => probe({ ...exa, url }, async () => assert.fail('no network')), /endpoint/)
+  const context = providers.find((p) => p.id === 'context')!
+  assert.equal(context.url, 'https://mcp.context.dev/mcp?read_only=true')
+  await assert.rejects(
+    () =>
+      probe({ ...context, url: 'https://mcp.context.dev/mcp' }, async () => assert.fail('no network')),
+    /endpoint/,
+  )
   const parallel = providers.find((p) => p.id === 'parallel')!
-  assert.equal(parallel.url, 'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch')
+  assert.equal(
+    parallel.url,
+    'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch,web_research,web_decisions,find_verticals,search_vertical,image_search',
+  )
   for (const url of [
     'https://mcp.parallel.ai/mcp',
-    parallel.url + ',web_research',
+    'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch',
+    parallel.url + ',web_monitor_create',
     parallel.url + '&token=fixture',
     parallel.url + '#fragment',
     parallel.url.replace('https://', 'https://user@example.org@'),
@@ -121,6 +135,22 @@ test('every case accepts supported variants and rejects any missed critical requ
     const alt = structuredClone(r)
     Object.values(alt.checks).forEach((c) => (c.evidence = 'Equivalent source and column 2'))
     assert(score(task, 'exa', alt, m).supported)
+  }
+})
+test('the same supported answer earns the same score across native research and individual page reads', () => {
+  for (const task of tasks) {
+    const synthesis = complete(task)
+    for (const c of Object.values(synthesis.checks)) c.seen = false
+    for (const p of providers) {
+      const one = score(task, p.id, synthesis, { ...m, calls: 1 })
+      const many = score(task, p.id, complete(task), { ...m, calls: 5 })
+      assert.equal(one.seenFraction, 0)
+      assert.equal(many.seenFraction, 1)
+      assert(one.supported && many.supported && one.onTime && many.onTime)
+      assert.equal(one.coverage, many.coverage)
+    }
+    synthesis.checks[task.checks.find((c) => c.critical)!.id].supported = false
+    assert(!score(task, 'perplexity', synthesis, { ...m, calls: 1 }).supported)
   }
 })
 test('support needs evidence, no inferred grades, nonnegative metrics', () => {

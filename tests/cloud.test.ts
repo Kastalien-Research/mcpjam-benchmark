@@ -1,9 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { tmpdir } from 'node:os'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { simulation, fixtureKey, toolsFor } from './mock.ts'
-import { connect, stage, launch, collect, type Request } from '../src/swarm.ts'
+import { connect, inspect, stage, launch, collect, type Request } from '../src/swarm.ts'
 import { prepare, replay } from '../src/replay.ts'
 import { read, save, tasks, providers } from '../src/plan.ts'
 import { blank } from '../src/score.ts'
@@ -52,7 +52,7 @@ test('connect creates once and verifies the saved server and paged tools without
       }
       assert.equal(url, path + '/s1/tools')
       return body.cursor === 'more'
-        ? { items: [{ name: names[1] }] }
+        ? { items: names.slice(1).map((name) => ({ name })) }
         : { items: [{ name: names[0] }], nextCursor: 'more' }
     }
     const first = await connect('project1', id, request, load)
@@ -155,7 +155,7 @@ test('a changed provider version or server stops staging and launch before write
   }
 })
 
-test('stale rosters and broad Parallel permissions stop before any project writes', async () => {
+test('stale rosters and incorrect Parallel tool selections stop before any project writes', async () => {
   const { cfg, request, keys, wire } = simulation()
   const stale = structuredClone(cfg)
   stale.environments.old = stale.environments.perplexity
@@ -164,13 +164,16 @@ test('stale rosters and broad Parallel permissions stop before any project write
   assert.equal(wire.length, 0)
   const dir = mkdtempSync(tmpdir() + '/hosted-')
   try {
-    for (const tools of [['web_search'], ['web_search', 'web_fetch', 'web_monitor_create']]) {
+    for (const tools of [
+      ['web_search', 'web_fetch'],
+      [...toolsFor('parallel'), 'web_monitor_create'],
+    ]) {
       cfg.environments.parallel.tools = tools
       const broad = async (path: string, body?: object, key?: string) =>
         path.endsWith('/servers/parallel/tools')
           ? { items: tools.map((name) => ({ name })) }
           : request(path, body, key)
-      await assert.rejects(() => stage(cfg, broad, dir, fixtureKey), /Parallel must expose only/)
+      await assert.rejects(() => stage(cfg, broad, dir, fixtureKey), /Parallel tool selection changed/)
     }
     const anonymous: Request = async (path, body, key) =>
       path.endsWith('/servers/parallel/tools')
@@ -186,6 +189,79 @@ test('stale rosters and broad Parallel permissions stop before any project write
     assert.equal(keys.size, 0)
   } finally {
     rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('native inventory checks capture capabilities without treating annotation hints as authorization', async () => {
+  const { cfg, request, keys } = simulation()
+  const discovery: Request = async (path, body, key) => {
+    if (!path.endsWith('/servers/firecrawl/tools')) return request(path, body, key)
+    const items = toolsFor('firecrawl').map((name) => ({
+      name,
+      annotations: { readOnlyHint: name !== 'firecrawl_crawl' },
+    }))
+    return {
+      items: [
+        ...items,
+        { name: 'firecrawl_usage_dashboard', _meta: { ui: { visibility: ['app'] } } },
+        {
+          name: 'firecrawl_save_skill',
+          annotations: { readOnlyHint: false, destructiveHint: true },
+        },
+      ],
+    }
+  }
+  const report = await inspect(cfg, discovery, fixtureKey)
+  const s = report.stack.find((t) => t.provider === 'firecrawl')
+  assert.deepEqual(s.toolHints, {
+    appOnly: ['firecrawl_usage_dashboard'],
+    potentiallyMutating: ['firecrawl_crawl', 'firecrawl_save_skill'],
+    destructive: ['firecrawl_save_skill'],
+    unspecified: ['firecrawl_usage_dashboard'],
+  })
+  await assert.rejects(() => stage(cfg, discovery, '', fixtureKey), /Unexpected tool list/)
+  delete cfg.reviewedToolDigest
+  cfg.reviewedReadOnlyTools = true
+  await assert.rejects(() => stage(cfg, request, '', fixtureKey), /Review native tool permissions/)
+  assert.equal(keys.size, 0)
+})
+test('a review expires for changed definitions or client visibility even when tool names match', async () => {
+  const { cfg, request, keys } = simulation()
+  const baseline = await inspect(cfg, request, fixtureKey)
+  assert(baseline.reviewMatches)
+  assert.equal(baseline.reviewDigest, cfg.reviewedToolDigest)
+  for (const suffix of ['/servers/firecrawl/tools', '/clients/client1']) {
+    const changed: Request = async (path, body, key) => {
+      const res = await request(path, body, key)
+      if (!path.endsWith(suffix)) return res
+      if (res.items) res.items[0].annotations = { readOnlyHint: false }
+      else res.config = { ...res.config, respectToolVisibility: false }
+      return res
+    }
+    assert.equal((await inspect(cfg, changed, fixtureKey)).reviewMatches, false)
+    await assert.rejects(() => stage(cfg, changed, '', fixtureKey), /changed since review/)
+  }
+  assert.equal(keys.size, 0)
+})
+
+test('declaring a reduced native profile or restoring feedback cannot make an incorrect setup pass', async () => {
+  for (const [provider, names] of Object.entries({
+    exa: ['web_search_exa', 'web_fetch_exa'],
+    firecrawl: ['firecrawl_search', 'firecrawl_scrape', 'firecrawl_parse'],
+    context: [...toolsFor('context'), 'feedback'],
+    perplexity: ['perplexity_search', 'perplexity_context'],
+  })) {
+    const { cfg, request, keys } = simulation()
+    cfg.environments[provider].tools = names
+    const changed: Request = async (path, body, key) =>
+      path.endsWith('/servers/' + provider + '/tools')
+        ? { items: names.map((name) => ({ name })) }
+        : request(path, body, key)
+    await assert.rejects(
+      () => stage(cfg, changed, '', fixtureKey),
+      /Missing expected native tools|feedback is available/,
+    )
+    assert.equal(keys.size, 0)
   }
 })
 
@@ -213,6 +289,42 @@ test('no changes with mixed tools or wrong endpoint and no launches without sign
     rmSync(dir, { recursive: true, force: true })
   }
 })
+test('blind review hides native tools and run identifiers while retaining the cited answer', async () => {
+  const dir = mkdtempSync(tmpdir() + '/hosted-')
+  try {
+    const { cfg, request } = simulation()
+    const info = await stage(cfg, request, dir, fixtureKey)
+    cfg.approvalReference = 'mock'
+    cfg.approvedFingerprint = info.fingerprint
+    await launch(cfg, request, dir, 'RUN-15-hosted-01', fixtureKey)
+    await collect(cfg, request, dir)
+    const file = dir + '/sessions/S02-exa.json'
+    const record = read(file)
+    record.messages[1].content = [
+      { toolName: 'agent_run', output: 'agent_run_123abc' },
+      { toolName: 'agent_run_status', output: 'Ready' },
+      { toolName: 'answer', output: 'The answer is at https://example.org/verified.' },
+      {
+        toolName: 'firecrawl_search',
+        output: 'alexandria_library_read / shopping_search / people_company_search',
+      },
+      { toolName: 'web_research', output: 'perplexity_research' },
+    ]
+    save(file, record)
+    prepare(cfg, dir)
+    const html = readFileSync(dir + '/grade.html', 'utf8')
+    assert(
+      !/agent_run|alexandria_library_read|shopping_search|people_company_search|firecrawl_search|web_research|perplexity_research|"toolName":"answer"/.test(
+        html,
+      ),
+    )
+    assert(html.includes('The answer is at https://example.org/verified.'))
+    assert.deepEqual(read(file), record)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('mock cloud: stage, dropped launch reply, resume, paged collection, blind grade and offline replay', async () => {
   const dir = mkdtempSync(tmpdir() + '/hosted-')
   try {

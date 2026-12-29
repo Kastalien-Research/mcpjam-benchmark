@@ -10,7 +10,7 @@ Run `npm run setup -- /path/to/MCPJam-Laptop.md` with the private handoff outsid
 
 Setup verifies the reviewed digest of the tasks, roster and protocol. It writes `.local/bank.json` with owner-only permissions and initializes `.local/live.json` without overwriting existing settings. Repeating the same setup preserves local changes to the live config. Use a fresh checkout for a different bank. The handoff contains answers and grants no API access.
 
-The same `hosted v1` handoff works with the revised roster. The digest for these 20 cases, the protocol and the five current endpoints is `665e787963287ddb65961f1bff5c0d05df3deb4438f5f7e032eff28e07b246e3`. Previous digests cover different rosters or endpoint settings. This revision limits authenticated Exa and Parallel to search and page reading. For an existing checkout, preserve old batches and use a fresh batch ID. Match the environment keys in [the current template](../configs/live.example.json), recheck the saved URLs and tools, and clear previous approval fields. Never transfer a previous fingerprint or approval to the new plan.
+The same `hosted v1` handoff works with the revised roster. The digest for these 20 cases, the protocol and the five current endpoints is `efdc7b8019b5800da5a0e166a963374db1e17e985f947c49f6dc7f6fa0e90fc7`. Previous digests cover different rosters or endpoint settings. This revision restores provider-native research on Exa and Parallel and hides Context.dev feedback. The private tasks, deadlines and scoring rules are unchanged. For an existing checkout, preserve old batches and use a fresh batch ID. Match the environment keys in [the current template](../configs/live.example.json), recheck the saved URLs and tools, and clear previous approval fields. Never transfer a previous fingerprint or approval to the new plan.
 
 Without the handoff, the CLI uses the synthetic bank and blocks staging, launch, collection and grading of live sessions. Run `npm run doctor` to check Node, gcloud availability, configuration presence, credential source and case bank. It does not read a secret or issue an MCP request.
 
@@ -38,11 +38,12 @@ The rehearsal injects judgment labels to test the math, failure handling and rep
 ## Prepare the hosted project
 
 1. Use a dedicated private MCPJam project. Configure exactly one fixed client, model and prompt, with no computer access or competing search. Use the connection commands below, then save five environments, each with just its assigned hosted HTTP server from [providers.json](../configs/providers.json). Keep each URL exactly as listed. Never embed a secret in a URL or local JSON file.
-   - **Exa** uses the [hosted tools parameter](https://github.com/exa-labs/exa-mcp-server#readme) to expose `web_search_exa` and `web_fetch_exa`. With the API key, the unfiltered endpoint also offered delegated agent tools. Inspection requires the two selected tools.
-   - **Firecrawl** and **Context.dev** offer search and scrape along with additional tools when authenticated. Review the full list from each server. Confirm that the client cannot use unrelated or write-capable tools before staging.
-   - **Parallel** uses `https://mcp.parallel.ai/mcp?tools=web_search,web_fetch` and a bearer token. The [tools parameter](https://docs.parallel.ai/integrations/mcp/quickstart#tool-selection) limits discovery to search and page reading. Inspection rejects additional or missing tools and the [anonymous-only inputs](https://docs.parallel.ai/integrations/mcp/quickstart#web-search) `client_model` and `session_id`. Verify the actual account and tier separately.
-   - **Perplexity** uses `https://api.perplexity.ai/mcp` and a bearer token. Allow [`perplexity_search` and `perplexity_context`](https://github.com/perplexityai/modelcontextprotocol#available-tools). The server also advertises `perplexity_ask`, `perplexity_reason` and `perplexity_research`. Verify that the hosted client cannot call those three before marking the tools reviewed. Do not hide advertised tools in the inventory to simulate a restriction.
-2. Confirm that the client will only use search and page reading. Restrict any write, delegated research or unrelated tools in the hosted setup. Document the actual access tier, quota, client revision and model. Authenticate and verify all five endpoints before staging. Troubleshoot failures independently. A setup outage is not a scored task.
+   - **Exa** uses its [default authenticated endpoint](https://exa.ai/mcp). It includes search, page reading, starting an agent job and checking that job.
+   - **Firecrawl** uses its [standard authenticated endpoint](https://docs.firecrawl.dev/mcp-server). Preserve its native research tools. Review the [full account exposure](diagnostics.md#authenticated-connections) before running.
+   - **Parallel** uses the [tools parameter](https://docs.parallel.ai/integrations/mcp/quickstart#tool-selection) to keep search, fetch, research, decisions, specialized sources and image search. The seven-tool selection removes monitoring. Inspection also rejects the anonymous-only inputs `client_model` and `session_id`.
+   - **Context.dev** uses `read_only=true` to omit [feedback](https://docs.context.dev/optimization/agent-feedback). This retains search, scrape, map and cited answers. Its usage tool still exposes account information.
+   - **Perplexity** keeps [all five tools](https://github.com/perplexityai/modelcontextprotocol#available-tools), including ask, reason and research.
+2. Allow the assistant to choose the method. Keep work specific to the current public task. Review the server descriptions and input schemas, including job costs, account access, browser actions and possible writes. Confirm the actual account tier, quota, client revision and model. Record residual risks with the plan. A setup outage is not a scored task.
 3. Keep a single runner and private working directory for each batch. Setup creates the config. If it is missing, initialize it once.
 
 ```sh
@@ -89,13 +90,15 @@ node src/cli.ts connect perplexity --create
 
 The CLI saves each connection’s Secret Manager version resource name, server ID and update timestamp in the private config. It never saves a key value there. `--create` leaves matching connections untouched and stops on ambiguity. An existing connection without version information needs an explicit refresh.
 
+For a prior two-tool setup, finish any running batch and change the saved server URLs to the exact [current values](../configs/providers.json) in the private project. Preserve the server IDs. Refresh the corresponding connections and review the new inventory. The runner refuses to send keys to an unexpected URL.
+
 After rotating a provider key, finish any running batch first. Use `node src/cli.ts connect exa --refresh` with the relevant provider name. This replaces the provider authentication headers on the matching benchmark server. Recheck permissions, tools, tier and funding. Use a new batch and obtain fresh approval after any change to the staged setup.
 
 `inspect`, `stage` and `launch` each fetch the current keys from Google Cloud. They compare the provider versions with the saved version references and check the server IDs and update times. A mismatch stops execution before starting sessions. MCPJam redacts stored headers, so the checks verify setup history and detect changes without reading the saved key values. Collection and inventory need only the platform key. Planning, rehearsal and local grading use no keys.
 
 Finish the single-server environments, then fill `clientId`, `clientVersion`, `modelId`, each `environmentId` and tier in the local config. Run `node src/cli.ts inspect`.
 
-Inspect resolves the saved environments and asks MCPJam to list each server's tools. This may contact providers. Review the returned inventory and put each complete name list in its `tools` array. Set `reviewedReadOnlyTools` to true only after validating the actual permissions. This flag records an operator check. It cannot restrict access by itself. Inspect again after editing. The fingerprint includes the settings, case bank, client configuration, environment revisions and schema digests. A missing or ambiguous mapping stops the run.
+Inspect resolves the saved environments and asks MCPJam to list each server's tools. This may contact providers. Record every returned name in its environment’s `tools` array, including app-only entries. The `toolHints` output summarizes provider annotations for review. Check the full capabilities and side effects against the intended use. After review, copy `reviewDigest` to `reviewedToolDigest` in the private config and remove any old `reviewedReadOnlyTools` flag. Verify `reviewMatches` on the next inspection. A changed client config, server revision or tool definition invalidates the review even when names stay the same. The digest records the reviewed inventory. It cannot block individual calls or authorize spending, sending feedback or changing a shared account. The fingerprint includes the settings, case bank, client configuration, environment revisions and schema digests. A missing or ambiguous mapping stops the run.
 
 ## Stage and launch a sample
 
@@ -105,7 +108,7 @@ Keep the default sample `hosted-01` for S02, M04 and P05 across five environment
 node src/cli.ts stage --create
 ```
 
-**Stage writes to MCPJam.** It creates three personas, one Swarm and the selected goals. It starts zero sessions. Save the returned fingerprint with the exact plan and code revision. Record written approval in `approvalReference` and its corresponding fingerprint in `approvedFingerprint` in the private configuration. The runner requires both for any live launch. Verify the authorization and budget yourself. The fields are operator attestations.
+**Stage writes to MCPJam.** It creates three personas, one Swarm and the selected goals. It starts zero sessions. Save the returned fingerprint with the exact plan and code revision. Record the sample authorization and agreed budget in `approvalReference` and its corresponding fingerprint in `approvedFingerprint` in the private configuration. The runner requires both for any live launch. Confirm that the authorization covers the actual setup and any residual risks. The fields are operator attestations. Written MCPJam approval is required for the full evaluation.
 
 ```sh
 node src/cli.ts launch RUN-15-hosted-01
@@ -128,7 +131,7 @@ node src/cli.ts score .local/reviews.json
 
 1. Keep `private-map.json` and `accounting.json` away from reviewers. The local HTML contains sensitive evidence. Check the masking before distributing internally. Export a draft before closing the tab. Imports must match the same packet.
 2. Grade each check using the source passage and transcript. See [method.md](method.md) for denominators, abstentions, missing evidence and manual pair preferences. Document source dates and retain the evidence used to resolve disputes.
-3. In the batch's `accounting.json` fill known model and service costs in USD, time to first successful tool result in milliseconds, and tool errors when available. Add a `basis` for every manual change. Null means unknown. Preserve the original billing records. Clock time includes gaps between recorded turns.
+3. In the batch's `accounting.json` fill known model and service costs in USD, time to first successful tool result in milliseconds, and tool errors when available. Add a `basis` for every manual change. Null means unknown. Include billed research jobs and failed attempts, even if a job outlives the user session. Preserve the original billing records. Clock time includes gaps between recorded turns.
 4. Review `report/index.html`, five provider pages, `report/summary.json` and `report/preference-template.json`. A partial report is for diagnosis. Replaying the same reviews requires no API key. Archive all batch inputs before replacing a packet or rerunning collection. A later live attempt may see a different web.
 
 ## Reproduction and privacy
