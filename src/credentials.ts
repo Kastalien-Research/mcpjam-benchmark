@@ -16,6 +16,22 @@ export function mcpjamKey(env: NodeJS.ProcessEnv = process.env, access: Lookup =
   const project = env.MCPJAM_GCP_PROJECT,
     name = env.MCPJAM_GCP_SECRET
   assert(project && name, 'Set MCPJAM_API_KEY or both MCPJAM_GCP_PROJECT and MCPJAM_GCP_SECRET')
+  return readSecret(project, name, access)
+}
+
+// Only the explicit connection command reads a provider key. Never fall back to the platform key.
+export function providerKey(id: string, env: NodeJS.ProcessEnv = process.env, access: Lookup = lookup) {
+  assert(id === 'parallel' || id === 'perplexity', 'Unsupported provider credential')
+  const project = env.MCPJAM_GCP_PROJECT
+  assert(project, 'Set MCPJAM_GCP_PROJECT to the provider Secret Manager project')
+  const name = id.toUpperCase() + '_API_KEY'
+  assert(env.MCPJAM_GCP_SECRET !== name, 'Use a separate MCPJam platform credential')
+  const key = readSecret(project, name, access)
+  assert(key && !/\s/.test(key) && !key.startsWith('sk_'), 'Invalid provider credential')
+  return key
+}
+
+function readSecret(project: string, name: string, access: Lookup) {
   assert(
     /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project) && /^[A-Za-z0-9_-]{1,255}$/.test(name),
     'Invalid Google project ID or secret name',
@@ -31,9 +47,7 @@ export function mcpjamKey(env: NodeJS.ProcessEnv = process.env, access: Lookup =
       '--quiet',
     ]).trim()
   } catch {
-    throw Error(
-      'Could not load the MCPJam credential. Check gcloud login, project and secret permissions.',
-    )
+    throw Error('Could not load the credential. Check gcloud login, project and secret permissions.')
   }
 }
 export function doctor(env: NodeJS.ProcessEnv = process.env) {

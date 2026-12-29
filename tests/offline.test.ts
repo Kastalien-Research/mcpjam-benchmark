@@ -35,6 +35,35 @@ function complete(task = t, id = 'a') {
   return r
 }
 const m = { ...emptyMetrics(), elapsedMs: 60000, modelUSD: 0.3, serviceUSD: 0.01 }
+test('the roster matches the live template and pins the only permitted tools query', async () => {
+  const ids = ['exa', 'firecrawl', 'parallel', 'context', 'perplexity']
+  assert.deepEqual(
+    providers.map((p) => p.id),
+    ids,
+  )
+  assert.deepEqual(Object.keys(read(root + 'configs/live.example.json').environments), ids)
+  for (const row of [...plan(), ...plan('sample')])
+    assert.deepEqual(row.order.toSorted(), ids.toSorted())
+  const parallel = providers.find((p) => p.id === 'parallel')!
+  assert.equal(parallel.url, 'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch')
+  for (const url of [
+    'https://mcp.parallel.ai/mcp',
+    parallel.url + ',web_research',
+    parallel.url + '&token=fixture',
+    parallel.url + '#fragment',
+    parallel.url.replace('https://', 'https://user@example.org@'),
+    'https://api.perplexity.ai/mcp',
+  ]) {
+    const edited = { ...parallel, url }
+    assert.throws(() =>
+      validate(
+        tasks,
+        providers.map((p) => (p === parallel ? edited : p)),
+      ),
+    )
+    await assert.rejects(() => probe(edited, async () => assert.fail('no network')), /endpoint/)
+  }
+})
 test('20 distinct goals, ten in each track, five hosted servers, three samples', () => {
   validate()
   assert.equal(plan().length, 20)
@@ -147,9 +176,35 @@ test('invalid token fails before network and saved logs scrub credential fields'
       other: 'Bearer test-value',
       url: 'https://example.org/?apiKey=fake',
       apiKey: 'another',
+      detail: 'pplx-1234567890abcdef par-1234567890abcdef old_auth_token=example-secret',
     }),
   )
-  assert(!/value|fake|another/.test(s))
+  assert(!/value|fake|another|1234567890|example-secret/.test(s))
+})
+test('Perplexity smoke uses native search only and anonymous rejection stops at initialize', async () => {
+  const p = providers.find((entry) => entry.id === 'perplexity')!
+  assert.equal(p.url, 'https://api.perplexity.ai/mcp')
+  const denied = await probe(p, async () => new Response(null, { status: 401 }), true)
+  assert.deepEqual(denied, { provider: 'perplexity', stage: 'initialize', status: 'HTTP 401' })
+  const result = await probe(
+    p,
+    async (url, init) => {
+      assert.equal(url, p.url)
+      assert(!new Headers(init!.headers).has('authorization'))
+      const { id, method, params } = JSON.parse(String(init!.body))
+      if (!id) return new Response(null, { status: 202 })
+      if (method === 'initialize')
+        return Response.json({ id, result: { protocolVersion: '2025-11-25' } })
+      if (method === 'tools/list')
+        return Response.json({ id, result: { tools: [{ name: 'perplexity_search' }] } })
+      assert.equal(method, 'tools/call')
+      assert.equal(params.name, 'perplexity_search')
+      assert.equal(params.arguments.query, 'W3C CSS Grid Layout specification')
+      return Response.json({ id, result: { content: [{ text: 'https://www.w3.org/' }] } })
+    },
+    true,
+  )
+  assert.equal(result.containsW3C, true)
 })
 test('diagnostic discovery never calls tools by default', async () => {
   const methods: string[] = []

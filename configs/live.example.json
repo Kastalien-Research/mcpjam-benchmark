@@ -14,7 +14,7 @@
     "exa": { "environmentId": "", "tier": "", "tools": [] },
     "firecrawl": { "environmentId": "", "tier": "", "tools": [] },
     "parallel": { "environmentId": "", "tier": "", "tools": [] },
-    "ninelayer": { "environmentId": "", "tier": "", "tools": [] },
-    "context": { "environmentId": "", "tier": "", "tools": [] }
+    "context": { "environmentId": "", "tier": "", "tools": [] },
+    "perplexity": { "environmentId": "", "tier": "", "tools": [] }
   }
 }

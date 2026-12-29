@@ -18,18 +18,10 @@
   {
     "id": "parallel",
     "label": "Parallel",
-    "url": "https://mcp.parallel.ai/mcp",
-    "auth": "Keyless or Authorization Bearer",
-    "docs": "https://parallel.ai/mcp",
+    "url": "https://mcp.parallel.ai/mcp?tools=web_search,web_fetch",
+    "auth": "Authorization Bearer for the study, keyless for discovery",
+    "docs": "https://docs.parallel.ai/integrations/mcp/quickstart",
     "required": true
-  },
-  {
-    "id": "ninelayer",
-    "label": "Ninelayer",
-    "url": "https://mcp.ninelayer.in/mcp/",
-    "auth": "Authorization Bearer",
-    "docs": "https://ninelayer.in/coding-agents",
-    "required": false
   },
   {
     "id": "context",
@@ -37,6 +29,14 @@
     "url": "https://mcp.context.dev/mcp",
     "auth": "Keyless or Authorization Bearer",
     "docs": "https://docs.context.dev/authentication",
+    "required": false
+  },
+  {
+    "id": "perplexity",
+    "label": "Perplexity",
+    "url": "https://api.perplexity.ai/mcp",
+    "auth": "Authorization Bearer or OAuth",
+    "docs": "https://github.com/perplexityai/modelcontextprotocol#remote-mcp-server",
     "required": false
   }
 ]

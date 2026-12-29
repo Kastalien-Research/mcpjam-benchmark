@@ -10,6 +10,8 @@ Run `npm run setup -- /path/to/MCPJam-Laptop.md` with the private handoff outsid
 
 Setup verifies the reviewed digest of the tasks, roster and protocol. It writes `.local/bank.json` with owner-only permissions and initializes `.local/live.json` without overwriting existing settings. Repeating the same setup preserves local changes to the live config. Use a fresh checkout for a different bank. The handoff contains answers and grants no API access.
 
+The same `hosted v1` handoff works with the revised roster. The digest for these 20 cases, the protocol and the five current endpoints is `7427a13d8bcfe58644fd884222405cbe0c8f7998c43f2f35ce7b39af0e5039a2`. The older digest in the laptop note refers to the previous roster. For an existing checkout, preserve old batches and use a fresh batch ID. Match the environment keys in [the current template](../configs/live.example.json), recheck the saved URLs and tools, and clear previous approval fields. Never transfer a previous fingerprint or approval to the new plan.
+
 Without the handoff, the CLI uses the synthetic bank and blocks staging, launch, collection and grading of live sessions. Run `npm run doctor` to check Node, gcloud availability, configuration presence, credential source and case bank. It does not read a secret or issue an MCP request.
 
 ## Five-minute offline tour
@@ -35,7 +37,9 @@ The rehearsal injects judgment labels to test the math, failure handling and rep
 
 ## Prepare the hosted project
 
-1. Use a dedicated MCPJam project. Configure exactly one fixed client, model and prompt, with no computer access or competing search. Save five environments, each with just its assigned hosted HTTP server from [providers.json](../configs/providers.json). Keep the exact URL, including the trailing slash for Ninelayer. Configure any OAuth or provider keys in MCPJam. Never embed a secret in a URL or JSON file.
+1. Use a dedicated MCPJam project. Configure exactly one fixed client, model and prompt, with no computer access or competing search. Save five environments, each with just its assigned hosted HTTP server from [providers.json](../configs/providers.json). Keep each URL exactly as listed. Configure any OAuth or provider keys in MCPJam. Never embed a secret in a URL or local JSON file.
+   - **Parallel** uses `https://mcp.parallel.ai/mcp?tools=web_search,web_fetch` and a bearer token. The [tools parameter](https://docs.parallel.ai/integrations/mcp/quickstart#tool-selection) limits discovery to search and page reading. Inspection rejects additional or missing tools and the [anonymous-only inputs](https://docs.parallel.ai/integrations/mcp/quickstart#web-search) `client_model` and `session_id`. Verify the actual account and tier separately.
+   - **Perplexity** uses `https://api.perplexity.ai/mcp` and a bearer token or OAuth. Allow [`perplexity_search` and `perplexity_context`](https://github.com/perplexityai/modelcontextprotocol#available-tools). The server also advertises `perplexity_ask`, `perplexity_reason` and `perplexity_research`. Verify that the hosted client cannot call those three before marking the tools reviewed. Do not hide advertised tools in the inventory to simulate a restriction.
 2. Confirm that the client will only use search and page reading. Restrict any write, delegated research or unrelated tools in the hosted setup. Document the actual access tier, quota, client revision and model. Authenticate and verify all five endpoints before staging. Troubleshoot failures independently. A setup outage is not a scored task.
 3. Keep a single runner and private working directory for each batch. Setup creates the config. If it is missing, initialize it once.
 
@@ -44,7 +48,7 @@ mkdir -p .local
 cp -n configs/live.example.json .local/live.json
 ```
 
-Use a project-authorized MCPJam API key. Cloud commands read `MCPJAM_API_KEY` when set. To use Google Cloud Secret Manager via the authenticated gcloud CLI instead, select the project ID and secret name. Only the selected MCPJam credential is fetched. Do not substitute a search provider key or a model key.
+Use a project-authorized [MCPJam API key](https://docs.mcpjam.com/reference/api-keys). Cloud commands read `MCPJAM_API_KEY` when set. To use Google Cloud Secret Manager via the authenticated gcloud CLI instead, select the project ID and secret name. Do not substitute a search provider key or a model key.
 
 ```sh
 export MCPJAM_GCP_PROJECT="your-project-id"
@@ -53,9 +57,16 @@ npm run doctor
 node src/cli.ts projects
 # Set projectId in .local/live.json.
 node src/cli.ts inventory
-# Fill clientId, clientVersion, modelId, each environmentId and tier.
-node src/cli.ts inspect
 ```
+
+**Optional connection setup writes to MCPJam.** After confirming the project, use the commands below to save missing servers with the bearer keys from `PARALLEL_API_KEY` and `PERPLEXITY_API_KEY` in the selected Google Cloud project. The runner passes each key directly to the matching MCPJam connection. It keeps keys out of local config, command arguments and output.
+
+```sh
+node src/cli.ts connect parallel --create
+node src/cli.ts connect perplexity --create
+```
+
+Each command reads back the saved URL and lists tools through MCPJam. It reuses an exact match without updating its credentials and stops on ambiguity. Check existing credentials separately. These commands leave clients and environments unchanged and start zero sessions. Finish the single-server environments, then fill `clientId`, `clientVersion`, `modelId`, each `environmentId` and tier in the local config. Run `node src/cli.ts inspect`.
 
 Inspect resolves the saved environments and asks MCPJam to list each server's tools. This may contact providers. Review the returned inventory and put each complete name list in its `tools` array. Set `reviewedReadOnlyTools` to true only after validating the actual permissions. This flag records an operator check. It cannot restrict access by itself. Inspect again after editing. The fingerprint includes the settings, case bank, client configuration, environment revisions and schema digests. A missing or ambiguous mapping stops the run.
 

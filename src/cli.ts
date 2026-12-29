@@ -1,4 +1,4 @@
-import { doctor, mcpjamKey } from './credentials.ts'
+import { doctor, mcpjamKey, providerKey } from './credentials.ts'
 import { requireBank, bankLabel } from './plan.ts'
 import { restore } from './restore.ts'
 import { resolve } from 'node:path'
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { root, read, save, providers, tasks, protocol, digest, validate, plan } from './plan.ts'
 import { renderReview } from './review.ts'
 import { rehearse, prepare, replay } from './replay.ts'
-import { api, inventory, inspect, stage, launch, collect } from './swarm.ts'
+import { api, inventory, connect, inspect, stage, launch, collect } from './swarm.ts'
 import { setTimeout as delay } from 'node:timers/promises'
 const [command = 'help', arg] = process.argv.slice(2)
 async function main() {
@@ -41,11 +41,15 @@ async function main() {
     return { source: r.source, rows: r.recorded, liveSessions: 0, location: 'runs/synthetic/index.html' }
   }
   if (command === 'help')
-    return 'Offline: doctor | plan | rehearse | restore EXPORT.jsonl | prepare | score REVIEWS.json. Cloud: projects | inventory | inspect | stage --create | launch RUN-COUNT-BATCH | collect | watch. See README.md.'
+    return 'Offline: doctor | plan | rehearse | restore EXPORT.jsonl | prepare | score REVIEWS.json. Cloud: projects | inventory | connect PROVIDER --create | inspect | stage --create | launch RUN-COUNT-BATCH | collect | watch. See README.md.'
   if (command === 'projects') return inventory(api(mcpjamKey()))
   const config = root + '.local/live.json'
   assert(existsSync(config), 'Set up .local/live.json using configs/live.example.json')
   const cfg = read(config)
+  if (command === 'connect') {
+    assert(process.argv.length === 5 && process.argv[4] === '--create', 'Use connect PROVIDER --create')
+    return connect(cfg.projectId, arg, api(mcpjamKey()), providerKey)
+  }
   assert(/^[\w-]+$/.test(cfg.batch) && ['full', 'sample'].includes(cfg.scope), 'Invalid batch or scope')
   const dir = root + 'runs/live/' + cfg.batch
   if (command === 'inventory') return inventory(api(mcpjamKey()), cfg.projectId)

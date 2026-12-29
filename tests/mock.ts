@@ -3,6 +3,11 @@ import { type Request } from '../src/swarm.ts'
 import assert from 'node:assert/strict'
 
 export function simulation(scope = 'sample') {
+  const toolsFor = (id: string) => {
+    if (id === 'parallel') return ['web_search', 'web_fetch']
+    if (id === 'perplexity') return ['perplexity_search', 'perplexity_context']
+    return ['lookup']
+  }
   const cfg = read(root + 'configs/live.example.json')
   Object.assign(cfg, {
     projectId: 'project1',
@@ -14,7 +19,11 @@ export function simulation(scope = 'sample') {
     maxSessions: scope === 'sample' ? 15 : 100,
   })
   for (const { id } of providers)
-    cfg.environments[id] = { environmentId: 'env_' + id, tier: 'fixture', tools: ['lookup'] }
+    cfg.environments[id] = {
+      environmentId: 'env_' + id,
+      tier: 'fixture',
+      tools: toolsFor(id),
+    }
   const records: any = {},
     keys = new Map<string, any>(),
     wire: any[] = []
@@ -46,7 +55,10 @@ export function simulation(scope = 'sample') {
         }
       return { projectId: 'project1', id: env, hostId: 'client1', archived: false }
     }
-    if (tail.endsWith('/tools')) return { items: [{ name: 'lookup' }] }
+    if (tail.endsWith('/tools')) {
+      const tools = toolsFor(tail.split('/')[1])
+      return { items: tools.map((name) => ({ name })) }
+    }
     if (body && key) {
       assert(key.length === 64)
       const id = 'id' + keys.size

@@ -26,18 +26,9 @@
     "protocol": "2025-11-25",
     "tools": [
       "web_search",
-      "web_fetch",
-      "web_decisions",
-      "find_verticals",
-      "search_vertical",
-      "image_search"
+      "web_fetch"
     ],
     "truncated": false
-  },
-  {
-    "provider": "ninelayer",
-    "stage": "initialize",
-    "status": "HTTP 503"
   },
   {
     "provider": "context",
@@ -48,5 +39,10 @@
       "scrape"
     ],
     "truncated": false
+  },
+  {
+    "provider": "perplexity",
+    "stage": "initialize",
+    "status": "HTTP 401"
   }
 ]

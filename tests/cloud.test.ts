@@ -3,10 +3,104 @@ import assert from 'node:assert/strict'
 import { tmpdir } from 'node:os'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { simulation } from './mock.ts'
-import { stage, launch, collect } from '../src/swarm.ts'
+import { connect, stage, launch, collect, type Request } from '../src/swarm.ts'
 import { prepare, replay } from '../src/replay.ts'
 import { read, save, tasks } from '../src/plan.ts'
 import { blank } from '../src/score.ts'
+
+test('connect creates once and verifies the saved server and paged tools without calling them', async () => {
+  for (const id of ['parallel', 'perplexity']) {
+    const names =
+      id === 'parallel' ? ['web_search', 'web_fetch'] : ['perplexity_search', 'perplexity_context']
+    const path = '/projects/project1/servers'
+    let loads = 0,
+      writes = 0,
+      reads = 0,
+      server: any
+    const load = (selected: string) => {
+      assert.equal(selected, id)
+      loads++
+      return 'provider-fixture'
+    }
+    const request: Request = async (url, body: any) => {
+      if (url === path && !body) return { items: server ? [server] : [] }
+      if (url === path) {
+        writes++
+        assert.equal(body.headers.Authorization, 'Bearer provider-fixture')
+        assert.equal(body.hasBearerToken, true)
+        assert.equal(body.useOAuth, false)
+        assert.equal(
+          body.url,
+          id === 'parallel'
+            ? 'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch'
+            : 'https://api.perplexity.ai/mcp',
+        )
+        server = { ...body, headers: undefined, id: 's1', projectId: 'project1' }
+        return { id: server.id }
+      }
+      if (url === path + '/s1' && !body) {
+        reads++
+        return server
+      }
+      assert.equal(url, path + '/s1/tools')
+      return body.cursor === 'more'
+        ? { items: [{ name: names[1] }] }
+        : { items: [{ name: names[0] }], nextCursor: 'more' }
+    }
+    const first = await connect('project1', id, request, load)
+    assert.deepEqual(first, { provider: id, serverId: 's1', created: true, tools: names.toSorted() })
+    assert.deepEqual(await connect('project1', id, request, load), { ...first, created: false })
+    assert.deepEqual({ loads, writes, reads }, { loads: 1, writes: 1, reads: 2 })
+    server.url = 'https://unexpected.example/'
+    await assert.rejects(() => connect('project1', id, request, load), /saved server/)
+    assert.equal(writes, 1)
+    assert.equal(loads, 1)
+  }
+})
+
+test('connect rejects invalid destinations and collisions without resolving provider keys', async () => {
+  const forbid = () => assert.fail('unexpected credential access or network call')
+  await assert.rejects(() => connect('project1', 'other', forbid, forbid), /Choose/)
+  await assert.rejects(() => connect('', 'parallel', forbid, forbid), /identifier/)
+  const matches = async () => ({
+    items: [{ name: 'Web search - Parallel' }, { name: 'Web search - Parallel' }],
+  })
+  await assert.rejects(() => connect('project1', 'parallel', matches, forbid), /Multiple/)
+})
+
+test('stale rosters and broad Parallel permissions stop before any project writes', async () => {
+  const { cfg, request, keys, wire } = simulation()
+  const stale = structuredClone(cfg)
+  stale.environments.old = stale.environments.perplexity
+  delete stale.environments.perplexity
+  await assert.rejects(() => stage(stale, request, ''), /environment list/)
+  assert.equal(wire.length, 0)
+  const dir = mkdtempSync(tmpdir() + '/hosted-')
+  try {
+    for (const tools of [['web_search'], ['web_search', 'web_fetch', 'web_monitor_create']]) {
+      cfg.environments.parallel.tools = tools
+      const broad = async (path: string, body?: object, key?: string) =>
+        path.endsWith('/servers/parallel/tools')
+          ? { items: tools.map((name) => ({ name })) }
+          : request(path, body, key)
+      await assert.rejects(() => stage(cfg, broad, dir), /Parallel must expose only/)
+    }
+    const anonymous: Request = async (path, body, key) =>
+      path.endsWith('/servers/parallel/tools')
+        ? {
+            items: [
+              { name: 'web_fetch' },
+              { name: 'web_search', inputSchema: { properties: { client_model: {} } } },
+            ],
+          }
+        : request(path, body, key)
+    cfg.environments.parallel.tools = ['web_search', 'web_fetch']
+    await assert.rejects(() => stage(cfg, anonymous, dir), /anonymous access/)
+    assert.equal(keys.size, 0)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
 
 test('no changes with mixed tools or wrong endpoint and no launches without sign-off', async () => {
   const dir = mkdtempSync(tmpdir() + '/hosted-')

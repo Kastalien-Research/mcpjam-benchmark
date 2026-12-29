@@ -1,6 +1,6 @@
 # Which hosted web search MCP server should I use?
 
-This benchmark compares **Exa, Firecrawl, Parallel, Ninelayer and Context.dev** with the same client and model in MCPJam Swarms. It asks how often each server helps an agent give a correct, complete, verifiable answer within the user's time limit, and how much each supported answer costs.
+This benchmark compares **Exa, Firecrawl, Parallel, Context.dev and Perplexity** with the same client and model in MCPJam Swarms. It asks how often each server helps an agent give a correct, complete, verifiable answer within the user's time limit, and how much each supported answer costs.
 
 **Status** · The runner and offline rehearsal are ready. The first authenticated comparison is pending. [Endpoint checks](docs/diagnostics.md) cover connectivity only. There is no provider ranking yet.
 
@@ -36,6 +36,6 @@ npm run doctor
 npm run check
 ```
 
-Expect the bank label `hosted v1`, **20 cases, 88 checks, 100 planned and 0 started**. Only the evaluation prompts and their cutoff dates go to simulated users. Provider credentials belong in the saved MCPJam connections. The CLI uses a separate MCPJam credential. See the [operator guide](docs/run.md) before any live operation.
+Expect the bank label `hosted v1`, **20 cases, 88 checks, 100 planned and 0 started**. The [updated roster changes the plan digest](docs/run.md#import-the-evaluation-tasks) while preserving the original private cases. Only the evaluation prompts and their cutoff dates go to simulated users. Provider credentials belong in the saved MCPJam connections. The CLI uses a separate MCPJam credential. See the [operator guide](docs/run.md) before any live operation.
 
 The [earlier API comparison](https://github.com/Kastalien-Research/mcpjam-benchmark/tree/217863d760d8edfbe989191ed6eab45d56d045c3) remains available with its original data and reproduction instructions. Its results answer a different question and are excluded from this benchmark.

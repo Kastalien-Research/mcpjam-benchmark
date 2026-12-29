@@ -39,10 +39,27 @@ globalThis.fetch = async (url, init) => {
   return Response.json(await fixture.request(path,body,key))
 }
 const {simulation} = await import('./tests/mock.ts')
-const {api,stage,launch,collect} = await import('./src/swarm.ts')
+const {api,connect,stage,launch,collect} = await import('./src/swarm.ts')
 fixture = simulation('full')
 const {cfg} = fixture
 const req = api('sk_contract_fixture'), dir = process.env.FIXTURE_DIR
+const original = fixture.request
+const serverPath = '/projects/' + cfg.projectId + '/servers'
+for (const id of ['parallel','perplexity']) {
+  let saved
+  fixture.request = async (path, body, key) => {
+    if (path === serverPath && !body) return {items: []}
+    if (path === serverPath) {
+      assert.equal(body.headers.Authorization, 'Bearer provider-fixture')
+      saved = {...body, id, projectId:cfg.projectId, headers:undefined}
+      return saved
+    }
+    if (path === serverPath + '/' + id) return saved
+    return original(path, body, key)
+  }
+  assert((await connect(cfg.projectId, id, req, () => 'provider-fixture')).created)
+}
+fixture.request = original
 const staged = await stage(cfg,req,dir)
 assert.equal(staged.staged,20)
 cfg.approvalReference='mock'

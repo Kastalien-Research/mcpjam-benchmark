@@ -1,8 +1,19 @@
-// MCPJam v1 preview. The only bearer token used here goes to the fixed MCPJam origin.
-// Project server credentials stay in MCPJam. No direct-provider fallback.
+// MCPJam v1 preview. All requests go to the fixed MCPJam origin.
+// Only explicit server creation sends a provider credential. No direct-provider fallback.
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { digest, hash, plan, protocol, providers, read, save, present, createGoal } from './plan.ts'
+import {
+  checkEndpoint,
+  digest,
+  hash,
+  plan,
+  protocol,
+  providers,
+  read,
+  save,
+  present,
+  createGoal,
+} from './plan.ts'
 import { emptyMetrics } from './score.ts'
 
 export type Request = (path: string, body?: object, key?: string) => Promise<any>
@@ -75,7 +86,81 @@ async function getTools(request: Request, path: string) {
   }
   throw Error('Truncated tool inventory')
 }
+function checkTools(provider: string, tools: any[]) {
+  const names = tools.map((t) => t.name).sort()
+  assert(names.length && new Set(names).size === names.length, 'Empty or duplicate tools')
+  if (provider === 'parallel') {
+    assert(
+      same(names, ['web_fetch', 'web_search']),
+      'Parallel must expose only web_search and web_fetch. Check the saved tools parameter.',
+    )
+    // Parallel documents these input fields only for keyless connections.
+    for (const tool of tools) {
+      const fields = tool.inputSchema?.properties ?? {}
+      assert(
+        !Object.hasOwn(fields, 'client_model') && !Object.hasOwn(fields, 'session_id'),
+        'Parallel reports anonymous access. Check the saved bearer credential in MCPJam.',
+      )
+    }
+  }
+  if (provider === 'perplexity')
+    assert(
+      names.includes('perplexity_search') && names.includes('perplexity_context'),
+      'Perplexity search or page reading is unavailable',
+    )
+  return names
+}
+
+// Only create a missing connection. A reused endpoint may have different credentials.
+export async function connect(
+  projectId: string,
+  providerId: string,
+  request: Request,
+  loadKey: (id: string) => string,
+) {
+  assert(providerId === 'parallel' || providerId === 'perplexity', 'Choose parallel or perplexity')
+  const provider = providers.find((p) => p.id === providerId)!
+  checkEndpoint(provider)
+  const path = '/projects/' + segment(projectId) + '/servers'
+  const servers = (await request(path)).items
+  const name = 'Web search - ' + provider.label
+  const matches = servers.filter((s: any) => s.url === provider.url || s.name === name)
+  assert(matches.length <= 1, 'Multiple candidate connections. Review the saved servers in MCPJam.')
+  const created = matches.length === 0
+  const server = created
+    ? await request(path, {
+        name,
+        transportType: 'http',
+        enabled: true,
+        url: provider.url,
+        useOAuth: false,
+        hasBearerToken: true,
+        headers: { Authorization: 'Bearer ' + loadKey(providerId) },
+      })
+    : matches[0]
+  const detail = path + '/' + segment(server.id)
+  const saved = await request(detail)
+  assert(
+    saved.id === server.id &&
+      (!saved.projectId || saved.projectId === projectId) &&
+      saved.enabled &&
+      saved.transportType === 'http' &&
+      saved.url === provider.url,
+    'Check the saved server settings in MCPJam. No existing connection was overwritten.',
+  )
+  const tools = checkTools(providerId, await getTools(request, detail + '/tools'))
+  return { provider: providerId, serverId: saved.id, created, tools }
+}
+
+function checkRoster(cfg: any) {
+  assert.deepEqual(
+    Object.keys(cfg.environments ?? {}).sort(),
+    providers.map((p) => p.id).sort(),
+    'Update the environment list in .local/live.json to match configs/live.example.json',
+  )
+}
 export async function inspect(cfg: any, request: Request) {
+  checkRoster(cfg)
   const root = '/projects/' + segment(cfg.projectId)
   segment(cfg.clientId)
   segment(cfg.batch)
@@ -114,10 +199,7 @@ export async function inspect(cfg: any, request: Request) {
       'Unexpected hosted endpoint for ' + provider.id,
     )
     const tools = await getTools(request, root + '/servers/' + segment(s.id) + '/tools')
-    assert(
-      tools.length && new Set(tools.map((t) => t.name)).size === tools.length,
-      'Empty or duplicate tools',
-    )
+    checkTools(provider.id, tools)
     stack.push({
       provider: provider.id,
       environmentId: id,
@@ -136,6 +218,7 @@ export async function inspect(cfg: any, request: Request) {
   return { fingerprint: hash({ digest, settings, stack, client: hash(client.config) }), stack }
 }
 export function checkConfig(cfg: any) {
+  checkRoster(cfg)
   const rows = plan(cfg.scope)
   assert(
     ['sample', 'full'].includes(cfg.scope) && cfg.maxSessions === rows.length * providers.length,
@@ -304,10 +387,10 @@ export function sanitize(value: any): any {
     return value
       .replace(/\bBearer\s+[^\s"',;]+/gi, 'Bearer [redacted]')
       .replace(
-        /((?:x-api-key|api_key|ninelayer_auth_token|authorization|access_token|cookie)["']?\s*[:=]\s*["']?)[^,;\s"'&}]+/gi,
+        /((?:x-api-key|api_key|auth_token|authorization|access_token|cookie)["']?\s*[:=]\s*["']?)[^,;\s"'&}]+/gi,
         '$1[redacted]',
       )
-      .replace(/\b(?:sk[-_]|fc-)[A-Za-z0-9_-]{10,}/g, '[redacted]')
+      .replace(/\b(?:sk[-_]|fc-|pplx-|par-)[A-Za-z0-9_-]{10,}/g, '[redacted]')
       .replace(
         /([?&](?:key|auth|api[_-]?key|token|signature|access_token)=)[^&#\s"']+/gi,
         '$1[redacted]',
