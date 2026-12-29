@@ -36,35 +36,40 @@ globalThis.fetch = async (url, init) => {
   const body = init.body === undefined ? undefined : JSON.parse(init.body)
   if (body !== undefined) assert.equal(headers.get('content-type'),'application/json')
   wire.push({path,method:init.method.toLowerCase(),body,key})
-  return Response.json(await fixture.request(path,body,key))
+  return Response.json(await fixture.request(path,body,key,init.method))
 }
-const {simulation} = await import('./tests/mock.ts')
+const {simulation,fixtureKey} = await import('./tests/mock.ts')
 const {api,connect,stage,launch,collect} = await import('./src/swarm.ts')
 fixture = simulation('full')
 const {cfg} = fixture
 const req = api('sk_contract_fixture'), dir = process.env.FIXTURE_DIR
 const original = fixture.request
 const serverPath = '/projects/' + cfg.projectId + '/servers'
-for (const id of ['parallel','perplexity']) {
+for (const id of Object.keys(cfg.environments)) {
   let saved
-  fixture.request = async (path, body, key) => {
-    if (path === serverPath && !body) return {items: []}
+  fixture.request = async (path, body, key, method) => {
+    if (path === '/projects') return {items:[{id:cfg.projectId,visibility:'private'}]}
+    if (path === serverPath && !body) return {items: saved ? [saved] : []}
     if (path === serverPath) {
-      assert.equal(body.headers.Authorization, 'Bearer provider-fixture')
-      saved = {...body, id, projectId:cfg.projectId, headers:undefined}
+      assert.deepEqual(body.headers,id==='exa'?{'x-api-key':'fixture-exa'}:{Authorization:'Bearer fixture-'+id})
+      saved = {...body, id, projectId:cfg.projectId, headers:undefined,updatedAt:1}
       return saved
     }
-    if (path === serverPath + '/' + id) return saved
+    if (path === serverPath + '/' + id) {
+      if(method==='PATCH') saved.updatedAt++
+      return saved
+    }
     return original(path, body, key)
   }
-  assert((await connect(cfg.projectId, id, req, () => 'provider-fixture')).created)
+  assert((await connect(cfg.projectId, id, req, fixtureKey)).created)
+  assert.equal((await connect(cfg.projectId, id, req, fixtureKey, true)).connection.updatedAt,2)
 }
 fixture.request = original
-const staged = await stage(cfg,req,dir)
+const staged = await stage(cfg,req,dir,fixtureKey)
 assert.equal(staged.staged,20)
 cfg.approvalReference='mock'
 cfg.approvedFingerprint=staged.fingerprint
-const started = await launch(cfg,req,dir,'RUN-'+cfg.maxSessions+'-'+cfg.batch)
+const started = await launch(cfg,req,dir,'RUN-'+cfg.maxSessions+'-'+cfg.batch,fixtureKey)
 assert.equal(started.runIds.length,20)
 assert.equal(Object.keys(await collect(cfg,req,dir)).length,20)
 assert.equal(wire.filter(r => r.path.includes('afterMessageIndex=')).length,100)

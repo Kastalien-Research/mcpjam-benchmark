@@ -2,16 +2,15 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { tmpdir } from 'node:os'
 import { mkdtempSync, rmSync } from 'node:fs'
-import { simulation } from './mock.ts'
+import { simulation, fixtureKey, toolsFor } from './mock.ts'
 import { connect, stage, launch, collect, type Request } from '../src/swarm.ts'
 import { prepare, replay } from '../src/replay.ts'
-import { read, save, tasks } from '../src/plan.ts'
+import { read, save, tasks, providers } from '../src/plan.ts'
 import { blank } from '../src/score.ts'
 
 test('connect creates once and verifies the saved server and paged tools without calling them', async () => {
-  for (const id of ['parallel', 'perplexity']) {
-    const names =
-      id === 'parallel' ? ['web_search', 'web_fetch'] : ['perplexity_search', 'perplexity_context']
+  for (const { id, url: expectedURL } of providers) {
+    const names = toolsFor(id)
     const path = '/projects/project1/servers'
     let loads = 0,
       writes = 0,
@@ -20,23 +19,32 @@ test('connect creates once and verifies the saved server and paged tools without
     const load = (selected: string) => {
       assert.equal(selected, id)
       loads++
-      return 'provider-fixture'
+      return fixtureKey(id)
     }
-    const request: Request = async (url, body: any) => {
+    const request: Request = async (url, body: any, _, method) => {
+      if (url === '/projects') return { items: [{ id: 'project1', visibility: 'private' }] }
+      if (url === path + '/s1' && method === 'PATCH') {
+        assert.deepEqual(Object.keys(body).sort(), ['hasBearerToken', 'headers'])
+        assert.deepEqual(
+          body.headers,
+          id === 'exa' ? { 'x-api-key': 'rotated' } : { Authorization: 'Bearer rotated' },
+        )
+        server.updatedAt++
+        writes++
+        return server
+      }
       if (url === path && !body) return { items: server ? [server] : [] }
       if (url === path) {
         writes++
-        assert.equal(body.headers.Authorization, 'Bearer provider-fixture')
-        assert.equal(body.hasBearerToken, true)
-        assert.equal(body.useOAuth, false)
-        assert.equal(
-          body.url,
-          id === 'parallel'
-            ? 'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch'
-            : 'https://api.perplexity.ai/mcp',
+        assert.deepEqual(
+          body.headers,
+          id === 'exa' ? { 'x-api-key': 'fixture-exa' } : { Authorization: 'Bearer fixture-' + id },
         )
-        server = { ...body, headers: undefined, id: 's1', projectId: 'project1' }
-        return { id: server.id }
+        assert.equal(body.hasBearerToken, id !== 'exa')
+        assert.equal(body.useOAuth, false)
+        assert.equal(body.url, expectedURL)
+        server = { ...body, headers: undefined, id: 's1', projectId: 'project1', updatedAt: 1 }
+        return { id: server.id, updatedAt: server.updatedAt }
       }
       if (url === path + '/s1' && !body) {
         reads++
@@ -48,12 +56,34 @@ test('connect creates once and verifies the saved server and paged tools without
         : { items: [{ name: names[0] }], nextCursor: 'more' }
     }
     const first = await connect('project1', id, request, load)
-    assert.deepEqual(first, { provider: id, serverId: 's1', created: true, tools: names.toSorted() })
-    assert.deepEqual(await connect('project1', id, request, load), { ...first, created: false })
+    const connection = { version: fixtureKey(id).version, serverId: 's1', updatedAt: 1 }
+    assert.deepEqual(first, {
+      provider: id,
+      serverId: 's1',
+      created: true,
+      tools: names.toSorted(),
+      connection,
+    })
+    assert(!JSON.stringify(first).includes('fixture-'))
+    assert.deepEqual(await connect('project1', id, request, load), {
+      ...first,
+      created: false,
+      connection: undefined,
+    })
     assert.deepEqual({ loads, writes, reads }, { loads: 1, writes: 1, reads: 2 })
+    const rotated = await connect(
+      'project1',
+      id,
+      request,
+      () => ({ key: 'rotated', version: 'v2' }),
+      true,
+    )
+    assert.deepEqual(rotated.connection, { ...connection, version: 'v2', updatedAt: 2 })
+    assert.equal(reads, 4)
     server.url = 'https://unexpected.example/'
     await assert.rejects(() => connect('project1', id, request, load), /saved server/)
-    assert.equal(writes, 1)
+    await assert.rejects(() => connect('project1', id, request, load, true), /saved server/)
+    assert.equal(writes, 2)
     assert.equal(loads, 1)
   }
 })
@@ -68,12 +98,69 @@ test('connect rejects invalid destinations and collisions without resolving prov
   await assert.rejects(() => connect('project1', 'parallel', matches, forbid), /Multiple/)
 })
 
+test('a public project or an unmatched connection cannot receive provider keys', async () => {
+  const request: Request = async (path, body) => {
+    assert(!body)
+    if (path === '/projects') return { items: [{ id: 'project1', visibility: 'public' }] }
+    return { items: [] }
+  }
+  const forbid = () => assert.fail('unexpected credential access')
+  await assert.rejects(() => connect('project1', 'exa', request, forbid), /private/)
+  await assert.rejects(() => connect('project1', 'exa', request, forbid, true), /No saved/)
+})
+
+test('a changed provider version or server stops staging and launch before writes', async () => {
+  const dir = mkdtempSync(tmpdir() + '/hosted-')
+  try {
+    const { cfg, request, keys } = simulation()
+    const refreshed = (id: string) =>
+      id === 'context' ? { ...fixtureKey(id), version: 'updated' } : fixtureKey(id)
+    const exa = cfg.environments.exa
+    await assert.rejects(() => stage(cfg, request, dir, refreshed), /version changed for context/)
+    const original = exa.connection
+    delete exa.connection
+    await assert.rejects(() => stage(cfg, request, dir, fixtureKey), /Missing Secret Manager/)
+    exa.connection = { ...original, updatedAt: 2 }
+    await assert.rejects(() => stage(cfg, request, dir, fixtureKey), /Saved connection changed/)
+    exa.connection = { ...original, serverId: 'wrong' }
+    await assert.rejects(() => stage(cfg, request, dir, fixtureKey), /Saved connection changed/)
+    exa.connection = original
+    assert.equal(keys.size, 0)
+    const calls: string[] = []
+    const load = (id: string) => {
+      calls.push(id)
+      return fixtureKey(id)
+    }
+    const staged = await stage(cfg, request, dir, load)
+    assert.deepEqual(
+      calls,
+      providers.map((p) => p.id),
+    )
+    cfg.approvedFingerprint = staged.fingerprint
+    cfg.approvalReference = 'mock'
+    const before = keys.size
+    await assert.rejects(
+      () => launch(cfg, request, dir, 'RUN-15-hosted-01', refreshed),
+      /version changed for context/,
+    )
+    assert.equal(keys.size, before)
+    await launch(cfg, request, dir, 'RUN-15-hosted-01', load)
+    assert.deepEqual(
+      calls,
+      [...providers, ...providers].map((p) => p.id),
+    )
+    assert(!JSON.stringify([...keys.values()]).includes('fixture-exa'))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('stale rosters and broad Parallel permissions stop before any project writes', async () => {
   const { cfg, request, keys, wire } = simulation()
   const stale = structuredClone(cfg)
   stale.environments.old = stale.environments.perplexity
   delete stale.environments.perplexity
-  await assert.rejects(() => stage(stale, request, ''), /environment list/)
+  await assert.rejects(() => stage(stale, request, '', fixtureKey), /environment list/)
   assert.equal(wire.length, 0)
   const dir = mkdtempSync(tmpdir() + '/hosted-')
   try {
@@ -83,7 +170,7 @@ test('stale rosters and broad Parallel permissions stop before any project write
         path.endsWith('/servers/parallel/tools')
           ? { items: tools.map((name) => ({ name })) }
           : request(path, body, key)
-      await assert.rejects(() => stage(cfg, broad, dir), /Parallel must expose only/)
+      await assert.rejects(() => stage(cfg, broad, dir, fixtureKey), /Parallel must expose only/)
     }
     const anonymous: Request = async (path, body, key) =>
       path.endsWith('/servers/parallel/tools')
@@ -95,7 +182,7 @@ test('stale rosters and broad Parallel permissions stop before any project write
           }
         : request(path, body, key)
     cfg.environments.parallel.tools = ['web_search', 'web_fetch']
-    await assert.rejects(() => stage(cfg, anonymous, dir), /anonymous access/)
+    await assert.rejects(() => stage(cfg, anonymous, dir, fixtureKey), /anonymous access/)
     assert.equal(keys.size, 0)
   } finally {
     rmSync(dir, { recursive: true, force: true })
@@ -107,20 +194,20 @@ test('no changes with mixed tools or wrong endpoint and no launches without sign
   try {
     const { cfg, mode, request, keys } = simulation()
     mode.extraServer = true
-    await assert.rejects(() => stage(cfg, request, dir))
+    await assert.rejects(() => stage(cfg, request, dir, fixtureKey))
     mode.extraServer = false
     mode.changeServer = true
-    await assert.rejects(() => stage(cfg, request, dir))
+    await assert.rejects(() => stage(cfg, request, dir, fixtureKey))
     assert.equal(keys.size, 0)
     mode.changeServer = false
-    const info = await stage(cfg, request, dir)
+    const info = await stage(cfg, request, dir, fixtureKey)
     assert.equal(info.sessionsStarted, 0)
-    await assert.rejects(() => launch(cfg, request, dir, 'RUN-15-hosted-01'))
+    await assert.rejects(() => launch(cfg, request, dir, 'RUN-15-hosted-01', fixtureKey))
     cfg.approvalReference = 'fixture'
     cfg.approvedFingerprint = info.fingerprint
-    await assert.rejects(() => launch(cfg, request, dir, 'RUN-100-hosted-01'))
+    await assert.rejects(() => launch(cfg, request, dir, 'RUN-100-hosted-01', fixtureKey))
     cfg.clientVersion = 'v2'
-    await assert.rejects(() => launch(cfg, request, dir, 'RUN-15-hosted-01'))
+    await assert.rejects(() => launch(cfg, request, dir, 'RUN-15-hosted-01', fixtureKey))
     assert.equal(keys.size, 7)
   } finally {
     rmSync(dir, { recursive: true, force: true })
@@ -130,13 +217,16 @@ test('mock cloud: stage, dropped launch reply, resume, paged collection, blind g
   const dir = mkdtempSync(tmpdir() + '/hosted-')
   try {
     const { cfg, mode, request, keys } = simulation('full')
-    const info = await stage(cfg, request, dir)
+    const info = await stage(cfg, request, dir, fixtureKey)
     cfg.approvalReference = 'mock'
     cfg.approvedFingerprint = info.fingerprint
     mode.dropOnce = true
-    await assert.rejects(() => launch(cfg, request, dir, 'RUN-100-hosted-01'), /lost response/)
-    const a = await launch(cfg, request, dir, 'RUN-100-hosted-01')
-    const b = await launch(cfg, request, dir, 'RUN-100-hosted-01')
+    await assert.rejects(
+      () => launch(cfg, request, dir, 'RUN-100-hosted-01', fixtureKey),
+      /lost response/,
+    )
+    const a = await launch(cfg, request, dir, 'RUN-100-hosted-01', fixtureKey)
+    const b = await launch(cfg, request, dir, 'RUN-100-hosted-01', fixtureKey)
     assert.deepEqual(a, b)
     assert.equal(keys.size, 44)
     const outcomes = await collect(cfg, request, dir)
@@ -171,11 +261,11 @@ test('truncated transcripts stay ungraded until a full, identified local export 
   const dir = mkdtempSync(tmpdir() + '/hosted-')
   try {
     const { cfg, mode, request } = simulation()
-    const info = await stage(cfg, request, dir)
+    const info = await stage(cfg, request, dir, fixtureKey)
     cfg.approvalReference = 'fixture'
     cfg.approvedFingerprint = info.fingerprint
     mode.truncated = true
-    await launch(cfg, request, dir, 'RUN-15-hosted-01')
+    await launch(cfg, request, dir, 'RUN-15-hosted-01', fixtureKey)
     await collect(cfg, request, dir)
     await assert.rejects(() => collect({ ...cfg, scope: 'full' }, request, dir))
     const file = dir + '/sessions/S02-exa.json',

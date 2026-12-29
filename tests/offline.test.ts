@@ -35,7 +35,7 @@ function complete(task = t, id = 'a') {
   return r
 }
 const m = { ...emptyMetrics(), elapsedMs: 60000, modelUSD: 0.3, serviceUSD: 0.01 }
-test('the roster matches the live template and pins the only permitted tools query', async () => {
+test('the roster matches the live template and pins both permitted tools queries', async () => {
   const ids = ['exa', 'firecrawl', 'parallel', 'context', 'perplexity']
   assert.deepEqual(
     providers.map((p) => p.id),
@@ -44,6 +44,10 @@ test('the roster matches the live template and pins the only permitted tools que
   assert.deepEqual(Object.keys(read(root + 'configs/live.example.json').environments), ids)
   for (const row of [...plan(), ...plan('sample')])
     assert.deepEqual(row.order.toSorted(), ids.toSorted())
+  const exa = providers.find((p) => p.id === 'exa')!
+  assert.equal(exa.url, 'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa')
+  for (const url of ['https://mcp.exa.ai/mcp', exa.url + ',agent_run', exa.url + '&token=fixture'])
+    await assert.rejects(() => probe({ ...exa, url }, async () => assert.fail('no network')), /endpoint/)
   const parallel = providers.find((p) => p.id === 'parallel')!
   assert.equal(parallel.url, 'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch')
   for (const url of [

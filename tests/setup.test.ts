@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { install, readBank } from '../src/bank.ts'
 import { practiceTasks } from '../src/fixtures.ts'
 import { validate, root, usingFixtures } from '../src/plan.ts'
-import { mcpjamKey, providerKey } from '../src/credentials.ts'
+import { secretManager } from '../src/credentials.ts'
 
 test('synthetic cases cannot reach staging or launch from a clean checkout', () => {
   if (!usingFixtures) return
@@ -62,54 +62,93 @@ test('read only designated case data from the local handoff and suppress malform
     rmSync(dir, { recursive: true, force: true })
   }
 })
-test('cloud keys are loaded only from the selected source, with no secret in error output', () => {
-  const opts = { MCPJAM_GCP_PROJECT: 'sample-project', MCPJAM_GCP_SECRET: 'EXAMPLE_SECRET' }
-  let calls = 0
-  const lookup = (args: string[]) => {
-    calls++
+
+const secretNames = [
+  'MCPJAM_API_KEY',
+  'EXA_API_KEY',
+  'FIRECRAWL_API_KEY',
+  'PARALLEL_API_KEY',
+  'CONTEXT_DEV_API_KEY',
+  'PERPLEXITY_API_KEY',
+]
+const mockSecret = (name: string, value: string, version = '1') =>
+  JSON.stringify({
+    name: 'projects/123456789/secrets/' + name + '/versions/' + version,
+    payload: { data: Buffer.from(value).toString('base64url') },
+  })
+
+test('only Google Cloud supplies credentials, including when raw key variables exist', () => {
+  const calls: string[] = []
+  const env = Object.fromEntries(secretNames.map((n) => [n, 'ignored']))
+  const manager = secretManager('sample-project', env, (args) => {
+    const name = args[5].slice('--secret='.length)
     assert.deepEqual(args, [
       'secrets',
       'versions',
       'access',
       'latest',
       '--project=sample-project',
-      '--secret=EXAMPLE_SECRET',
+      '--secret=' + name,
+      '--format=json',
       '--quiet',
     ])
-    return 'sample\n'
+    calls.push(name)
+    return mockSecret(name, name === 'MCPJAM_API_KEY' ? 'sk_cloud\n' : 'provider-' + name)
+  })
+  assert.equal(calls.length, 0)
+  assert.equal(manager.platform(), 'sk_cloud')
+  for (const [i, id] of ['exa', 'firecrawl', 'parallel', 'context', 'perplexity'].entries()) {
+    const expected = secretNames[i + 1]
+    assert.deepEqual(manager.provider(id), {
+      key: 'provider-' + expected,
+      version: 'projects/123456789/secrets/' + expected + '/versions/1',
+    })
   }
-  assert.equal(mcpjamKey({ ...opts, MCPJAM_API_KEY: 'direct' }, lookup), 'direct')
-  assert.equal(calls, 0)
-  assert.throws(() => mcpjamKey({ ...opts, MCPJAM_GCP_SECRET: 'not a name' }, lookup))
-  assert.equal(mcpjamKey(opts, lookup), 'sample')
-  assert.equal(calls, 1)
-  assert.throws(
-    () =>
-      mcpjamKey(opts, () => {
-        throw Error('sensitive output')
-      }),
-    (e) => !String(e).includes('sensitive output'),
-  )
+  assert.deepEqual(calls, secretNames)
+  assert.deepEqual(manager.check(), Object.fromEntries(secretNames.map((n) => [n, '1'])))
+  assert.deepEqual(calls, [...secretNames, ...secretNames])
 })
 
-test('provider keys are distinct from the platform key and only come from fixed secret names', () => {
-  const env = { MCPJAM_API_KEY: 'sk_platform', MCPJAM_GCP_PROJECT: 'sample-project' }
-  const forbid = () => assert.fail('unexpected secret lookup')
-  assert.throws(() => providerKey('unknown', env, forbid), /Unsupported/)
-  assert.throws(() => providerKey('parallel', {}, forbid), /MCPJAM_GCP_PROJECT/)
+test('invalid projects, aliases, collisions and arbitrary provider names cannot trigger lookup', () => {
+  const forbid = () => assert.fail('unexpected credential access')
+  assert.throws(() => secretManager(undefined, { MCPJAM_API_KEY: 'sk_ignored' }, forbid), /gcpProject/)
+  assert.throws(() => secretManager('invalid project', {}, forbid), /project ID/)
   assert.throws(
-    () => providerKey('parallel', { ...env, MCPJAM_GCP_SECRET: 'PARALLEL_API_KEY' }, forbid),
-    /separate/,
+    () => secretManager('test-project', { MCPJAM_GCP_PROJECT: 'other-project' }, forbid),
+    /differs/,
   )
-  for (const id of ['parallel', 'perplexity']) {
-    assert.equal(
-      providerKey(id, env, (args) => {
-        assert(args.includes('--secret=' + id.toUpperCase() + '_API_KEY'))
-        assert(args.includes('--project=sample-project'))
-        return 'provider-fixture\n'
-      }),
-      'provider-fixture',
-    )
-    assert.throws(() => providerKey(id, env, () => env.MCPJAM_API_KEY), /Invalid/)
+  for (const name of [...secretNames.slice(1), 'bad name']) {
+    assert.throws(() => secretManager('test-project', { MCPJAM_GCP_SECRET: name }, forbid), /separate/)
   }
+  const manager = secretManager(undefined, { MCPJAM_GCP_PROJECT: 'sample-project' }, forbid)
+  for (const name of ['unknown', 'constructor', '__proto__', 'mcpjam'])
+    assert.throws(() => manager.provider(name), /Unsupported/)
+})
+
+test('secret lookup failures and malformed responses never include secret material', () => {
+  const env = { MCPJAM_GCP_PROJECT: 'sample-project', MCPJAM_GCP_SECRET: 'SAMPLE_PLATFORM' }
+  for (const result of [
+    () => {
+      throw Error('sensitive output')
+    },
+    () => 'sensitive output',
+    () => mockSecret('SAMPLE_PLATFORM', 'sensitive'),
+    () => mockSecret('OTHER_NAME', 'sk_sensitive'),
+    () => mockSecret('SAMPLE_PLATFORM', 'sk_sensitive', 'latest'),
+    () => mockSecret('SAMPLE_PLATFORM', 'sk_sensitive\nextra'),
+  ])
+    assert.throws(
+      () => secretManager(undefined, env, result).platform(),
+      (e) => /SAMPLE_PLATFORM/.test(String(e)) && !String(e).includes('sensitive'),
+    )
+  for (const value of ['sk_sensitive', '', 'sensitive\nbad']) {
+    assert.throws(
+      () => secretManager(undefined, env, () => mockSecret('EXA_API_KEY', value)).provider('exa'),
+      (e) => /EXA_API_KEY/.test(String(e)) && !String(e).includes('sensitive'),
+    )
+  }
+  assert.equal(
+    secretManager(undefined, env, () => mockSecret('SAMPLE_PLATFORM', 'sk_fake')).platform(),
+    'sk_fake',
+  )
 })

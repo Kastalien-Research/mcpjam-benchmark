@@ -2,12 +2,20 @@ import { providers, read, root } from '../src/plan.ts'
 import { type Request } from '../src/swarm.ts'
 import assert from 'node:assert/strict'
 
+export const fixtureKey = (id: string) => ({
+  key: 'fixture-' + id,
+  version: 'projects/123/secrets/' + id + '/versions/1',
+})
+export function toolsFor(id: string) {
+  if (id === 'exa') return ['web_search_exa', 'web_fetch_exa']
+  if (id === 'firecrawl') return ['firecrawl_search', 'firecrawl_scrape']
+  if (id === 'parallel') return ['web_search', 'web_fetch']
+  if (id === 'context') return ['search', 'scrape']
+  if (id === 'perplexity') return ['perplexity_search', 'perplexity_context']
+  throw Error('Unknown provider')
+}
+
 export function simulation(scope = 'sample') {
-  const toolsFor = (id: string) => {
-    if (id === 'parallel') return ['web_search', 'web_fetch']
-    if (id === 'perplexity') return ['perplexity_search', 'perplexity_context']
-    return ['lookup']
-  }
   const cfg = read(root + 'configs/live.example.json')
   Object.assign(cfg, {
     projectId: 'project1',
@@ -23,6 +31,7 @@ export function simulation(scope = 'sample') {
       environmentId: 'env_' + id,
       tier: 'fixture',
       tools: toolsFor(id),
+      connection: { version: fixtureKey(id).version, serverId: id, updatedAt: 1 },
     }
   const records: any = {},
     keys = new Map<string, any>(),
@@ -32,12 +41,16 @@ export function simulation(scope = 'sample') {
     const verb = body ? 'post' : 'get'
     wire.push({ path, verb, body, key })
     const tail = path.replace('/projects/project1/', '')
+    if (path === '/projects') return { items: [{ id: cfg.projectId, visibility: 'private' }] }
     if (key && keys.has(key)) return keys.get(key)
     if (tail === 'clients/client1') return { id: 'client1', config: { model: 'm1' } }
     if (tail === 'servers')
       return {
         items: providers.map((p) => ({
           id: p.id,
+          projectId: cfg.projectId,
+          useOAuth: false,
+          updatedAt: 1,
           enabled: true,
           url: mode.changeServer ? 'https://wrong.example/' : p.url,
           transportType: 'http',

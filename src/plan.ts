@@ -54,7 +54,7 @@ export function hash(o: unknown) {
 export const protocol = read(root + 'configs/protocol.json')
 export const providers: Provider[] = read(root + 'configs/providers.json')
 // The original hosted v1 cases and scoring, pinned with the revised five-server roster.
-export const expectedDigest = '7427a13d8bcfe58644fd884222405cbe0c8f7998c43f2f35ce7b39af0e5039a2'
+export const expectedDigest = '665e787963287ddb65961f1bff5c0d05df3deb4438f5f7e032eff28e07b246e3'
 const bank = root + '.local/bank.json'
 export const usingFixtures = !existsSync(bank)
 export const tasks: Task[] = usingFixtures ? practiceTasks() : read(bank)
@@ -75,9 +75,9 @@ export const textURL = (s: string) => {
   const u = new URL(s)
   return u.protocol === 'https:' && !u.username && !u.password
 }
-// Pin the entire URL. Only Parallel needs a query, and it can only select these two tools.
+// Pin complete URLs, including the read-only tool selections for Exa and Parallel.
 const endpoints = new Map([
-  ['exa', 'https://mcp.exa.ai/mcp'],
+  ['exa', 'https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa'],
   ['firecrawl', 'https://mcp.firecrawl.dev/v2/mcp'],
   ['parallel', 'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch'],
   ['context', 'https://mcp.context.dev/mcp'],

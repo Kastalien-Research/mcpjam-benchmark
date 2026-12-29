@@ -36,6 +36,6 @@ npm run doctor
 npm run check
 ```
 
-Expect the bank label `hosted v1`, **20 cases, 88 checks, 100 planned and 0 started**. The [updated roster changes the plan digest](docs/run.md#import-the-evaluation-tasks) while preserving the original private cases. Only the evaluation prompts and their cutoff dates go to simulated users. Provider credentials belong in the saved MCPJam connections. The CLI uses a separate MCPJam credential. See the [operator guide](docs/run.md) before any live operation.
+Expect the bank label `hosted v1`, **20 cases, 88 checks, 100 planned and 0 started**. The [updated roster changes the plan digest](docs/run.md#import-the-evaluation-tasks) while preserving the original private cases. Only the evaluation prompts and their cutoff dates go to simulated users. For live work, [configure Google Cloud Secret Manager](docs/run.md#load-credentials-from-google-cloud) and run `node src/cli.ts check-keys`. The runner reads the MCPJam key and five provider keys through gcloud. Hosted sessions use encrypted provider connections saved in the private MCPJam project. The runner checks for changed versions before staging and launch.
 
 The [earlier API comparison](https://github.com/Kastalien-Research/mcpjam-benchmark/tree/217863d760d8edfbe989191ed6eab45d56d045c3) remains available with its original data and reproduction instructions. Its results answer a different question and are excluded from this benchmark.

@@ -1,7 +1,8 @@
 // MCPJam v1 preview. All requests go to the fixed MCPJam origin.
-// Only explicit server creation sends a provider credential. No direct-provider fallback.
+// Only explicit connection setup or refresh sends a provider credential.
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
+import type { ProviderKey } from './credentials.ts'
 import {
   checkEndpoint,
   digest,
@@ -16,7 +17,7 @@ import {
 } from './plan.ts'
 import { emptyMetrics } from './score.ts'
 
-export type Request = (path: string, body?: object, key?: string) => Promise<any>
+export type Request = (path: string, body?: object, key?: string, method?: 'PATCH') => Promise<any>
 const base = 'https://app.mcpjam.com/api/v1'
 const segment = (s: string) => {
   assert(
@@ -26,14 +27,11 @@ const segment = (s: string) => {
   return s
 }
 const same = (a: unknown, b: unknown) => a !== undefined && b !== undefined && hash(a) === hash(b)
-export function api(token = process.env.MCPJAM_API_KEY): Request {
-  assert(
-    token && token.startsWith('sk_'),
-    'Set MCPJAM_API_KEY in the runner environment. No cloud call made.',
-  )
-  return async (path, body, key) => {
+export function api(token: string): Request {
+  assert(token && token.startsWith('sk_'), 'Invalid MCPJam platform key. Check Secret Manager.')
+  return async (path, body, key, method) => {
     const response = await fetch(base + path, {
-      method: body ? 'POST' : 'GET',
+      method: method ?? (body ? 'POST' : 'GET'),
       headers: {
         authorization: 'Bearer ' + token,
         accept: 'application/json',
@@ -89,6 +87,21 @@ async function getTools(request: Request, path: string) {
 function checkTools(provider: string, tools: any[]) {
   const names = tools.map((t) => t.name).sort()
   assert(names.length && new Set(names).size === names.length, 'Empty or duplicate tools')
+  if (provider === 'exa')
+    assert(
+      same(names, ['web_fetch_exa', 'web_search_exa']),
+      'Exa must expose only web_search_exa and web_fetch_exa',
+    )
+  if (provider === 'firecrawl')
+    assert(
+      names.includes('firecrawl_search') && names.includes('firecrawl_scrape'),
+      'Firecrawl search or page reading is unavailable',
+    )
+  if (provider === 'context')
+    assert(
+      names.includes('search') && names.includes('scrape'),
+      'Context.dev search or page reading is unavailable',
+    )
   if (provider === 'parallel') {
     assert(
       same(names, ['web_fetch', 'web_search']),
@@ -111,15 +124,21 @@ function checkTools(provider: string, tools: any[]) {
   return names
 }
 
-// Only create a missing connection. A reused endpoint may have different credentials.
+async function requirePrivateProject(projectId: string, request: Request) {
+  const project = (await request('/projects')).items.find((p: any) => p.id === projectId)
+  assert(project?.visibility === 'private', 'Use a private MCPJam project for provider keys')
+}
+
+// Reusing an existing endpoint cannot establish which credentials it holds.
 export async function connect(
   projectId: string,
   providerId: string,
   request: Request,
-  loadKey: (id: string) => string,
+  loadKey: ProviderKey,
+  refresh = false,
 ) {
-  assert(providerId === 'parallel' || providerId === 'perplexity', 'Choose parallel or perplexity')
-  const provider = providers.find((p) => p.id === providerId)!
+  const provider = providers.find((p) => p.id === providerId)
+  assert(provider, 'Choose a provider from the benchmark roster')
   checkEndpoint(provider)
   const path = '/projects/' + segment(projectId) + '/servers'
   const servers = (await request(path)).items
@@ -127,29 +146,59 @@ export async function connect(
   const matches = servers.filter((s: any) => s.url === provider.url || s.name === name)
   assert(matches.length <= 1, 'Multiple candidate connections. Review the saved servers in MCPJam.')
   const created = matches.length === 0
-  const server = created
-    ? await request(path, {
+  assert(!refresh || !created, 'No saved connection to refresh. Use --create first.')
+  const verify = (s: any) => {
+    assert(
+      s.projectId === projectId &&
+        s.name === name &&
+        s.enabled &&
+        s.transportType === 'http' &&
+        s.url === provider.url &&
+        s.useOAuth === false,
+      'Check the saved server name, project, URL and authentication mode in MCPJam.',
+    )
+  }
+  let server = matches[0]
+  if (!created) verify(server)
+  let version: string | undefined
+  if (created || refresh) {
+    await requirePrivateProject(projectId, request)
+    const previous = created ? undefined : path + '/' + segment(server.id)
+    if (previous) {
+      const current = await request(previous)
+      verify(current)
+      assert(current.id === server.id && current.updatedAt === server.updatedAt, 'Saved server changed')
+    }
+    const secret = loadKey(providerId)
+    version = secret.version
+    const auth =
+      providerId === 'exa'
+        ? { hasBearerToken: false, headers: { 'x-api-key': secret.key } }
+        : { hasBearerToken: true, headers: { Authorization: 'Bearer ' + secret.key } }
+    if (previous) {
+      const edited = await request(previous, auth, undefined, 'PATCH')
+      assert(edited.id === server.id, 'Updated a different server than requested')
+      server = edited
+    } else
+      server = await request(path, {
         name,
         transportType: 'http',
         enabled: true,
         url: provider.url,
         useOAuth: false,
-        hasBearerToken: true,
-        headers: { Authorization: 'Bearer ' + loadKey(providerId) },
+        ...auth,
       })
-    : matches[0]
+  }
   const detail = path + '/' + segment(server.id)
   const saved = await request(detail)
+  verify(saved)
   assert(
-    saved.id === server.id &&
-      (!saved.projectId || saved.projectId === projectId) &&
-      saved.enabled &&
-      saved.transportType === 'http' &&
-      saved.url === provider.url,
-    'Check the saved server settings in MCPJam. No existing connection was overwritten.',
+    saved.id === server.id && Number.isFinite(saved.updatedAt) && saved.updatedAt === server.updatedAt,
+    'Missing or changed saved server revision. Recheck the connection.',
   )
   const tools = checkTools(providerId, await getTools(request, detail + '/tools'))
-  return { provider: providerId, serverId: saved.id, created, tools }
+  const connection = version ? { version, serverId: saved.id, updatedAt: saved.updatedAt } : undefined
+  return { provider: providerId, serverId: saved.id, created, tools, connection }
 }
 
 function checkRoster(cfg: any) {
@@ -159,7 +208,7 @@ function checkRoster(cfg: any) {
     'Update the environment list in .local/live.json to match configs/live.example.json',
   )
 }
-export async function inspect(cfg: any, request: Request) {
+export async function inspect(cfg: any, request: Request, loadKey: ProviderKey) {
   checkRoster(cfg)
   const root = '/projects/' + segment(cfg.projectId)
   segment(cfg.clientId)
@@ -168,6 +217,16 @@ export async function inspect(cfg: any, request: Request) {
     present(cfg.clientVersion) && present(cfg.modelId),
     'Document the actual client version and model',
   )
+  // Swarms accept saved server IDs. A rotated key must be applied before approval.
+  for (const { id } of providers) {
+    const binding = cfg.environments[id]?.connection
+    assert(binding?.version, 'Missing Secret Manager connection for ' + id + '. Use connect first.')
+    assert(
+      loadKey(id).version === binding.version,
+      'Secret Manager version changed for ' + id + '. Refresh the connection and review the new plan.',
+    )
+  }
+  await requirePrivateProject(cfg.projectId, request)
   const client = await request(root + '/clients/' + cfg.clientId)
   assert(client.id === cfg.clientId && !client.hasComputer, 'Client mismatch or computer access enabled')
   assert(client.config != null, 'Missing client configuration')
@@ -197,6 +256,14 @@ export async function inspect(cfg: any, request: Request) {
     assert(
       s?.enabled && s.transportType === 'http' && s.url === provider.url,
       'Unexpected hosted endpoint for ' + provider.id,
+    )
+    assert(
+      s.id === p.connection.serverId &&
+        s.updatedAt === p.connection.updatedAt &&
+        s.projectId === cfg.projectId &&
+        s.useOAuth === false &&
+        Number.isFinite(s.updatedAt),
+      'Saved connection changed for ' + provider.id + '. Review it before refreshing credentials.',
     )
     const tools = await getTools(request, root + '/servers/' + segment(s.id) + '/tools')
     checkTools(provider.id, tools)
@@ -254,9 +321,9 @@ function confirmStack(cfg: any, check: any) {
   }
 }
 export const stagePath = (dir: string) => dir + '/stage.json'
-export async function stage(cfg: any, request: Request, dir: string) {
+export async function stage(cfg: any, request: Request, dir: string, loadKey: ProviderKey) {
   checkConfig(cfg)
-  const check = await inspect(cfg, request)
+  const check = await inspect(cfg, request, loadKey)
   confirmStack(cfg, check)
   const root = '/projects/' + cfg.projectId
   const file = stagePath(dir)
@@ -310,7 +377,13 @@ export function readState(cfg: any, dir: string) {
   assert.equal(state.digest, digest, 'Revert to the staged bank and scoring version')
   return state
 }
-export async function launch(cfg: any, request: Request, dir: string, confirm: string) {
+export async function launch(
+  cfg: any,
+  request: Request,
+  dir: string,
+  confirm: string,
+  loadKey: ProviderKey,
+) {
   checkConfig(cfg)
   const state = readState(cfg, dir)
   assert(
@@ -318,7 +391,7 @@ export async function launch(cfg: any, request: Request, dir: string, confirm: s
     'Record written MCPJam approval for this exact plan',
   )
   assert(confirm === 'RUN-' + cfg.maxSessions + '-' + cfg.batch, 'Missing explicit launch confirmation')
-  const check = await inspect(cfg, request)
+  const check = await inspect(cfg, request, loadKey)
   confirmStack(cfg, check)
   assert.equal(
     state.fingerprint,

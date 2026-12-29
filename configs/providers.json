@@ -2,8 +2,8 @@
   {
     "id": "exa",
     "label": "Exa",
-    "url": "https://mcp.exa.ai/mcp",
-    "auth": "Keyless or x-api-key",
+    "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa",
+    "auth": "x-api-key for the study, keyless for discovery",
     "docs": "https://exa.ai/mcp",
     "required": true
   },
@@ -11,7 +11,7 @@
     "id": "firecrawl",
     "label": "Firecrawl",
     "url": "https://mcp.firecrawl.dev/v2/mcp",
-    "auth": "Keyless or Authorization Bearer",
+    "auth": "Authorization Bearer for the study, keyless for discovery",
     "docs": "https://docs.firecrawl.dev/mcp-server",
     "required": true
   },
@@ -27,7 +27,7 @@
     "id": "context",
     "label": "Context.dev",
     "url": "https://mcp.context.dev/mcp",
-    "auth": "Keyless or Authorization Bearer",
+    "auth": "Authorization Bearer for the study, keyless for discovery",
     "docs": "https://docs.context.dev/authentication",
     "required": false
   },
@@ -35,7 +35,7 @@
     "id": "perplexity",
     "label": "Perplexity",
     "url": "https://api.perplexity.ai/mcp",
-    "auth": "Authorization Bearer or OAuth",
+    "auth": "Authorization Bearer for the study",
     "docs": "https://github.com/perplexityai/modelcontextprotocol#remote-mcp-server",
     "required": false
   }
