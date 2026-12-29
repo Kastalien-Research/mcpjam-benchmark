@@ -1,0 +1,100 @@
+# Operator guide
+
+[Benchmark overview](../README.md) · [Method](method.md) · [Endpoint checks](diagnostics.md)
+
+Run commands at the repository root. Use a fresh checkout or a separate worktree to keep earlier experiments and local results intact. Node 24.12+ is required. The offline path has no package dependencies.
+
+## Import the evaluation tasks
+
+Run `npm run setup -- /path/to/MCPJam-Laptop.md` with the private handoff outside the checkout. Alternatively, pass `/path/to/MCPJam-Hosted.zip` from the first draft. The ZIP reader requires `unzip` and reads only the three JSON files under `hosted/cases/`. Run the current code from GitHub. For automation, `npm run setup -- -` accepts the handoff or its task array on standard input.
+
+Setup verifies the reviewed digest of the tasks, roster and protocol. It writes `.local/bank.json` with owner-only permissions and initializes `.local/live.json` without overwriting existing settings. Repeating the same setup preserves local changes to the live config. Use a fresh checkout for a different bank. The handoff contains answers and grants no API access.
+
+Without the handoff, the CLI uses the synthetic bank and blocks staging, launch, collection and grading of live sessions. Run `npm run doctor` to check Node, gcloud availability, configuration presence, credential source and case bank. It does not read a secret or issue an MCP request.
+
+## Five-minute offline tour
+
+Use Node.js 24.12+ with native TypeScript support. No dependency installation, keys or network access are needed for this section. Run commands at the repository root.
+
+```sh
+node --version
+npm run check
+```
+
+This runs the tests, generates the plan and rehearses 100 artificial outcomes. You can also use `node src/cli.ts plan` and `node src/cli.ts rehearse` independently. Open the generated files directly in a browser.
+
+| File | Purpose |
+| --- | --- |
+| `runs/plan/review.html` | Search all 20 prompts. Expand answers, alternative formulations, near misses and checks with source references. |
+| `runs/plan/manifest.json` | Review the exact goal strings, cutoff dates, server order, sample and bank digest. |
+| `runs/synthetic/practice.html` | Try the offline grading UI on three fabricated answers. Save and resume a draft. |
+| `runs/synthetic/index.html` | Inspect a fictional comparison and its five server pages. |
+| `runs/synthetic/summary.json` | Inspect the machine-readable output. Provider IDs here are fixture slots. Never cite their values. |
+
+The rehearsal injects judgment labels to test the math, failure handling and report generation. A human must verify real answers and citations. The grader does not infer truth from a link or from MCPJam's default judge score.
+
+## Prepare the hosted project
+
+1. Use a dedicated MCPJam project. Configure exactly one fixed client, model and prompt, with no computer access or competing search. Save five environments, each with just its assigned hosted HTTP server from [providers.json](../configs/providers.json). Keep the exact URL, including the trailing slash for Ninelayer. Configure any OAuth or provider keys in MCPJam. Never embed a secret in a URL or JSON file.
+2. Confirm that the client will only use search and page reading. Restrict any write, delegated research or unrelated tools in the hosted setup. Document the actual access tier, quota, client revision and model. Authenticate and verify all five endpoints before staging. Troubleshoot failures independently. A setup outage is not a scored task.
+3. Keep a single runner and private working directory for each batch. Setup creates the config. If it is missing, initialize it once.
+
+```sh
+mkdir -p .local
+cp -n configs/live.example.json .local/live.json
+```
+
+Use a project-authorized MCPJam API key. Cloud commands read `MCPJAM_API_KEY` when set. To use Google Cloud Secret Manager via the authenticated gcloud CLI instead, select the project ID and secret name. Only the selected MCPJam credential is fetched. Do not substitute a search provider key or a model key.
+
+```sh
+export MCPJAM_GCP_PROJECT="your-project-id"
+export MCPJAM_GCP_SECRET="your-mcpjam-secret-name"
+npm run doctor
+node src/cli.ts projects
+# Set projectId in .local/live.json.
+node src/cli.ts inventory
+# Fill clientId, clientVersion, modelId, each environmentId and tier.
+node src/cli.ts inspect
+```
+
+Inspect resolves the saved environments and asks MCPJam to list each server's tools. This may contact providers. Review the returned inventory and put each complete name list in its `tools` array. Set `reviewedReadOnlyTools` to true only after validating the actual permissions. This flag records an operator check. It cannot restrict access by itself. Inspect again after editing. The fingerprint includes the settings, case bank, client configuration, environment revisions and schema digests. A missing or ambiguous mapping stops the run.
+
+## Stage and launch a sample
+
+Keep the default sample `hosted-01` for S02, M04 and P05 across five environments. Verify the organization budget, sponsorship and provider charges first. The template expects all five conversations per goal to be sponsored. Change this only to a verified, agreed count before staging. A funding mismatch can stop a batch partway through. Never start a new batch to retry those attempts.
+
+```sh
+node src/cli.ts stage --create
+```
+
+**Stage writes to MCPJam.** It creates three personas, one Swarm and the selected goals. It starts zero sessions. Save the returned fingerprint with the exact plan and code revision. Record written approval in `approvalReference` and its corresponding fingerprint in `approvedFingerprint` in the private configuration. The runner requires both for any live launch. Verify the authorization and budget yourself. The fields are operator attestations.
+
+```sh
+node src/cli.ts launch RUN-15-hosted-01
+node src/cli.ts watch
+```
+
+Launch may incur charges. It starts one five-environment run per goal and records receipts under `runs/live/hosted-01/`. If a connection drops, preserve the entire directory. Check the cloud state and resume the same command with unchanged settings within MCPJam's idempotency window. If uncertain about an old request, reconcile its run ID first. Never run two launchers at once. `watch` polls every 30 seconds until no recorded run is active. `collect` does one pass. Stopping the watcher does not cancel sessions.
+
+Review the sample for correct routing, model, tool exposure, funding, agent behavior, elapsed time, trace coverage and the usability of grading evidence. For a full evaluation, first obtain MCPJam's written approval of the roster, personas, prompts and scoring. Use a fresh batch ID such as `hosted-full-01`, scope `full`, maxSessions 100 and new approval fields. Repeat inspection and staging. The matching launch phrase is `RUN-100-hosted-full-01`. Keep the sample out of the full 100 sessions. Use a fresh batch for each additional client or model.
+
+## From transcripts to a comparison
+
+Use the same private config and the terminal batch. Inspect the outcome and session files first. Check missing, shortened and canceled records. If needed, obtain a [full session export](https://docs.mcpjam.com/api-reference/chat-sessions/request-a-session-export) from MCPJam. Treat its signed URLs as private. Concatenate the downloaded parts in index order. Before preparing grades, load matching shortened sessions with `node src/cli.ts restore .local/export.jsonl`. The importer accepts sessionId, chatSessionId or session.id with messages containing role and content or parts. It rejects ambiguous records. Check the export format against the live account. Leave unresolved sessions ungraded.
+
+```sh
+node src/cli.ts prepare
+# Open runs/live/hosted-01/grade.html. Save the finished JSON to .local/reviews.json.
+node src/cli.ts score .local/reviews.json
+```
+
+1. Keep `private-map.json` and `accounting.json` away from reviewers. The local HTML contains sensitive evidence. Check the masking before distributing internally. Export a draft before closing the tab. Imports must match the same packet.
+2. Grade each check using the source passage and transcript. See [method.md](method.md) for denominators, abstentions, missing evidence and manual pair preferences. Document source dates and retain the evidence used to resolve disputes.
+3. In the batch's `accounting.json` fill known model and service costs in USD, time to first successful tool result in milliseconds, and tool errors when available. Add a `basis` for every manual change. Null means unknown. Preserve the original billing records. Clock time includes gaps between recorded turns.
+4. Review `report/index.html`, five provider pages, `report/summary.json` and `report/preference-template.json`. A partial report is for diagnosis. Replaying the same reviews requires no API key. Archive all batch inputs before replacing a packet or rerunning collection. A later live attempt may see a different web.
+
+## Reproduction and privacy
+
+Keep the cases, exports, logs, receipts, mappings, evidence and generated HTML private. Automatic scrubbing and provider masking are best efforts. Inspect any handoff by hand. Git ignores the private bank and local outputs by default. Keep the handoff file outside the checkout. Share private material only through an authorized private channel. A public checkout is sufficient to reproduce the practice tests. A live operator also needs the handoff. Do not commit secrets, full transcripts or test answers.
+
+The optional contract check uses Node, Python 3.10+ and Python's `jsonschema` package 4.18+. Download the [OpenAPI document](https://docs.mcpjam.com/reference/openapi.json) separately and run `python3 tests/contract.py .local/openapi.json`. It serializes a mock full batch without network access and checks requests against the supplied specification. See the [MCPJam public API](https://docs.mcpjam.com/reference/public-api) for deployment changes. The hosted preview can change independently of this code.

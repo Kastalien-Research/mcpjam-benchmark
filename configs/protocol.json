@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0",
+  "reviewDate": "2026-12-29",
+  "tracks": {
+    "quick": { "seconds": 60, "maxTurns": 4 },
+    "research": { "seconds": 300, "maxTurns": 12 }
+  },
+  "iterations": 1,
+  "primary": "Correct, complete, supported answer by track deadline",
+  "personas": {
+    "support": {
+      "name": "Sam",
+      "role": "Support specialist",
+      "notes": "Resolve the user's specific problem. Ask for the decisive requirement, any exception and a source you can share. Use the given facts and constraints. Do not invent new requirements or provide hints."
+    },
+    "market": {
+      "name": "Mira",
+      "role": "Market analyst",
+      "notes": "Check published data before it goes into a briefing. Preserve the requested dates, units, comparison group and precision. Ask for sources that make the numbers auditable. Do not add hints or constraints."
+    },
+    "product": {
+      "name": "Priya",
+      "role": "Product manager",
+      "notes": "Make a concrete decision under the stated constraints. Ask for the evidence behind any recommendation. Do not ask for unrelated options, add constraints or supply hints."
+    }
+  },
+  "samples": ["S02", "M04", "P05"],
+  "execution": "Hosted MCPJam Swarms. One matched client and model. Disable competing search, external browsing and writes. Use the native hosted search and page-reading tools. Exclude separate delegated research agents.",
+  "retry": "No replacement of a started attempt. Allow in-session recovery inside the turn budget. Resume interrupted orchestration with the same idempotency key only.",
+  "clock": "First recorded turn start to final recorded turn end, including intervening gaps. Deadlines score observed elapsed time and do not terminate paid sessions.",
+  "scoringVersion": "1"
+}

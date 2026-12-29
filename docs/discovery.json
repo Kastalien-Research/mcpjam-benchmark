@@ -1,0 +1,52 @@
+[
+  {
+    "provider": "exa",
+    "status": "discovered",
+    "protocol": "2025-11-25",
+    "tools": [
+      "web_search_exa",
+      "web_fetch_exa"
+    ],
+    "truncated": false
+  },
+  {
+    "provider": "firecrawl",
+    "status": "discovered",
+    "protocol": "2025-11-25",
+    "tools": [
+      "firecrawl_scrape",
+      "firecrawl_search",
+      "firecrawl_parse"
+    ],
+    "truncated": false
+  },
+  {
+    "provider": "parallel",
+    "status": "discovered",
+    "protocol": "2025-11-25",
+    "tools": [
+      "web_search",
+      "web_fetch",
+      "web_decisions",
+      "find_verticals",
+      "search_vertical",
+      "image_search"
+    ],
+    "truncated": false
+  },
+  {
+    "provider": "ninelayer",
+    "stage": "initialize",
+    "status": "HTTP 503"
+  },
+  {
+    "provider": "context",
+    "status": "discovered",
+    "protocol": "2025-11-25",
+    "tools": [
+      "search",
+      "scrape"
+    ],
+    "truncated": false
+  }
+]
