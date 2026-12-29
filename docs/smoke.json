@@ -1,0 +1,34 @@
+[
+  {
+    "provider": "exa",
+    "stage": "tools/call",
+    "tool": "web_search_exa",
+    "status": "response",
+    "containsURL": true,
+    "containsW3C": true
+  },
+  {
+    "provider": "firecrawl",
+    "stage": "tools/call",
+    "tool": "firecrawl_search",
+    "status": "response",
+    "containsURL": true,
+    "containsW3C": true
+  },
+  {
+    "provider": "parallel",
+    "stage": "tools/call",
+    "tool": "web_search",
+    "status": "response",
+    "containsURL": true,
+    "containsW3C": true
+  },
+  {
+    "provider": "context",
+    "stage": "tools/call",
+    "tool": "search",
+    "status": "tool error",
+    "containsURL": true,
+    "containsW3C": false
+  }
+]

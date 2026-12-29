@@ -1,150 +1,171 @@
-import { current, previous, liveCap, inferenceCap, type Model } from "./budget.ts";
-import type { LiveCondition } from "./live/tasks.ts";
-import type { ReferenceCondition } from "./references.ts";
-import type { Branch, OmissionCondition } from "./omission/trial.ts";
-import { ensure, shuffled } from "./core.ts";
-import { families, type Family } from "./recovery/cases.ts";
-import type { Condition, History, Variant } from "./recovery/workspace.ts";
+import { practiceTasks } from './fixtures.ts'
+import { existsSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-export type Job = { id: string; model: Model; cap: number } & (
-  | { kind: "recovery"; cond: Condition }
-  | { kind: "live"; cond: LiveCondition }
-  | { kind: "omission"; cond: OmissionCondition }
-  | { kind: "citations"; cond: ReferenceCondition }
-);
-export function plan(suite: string, seed: string): Job[] {
-  if (suite === "quick") return [...plan("live", seed), ...plan("lumen", seed)];
-  if (suite === "pilot") return [...plan("live", seed), ...plan("recovery", seed)];
-  if (suite === "validation")
-    return [...plan("generations", seed), ...plan("recovery", seed), ...plan("omission", seed)];
-  const jobs: Job[] = [];
-  const add = (
-    family: Family,
-    arms: Variant[],
-    histories: History[],
-    transient = false,
-    cut: 2 | 4 = 4,
-  ) => {
-    const cells = arms.flatMap((variant) =>
-      histories.map((history) => ({ variant, history, family, cut, transient })),
-    );
-    for (const cond of shuffled(cells, seed + family))
-      jobs.push({
-        kind: "recovery",
-        id: [family, cond.variant, cond.history].join("-"),
-        cond,
-        model: current,
-        cap: inferenceCap(current),
-      });
-  };
-  switch (suite) {
-    case "citations":
-      for (const origin of ["api", "mcp"] as const) {
-        const arms = ([current, previous] as const).flatMap((model) =>
-          (["copy", "reference"] as const).map((mode) => ({ model, mode }) as const),
-        );
-        for (const { model, mode } of shuffled(arms, seed + origin))
-          jobs.push({
-            kind: "citations",
-            id: origin + "-" + mode + "-" + (model === current ? "new" : "old"),
-            cond: { origin, mode },
-            model,
-            cap: inferenceCap(model),
-          });
-      }
-      break;
-    case "omission": {
-      const arms = ([current, previous] as const).flatMap((model) =>
-        (["historical", "full", "recoverable"] as const).map(
-          (representation) => ({ representation, model }) as const,
-        ),
-      );
-      for (const { model, representation } of shuffled(arms, seed)) {
-        const id = representation + "-" + (model === current ? "new" : "old");
-        const order = shuffled<Branch>(["detail", "control"], seed + id);
-        jobs.push({
-          kind: "omission",
-          id,
-          model,
-          cond: { representation, order },
-          cap: 3 * inferenceCap(model),
-        });
-      }
-      break;
-    }
-    case "api-guide":
-      for (const task of ["node", "python"] as const) {
-        for (const guide of shuffled([true, false], seed + task)) {
-          jobs.push({
-            kind: "live",
-            id: task + "-" + (guide ? "guide" : "plain"),
-            model: previous,
-            cap: liveCap(previous),
-            cond: { task, channel: "api", guide },
-          });
-        }
-      }
-      break;
-    case "live":
-    case "earlier":
-    case "generations": {
-      const models: Model[] =
-        suite === "live" ? [current] : suite === "earlier" ? [previous] : [previous, current];
-      for (const task of ["node", "python"] as const) {
-        const arms = models.flatMap((model) =>
-          (["api", "mcp"] as const).map((channel) => ({ channel, model }) as const),
-        );
-        for (const { channel, model } of shuffled(arms, seed + task))
-          jobs.push({
-            id: [task, channel, model === current ? "new" : "old"].join("-"),
-            kind: "live",
-            cond: { task, channel },
-            model,
-            cap: liveCap(model),
-          });
-      }
-      break;
-    }
-    case "smoke":
-      add("lumen", ["A0"], ["B0"]);
-      break;
-    case "lumen":
-      add("lumen", ["A0", "A3"], ["B0", "B1"]);
-      break;
-    case "discovery":
-    case "one-shot":
-      for (const family of families) {
-        const cells = [false, true].flatMap((cue) =>
-          (["B0", "B1"] as const).map((history) => ({ cue, history }) as const),
-        );
-        for (const { cue, history } of shuffled(cells, seed + family)) {
-          const cond: Condition = {
-            variant: "A3",
-            history,
-            family,
-            cut: 4,
-            transient: suite === "one-shot",
-            cue,
-          };
-          jobs.push({
-            kind: "recovery",
-            id: [family, cue ? "cue" : "plain", history].join("-"),
-            cond,
-            model: current,
-            cap: inferenceCap(current),
-          });
-        }
-      }
-      break;
-    case "recovery":
-    case "expand":
-    case "transient":
-      for (const family of families)
-        if (suite !== "expand" || family !== "lumen")
-          add(family, ["A0", "A3"], ["B0", "B1"], suite === "transient");
-      break;
-    default:
-      ensure(false, "Unknown suite");
+export type Task = {
+  id: string
+  persona: string
+  track: 'quick' | 'research'
+  goal: string
+  asOf: string
+  answer: string
+  sources: { url: string; title: string; locator: string }[]
+  checks: { id: string; criterion: string; critical: boolean; sources: number[] }[]
+  expectedSet: string[]
+  nearMiss: string
+  alternative: string
+}
+export type Provider = {
+  id: string
+  label: string
+  url: string
+  auth: string
+  docs: string
+  required: boolean
+}
+export const root = fileURLToPath(new URL('../', import.meta.url))
+export const read = (f: string) => JSON.parse(readFileSync(f, 'utf8'))
+export function save(f: string, data: any) {
+  mkdirSync(dirname(f), { recursive: true, mode: 0o700 })
+  writeFileSync(f + '.tmp', typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n', {
+    mode: 0o600,
+  })
+  renameSync(f + '.tmp', f)
+}
+export function hash(o: unknown) {
+  return createHash('sha256')
+    .update(
+      JSON.stringify(o, (_, v) =>
+        v && typeof v === 'object' && !Array.isArray(v)
+          ? Object.fromEntries(
+              Object.keys(v)
+                .sort()
+                .map((k) => [k, v[k]]),
+            )
+          : v,
+      ),
+    )
+    .digest('hex')
+}
+export const protocol = read(root + 'configs/protocol.json')
+export const providers: Provider[] = read(root + 'configs/providers.json')
+export const expectedDigest = '639156d668a0fe428213515f02845dd48bb540244f5c2fecc56153d838c3f5ca'
+const bank = root + '.local/bank.json'
+export const usingFixtures = !existsSync(bank)
+export const tasks: Task[] = usingFixtures ? practiceTasks() : read(bank)
+export const digest = hash({ protocol, providers, tasks })
+export const bankLabel = usingFixtures
+  ? 'synthetic practice'
+  : digest === expectedDigest
+    ? 'hosted v1'
+    : 'local revision'
+export function requireBank() {
+  assert(
+    !usingFixtures && !tasks.some((t) => t.goal.startsWith('[Synthetic practice]')),
+    'Live operation blocked. Install the private case bank with npm run setup first.',
+  )
+}
+export const present = (v: any) => typeof v === 'string' && v.trim() !== ''
+export const textURL = (s: string) => {
+  const u = new URL(s)
+  return u.protocol === 'https:' && !u.username && !u.password
+}
+export function validate(bank = tasks, servers = providers) {
+  assert.equal(bank.length, 20)
+  assert.equal(new Set(bank.map((t) => t.id)).size, 20)
+  assert.equal(new Set(bank.map((t) => t.goal)).size, 20)
+  assert.equal(new Set(servers.map((p) => p.id)).size, 5)
+  assert.equal(servers.length, 5)
+  const expected = [
+    'mcp.exa.ai',
+    'mcp.firecrawl.dev',
+    'mcp.parallel.ai',
+    'mcp.ninelayer.in',
+    'mcp.context.dev',
+  ]
+  servers.forEach((p, i) => {
+    const u = new URL(p.url)
+    assert(
+      textURL(p.url) && u.host === expected[i] && !u.search && !u.hash,
+      'Unexpected hosted endpoint ' + p.id,
+    )
+  })
+  for (const [persona, a, b] of [
+    ['support', 4, 3],
+    ['market', 3, 4],
+    ['product', 3, 3],
+  ] as const) {
+    assert.equal(bank.filter((t) => t.persona === persona && t.track === 'quick').length, a)
+    assert.equal(bank.filter((t) => t.persona === persona && t.track === 'research').length, b)
   }
-  return jobs;
+  for (const t of bank) {
+    const deep = t.track === 'research'
+    assert(/^[SMP]0[1-7]$/.test(t.id) && t.id[0] === t.persona[0].toUpperCase(), t.id)
+    assert(
+      [t.goal, t.answer, t.nearMiss, t.alternative].every(present) &&
+        t.goal.length < 940 &&
+        /^\d{4}-\d\d-\d\d$/.test(t.asOf),
+      t.id,
+    )
+    assert(
+      t.sources.length >= (deep ? 2 : 1) &&
+        t.sources.every((s) => textURL(s.url) && present(s.title) && present(s.locator)),
+      t.id,
+    )
+    assert(t.checks.filter((c) => c.critical).length >= (deep ? 3 : 2), t.id)
+    assert.equal(t.checks.length, new Set(t.checks.map((c) => c.id)).size)
+    for (const c of t.checks)
+      assert(
+        /^c\d+$/.test(c.id) &&
+          present(c.criterion) &&
+          typeof c.critical === 'boolean' &&
+          c.sources.length &&
+          c.sources.every((i) => Number.isInteger(i) && !!t.sources[i - 1]),
+        t.id + ' invalid rubric',
+      )
+    assert(t.expectedSet.every(present) && new Set(t.expectedSet).size === t.expectedSet.length, t.id)
+  }
+  assert(
+    protocol.samples.length === 3 &&
+      protocol.samples.every((id: string) => bank.some((t) => t.id === id)),
+  )
+}
+export function plan(scope = 'full') {
+  assert(['sample', 'full'].includes(scope))
+  const selected = tasks.filter((t) => scope === 'full' || protocol.samples.includes(t.id))
+  // Interleave the personas. Rotate environment order within each goal, without assuming
+  // that a hosted scheduler will execute simultaneous targets in that order.
+  const ordered = selected.toSorted(
+    (a, b) => a.id.slice(1).localeCompare(b.id.slice(1)) || a.id.localeCompare(b.id),
+  )
+  return ordered.map((t, i) => ({
+    id: t.id,
+    persona: t.persona,
+    track: t.track,
+    goal: t.goal + ' Use information available as of ' + t.asOf + '.',
+    maxTurns: protocol.tracks[t.track].maxTurns,
+    iterations: 1,
+    order: providers.map((_, j) => providers[(i + j) % providers.length].id),
+  }))
+}
+export function createGoal(
+  row: ReturnType<typeof plan>[number],
+  personaId: string,
+  swarmId: string,
+  env: any,
+) {
+  return {
+    name: 'Hosted search ' + row.id,
+    goal: row.goal,
+    personaId,
+    swarmId,
+    environmentIds: row.order.map((id) => env[id].environmentId),
+    iterations: row.iterations,
+    maxTurns: row.maxTurns,
+    judge: { enabled: true, autoRun: true },
+  }
 }

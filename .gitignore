@@ -1,9 +1,29 @@
-node_modules/
+# Unlocked tasks, approval references, billing records and transcripts are local.
 .local/
 runs/
-.env
-.env.*
+cases/
+.env*
+*.key
+*.pem
 *.log
+*.jsonl
+*.zip
+*.patch
 *.tsbuildinfo
+*.html
+MCPJam-Laptop*
+MCPJam-Scenarios*
+MCPJam-Review*
+live.json
+private-map.json
+accounting.json
+reviews*.json
+grades*.json
+node_modules/
+__pycache__/
 .DS_Store
-output/playwright/
+
+# Private operator files never belong in the source tree.
+data/
+*.enc
+bank.json

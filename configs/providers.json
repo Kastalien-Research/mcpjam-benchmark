@@ -1,0 +1,42 @@
+[
+  {
+    "id": "exa",
+    "label": "Exa",
+    "url": "https://mcp.exa.ai/mcp",
+    "auth": "Keyless or x-api-key",
+    "docs": "https://exa.ai/mcp",
+    "required": true
+  },
+  {
+    "id": "firecrawl",
+    "label": "Firecrawl",
+    "url": "https://mcp.firecrawl.dev/v2/mcp",
+    "auth": "Keyless or Authorization Bearer",
+    "docs": "https://docs.firecrawl.dev/mcp-server",
+    "required": true
+  },
+  {
+    "id": "parallel",
+    "label": "Parallel",
+    "url": "https://mcp.parallel.ai/mcp",
+    "auth": "Keyless or Authorization Bearer",
+    "docs": "https://parallel.ai/mcp",
+    "required": true
+  },
+  {
+    "id": "ninelayer",
+    "label": "Ninelayer",
+    "url": "https://mcp.ninelayer.in/mcp/",
+    "auth": "Authorization Bearer",
+    "docs": "https://ninelayer.in/coding-agents",
+    "required": false
+  },
+  {
+    "id": "context",
+    "label": "Context.dev",
+    "url": "https://mcp.context.dev/mcp",
+    "auth": "Keyless or Authorization Bearer",
+    "docs": "https://docs.context.dev/authentication",
+    "required": false
+  }
+]

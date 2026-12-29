@@ -1,0 +1,20 @@
+{
+  "projectId": "",
+  "batch": "hosted-01",
+  "scope": "sample",
+  "clientId": "",
+  "modelId": "",
+  "clientVersion": "",
+  "reviewedReadOnlyTools": false,
+  "approvalReference": "",
+  "approvedFingerprint": "",
+  "expectedSponsoredPerGoal": 5,
+  "maxSessions": 15,
+  "environments": {
+    "exa": { "environmentId": "", "tier": "", "tools": [] },
+    "firecrawl": { "environmentId": "", "tier": "", "tools": [] },
+    "parallel": { "environmentId": "", "tier": "", "tools": [] },
+    "ninelayer": { "environmentId": "", "tier": "", "tools": [] },
+    "context": { "environmentId": "", "tier": "", "tools": [] }
+  }
+}
