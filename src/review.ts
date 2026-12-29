@@ -127,6 +127,7 @@ export function renderReview(cases: any[], providers: any[], protocol: any, dige
     <summary>Scoring &amp; hosted servers</summary>
     <div class="methodGrid">
       <div>
+        <h4>What changes</h4><p>${esc(protocol.execution)} ${esc(protocol.scope)}</p>
         <h4>Correctness</h4><p>Are the facts, dates, units and conclusions correct?</p>
         <h4>Groundedness</h4><p>Do the cited passages support each material claim? Equivalent sources count.</p>
         <h4>Completeness</h4><p>Did the answer satisfy every critical check? For exhaustive lists, also compare the returned set with the full set.</p>

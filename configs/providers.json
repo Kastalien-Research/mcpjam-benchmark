@@ -3,7 +3,7 @@
     "id": "exa",
     "label": "Exa",
     "url": "https://mcp.exa.ai/mcp",
-    "auth": "Keyless or x-api-key",
+    "auth": "x-api-key for the study, keyless for discovery",
     "docs": "https://exa.ai/mcp",
     "required": true
   },
@@ -11,32 +11,32 @@
     "id": "firecrawl",
     "label": "Firecrawl",
     "url": "https://mcp.firecrawl.dev/v2/mcp",
-    "auth": "Keyless or Authorization Bearer",
+    "auth": "Authorization Bearer for the study, keyless for discovery",
     "docs": "https://docs.firecrawl.dev/mcp-server",
     "required": true
   },
   {
     "id": "parallel",
     "label": "Parallel",
-    "url": "https://mcp.parallel.ai/mcp",
-    "auth": "Keyless or Authorization Bearer",
-    "docs": "https://parallel.ai/mcp",
+    "url": "https://mcp.parallel.ai/mcp?tools=web_search,web_fetch,web_research,web_decisions,find_verticals,search_vertical,image_search",
+    "auth": "Authorization Bearer for the study, keyless for discovery",
+    "docs": "https://docs.parallel.ai/integrations/mcp/quickstart",
     "required": true
-  },
-  {
-    "id": "ninelayer",
-    "label": "Ninelayer",
-    "url": "https://mcp.ninelayer.in/mcp/",
-    "auth": "Authorization Bearer",
-    "docs": "https://ninelayer.in/coding-agents",
-    "required": false
   },
   {
     "id": "context",
     "label": "Context.dev",
-    "url": "https://mcp.context.dev/mcp",
-    "auth": "Keyless or Authorization Bearer",
+    "url": "https://mcp.context.dev/mcp?read_only=true",
+    "auth": "Authorization Bearer for the study, keyless for discovery",
     "docs": "https://docs.context.dev/authentication",
+    "required": false
+  },
+  {
+    "id": "perplexity",
+    "label": "Perplexity",
+    "url": "https://api.perplexity.ai/mcp",
+    "auth": "Authorization Bearer for the study",
+    "docs": "https://github.com/perplexityai/modelcontextprotocol#remote-mcp-server",
     "required": false
   }
 ]

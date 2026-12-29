@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewDate": "2026-12-29",
   "tracks": {
     "quick": { "seconds": 60, "maxTurns": 4 },
@@ -25,7 +25,8 @@
     }
   },
   "samples": ["S02", "M04", "P05"],
-  "execution": "Hosted MCPJam Swarms. One matched client and model. Disable competing search, external browsing and writes. Use the native hosted search and page-reading tools. Exclude separate delegated research agents.",
+  "execution": "Use the same MCPJam client, assistant model and user goal with one hosted server at a time. Let the assistant choose any of that server's native tools for the task, including research, reasoning and synthesis. Disable competing search and client computer access.",
+  "scope": "Use public information for the current task. Keep any research jobs specific to this session. Avoid unrelated account data, team changes, feedback, recurring work and external submissions.",
   "retry": "No replacement of a started attempt. Allow in-session recovery inside the turn budget. Resume interrupted orchestration with the same idempotency key only.",
   "clock": "First recorded turn start to final recorded turn end, including intervening gaps. Deadlines score observed elapsed time and do not terminate paid sessions.",
   "scoringVersion": "1"

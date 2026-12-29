@@ -177,7 +177,7 @@ function formPane(p,r){
   node('div',block).id='state';
   const area=box(root);
   node('h2',area,'Claim checks');
-  node('p',area,'Correct asks whether the answer meets this requirement. Cited support asks whether the cited passages justify the claim. Seen in tools asks whether the transcript shows the agent enough evidence. Equivalent sources count.','note');
+  node('p',area,'Correct asks whether the answer meets this requirement. Cited support asks whether the cited passages justify the claim. Equivalent sources count, including citations from a synthesized answer. Verify the sources themselves. Seen in tools records what the transcript exposes for diagnosis only.','note');
   for(const check of p.task.checks){
     const c=r.checks[check.id],row=node('div',area,null,'check');
     node('small',row,check.id+'  ·  '+(check.critical?'required':'additional')+'  ·  sources '+check.sources.join(', '));

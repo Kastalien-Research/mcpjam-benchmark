@@ -1,11 +1,23 @@
-// MCPJam v1 preview. The only bearer token used here goes to the fixed MCPJam origin.
-// Project server credentials stay in MCPJam. No direct-provider fallback.
+// MCPJam v1 preview. All requests go to the fixed MCPJam origin.
+// Only explicit connection setup or refresh sends a provider credential.
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { digest, hash, plan, protocol, providers, read, save, present, createGoal } from './plan.ts'
+import type { ProviderKey } from './credentials.ts'
+import {
+  checkEndpoint,
+  digest,
+  hash,
+  plan,
+  protocol,
+  providers,
+  read,
+  save,
+  present,
+  createGoal,
+} from './plan.ts'
 import { emptyMetrics } from './score.ts'
 
-export type Request = (path: string, body?: object, key?: string) => Promise<any>
+export type Request = (path: string, body?: object, key?: string, method?: 'PATCH') => Promise<any>
 const base = 'https://app.mcpjam.com/api/v1'
 const segment = (s: string) => {
   assert(
@@ -15,14 +27,11 @@ const segment = (s: string) => {
   return s
 }
 const same = (a: unknown, b: unknown) => a !== undefined && b !== undefined && hash(a) === hash(b)
-export function api(token = process.env.MCPJAM_API_KEY): Request {
-  assert(
-    token && token.startsWith('sk_'),
-    'Set MCPJAM_API_KEY in the runner environment. No cloud call made.',
-  )
-  return async (path, body, key) => {
+export function api(token: string): Request {
+  assert(token && token.startsWith('sk_'), 'Invalid MCPJam platform key. Check Secret Manager.')
+  return async (path, body, key, method) => {
     const response = await fetch(base + path, {
-      method: body ? 'POST' : 'GET',
+      method: method ?? (body ? 'POST' : 'GET'),
       headers: {
         authorization: 'Bearer ' + token,
         accept: 'application/json',
@@ -75,7 +84,177 @@ async function getTools(request: Request, path: string) {
   }
   throw Error('Truncated tool inventory')
 }
-export async function inspect(cfg: any, request: Request) {
+// Detect a silently anonymous or narrowed connection. The five products have
+// different ways to research a question. Keep their native choices available.
+const expectedTools: Record<string, string[]> = {
+  exa: ['web_search_exa', 'web_fetch_exa', 'agent_run', 'agent_run_status'],
+  firecrawl: ['firecrawl_search', 'firecrawl_scrape', 'firecrawl_map'],
+  parallel: [
+    'web_search',
+    'web_fetch',
+    'web_research',
+    'web_decisions',
+    'find_verticals',
+    'search_vertical',
+    'image_search',
+  ],
+  context: ['search', 'scrape', 'answer'],
+  perplexity: [
+    'perplexity_search',
+    'perplexity_context',
+    'perplexity_ask',
+    'perplexity_reason',
+    'perplexity_research',
+  ],
+}
+function checkTools(provider: string, tools: any[]) {
+  const names = tools.map((t) => t.name).sort()
+  assert(
+    names.length && names.every(present) && new Set(names).size === names.length,
+    'Empty or duplicate tools',
+  )
+  if (provider === 'parallel') {
+    // Parallel documents these input fields only for keyless connections.
+    for (const tool of tools) {
+      const fields = tool.inputSchema?.properties ?? {}
+      assert(
+        !Object.hasOwn(fields, 'client_model') && !Object.hasOwn(fields, 'session_id'),
+        'Parallel reports anonymous access. Check the saved bearer credential in MCPJam.',
+      )
+    }
+    assert(
+      same(names, expectedTools.parallel.toSorted()),
+      'Parallel tool selection changed. Check the seven research tools and exclude monitors.',
+    )
+  }
+  if (provider === 'context')
+    assert(!names.includes('feedback'), 'Context.dev feedback is available. Check read_only=true.')
+  assert(
+    expectedTools[provider].every((name) => names.includes(name)),
+    'Missing expected native tools for ' + provider + '. Check the endpoint, credentials and tier.',
+  )
+  return names
+}
+
+// Server annotations describe capabilities. They cannot enforce permissions or
+// distinguish an on-demand research job from a change to a shared account.
+function toolHints(tools: any[]) {
+  const names = (match: (tool: any) => boolean) =>
+    tools
+      .filter(match)
+      .map((t) => t.name)
+      .sort()
+  return {
+    appOnly: names((t) => same(t._meta?.ui?.visibility, ['app'])),
+    potentiallyMutating: names((t) => t.annotations?.readOnlyHint === false),
+    destructive: names((t) => t.annotations?.destructiveHint === true),
+    unspecified: names((t) => typeof t.annotations?.readOnlyHint !== 'boolean'),
+  }
+}
+
+async function requirePrivateProject(projectId: string, request: Request) {
+  const project = (await request('/projects')).items.find((p: any) => p.id === projectId)
+  assert(project?.visibility === 'private', 'Use a private MCPJam project for provider keys')
+}
+
+// Reusing an existing endpoint cannot establish which credentials it holds.
+export async function connect(
+  projectId: string,
+  providerId: string,
+  request: Request,
+  loadKey: ProviderKey,
+  refresh = false,
+) {
+  const provider = providers.find((p) => p.id === providerId)
+  assert(provider, 'Choose a provider from the benchmark roster')
+  checkEndpoint(provider)
+  const path = '/projects/' + segment(projectId) + '/servers'
+  const servers = (await request(path)).items
+  const name = 'Web search - ' + provider.label
+  const matches = servers.filter((s: any) => s.url === provider.url || s.name === name)
+  assert(matches.length <= 1, 'Multiple candidate connections. Review the saved servers in MCPJam.')
+  const created = matches.length === 0
+  assert(!refresh || !created, 'No saved connection to refresh. Use --create first.')
+  const verify = (s: any) => {
+    assert(
+      s.projectId === projectId &&
+        s.name === name &&
+        s.enabled &&
+        s.transportType === 'http' &&
+        s.url === provider.url &&
+        s.useOAuth === false,
+      'Check the saved server name, project, URL and authentication mode in MCPJam.',
+    )
+  }
+  let server = matches[0]
+  if (!created) verify(server)
+  let version: string | undefined
+  if (created || refresh) {
+    await requirePrivateProject(projectId, request)
+    const previous = created ? undefined : path + '/' + segment(server.id)
+    if (previous) {
+      const current = await request(previous)
+      verify(current)
+      assert(current.id === server.id && current.updatedAt === server.updatedAt, 'Saved server changed')
+    }
+    const secret = loadKey(providerId)
+    version = secret.version
+    const auth =
+      providerId === 'exa'
+        ? { hasBearerToken: false, headers: { 'x-api-key': secret.key } }
+        : { hasBearerToken: true, headers: { Authorization: 'Bearer ' + secret.key } }
+    if (previous) {
+      const edited = await request(previous, auth, undefined, 'PATCH')
+      assert(edited.id === server.id, 'Updated a different server than requested')
+      server = edited
+    } else
+      server = await request(path, {
+        name,
+        transportType: 'http',
+        enabled: true,
+        url: provider.url,
+        useOAuth: false,
+        ...auth,
+      })
+  }
+  const detail = path + '/' + segment(server.id)
+  const saved = await request(detail)
+  verify(saved)
+  assert(
+    saved.id === server.id && Number.isFinite(saved.updatedAt) && saved.updatedAt === server.updatedAt,
+    'Missing or changed saved server revision. Recheck the connection.',
+  )
+  const tools = checkTools(providerId, await getTools(request, detail + '/tools'))
+  const connection = version ? { version, serverId: saved.id, updatedAt: saved.updatedAt } : undefined
+  return { provider: providerId, serverId: saved.id, created, tools, connection }
+}
+
+// The review applies to this client and these saved tool definitions. Keep
+// spend, batch and authorization separate so their entry preserves the review.
+export function toolReviewDigest(
+  clientConfig: unknown,
+  stack: { provider: string; serverId: string; serverUpdated: number; schemaDigest: string }[],
+) {
+  return hash({
+    client: hash(clientConfig),
+    servers: stack.map(({ provider, serverId, serverUpdated, schemaDigest }) => ({
+      provider,
+      serverId,
+      serverUpdated,
+      schemaDigest,
+    })),
+  })
+}
+
+function checkRoster(cfg: any) {
+  assert.deepEqual(
+    Object.keys(cfg.environments ?? {}).sort(),
+    providers.map((p) => p.id).sort(),
+    'Update the environment list in .local/live.json to match configs/live.example.json',
+  )
+}
+export async function inspect(cfg: any, request: Request, loadKey: ProviderKey) {
+  checkRoster(cfg)
   const root = '/projects/' + segment(cfg.projectId)
   segment(cfg.clientId)
   segment(cfg.batch)
@@ -83,6 +262,16 @@ export async function inspect(cfg: any, request: Request) {
     present(cfg.clientVersion) && present(cfg.modelId),
     'Document the actual client version and model',
   )
+  // Swarms accept saved server IDs. A rotated key must be applied before approval.
+  for (const { id } of providers) {
+    const binding = cfg.environments[id]?.connection
+    assert(binding?.version, 'Missing Secret Manager connection for ' + id + '. Use connect first.')
+    assert(
+      loadKey(id).version === binding.version,
+      'Secret Manager version changed for ' + id + '. Refresh the connection and review the new plan.',
+    )
+  }
+  await requirePrivateProject(cfg.projectId, request)
   const client = await request(root + '/clients/' + cfg.clientId)
   assert(client.id === cfg.clientId && !client.hasComputer, 'Client mismatch or computer access enabled')
   assert(client.config != null, 'Missing client configuration')
@@ -113,11 +302,16 @@ export async function inspect(cfg: any, request: Request) {
       s?.enabled && s.transportType === 'http' && s.url === provider.url,
       'Unexpected hosted endpoint for ' + provider.id,
     )
-    const tools = await getTools(request, root + '/servers/' + segment(s.id) + '/tools')
     assert(
-      tools.length && new Set(tools.map((t) => t.name)).size === tools.length,
-      'Empty or duplicate tools',
+      s.id === p.connection.serverId &&
+        s.updatedAt === p.connection.updatedAt &&
+        s.projectId === cfg.projectId &&
+        s.useOAuth === false &&
+        Number.isFinite(s.updatedAt),
+      'Saved connection changed for ' + provider.id + '. Review it before refreshing credentials.',
     )
+    const tools = await getTools(request, root + '/servers/' + segment(s.id) + '/tools')
+    checkTools(provider.id, tools)
     stack.push({
       provider: provider.id,
       environmentId: id,
@@ -128,14 +322,22 @@ export async function inspect(cfg: any, request: Request) {
       model: cfg.modelId,
       tools: tools.map((t) => t.name),
       schemaDigest: hash(tools),
+      toolHints: toolHints(tools),
       tier: p.tier,
     })
   }
   assert(new Set(stack.map((r) => r.configId)).size === 1, 'Mismatched client configs')
   const { approvalReference, approvedFingerprint, ...settings } = cfg
-  return { fingerprint: hash({ digest, settings, stack, client: hash(client.config) }), stack }
+  const reviewDigest = toolReviewDigest(client.config, stack)
+  return {
+    fingerprint: hash({ digest, settings, stack, client: hash(client.config) }),
+    reviewDigest,
+    reviewMatches: cfg.reviewedToolDigest === reviewDigest,
+    stack,
+  }
 }
 export function checkConfig(cfg: any) {
+  checkRoster(cfg)
   const rows = plan(cfg.scope)
   assert(
     ['sample', 'full'].includes(cfg.scope) && cfg.maxSessions === rows.length * providers.length,
@@ -147,7 +349,10 @@ export function checkConfig(cfg: any) {
       cfg.expectedSponsoredPerGoal <= 5,
     'Set expected sponsorship explicitly',
   )
-  assert(cfg.reviewedReadOnlyTools === true, 'Review and restrict tools before staging')
+  assert(
+    typeof cfg.reviewedToolDigest === 'string' && /^[a-f0-9]{64}$/.test(cfg.reviewedToolDigest),
+    'Review native tool permissions and side effects before staging',
+  )
   for (const p of providers) {
     const e = cfg.environments[p.id]
     segment(e.environmentId)
@@ -169,11 +374,15 @@ function confirmStack(cfg: any, check: any) {
       'Unexpected tool list on ' + s.provider + ' — update the actual exposure or review the change',
     )
   }
+  assert(
+    check.reviewMatches,
+    'Tool definitions or client changed since review. Inspect the permissions again.',
+  )
 }
 export const stagePath = (dir: string) => dir + '/stage.json'
-export async function stage(cfg: any, request: Request, dir: string) {
+export async function stage(cfg: any, request: Request, dir: string, loadKey: ProviderKey) {
   checkConfig(cfg)
-  const check = await inspect(cfg, request)
+  const check = await inspect(cfg, request, loadKey)
   confirmStack(cfg, check)
   const root = '/projects/' + cfg.projectId
   const file = stagePath(dir)
@@ -227,15 +436,23 @@ export function readState(cfg: any, dir: string) {
   assert.equal(state.digest, digest, 'Revert to the staged bank and scoring version')
   return state
 }
-export async function launch(cfg: any, request: Request, dir: string, confirm: string) {
+export async function launch(
+  cfg: any,
+  request: Request,
+  dir: string,
+  confirm: string,
+  loadKey: ProviderKey,
+) {
   checkConfig(cfg)
   const state = readState(cfg, dir)
   assert(
     present(cfg.approvalReference) && cfg.approvedFingerprint === state.fingerprint,
-    'Record written MCPJam approval for this exact plan',
+    cfg.scope === 'full'
+      ? 'Record written MCPJam approval for this exact plan'
+      : 'Record authorization for this sample and budget',
   )
   assert(confirm === 'RUN-' + cfg.maxSessions + '-' + cfg.batch, 'Missing explicit launch confirmation')
-  const check = await inspect(cfg, request)
+  const check = await inspect(cfg, request, loadKey)
   confirmStack(cfg, check)
   assert.equal(
     state.fingerprint,
@@ -304,10 +521,10 @@ export function sanitize(value: any): any {
     return value
       .replace(/\bBearer\s+[^\s"',;]+/gi, 'Bearer [redacted]')
       .replace(
-        /((?:x-api-key|api_key|ninelayer_auth_token|authorization|access_token|cookie)["']?\s*[:=]\s*["']?)[^,;\s"'&}]+/gi,
+        /((?:x-api-key|api_key|auth_token|authorization|access_token|cookie)["']?\s*[:=]\s*["']?)[^,;\s"'&}]+/gi,
         '$1[redacted]',
       )
-      .replace(/\b(?:sk[-_]|fc-)[A-Za-z0-9_-]{10,}/g, '[redacted]')
+      .replace(/\b(?:sk[-_]|fc-|pplx-|par-)[A-Za-z0-9_-]{10,}/g, '[redacted]')
       .replace(
         /([?&](?:key|auth|api[_-]?key|token|signature|access_token)=)[^&#\s"']+/gi,
         '$1[redacted]',

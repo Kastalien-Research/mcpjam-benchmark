@@ -53,7 +53,8 @@ export function hash(o: unknown) {
 }
 export const protocol = read(root + 'configs/protocol.json')
 export const providers: Provider[] = read(root + 'configs/providers.json')
-export const expectedDigest = '639156d668a0fe428213515f02845dd48bb540244f5c2fecc56153d838c3f5ca'
+// The original hosted v1 cases and scoring, pinned with the revised five-server roster.
+export const expectedDigest = 'efdc7b8019b5800da5a0e166a963374db1e17e985f947c49f6dc7f6fa0e90fc7'
 const bank = root + '.local/bank.json'
 export const usingFixtures = !existsSync(bank)
 export const tasks: Task[] = usingFixtures ? practiceTasks() : read(bank)
@@ -74,26 +75,30 @@ export const textURL = (s: string) => {
   const u = new URL(s)
   return u.protocol === 'https:' && !u.username && !u.password
 }
+// Pin complete URLs, including the provider settings for monitoring and feedback.
+const endpoints = new Map([
+  ['exa', 'https://mcp.exa.ai/mcp'],
+  ['firecrawl', 'https://mcp.firecrawl.dev/v2/mcp'],
+  [
+    'parallel',
+    'https://mcp.parallel.ai/mcp?tools=web_search,web_fetch,web_research,web_decisions,find_verticals,search_vertical,image_search',
+  ],
+  ['context', 'https://mcp.context.dev/mcp?read_only=true'],
+  ['perplexity', 'https://api.perplexity.ai/mcp'],
+])
+export function checkEndpoint(p: Pick<Provider, 'id' | 'url'>) {
+  assert(endpoints.has(p.id) && p.url === endpoints.get(p.id), 'Unexpected hosted endpoint ' + p.id)
+}
 export function validate(bank = tasks, servers = providers) {
   assert.equal(bank.length, 20)
   assert.equal(new Set(bank.map((t) => t.id)).size, 20)
   assert.equal(new Set(bank.map((t) => t.goal)).size, 20)
-  assert.equal(new Set(servers.map((p) => p.id)).size, 5)
-  assert.equal(servers.length, 5)
-  const expected = [
-    'mcp.exa.ai',
-    'mcp.firecrawl.dev',
-    'mcp.parallel.ai',
-    'mcp.ninelayer.in',
-    'mcp.context.dev',
-  ]
-  servers.forEach((p, i) => {
-    const u = new URL(p.url)
-    assert(
-      textURL(p.url) && u.host === expected[i] && !u.search && !u.hash,
-      'Unexpected hosted endpoint ' + p.id,
-    )
-  })
+  assert.deepEqual(
+    servers.map((p) => p.id),
+    [...endpoints.keys()],
+    'Unexpected hosted roster',
+  )
+  servers.forEach(checkEndpoint)
   for (const [persona, a, b] of [
     ['support', 4, 3],
     ['market', 3, 4],

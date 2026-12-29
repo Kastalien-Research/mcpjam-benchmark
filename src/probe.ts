@@ -1,11 +1,9 @@
 // Anonymous discovery only by default. Explicit --smoke also asks a public
 // question using the hosted provider. No model or benchmark case is involved.
-import { providers, validate } from './plan.ts'
+import { checkEndpoint, providers, validate } from './plan.ts'
 import { pathToFileURL } from 'node:url'
 export async function probe(p: { id: string; url: string }, send = fetch, smoke = false) {
-  const u = new URL(p.url)
-  if (u.protocol !== 'https:' || u.username || u.password || u.search || u.hash)
-    throw Error('Expected plain HTTPS endpoint')
+  checkEndpoint(p)
   const headers: Record<string, string> = {
     'content-type': 'application/json',
     accept: 'application/json, text/event-stream',
@@ -89,6 +87,7 @@ export async function probe(p: { id: string; url: string }, send = fetch, smoke 
         firecrawl: ['firecrawl_search', { query, objective, limit: 2 }],
         parallel: ['web_search', { objective, search_queries: [query] }],
         context: ['search', { query, limit: 2 }],
+        perplexity: ['perplexity_search', { query, max_results: 2 }],
       }
       if (!calls[p.id]) return { provider: p.id, status: 'discovery only', tools }
       const [name, args] = calls[p.id]
@@ -126,15 +125,5 @@ export async function probe(p: { id: string; url: string }, send = fetch, smoke 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   validate()
   const smoke = process.argv[2] === '--smoke'
-  console.log(
-    JSON.stringify(
-      await Promise.all(
-        providers
-          .filter((p: any) => !smoke || p.id !== 'ninelayer')
-          .map((p: any) => probe(p, fetch, smoke)),
-      ),
-      null,
-      2,
-    ),
-  )
+  console.log(JSON.stringify(await Promise.all(providers.map((p) => probe(p, fetch, smoke))), null, 2))
 }
