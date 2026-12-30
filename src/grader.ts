@@ -115,7 +115,12 @@ function memo(parent,caption,value,rows,update){
   field.addEventListener('input',()=>{update(field.value);changed()});
   return field;
 }
-const asText=c=>typeof c==='string'?c:JSON.stringify(c,null,2);
+const asText=c=>{
+  if(typeof c==='string')return c;
+  if(Array.isArray(c)&&c.length&&c.every(p=>p?.type==='text'&&typeof (p.text??p.content)==='string'))
+    return c.map(p=>p.text??p.content).join('\n');
+  return JSON.stringify(c,null,2);
+};
 function sourcePane(p){
   const root=get('source'),t=p.task;
   root.replaceChildren();root.scrollTop=0;
