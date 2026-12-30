@@ -14,7 +14,7 @@ export async function restore(cfg: any, dir: string, path: string) {
   )
   const runtime = new Map<string, string>()
   const missing = new Map<string, { file: string; record: any }>()
-  for (const row of plan(cfg.scope))
+  for (const row of plan(cfg.scope, cfg.sampleIds))
     for (const p of providers) {
       const file = dir + '/sessions/' + row.id + '-' + p.id + '.json'
       if (!existsSync(file)) continue
@@ -53,6 +53,15 @@ export async function restore(cfg: any, dir: string, path: string) {
       'Duplicate or incomplete export',
     )
     assert(!row.projectId || row.projectId === cfg.projectId, 'Export project mismatch')
+    // Full session exports put identity and completeness on nested records.
+    assert(row.session?.complete !== false, 'Incomplete exported session')
+    const source = row.source
+    if (source?.targetId != null)
+      assert(source.targetId === 'environment:' + target.record.environmentId, 'Export target mismatch')
+    if (source?.goalRunId != null)
+      assert(source.goalRunId === target.record.runId, 'Export run mismatch')
+    if (source?.goalId != null)
+      assert(source.goalId === state.goals[target.record.task], 'Export goal mismatch')
     assert(
       !row.environmentId ||
         state.stack.some(
@@ -67,8 +76,8 @@ export async function restore(cfg: any, dir: string, path: string) {
         row.messages.length >= target.record.messages.length,
       'Short export',
     )
-    if (row.messageCount != null)
-      assert(row.messageCount === row.messages.length, 'Export count mismatch')
+    for (const count of [row.messageCount, row.session?.messageCount])
+      if (count != null) assert(count === row.messages.length, 'Export count mismatch')
     const messages = row.messages.map((m: any, index: number) => {
       assert(
         m.role && !m.truncated && (m.content != null || m.parts != null),

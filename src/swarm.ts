@@ -338,7 +338,7 @@ export async function inspect(cfg: any, request: Request, loadKey: ProviderKey) 
 }
 export function checkConfig(cfg: any) {
   checkRoster(cfg)
-  const rows = plan(cfg.scope)
+  const rows = plan(cfg.scope, cfg.sampleIds)
   assert(
     ['sample', 'full'].includes(cfg.scope) && cfg.maxSessions === rows.length * providers.length,
     'Wrong scope/session ceiling',
@@ -392,6 +392,7 @@ export async function stage(cfg: any, request: Request, dir: string, loadKey: Pr
         project: cfg.projectId,
         batch: cfg.batch,
         scope: cfg.scope,
+        sampleIds: cfg.sampleIds,
         fingerprint: check.fingerprint,
         digest,
         stack: check.stack,
@@ -409,7 +410,9 @@ export async function stage(cfg: any, request: Request, dir: string, loadKey: Pr
     return segment(resource.id)
   }
   // Checkpoint each ID. Identical requests carry identical idempotency keys on resume.
+  const rows = plan(cfg.scope, cfg.sampleIds)
   for (const [k, persona] of Object.entries(protocol.personas)) {
+    if (!rows.some((row) => row.persona === k)) continue
     state.personas[k] ??= await create('personas', k, persona)
     save(file, state)
   }
@@ -420,7 +423,7 @@ export async function stage(cfg: any, request: Request, dir: string, loadKey: Pr
     environmentIds: check.stack.map((s) => s.environmentId),
   })
   save(file, state)
-  for (const row of plan(cfg.scope)) {
+  for (const row of rows) {
     const body = createGoal(row, state.personas[row.persona], state.swarmId, cfg.environments)
     state.goals[row.id] ??= await create('goals', row.id, body)
     save(file, state)
@@ -433,6 +436,7 @@ export function readState(cfg: any, dir: string) {
     state.project === cfg.projectId && state.scope === cfg.scope && state.batch === cfg.batch,
     'Wrong project, scope or batch',
   )
+  assert.deepEqual(state.sampleIds, cfg.sampleIds, 'Wrong sample selection')
   assert.equal(state.digest, digest, 'Revert to the staged bank and scoring version')
   return state
 }
@@ -460,8 +464,9 @@ export async function launch(
     'Deployment changed. Recheck settings and approval.',
   )
   const root = '/projects/' + segment(cfg.projectId)
-  const rows = plan(cfg.scope)
+  const rows = plan(cfg.scope, cfg.sampleIds)
   for (const [k, v] of Object.entries(protocol.personas)) {
+    if (!rows.some((row) => row.persona === k)) continue
     const live = await request(root + '/personas/' + segment(state.personas[k]))
     for (const [field, value] of Object.entries(v as object))
       assert.equal(live[field], value, 'Persona changed')
@@ -604,7 +609,7 @@ export async function collect(cfg: any, request: Request, dir: string) {
   const project = segment(cfg.projectId),
     root = '/projects/' + project
   const status: Record<string, string> = {}
-  for (const row of plan(cfg.scope)) {
+  for (const row of plan(cfg.scope, cfg.sampleIds)) {
     const filename = dir + '/launch/' + row.id + '.json'
     if (!existsSync(filename)) {
       status[row.id] = 'not launched'
@@ -632,6 +637,14 @@ export async function collect(cfg: any, request: Request, dir: string) {
     if (live.frozenGoal) assert(live.frozenGoal.goal === row.goal, 'Frozen goal mismatch')
     const sessions = await request(path + '/sessions?limit=200')
     assert(!sessions.nextCursor && sessions.items.length <= 5, 'Unexpected session fan-out')
+    // A run may finish before its automatic grades arrive. Wait for a
+    // terminal judge result before freezing the transcripts for review.
+    if (
+      sessions.items.some((s: any) => ['queued', 'running'].includes(s.judges?.goalCompletion?.status))
+    ) {
+      status[row.id] = 'running'
+      continue
+    }
     const mapped = new Set<string>()
     for (const s of sessions.items) {
       // The document ID indexes GET /chat-sessions. chatSessionId is a runtime key.
@@ -645,7 +658,30 @@ export async function collect(cfg: any, request: Request, dir: string) {
       const { meta, log, trace, m, truncated, traceComplete } = await sessionDetail(request, project, id)
       assert(!meta.chatSessionId || meta.chatSessionId === s.chatSessionId, 'Inconsistent session keys')
 
-      const match = state.stack.find((x: any) => x.environmentId === meta.environmentId)
+      // Swarm transcripts may have a null environmentId. Join the runtime
+      // key to exactly one attempt, then verify its target against the run.
+      // The client is shared across providers and cannot identify a server.
+      let environmentId = meta.environmentId
+      const attempts =
+        live.attempts?.filter(
+          (attempt: any) => s.chatSessionId && attempt.chatSessionId === s.chatSessionId,
+        ) ?? []
+      assert(attempts.length <= 1, 'Duplicate runtime session in run attempts')
+      const targetId = attempts[0]?.targetId
+      if (typeof targetId === 'string' && targetId.startsWith('environment:')) {
+        const targets = live.targets?.filter((t: any) => t.targetId === targetId)
+        assert(targets?.length === 1, 'Missing or duplicate run target')
+        assert(
+          targets[0].hostId === cfg.clientId &&
+            attempts[0].hostId === cfg.clientId &&
+            (!targets[0].modelId || targets[0].modelId === cfg.modelId),
+          'Unexpected target client or model',
+        )
+        const resolved = segment(targetId.slice('environment:'.length))
+        assert(environmentId == null || environmentId === resolved, 'Conflicting session environment')
+        environmentId = resolved
+      }
+      const match = state.stack.find((x: any) => x.environmentId === environmentId)
       if (!match || mapped.has(match.provider))
         throw Error('Ambiguous environment. No inference from client or order: ' + row.id)
       mapped.add(match.provider)
@@ -665,10 +701,12 @@ export async function collect(cfg: any, request: Request, dir: string) {
         task: row.id,
         session: id,
         runtimeKey: s.chatSessionId,
+        environmentId,
         runId: a.id,
         model: meta.modelId,
         metrics: m,
         outcome: s.outcome ?? null,
+        goalJudge: s.judges?.goalCompletion ?? null,
         platformGrade: s.goalScore ?? null,
         traceComplete,
         truncated,
@@ -685,6 +723,7 @@ export async function collect(cfg: any, request: Request, dir: string) {
         canceled: live.canceled ?? false,
         runId: a.id,
         attempts: live.attempts,
+        targets: live.targets,
         missing,
         summary: live.summary,
       }),

@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { simulation, fixtureKey, toolsFor } from './mock.ts'
 import { connect, inspect, stage, launch, collect, type Request } from '../src/swarm.ts'
 import { prepare, replay } from '../src/replay.ts'
-import { read, save, tasks, providers } from '../src/plan.ts'
+import { read, save, tasks, providers, plan, protocol } from '../src/plan.ts'
 import { blank } from '../src/score.ts'
 
 test('connect creates once and verifies the saved server and paged tools without calling them', async () => {
@@ -289,6 +289,120 @@ test('no changes with mixed tools or wrong endpoint and no launches without sign
     rmSync(dir, { recursive: true, force: true })
   }
 })
+test('a selected sample stages one persona and launches exactly one set of five', async () => {
+  const dir = mkdtempSync(tmpdir() + '/hosted-')
+  try {
+    const { cfg, request, wire, keys } = simulation()
+    const [first, second] = protocol.samples
+    assert.deepEqual(
+      plan('sample', [second]),
+      plan('sample').filter((r) => r.id === second),
+    )
+    assert.throws(() => plan('full', [first]), /sample only/)
+    for (const invalid of [null, [], [first, first], ['unknown'], first]) {
+      cfg.sampleIds = invalid
+      await assert.rejects(() => stage(cfg, request, dir, fixtureKey), /sample only/)
+    }
+    cfg.sampleIds = [first]
+    await assert.rejects(() => stage(cfg, request, dir, fixtureKey), /ceiling/)
+    assert.equal(wire.length, 0)
+    cfg.maxSessions = 5
+    const info = await stage(cfg, request, dir, fixtureKey)
+    assert.equal(info.staged, 1)
+    assert.equal(info.sessionsStarted, 0)
+    assert.equal(keys.size, 3)
+    const state = read(dir + '/stage.json')
+    assert.deepEqual(Object.keys(state.personas), [plan('sample', [first])[0].persona])
+    assert.deepEqual(Object.keys(state.goals), [first])
+    cfg.approvalReference = 'sample only'
+    cfg.approvedFingerprint = info.fingerprint
+    await assert.rejects(() => launch(cfg, request, dir, 'RUN-15-hosted-01', fixtureKey))
+    const run = await launch(cfg, request, dir, 'RUN-5-hosted-01', fixtureKey)
+    assert.equal(run.runIds.length, 1)
+    assert.deepEqual(await launch(cfg, request, dir, 'RUN-5-hosted-01', fixtureKey), run)
+    const starts = wire.filter((req) => req.path.endsWith('/runs'))
+    assert.equal(starts.length, 1)
+    assert.equal(new Set(starts[0].body.environmentIds).size, 5)
+    const judged =
+      (status: string): Request =>
+      async (...args) => {
+        const response = await request(...args)
+        if (args[0].includes('/sessions?')) {
+          for (const s of response.items) {
+            s.judges = { goalCompletion: { status, verdict: { score: 0.8 } } }
+            s.goalScore = { limitationExplained: false }
+          }
+        }
+        return response
+      }
+    for (const pending of ['queued', 'running']) {
+      assert.deepEqual(await collect(cfg, judged(pending), dir), { [first]: 'running' })
+    }
+    assert.deepEqual(await collect(cfg, judged('scored'), dir), { [first]: 'completed' })
+    const record = read(dir + '/sessions/' + first + '-exa.json')
+    assert.equal(record.goalJudge.verdict.score, 0.8)
+    assert.equal(record.platformGrade.limitationExplained, false)
+    assert.deepEqual(prepare(cfg, dir), { packets: 5, missing: 0 })
+    cfg.sampleIds = [second]
+    await assert.rejects(() => collect(cfg, request, dir), /Wrong sample/)
+    assert.throws(() => prepare(cfg, dir), /Wrong sample/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('null transcript environments require a unique runtime, attempt and target match', async () => {
+  const dir = mkdtempSync(tmpdir() + '/hosted-')
+  try {
+    const { cfg, request } = simulation()
+    cfg.sampleIds = ['S02']
+    cfg.maxSessions = 5
+    const info = await stage(cfg, request, dir, fixtureKey)
+    cfg.approvalReference = 'sample only'
+    cfg.approvedFingerprint = info.fingerprint
+    const run = await launch(cfg, request, dir, 'RUN-5-hosted-01', fixtureKey)
+    const id = run.runIds[0]
+    const withTargets =
+      (fault = ''): Request =>
+      async (...args) => {
+        const path = args[0]
+        const response = await request(...args)
+        if (path.endsWith('/goal-runs/' + id)) {
+          response.attempts = providers.map((p) => ({
+            chatSessionId: 'runtime-' + id + '_' + p.id,
+            targetId: 'environment:env_' + p.id,
+            hostId: cfg.clientId,
+          }))
+          response.targets = response.attempts.map(({ targetId, hostId }: any) => ({
+            targetId,
+            hostId,
+            modelId: cfg.modelId,
+          }))
+          if (fault === 'duplicate') response.attempts.push(response.attempts.at(-1))
+          if (fault === 'missing') response.attempts.pop()
+          if (fault === 'target') response.targets.pop()
+          if (fault === 'client') response.targets.at(-1).hostId = 'different'
+        }
+        if (path.startsWith('/chat-sessions/') && !path.includes('/trace?'))
+          response.environmentId = fault === 'conflict' ? 'env_exa' : null
+        return response
+      }
+    for (const fault of ['duplicate', 'missing', 'target', 'client', 'conflict'])
+      await assert.rejects(
+        () => collect(cfg, withTargets(fault), dir),
+        /Duplicate runtime|Ambiguous environment|run target|target client|Conflicting session/,
+      )
+    assert.deepEqual(await collect(cfg, withTargets(), dir), { S02: 'completed' })
+    for (const p of providers) {
+      const record = read(dir + '/sessions/S02-' + p.id + '.json')
+      assert.equal(record.session, id + '_' + p.id)
+      assert.equal(record.environmentId, cfg.environments[p.id].environmentId)
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('blind review hides native tools and run identifiers while retaining the cited answer', async () => {
   const dir = mkdtempSync(tmpdir() + '/hosted-')
   try {
@@ -301,6 +415,24 @@ test('blind review hides native tools and run identifiers while retaining the ci
     const file = dir + '/sessions/S02-exa.json'
     const record = read(file)
     record.messages[1].content = [
+      { type: 'reasoning', text: 'private reasoning fixture' },
+      {
+        type: 'resource',
+        resource: {
+          uri: 'memory://private-path',
+          mimeType: 'application/json',
+          blob: Buffer.from(
+            JSON.stringify({
+              apiKey: 'fixture-credential',
+              passage: 'A cited resource excerpt',
+              provider: 'visible supplier',
+            }),
+          ).toString('base64'),
+        },
+      },
+      { type: 'resource', resource: { mimeType: 'image/png', blob: 'untrusted-binary' } },
+      { type: 'resource', resource: { mimeType: 'application/json', blob: 'invalid' } },
+      { type: 'tool_call', name: 'fixture-name', arguments: {} },
       { toolName: 'agent_run', output: 'agent_run_123abc' },
       { toolName: 'agent_run_status', output: 'Ready' },
       { toolName: 'answer', output: 'The answer is at https://example.org/verified.' },
@@ -318,6 +450,9 @@ test('blind review hides native tools and run identifiers while retaining the ci
         html,
       ),
     )
+    assert(html.includes('A cited resource excerpt') && html.includes('[Unreadable JSON resource]'))
+    assert(!/fixture-credential|untrusted-binary|private-path|visible supplier/.test(html))
+    assert(!html.includes('private reasoning fixture') && !html.includes('fixture-name'))
     assert(html.includes('The answer is at https://example.org/verified.'))
     assert.deepEqual(read(file), record)
   } finally {
@@ -397,7 +532,30 @@ test('truncated transcripts stay ungraded until a full, identified local export 
     await assert.rejects(() => restore(cfg, dir, path))
     save(path, JSON.stringify({ ...row, chatSessionId: 'wrong' }))
     await assert.rejects(() => restore(cfg, dir, path), /identity/)
-    save(path, JSON.stringify({ ...row, sessionId: undefined, chatSessionId: session.runtimeKey }))
+    const nested = {
+      session: { id: session.session, complete: true, messageCount: 2 },
+      source: {
+        goalRunId: session.runId,
+        goalId: read(dir + '/stage.json').goals.S02,
+        targetId: 'environment:env_exa',
+      },
+      messages: row.messages,
+    }
+    for (const invalid of [
+      { ...nested, session: { ...nested.session, complete: false } },
+      { ...nested, session: { ...nested.session, messageCount: 3 } },
+      { ...nested, source: { ...nested.source, targetId: 'environment:env_context' } },
+      { ...nested, source: { ...nested.source, goalRunId: 'other' } },
+      { ...nested, source: { ...nested.source, goalId: 'other' } },
+    ]) {
+      save(path, JSON.stringify(invalid))
+      await assert.rejects(() => restore(cfg, dir, path), /Incomplete exported|Export .*mismatch/)
+    }
+    save(path, JSON.stringify(nested))
+    assert.equal((await restore(cfg, dir, path)).restored, 1)
+    assert.equal(read(file).truncated, false)
+    const next = read(dir + '/sessions/S02-context.json')
+    save(path, JSON.stringify({ messages: row.messages, chatSessionId: next.runtimeKey }))
     assert.equal((await restore(cfg, dir, path)).restored, 1)
     assert.equal(read(file).truncated, false)
     assert.equal(prepare(cfg, dir).packets, 15)

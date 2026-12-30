@@ -102,26 +102,39 @@ Inspect resolves the saved environments and asks MCPJam to list each server's to
 
 ## Stage and launch a sample
 
-Keep the default sample `hosted-01` for S02, M04 and P05 across five environments. Verify the organization budget, sponsorship and provider charges first. The template expects all five conversations per goal to be sponsored. Change this only to a verified, agreed count before staging. A funding mismatch can stop a batch partway through. Never start a new batch to retry those attempts.
+By default `hosted-01` selects S02, M04 and P05 across five environments. To review one scenario at a time, set the following fields in `.local/live.json` before staging.
+
+```json
+{
+  "batch": "sample-one",
+  "scope": "sample",
+  "sampleIds": ["S02"],
+  "maxSessions": 5
+}
+```
+
+Use a fresh batch name and clear both approval fields for each new selection. `sampleIds` must contain unique IDs from the three sample goals. Each selected goal uses the same five environments and original ordering. Set `maxSessions` to five times the number of selected goals. Omit `sampleIds` for the complete sample or the full evaluation. Keep the selection unchanged through collection, recovery and grading.
+
+The commands below show the default batch. For the one-goal example, use `node src/cli.ts launch RUN-5-sample-one` at the launch step and `runs/live/sample-one/` for all local files. Verify the organization budget, sponsorship and provider charges first. The template expects all five conversations per goal to be sponsored. Change this only to a verified, agreed count before staging. A funding mismatch can stop a batch partway through. Never start a new batch to retry those attempts.
 
 ```sh
 node src/cli.ts stage --create
 ```
 
-**Stage writes to MCPJam.** It creates three personas, one Swarm and the selected goals. It starts zero sessions. Save the returned fingerprint with the exact plan and code revision. Record the sample authorization and agreed budget in `approvalReference` and its corresponding fingerprint in `approvedFingerprint` in the private configuration. The runner requires both for any live launch. Confirm that the authorization covers the actual setup and any residual risks. The fields are operator attestations. Written MCPJam approval is required for the full evaluation.
+**Stage writes to MCPJam.** It creates one Swarm, the selected goals and only their personas. It starts zero sessions. Save the returned fingerprint with the exact plan and code revision. Record the sample authorization and agreed budget in `approvalReference` and its corresponding fingerprint in `approvedFingerprint` in the private configuration. The runner requires both for any live launch. Confirm that the authorization covers the actual setup and any residual risks. The fields are operator attestations. Written MCPJam approval is required for the full evaluation.
 
 ```sh
 node src/cli.ts launch RUN-15-hosted-01
 node src/cli.ts watch
 ```
 
-Launch may incur charges. It starts one five-environment run per goal and records receipts under `runs/live/hosted-01/`. If a connection drops, preserve the entire directory. Check the cloud state and resume the same command with unchanged settings within MCPJam's idempotency window. If uncertain about an old request, reconcile its run ID first. Never run two launchers at once. `watch` polls every 30 seconds until no recorded run is active. `collect` does one pass. Stopping the watcher does not cancel sessions.
+Launch may incur charges. It starts one five-environment run per goal and records receipts under `runs/live/hosted-01/`. If a connection drops, preserve the entire directory. Check the cloud state and resume the same command with unchanged settings within MCPJam's idempotency window. If uncertain about an old request, reconcile its run ID first. Never run two launchers at once. `watch` polls every 30 seconds while a recorded run is active or an automatic grade is queued or running. `collect` does one pass. Stopping the watcher does not cancel sessions.
 
-Review the sample for correct routing, model, tool exposure, funding, agent behavior, elapsed time, trace coverage and the usability of grading evidence. For a full evaluation, first obtain MCPJam's written approval of the roster, personas, prompts and scoring. Use a fresh batch ID such as `hosted-full-01`, scope `full`, maxSessions 100 and new approval fields. Repeat inspection and staging. The matching launch phrase is `RUN-100-hosted-full-01`. Keep the sample out of the full 100 sessions. Use a fresh batch for each additional client or model.
+Review the sample for correct routing, model, tool exposure, funding, agent behavior, elapsed time, trace coverage and the usability of grading evidence. For a full evaluation, first obtain MCPJam's written approval of the roster, personas, prompts and scoring. Remove `sampleIds` and use a fresh batch ID such as `hosted-full-01`, scope `full`, maxSessions 100 and new approval fields. Repeat inspection and staging. The matching launch phrase is `RUN-100-hosted-full-01`. Keep the sample out of the full 100 sessions. Use a fresh batch for each additional client or model.
 
 ## From transcripts to a comparison
 
-Use the same private config and the terminal batch. Inspect the outcome and session files first. Check missing, shortened and canceled records. If needed, obtain a [full session export](https://docs.mcpjam.com/api-reference/chat-sessions/request-a-session-export) from MCPJam. Treat its signed URLs as private. Concatenate the downloaded parts in index order. Before preparing grades, load matching shortened sessions with `node src/cli.ts restore .local/export.jsonl`. The importer accepts sessionId, chatSessionId or session.id with messages containing role and content or parts. It rejects ambiguous records. Check the export format against the live account. Leave unresolved sessions ungraded.
+Use the same private config and the terminal batch. Inspect the outcome and session files first. When a transcript lacks an environment, the runner matches its runtime session key to a unique run attempt and checks the environment target. The five environments can share a client. A client name or list position cannot establish the server. Each session’s `goalJudge` holds MCPJam’s automatic assessment when available. Read its status before the verdict and keep it separate from the independent grade. Check missing, shortened and canceled records. If needed, obtain a [full session export](https://docs.mcpjam.com/api-reference/chat-sessions/request-a-session-export) from MCPJam. Treat its signed URLs as private. Concatenate the downloaded parts in index order. Before preparing grades, load matching shortened sessions with `node src/cli.ts restore .local/export.jsonl`. The importer accepts sessionId, chatSessionId or session.id with messages containing role and content or parts. It rejects ambiguous records. For nested exports, check the completeness flag, session count, run and target fields. The review packet decodes attached JSON results locally and omits opaque binary attachments and reasoning parts. Check the export format against the live account. Leave unresolved sessions ungraded.
 
 ```sh
 node src/cli.ts prepare

@@ -3,11 +3,26 @@ import { existsSync } from 'node:fs'
 import { randomBytes } from 'node:crypto'
 import { hash, digest, protocol, providers, tasks, save, read, plan, type Task } from './plan.ts'
 import { score, report, blank, emptyMetrics, type Review, type Metrics } from './score.ts'
-import { readState } from './swarm.ts'
+import { readState, sanitize } from './swarm.ts'
 import { renderGrader } from './grader.ts'
 import { renderResults } from './results.ts'
 
-function mask(value: any): any {
+// Some MCP tools send the actual page as an embedded JSON resource. Expose
+// its evidence to the reviewer, with the same redaction as ordinary results.
+// Never follow a resource URI or carry opaque binary data into the packet.
+function reviewResource(resource: any) {
+  if (resource.mimeType === 'application/json') {
+    try {
+      const json = JSON.parse(Buffer.from(resource.blob, 'base64').toString('utf8'))
+      return { type: 'resource', data: mask(sanitize(json), false) }
+    } catch {
+      return { type: 'resource', data: '[Unreadable JSON resource]' }
+    }
+  }
+  return { type: 'resource', data: '[Binary resource omitted]' }
+}
+
+function mask(value: any, decode = true): any {
   if (typeof value === 'string')
     return value
       .replace(
@@ -18,16 +33,27 @@ function mask(value: any): any {
         /\b(?:exa(?:\.ai)?|firecrawl(?:\.dev)?|(?:mcp\.)?parallel\.ai|(?:api\.)?perplexity(?:\.ai)?|context\.dev)\b/gi,
         '[provider]',
       )
-  if (Array.isArray(value)) return value.map(mask)
+  if (Array.isArray(value))
+    return value.filter((p) => p?.type !== 'reasoning').map((p) => mask(p, decode))
+  if (value?.type === 'resource' && typeof value.resource?.blob === 'string')
+    return decode
+      ? reviewResource(value.resource)
+      : { type: 'resource', data: '[Nested binary resource omitted]' }
   if (value && typeof value === 'object')
     return Object.fromEntries(
       Object.entries(value)
         .filter(([key]) => !/(server|provider|model|metadata|^_meta|account|sessionId)/i.test(key))
-        .map(([k, v]) => [k, /^tool_?name$/i.test(k) && typeof v === 'string' ? '[tool]' : mask(v)]),
+        .map(([k, v]) => [
+          k,
+          (/^tool_?name$/i.test(k) || (k === 'name' && value.type === 'tool_call')) &&
+          typeof v === 'string'
+            ? '[tool]'
+            : mask(v, decode),
+        ]),
     )
   return value
 }
-const expected = (cfg: any) => plan(cfg.scope).length * providers.length
+const expected = (cfg: any) => plan(cfg.scope, cfg.sampleIds).length * providers.length
 
 export function prepare(cfg: any, dir: string) {
   const state = readState(cfg, dir)
@@ -37,7 +63,7 @@ export function prepare(cfg: any, dir: string) {
   const salt = old?.salt ?? randomBytes(24).toString('hex')
   const packets: any[] = [],
     mapping: any[] = []
-  for (const row of plan(cfg.scope))
+  for (const row of plan(cfg.scope, cfg.sampleIds))
     for (const p of providers) {
       const key = row.id + '-' + p.id
       const file = dir + '/sessions/' + key + '.json'

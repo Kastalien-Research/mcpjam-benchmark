@@ -139,15 +139,25 @@ export function validate(bank = tasks, servers = providers) {
       protocol.samples.every((id: string) => bank.some((t) => t.id === id)),
   )
 }
-export function plan(scope = 'full') {
+export function plan(scope = 'full', sampleIds?: string[]) {
   assert(['sample', 'full'].includes(scope))
+  if (sampleIds !== undefined) {
+    assert(
+      scope === 'sample' &&
+        Array.isArray(sampleIds) &&
+        sampleIds.length > 0 &&
+        new Set(sampleIds).size === sampleIds.length &&
+        sampleIds.every((id) => protocol.samples.includes(id)),
+      'Choose unique IDs from the sample only',
+    )
+  }
   const selected = tasks.filter((t) => scope === 'full' || protocol.samples.includes(t.id))
   // Interleave the personas. Rotate environment order within each goal, without assuming
   // that a hosted scheduler will execute simultaneous targets in that order.
   const ordered = selected.toSorted(
     (a, b) => a.id.slice(1).localeCompare(b.id.slice(1)) || a.id.localeCompare(b.id),
   )
-  return ordered.map((t, i) => ({
+  const rows = ordered.map((t, i) => ({
     id: t.id,
     persona: t.persona,
     track: t.track,
@@ -156,6 +166,8 @@ export function plan(scope = 'full') {
     iterations: 1,
     order: providers.map((_, j) => providers[(i + j) % providers.length].id),
   }))
+  // Selecting a smaller batch keeps the original sample's environment rotation.
+  return sampleIds ? rows.filter((row) => sampleIds.includes(row.id)) : rows
 }
 export function createGoal(
   row: ReturnType<typeof plan>[number],
